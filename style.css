@@ -125,7 +125,7 @@ h2.sec.ute{display:flex;align-items:center;gap:9px;color:var(--brand);font-size:
 .binds{display:flex;flex-direction:column;gap:8px}
 .bind{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
 .bl{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
-.bt{font-size:13.5px;line-height:1.7;color:#26414a;display:block}
+.pbt{font-size:13.5px;line-height:1.7;color:#26414a;display:block}
 .evh{font-size:11.5px;color:var(--muted);margin-bottom:7px}
 ul.ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 ul.ev li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;display:flex;flex-direction:column;gap:2px}
