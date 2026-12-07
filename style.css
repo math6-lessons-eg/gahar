@@ -84,3 +84,6 @@ nav.tabs svg{width:20px;height:20px;display:block}
 .hero h1{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.5}
 .hich{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#eef6f7;display:flex;align-items:center;justify-content:center;color:var(--brand)}
 .hich svg{width:26px;height:26px;display:block}
+h2.sec.ute{display:flex;align-items:center;gap:9px;color:var(--brand);font-size:15px}
+.ich.sm{flex:0 0 28px;width:28px;height:28px;border-radius:9px}
+.ich.sm svg{width:18px;height:18px}
