@@ -10,7 +10,7 @@ let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[];
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='12';
+  const V='13';
   DATA=await (await fetch('data.json?v='+V)).json();
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
@@ -437,15 +437,51 @@ function renderSearch(q){
   window.scrollTo({top:0});
 }
 
-function videosPage(){
+function vidEps(){
   const byEp={};
   Object.entries(VIDS).forEach(([code,v])=>{
     const e=v.ep||0;
-    (byEp[e]=byEp[e]||{ep:e,codes:[],url:v.url}).codes.push(code);
+    const k=e?'e'+e:code;
+    (byEp[k]=byEp[k]||{ep:e,codes:[],url:v.url}).codes.push(code);
   });
-  const eps=Object.values(byEp).sort((a,b)=>a.ep-b.ep);
-  const rows=eps.map(x=>{
-    const codes=x.codes.sort();
+  return Object.values(byEp).sort((a,b)=>a.ep-b.ep);
+}
+function epChapter(x){
+  const codes=x.codes.slice().sort();
+  for(const c of codes){ const s=BY[c]; if(s&&s.ch) return s.ch; }
+  return null;
+}
+function videosPage(){
+  const eps=vidEps();
+  const groups={};
+  eps.forEach(x=>{ const ch=epChapter(x); if(ch){ (groups[ch]=groups[ch]||[]).push(x); } });
+  const all=DATA.chapters.map(c=>c.code);
+  const filled=all.filter(c=>groups[c]);
+  const cards=all.map(ch=>{
+    const list=groups[ch]||[];
+    const stds=new Set();
+    list.forEach(x=>x.codes.forEach(c=>stds.add(c)));
+    const thumb=list.length
+      ? `<span class="uthumb"><video muted playsinline preload="metadata" src="${esc(list[0].url)}#t=1.5"></video></span>`
+      : `<span class="uthumb none">${chapIcon(ch)}</span>`;
+    const sub=list.length?`${list.length} فيديو · ${stds.size} معيار`:'مفيش فيديوهات لسه';
+    return `<a class="uchap" href="#/v/c/${ch}">
+      ${thumb}
+      <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
+        <span class="uk">${sub}</span></span>
+      <span class="uch">\u2039</span></a>`;
+  }).join('');
+  const total=new Set(filled.flatMap(c=>groups[c])).size;
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
+    <section class="hero"><h1>مكتبة الفيديوهات</h1>
+      <p>${total} فيديو مقسّمة على ${all.length} فصل. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+    <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>`;
+}
+function videoChapter(ch){
+  const list=vidEps().filter(x=>epChapter(x)===ch);
+  if(!list.length) return `<div class="empty">مفيش فيديوهات في الفصل ده.</div>`;
+  const rows=list.map(x=>{
+    const codes=x.codes.slice().sort();
     const title=codes.map(c=>(BY[c]||{}).ar).filter(Boolean)[0]||codes[0];
     return `<a class="row" href="#/s/${codes[0]}">
       <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}</span>
@@ -453,10 +489,10 @@ function videosPage(){
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}</span>
       </span></a>`;
   }).join('');
-  return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ الفيديوهات</div>
-    <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${eps.length} فيديو بيشرح ${Object.keys(VIDS).length} معيار. دوس على أي فيديو تشغله وتقرأ سياسته.</p></section>
-    <div class="list">${rows||'<div class="empty">مفيش فيديوهات لسه.</div>'}</div>`;
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/v">الفيديوهات</a> \u2039 ${esc(ch)}</div>
+    <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
+      <p>${list.length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+    <div class="list">${rows}</div>`;
 }
 
 let lastHash=null;
@@ -467,7 +503,7 @@ function route(){
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
-  else if(a==='v') html=videosPage();
+  else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):(b?unitPage(b):unitsPage());
   else if(a==='h') html=home();
   else html=start();
