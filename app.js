@@ -111,19 +111,33 @@ function unitsPage(){
     const ia=UNITCH.indexOf(a), ib=UNITCH.indexOf(b);
     return ((ia<0?99:ia)-(ib<0?99:ib)) || a.localeCompare(b);
   });
-  const blocks=chs.map(ch=>{
+  const cards=chs.map(ch=>{
     const us=UNITS.filter(u=>u.ch===ch).sort((a,b)=>(a.num===null?-1:b.num===null?1:a.num-b.num));
-    const rows=us.map(u=>`<a class="row" href="#/u/${u.key}">
-      <span class="code">${u.num===null?'مدخل':esc(u.key)}</span>
-      <span class="tt">${esc(unitTitle(u))}
-        <span class="tags"><span class="tag v">فيديو</span></span>
-      </span></a>`).join('');
-    return `<h2 class="sec ute"><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h2><div class="list">${rows}</div>`;
+    const std=us.filter(u=>u.num!==null).length;
+    return `<a class="uchap" href="#/u/c/${ch}">
+      <span class="uthumb"><video muted playsinline preload="metadata" src="${esc(us[0].url)}#t=1.5"></video></span>
+      <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
+        <span class="uk">${us.length} فيديو${std?' · '+std+' معيار':''}</span></span>
+      <span class="uch">‹</span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ فيديوهات الوحدات</div>
     <section class="hero"><h1>فيديوهات الوحدات</h1>
       <p>دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
-    ${blocks||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}`;
+    <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>`;
+}
+
+function unitChapter(ch){
+  const us=UNITS.filter(u=>u.ch===ch).sort((a,b)=>(a.num===null?-1:b.num===null?1:a.num-b.num));
+  if(!us.length) return `<div class="empty">مفيش فيديوهات في الشابتر ده.</div>`;
+  const rows=us.map(u=>`<a class="row" href="#/u/${u.key}">
+      <span class="code">${u.num===null?'مدخل':esc(u.key)}</span>
+      <span class="tt">${esc(unitTitle(u))}
+        <span class="tags"><span class="tag v">فيديو</span></span>
+      </span></a>`).join('');
+  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(ch)}</div>
+    <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
+      <p>${us.length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+    <div class="list">${rows}</div>`;
 }
 
 function unitPage(key){
@@ -296,12 +310,12 @@ function videosPage(){
 
 function route(){
   const h=location.hash.replace(/^#\/?/,'');
-  const [a,b]=h.split('/');
+  const [a,b,c]=h.split('/');
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
   else if(a==='v') html=videosPage();
-  else if(a==='u') html=b?unitPage(b):unitsPage();
+  else if(a==='u') html=(b==='c'&&c)?unitChapter(c):(b?unitPage(b):unitsPage());
   else html=home();
   $('#app').innerHTML=html;
   const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : 'std');
