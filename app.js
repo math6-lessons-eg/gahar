@@ -714,14 +714,14 @@ function scoreDoc(d,terms,whole){
     }
     if(best>0){ total+=best; matched++; }
   }
-  if(!matched && !codeHit) return 0;
-  if(matched<terms.length && !codeHit) return 0;
-  return codeHit+total;
+  if(!matched && !codeHit) return {s:0,c:0};
+  if(matched<terms.length && !codeHit) return {s:0,c:0};
+  return {s:codeHit+total, c:codeHit};
 }
 function snippetFor(d,terms){
   const order=[['sum',d.raw.sum],['txt',d.raw.txt],['en',d.raw.en],['ar',d.raw.ar]];
   for(let i=0;i<order.length;i++){
-    const raw=order[i][1]; if(!raw) continue;
+    const raw=String(order[i][1]).replace(/\s*\|\s*/g,' \u00b7 '); if(!raw) continue;
     const words=raw.split(/\s+/).filter(Boolean);
     let at=-1;
     for(let j=0;j<words.length;j++){
@@ -747,7 +747,8 @@ function renderSearch(q){
   const whole=normS(q).replace(/ /g,'');
   const idx=buildSearch();
   const scored=[];
-  idx.docs.forEach(d=>{ const sc=scoreDoc(d,terms,whole); if(sc>0) scored.push({d:d,sc:sc}); });
+  const codeLike=/^[a-z]{2,4}\d{0,2}$/.test(whole);
+  idx.docs.forEach(d=>{ const r=scoreDoc(d,terms,whole); if(r.s>0 && (!codeLike||r.c>0)) scored.push({d:d,sc:r.s}); });
   scored.sort((a,b)=>b.sc-a.sc);
   const hs=[], us=[];
   scored.forEach(x=>{ (x.d.side==='h'?hs:us).push(x); });
