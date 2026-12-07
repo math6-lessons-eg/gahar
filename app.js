@@ -511,8 +511,8 @@ function policyBody(s){
     if(sec.t==='بنود السياسة'){
       return `<div class="psec">${head}<div class="binds">${it.map(t=>{
         const m=/^\[(.+?)\]\s*(.*)$/.exec(t);
-        return m?`<div class="bind"><span class="bl">${esc(m[1])}</span><span class="bt">${esc(m[2])}</span></div>`
-                :`<div class="bind"><span class="bt">${esc(t)}</span></div>`;
+        return m?`<div class="bind"><span class="bl">${esc(m[1])}</span><span class="pbt">${esc(m[2])}</span></div>`
+                :`<div class="bind"><span class="pbt">${esc(t)}</span></div>`;
       }).join('')}</div></div>`;
     }
     if((sec.t==='التوثيق والسجلات'||sec.t==='التعريفات') && it.length>=4 && (it.length-2)%2===0){
