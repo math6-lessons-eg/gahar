@@ -270,3 +270,6 @@ h3.sec{margin:20px 0 8px;font-size:16px;color:#0f5c6b}
 .pgbtns{display:flex;gap:9px}
 .pgbtns .vbtn{flex:1 1 48%;font-size:14px;min-height:46px}
 .pgnote{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+.tag.soon{background:#fff1dc;color:#8a5300;border:1px solid #eccb9a}
+.vid.soonbox{display:flex;align-items:center;justify-content:center;text-align:center;min-height:170px;padding:18px;background:#fff8ec;border:1px dashed #e0b978;border-radius:16px;color:#7a4d06;font-weight:600;line-height:1.9}

@@ -478,6 +478,8 @@ const GROUPS=[
 ];
 
 function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; return n; }
+function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
+function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
 function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
 
 function lastRoutes(){ try{ return JSON.parse(localStorage.getItem('glast')||'{}')||{}; }catch(e){ return {}; } }
@@ -626,11 +628,11 @@ function home(){
 function chapter(code){
   const c=CH[code]; if(!c) return `<div class="empty">الفصل غير موجود</div>`;
   const rows=DATA.standards.filter(s=>s.ch===code).map(s=>{
-    const v=VIDS[s.code];
+    const v=vidOK(s.code), vs=vidSoon(s.code);
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${v?pageTag(s.code):''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
+        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
@@ -689,7 +691,7 @@ function pagerNav(list,i,hrefFn){
 
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
-  const v=VIDS[s.code];
+  const v=vidOK(s.code), vsoon=vidSoon(s.code);
   const bk=bookFor(s);
   const drive=s.pid?`https://drive.google.com/file/d/${s.pid}/view`:'';
   const dl=s.pid?`https://drive.google.com/uc?export=download&id=${s.pid}`:'';
@@ -698,7 +700,7 @@ function standard(key){
       : `<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div>
       <div class="count">فيديو ${esc(v.dur||'')}${v.ep?' · حلقة '+v.ep:''}</div>
       ${v.yt?'':vrow('e'+(v.ep||v.code),v.url,v.size)}`
-    : `<div class="vid">الفيديو قيد الرفع</div>`;
+    : (vsoon? `<div class="vid soonbox">الفيديو ده بنراجعه دلوقتي — فيه عيب في النسخة الحالية، والنسخة المصححة جاية قريب وهنحطها مكانه علطول</div>` : `<div class="vid">الفيديو قيد الرفع</div>`);
   const sibs=DATA.standards.filter(x=>x.ch===s.ch).map(x=>({code:x.code,frm:x.frm,label:x.code+' — '+x.ar}));
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
@@ -968,7 +970,7 @@ function handout(key){
     body=phSecs(s);
     const bk=bookFor(s);
     page=bk?((bk.side==='h'?'دليل معايير المستشفيات':'دليل معايير وحدات الرعاية الأولية')+' — صفحة '+bk.shown):'';
-    const v=VIDS[s.code]; vurl=v?(v.url||''):'';
+    const v=vidOK(s.code); vurl=v?(v.url||''):'';
     path='s/'+key;
   }
   return `<div class="ph-head"><span class="ph-brand">جهار في جيبك · إدارة سلامة المرضى</span><span class="ph-sub">${isU?'وحدات الرعاية الأولية':'المستشفيات'} · معايير جهار GAHAR 2025</span></div>
