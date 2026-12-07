@@ -58,7 +58,7 @@ async function boot(){
     const ep=+m[1];
     m[2].split('-').forEach(tok=>{
       const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
-      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.url,title:'',size:a.size||0}; }
+      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; const cur=VIDS[code]; if(!cur) VIDS[code]={ep:ep,url:a.url,title:'',size:a.size||0}; else if(!cur.size&&a.size) cur.size=a.size; }
     });
   })};
   let cached=null;
