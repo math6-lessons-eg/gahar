@@ -217,3 +217,4 @@ h3.sec{margin:20px 0 8px;font-size:16px;color:#0f5c6b}
   html,body{background:#fff!important}
   .handout{border:0;border-radius:0;padding:0;margin:0;max-width:none;box-shadow:none}
 }
+.linkbox{flex:1 1 100%;font-family:inherit;font-size:12.5px;direction:ltr;text-align:left;padding:9px 10px;border:1px solid #cfd9dd;border-radius:10px;background:#f7fbfb;color:#123}
