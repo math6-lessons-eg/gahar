@@ -87,3 +87,14 @@ nav.tabs svg{width:20px;height:20px;display:block}
 h2.sec.ute{display:flex;align-items:center;gap:9px;color:var(--brand);font-size:15px}
 .ich.sm{flex:0 0 28px;width:28px;height:28px;border-radius:9px}
 .ich.sm svg{width:18px;height:18px}
+.ulist{display:flex;flex-direction:column;gap:10px}
+.uchap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;gap:11px;align-items:center}
+.uchap:active{transform:scale(.99)}
+.uthumb{flex:0 0 108px;width:108px;height:66px;border-radius:12px;overflow:hidden;background:#0b2b33;position:relative}
+.uthumb video{width:100%;height:100%;object-fit:cover;display:block}
+.ut{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ut b{font-size:14.5px;line-height:1.45;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.ut b .ich.sm{flex:0 0 24px;width:24px;height:24px;border-radius:8px}
+.ut b .ich.sm svg{width:16px;height:16px}
+.uk{font-size:12.5px;color:var(--muted)}
+.uch{flex:0 0 auto;color:var(--muted);font-size:20px;line-height:1;padding-inline-start:2px}
