@@ -20,15 +20,6 @@ async function boot(){
 }
 
 
-const BOILER=['نموذج استرشادي','المستشفى','كود الوثيقة','نوع الوثيقة','الإصدار','تاريخ الإصدار','تاريخ المراجعة','البند','البيان','يُستبدل باسم','كود HX','مستشفى X','الغرض','نطاق التطبيق'];
-function snip(t){
-  if(!t) return '';
-  const parts=String(t).split('|').map(x=>x.trim()).filter(x=>x.length>2&&!BOILER.some(b=>x.startsWith(b)));
-  const seen=new Set(); const out=[];
-  for(const p of parts){ if(seen.has(p)) continue; seen.add(p); out.push(p); if(out.join(' · ').length>520) break; }
-  return out.join(' · ').slice(0,560);
-}
-
 function stat(){
   const p=DATA.standards.filter(s=>!s.frm).length;
   const f=DATA.standards.filter(s=>s.frm).length;
@@ -96,7 +87,7 @@ function standard(key){
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
       ${video}
-      ${snip(s.text)?`<div class="snip">${esc(snip(s.text))}</div>`:''}
+      ${s.sum?`<div class="snip">${esc(s.sum)}</div>`:''}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
     </section>`;
 }
