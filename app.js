@@ -100,55 +100,125 @@ function loadUnits(){
   })();
 }
 
+const UNIT_TOPICS={
+IPC01:'فريق مكافحة العدوى',
+IPC02:'برنامج مكافحة العدوى',
+IPC03:'لجنة مكافحة العدوى',
+IPC04:'نظافة الأيدي',
+IPC05:'الاحتياطات القياسية',
+IPC06:'التعامل مع المرضى المشتبه في إصابتهم بعدوى',
+IPC07:'التطهير والتعقيم',
+IPC08:'متابعة جودة التعقيم',
+IPC09:'المغسلة والمنسوجات',
+OGM01:'مجلس الإدارة',
+OGM02:'مدير الوحدة',
+OGM03:'الحوكمة الإكلينيكية',
+OGM04:'القيادة',
+OGM05:'الخطة الاستراتيجية',
+OGM06:'الخطط التشغيلية',
+OGM07:'المخزون',
+OGM08:'الفواتير والتحصيل',
+OGM09:'العقود',
+OGM10:'الأخلاقيات',
+OGM11:'ثقافة بيئة العمل',
+OGM12:'أماكن راحة العاملين',
+OGM13:'صحة العاملين',
+CAI01:'ملف المجتمع',
+CAI02:'مشاركة المجتمع',
+CAI03:'إعلانات المركز',
+CAI04:'التثقيف الصحي',
+CAI05:'تعزيز التغذية',
+CAI06:'الترصد والإبلاغ',
+CAI07:'إمداد المياه الآمن',
+CAI08:'تقييم البرامج',
+WFM01:'خطة القوى العاملة',
+WFM02:'الوصف الوظيفي',
+WFM03:'التعيين',
+WFM04:'ملفات العاملين',
+WFM05:'التهيئة والتعريف',
+WFM06:'التعليم المستمر',
+WFM07:'تقييم الأداء',
+WFM08:'الامتيازات الإكلينيكية'
+};
+
 function unitTitle(u){
   if(u.num===null) return 'مقدمة الفصل — '+(CH[u.ch]?CH[u.ch].ar:u.ch);
-  const s=BY[u.key];
-  return s? s.ar : 'فيديو '+u.key;
+  return UNIT_TOPICS[u.ch+String(u.num).padStart(2,'0')] || ('معيار '+u.key);
 }
 
-function unitsPage(){
-  const chs=[...new Set(UNITS.map(u=>u.ch))].sort((a,b)=>{
+function unitChapters(){
+  return [...new Set(UNITS.map(u=>u.ch))].sort((a,b)=>{
     const ia=UNITCH.indexOf(a), ib=UNITCH.indexOf(b);
     return ((ia<0?99:ia)-(ib<0?99:ib)) || a.localeCompare(b);
   });
+}
+
+function unitStdList(ch){
+  const us=UNITS.filter(u=>u.ch===ch);
+  const intros=us.filter(u=>u.num===null);
+  const byKey={};
+  us.filter(u=>u.num!==null).forEach(u=>{
+    const s=byKey[u.key]||(byKey[u.key]={key:u.key,num:u.num,ch:u.ch,title:unitTitle(u),vids:[]});
+    s.vids.push(u);
+  });
+  return {intros:intros, stds:Object.values(byKey).sort((a,b)=>a.num-b.num)};
+}
+
+function unitStats(){
+  const keys=new Set(UNITS.filter(u=>u.num!==null).map(u=>u.key));
+  return {stds:keys.size, vids:UNITS.length, chs:unitChapters().length};
+}
+
+function unitsPage(){
+  const chs=unitChapters();
   const cards=chs.map(ch=>{
-    const us=UNITS.filter(u=>u.ch===ch).sort((a,b)=>(a.num===null?-1:b.num===null?1:a.num-b.num));
-    const std=us.filter(u=>u.num!==null).length;
+    const g=unitStdList(ch);
+    const first=(g.stds[0]&&g.stds[0].vids[0])||g.intros[0];
+    const vids=UNITS.filter(u=>u.ch===ch).length;
     return `<a class="uchap" href="#/u/c/${ch}">
-      <span class="uthumb"><video muted playsinline preload="metadata" src="${esc(us[0].url)}#t=1.5"></video></span>
+      <span class="uthumb">${first?`<video muted playsinline preload="metadata" src="${esc(first.url)}#t=1.5"></video>`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${us.length} فيديو${std?' · '+std+' معيار':''}</span></span>
-      <span class="uch">‹</span></a>`;
+        <span class="uk">${g.stds.length} معيار · ${vids} فيديو</span></span>
+      <span class="uch">\u2039</span></a>`;
   }).join('');
-  return `<div class="crumb"><a href="#/">البداية</a> ‹ فيديوهات الوحدات</div>
-    <section class="hero"><h1>فيديوهات الوحدات</h1>
-      <p>دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
+    <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
+      <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصول. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>`;
 }
 
 function unitChapter(ch){
-  const us=UNITS.filter(u=>u.ch===ch).sort((a,b)=>(a.num===null?-1:b.num===null?1:a.num-b.num));
-  if(!us.length) return `<div class="empty">مفيش فيديوهات في الشابتر ده.</div>`;
-  const rows=us.map(u=>`<a class="row" href="#/u/${u.key}">
-      <span class="code">${u.num===null?'مدخل':esc(u.key)}</span>
+  const g=unitStdList(ch);
+  if(!g.stds.length && !g.intros.length) return `<div class="empty">مفيش فيديوهات في الشابتر ده.</div>`;
+  const introRows=g.intros.map(u=>`<a class="row" href="#/u/${esc(u.key)}">
+      <span class="code">مدخل</span>
       <span class="tt">${esc(unitTitle(u))}
         <span class="tags"><span class="tag v">فيديو</span></span>
       </span></a>`).join('');
-  return `<div class="crumb"><a href="#/">البداية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(ch)}</div>
+  const rows=g.stds.map(s=>`<a class="row" href="#/u/s/${esc(s.key)}">
+      <span class="code">${esc(s.key)}</span>
+      <span class="tt">${esc(s.title)}
+        <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}</span>
+      </span></a>`).join('');
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
-      <p>${us.length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
-    <div class="list">${rows}</div>`;
+      <p>${g.stds.length} معيار · ${UNITS.filter(u=>u.ch===ch).length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+    <div class="list">${introRows}${rows}</div>`;
 }
 
 function unitPage(key){
-  const u=UNITS.find(x=>x.key===key);
-  if(!u) return `<div class="empty">الفيديو غير موجود</div>`;
-  const s=BY[key];
-  return `<div class="crumb"><a href="#/">البداية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>
-    <section class="hero"><h1><span class="hich">${chapIcon(u.ch)}</span>${esc(unitTitle(u))}</h1><p>${esc(u.key)} · فيديو وحدة تدريبية</p></section>
-    <div class="vid"><video controls playsinline preload="metadata" src="${esc(u.url)}"></video></div>
-    <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>
-    ${s?`<div class="list"><a class="row" href="#/s/${s.code}"><span class="code">${s.code}</span><span class="tt">${esc(s.ar)}<span class="tags"><span class="tag p">سياسة استرشادية</span></span></span></a></div>`:''}`;
+  const list=UNITS.filter(u=>u.key===key);
+  if(!list.length) return `<div class="empty">المعيار غير موجود</div>`;
+  const u=list[0];
+  const title=unitTitle(u);
+  const crumb=`<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>`;
+  const h1=u.num===null
+    ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
+    : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
+  const vids=list.map(v=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>`).join('');
+  return `${crumb}
+    <section class="hero">${h1}<p>معايير وحدات الرعاية الأولية · ${esc(u.ch)} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+    ${vids}`;
 }
 
 function stat(){
@@ -310,9 +380,10 @@ function placeLabel(hash){
   if(p[0]==='c'&&p[1]) return 'فصل '+p[1]+(CH[p[1]]?' — '+CH[p[1]].ar:'');
   if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
   if(p[0]==='v') return 'مكتبة الفيديوهات';
+  if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
   if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'شابتر '+p[2];
-  if(p[0]==='u'&&p[1]) return 'فيديو '+p[1];
-  if(p[0]==='u') return 'فيديوهات الوحدات';
+  if(p[0]==='u'&&p[1]) return 'معيار وحدات '+p[1];
+  if(p[0]==='u') return 'معايير الوحدات';
   return 'الرئيسية';
 }
 function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes(); o[side]='#/'+h; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
@@ -429,11 +500,20 @@ function renderSearch(q){
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو</span>`:''}</span>
+        <span class="tags"><span class="tag h">مستشفيات</span><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو</span>`:''}</span>
       </span></a>`;
   }).join('');
-  $('#app').innerHTML=`<div class="count">${hits.length} نتيجة عن «${esc(q)}»</div>`+
-    (hits.length?`<div class="list">${rows}</div>`:`<div class="empty">مفيش نتائج. جرّب كود المعيار (مثال ACT.08) أو كلمة أقصر.</div>`);
+  const seen=new Set();
+  const urows=UNITS.filter(u=>norm(unitTitle(u)+' '+u.key+' '+u.ch).includes(nq)).filter(u=>{
+    if(seen.has(u.key)) return false; seen.add(u.key); return true;
+  }).map(u=>`<a class="row" href="#/u/${esc(u.key)}">
+      <span class="code">${u.num===null?'مدخل':esc(u.key)}</span>
+      <span class="tt">${esc(unitTitle(u))}
+        <span class="tags"><span class="tag u">وحدات</span><span class="tag v">فيديو</span></span>
+      </span></a>`).join('');
+  const total=hits.length+seen.size;
+  $('#app').innerHTML=`<div class="count">${total} نتيجة عن «${esc(q)}»</div>`+
+    (total?`<div class="list">${rows}${urows}</div>`:`<div class="empty">مفيش نتائج. جرّب كود المعيار (مثال ACT.08) أو كلمة أقصر.</div>`);
   window.scrollTo({top:0});
 }
 
@@ -502,7 +582,7 @@ function route(){
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
-  else if(a==='u') html=(b==='c'&&c)?unitChapter(c):(b?unitPage(b):unitsPage());
+  else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='h') html=home();
   else html=start();
   if(h) remember(a,h);
