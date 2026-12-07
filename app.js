@@ -163,22 +163,132 @@ function stat(){
 
 
 const ICONS={
-APC:'<rect x="9" y="5" width="26" height="29" rx="3" fill="#fff" stroke="#0e5566" stroke-width="2.6"/><path d="M14 12h11M14 18h16M14 24h9" stroke="#17909f" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="32" r="7" fill="#dcae37"/><circle cx="31" cy="32" r="2.7" fill="#fff"/><path d="M27.4 38.2l-1.9 6 4-1.9 3.4 1.9-1.6-6" fill="#17909f"/>',
-PCC:'<circle cx="24" cy="12.5" r="6.6" fill="#0e5566"/><path d="M9 41c0-7.4 6.7-12.4 15-12.4S39 33.6 39 41z" fill="#17909f"/><path d="M24 34.5c-4.6-3.3-7.7-5.5-7.7-9.1a4.3 4.3 0 0 1 7.7-2.5 4.3 4.3 0 0 1 7.7 2.5c0 3.6-3.1 5.8-7.7 9.1z" fill="#dcae37"/>',
-ACT:'<path d="M11 24a13 13 0 0 1 22.4-8.9" fill="none" stroke="#17909f" stroke-width="4.2" stroke-linecap="round"/><path d="M37 24a13 13 0 0 1-22.4 8.9" fill="none" stroke="#0e5566" stroke-width="4.2" stroke-linecap="round"/><path d="M31.5 8.5l5.4 7.6-8.6 1.4z" fill="#dcae37"/><path d="M16.5 39.5l-5.4-7.6 8.6-1.4z" fill="#dcae37"/>',
-ICD:'<circle cx="18.5" cy="19.5" r="11" fill="#17909f" fill-opacity=".9"/><circle cx="29.5" cy="19.5" r="11" fill="#0e5566" fill-opacity=".85"/><circle cx="24" cy="29" r="11" fill="#dcae37" fill-opacity=".9"/>',
-CSS:'<rect x="4" y="8" width="40" height="27" rx="4" fill="#0e5566"/><rect x="7.5" y="11.5" width="33" height="20" rx="2.5" fill="#0b2b33"/><path d="M10.5 21.5h5l3.2-6 4 12 3.2-6h10.5" fill="none" stroke="#17909f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40h12" stroke="#0e5566" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="40" r="2.2" fill="#dcae37"/>',
-DAS:'<path d="M14 8v10a8 8 0 0 0 16 0V8" fill="none" stroke="#0e5566" stroke-width="3.6" stroke-linecap="round"/><circle cx="14" cy="7" r="2.8" fill="#17909f"/><circle cx="30" cy="7" r="2.8" fill="#17909f"/><path d="M22 25v6a7.5 7.5 0 0 0 15 0v-4" fill="none" stroke="#0e5566" stroke-width="3.6" stroke-linecap="round"/><circle cx="37" cy="23" r="5" fill="#17909f"/><path d="M6 33c2.2-3.4 4.4 3.4 6.6 0M6 40c2.2-3.4 4.4 3.4 6.6 0" fill="none" stroke="#dcae37" stroke-width="2.6" stroke-linecap="round"/>',
-SAS:'<path d="M7 41l9-2.6 19-19-6.4-6.4-19 19z" fill="#17909f"/><path d="M28.6 13l6.4 6.4 6-6-6.4-6.4z" fill="#0e5566"/><path d="M13 35.5l3.5 3.5" stroke="#dcae37" stroke-width="3" stroke-linecap="round"/>',
-MMS:'<g transform="rotate(-42 24 18)"><rect x="9" y="11.5" width="30" height="13" rx="6.5" fill="#17909f"/><path d="M9 18a6.5 6.5 0 0 1 6.5-6.5H24v13H15.5A6.5 6.5 0 0 1 9 18z" fill="#0e5566"/></g><path d="M14 36h13" stroke="#0e5566" stroke-width="3.4" stroke-linecap="round"/><path d="M27 32.5v7" stroke="#0e5566" stroke-width="3.4" stroke-linecap="round"/><path d="M33 31v10l4-1.8v-6.4z" fill="#dcae37"/>',
-EFS:'<path d="M24 4l16 6v11.5C40 31 33.4 38 24 41 14.6 38 8 31 8 21.5V10z" fill="#0e5566"/><path d="M24 35c-4.2 0-7.4-2.7-7.4-6.6 0-4.6 4.8-6.3 4.8-11.4 4.8 3.4 10 7.4 10 11.4 0 3.9-3.2 6.6-7.4 6.6z" fill="#dcae37"/><path d="M24 31.8c-1.8 0-3.2-1.2-3.2-3 0-2.1 2.1-2.8 2.1-5.2 2.1 1.6 4.3 3.4 4.3 5.2 0 1.8-1.4 3-3.2 3z" fill="#17909f"/>',
-IPC:'<path d="M9 45V27c0-2.9 2.1-5 4.7-5s4.7 2.1 4.7 5v-8.5c0-2.9 2.1-5 4.7-5s4.7 2.1 4.7 5V27c0-2.2 1.7-3.9 3.7-3.9S35 24.8 35 27v9c0 5-4 9-9 9z" fill="#17909f"/><path d="M36 3.5l9.5 3.4v6.7c0 5.4-3.7 9.1-9.5 10.7-5.8-1.6-9.5-5.3-9.5-10.7V6.9z" fill="#0e5566" stroke="#eef6f7" stroke-width="2.4"/><path d="M36 10.4v7.2M32.4 14h7.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
-OGM:'<path d="M10 42V12l14-6 14 6v30z" fill="#0e5566"/><path d="M15 16h4.5v4.5H15zM22 16h4.5v4.5H22zM29 16h4.5v4.5H29zM15 24h4.5v4.5H15zM29 24h4.5v4.5H29z" fill="#7fc9d3"/><path d="M20.5 34h7v8h-7z" fill="#17909f"/><path d="M24 6v6" stroke="#dcae37" stroke-width="3"/><path d="M24 3.5l5 3-5 3z" fill="#dcae37"/>',
-CAI:'<path d="M24 7l16 12v23H8V19z" fill="#17909f"/><path d="M24 7l16 12H8z" fill="#0e5566"/><circle cx="18" cy="29" r="3.6" fill="#fff"/><circle cx="30" cy="29" r="3.6" fill="#fff"/><path d="M11.5 40c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5z" fill="#dcae37"/><path d="M23.5 40c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5z" fill="#dcae37"/>',
-WFM:'<circle cx="18" cy="13.5" r="6.8" fill="#0e5566"/><path d="M5 41c0-7.2 5.8-13 13-13s13 5.8 13 13z" fill="#17909f"/><rect x="27" y="20" width="16" height="21" rx="3" fill="#dcae37"/><path d="M31 26.5h8M31 32h8M31 37.5h5" stroke="#0e5566" stroke-width="2.4" stroke-linecap="round"/><path d="M30 20v-3h10v3" fill="none" stroke="#0e5566" stroke-width="2.4"/>',
-IMT:'<rect x="6" y="7" width="36" height="13" rx="3.5" fill="#0e5566"/><rect x="6" y="27" width="36" height="13" rx="3.5" fill="#17909f"/><circle cx="13" cy="13.5" r="2.6" fill="#dcae37"/><circle cx="13" cy="33.5" r="2.6" fill="#fff"/><path d="M24 20v7" stroke="#0e5566" stroke-width="3"/><path d="M20 26h8" stroke="#0e5566" stroke-width="3" stroke-linecap="round"/>',
-QPI:'<rect x="7" y="27" width="9" height="14" rx="2" fill="#0e5566"/><rect x="19.5" y="19" width="9" height="22" rx="2" fill="#17909f"/><rect x="32" y="11" width="9" height="30" rx="2" fill="#dcae37"/><path d="M8 21l10-8 8 4 12-9" fill="none" stroke="#0e5566" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6l7-1-1 7z" fill="#0e5566"/>',
-REF:'<rect x="6" y="8" width="10" height="30" rx="2.5" fill="#0e5566"/><rect x="19" y="12" width="10" height="26" rx="2.5" fill="#17909f"/><g transform="rotate(7 36 23)"><rect x="31" y="7" width="10" height="30" rx="2.5" fill="#dcae37"/></g><rect x="4" y="38" width="40" height="5" rx="2.5" fill="#0e5566"/>',
+APC:`<rect x="7" y="5" width="26" height="30" rx="3" fill="#ffffff" stroke="#0e5566" stroke-width="2.8"/>
+<rect x="12" y="12" width="15" height="2.8" rx="1.4" fill="#17909f"/>
+<rect x="12" y="18" width="11" height="2.8" rx="1.4" fill="#17909f"/>
+<rect x="12" y="24" width="13" height="2.8" rx="1.4" fill="#17909f"/>
+<path d="M30 34 l-2.5 9 4.5-2.6 2.4 3.2 1.6-9z" fill="#0e5566"/>
+<circle cx="34" cy="30" r="7.2" fill="#dcae37"/>
+<circle cx="34" cy="30" r="3.2" fill="#ffffff"/>`,
+PCC:`<circle cx="11" cy="12" r="4.6" fill="#0e5566"/>
+<path d="M3.5 33c0-6 3.4-10 7.5-10s7.5 4 7.5 10z" fill="#17909f"/>
+<path d="M17.5 24.5 l7 3" stroke="#17909f" stroke-width="3.6" stroke-linecap="round"/>
+<rect x="19" y="23" width="25" height="7" rx="3.5" fill="#ffffff" stroke="#0e5566" stroke-width="2.4"/>
+<rect x="36" y="17.5" width="8" height="6" rx="3" fill="#dcae37"/>
+<circle cx="36" cy="15.4" r="3.6" fill="#17909f"/>
+<rect x="18" y="30" width="27" height="4" rx="2" fill="#0e5566"/>
+<rect x="20" y="34" width="3.4" height="7" rx="1.7" fill="#0e5566"/>
+<rect x="39.5" y="34" width="3.4" height="7" rx="1.7" fill="#0e5566"/>`,
+ACT:`<path d="M36 33 H19 a8.5 8.5 0 0 1 0-17 h9" stroke="#0e5566" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+<path d="M24 9.5 l9 6.5 -9 6.5z" fill="#dcae37"/>
+<path d="M36 33 v5" stroke="#17909f" stroke-width="4" stroke-linecap="round"/>`,
+ICD:`<path d="M4 15 h9 l3 4 h11 v20 H4z" fill="#0e5566"/>
+<path d="M14 10 h9 l3 4 h14 v20 H14z" fill="#17909f"/>
+<rect x="19" y="20" width="13" height="2.6" rx="1.3" fill="#ffffff"/>
+<rect x="19" y="25" width="9" height="2.6" rx="1.3" fill="#ffffff"/>
+<rect x="30" y="6.5" width="8" height="3.4" rx="1.7" fill="#dcae37"/>`,
+CSS:`<rect x="5" y="13" width="3.6" height="20" rx="1.8" fill="#0e5566"/>
+<rect x="8" y="25" width="34" height="5" rx="2.5" fill="#0e5566"/>
+<rect x="9" y="19" width="31" height="7" rx="3.5" fill="#ffffff" stroke="#0e5566" stroke-width="2.4"/>
+<rect x="31" y="15.5" width="9" height="5.6" rx="2.8" fill="#dcae37"/>
+<circle cx="33" cy="13.2" r="3.8" fill="#17909f"/>
+<rect x="9" y="30" width="3.4" height="9" rx="1.7" fill="#0e5566"/>
+<rect x="37" y="30" width="3.4" height="9" rx="1.7" fill="#0e5566"/>
+<rect x="38" y="13" width="3.6" height="14" rx="1.8" fill="#0e5566"/>`,
+DAS:`<path d="M12 5 v10 a10.5 10.5 0 0 0 21 0 V5" stroke="#0e5566" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<circle cx="12" cy="5.5" r="2.8" fill="#17909f"/>
+<circle cx="33" cy="5.5" r="2.8" fill="#17909f"/>
+<path d="M22.5 25.5 v3" stroke="#0e5566" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="22.5" cy="35" r="7.4" fill="#17909f"/>
+<circle cx="22.5" cy="35" r="3.2" fill="#ffffff"/>
+`,
+SAS:`<g transform="rotate(-42 24 24)">
+<rect x="3" y="20.5" width="3.4" height="7" rx="1.7" fill="#dcae37"/>
+<rect x="6" y="22" width="8" height="4" rx="1" fill="#0e5566"/>
+<rect x="13" y="17.5" width="4" height="13" rx="1.6" fill="#dcae37"/>
+<rect x="16" y="19" width="18" height="10" rx="2.2" fill="#17909f"/>
+<rect x="16" y="19" width="8" height="10" rx="2.2" fill="#0e5566"/>
+<rect x="34" y="22.6" width="11" height="2.8" fill="#0e5566"/>
+</g>`,
+MMS:`<rect x="5" y="20" width="19" height="19" rx="3" fill="#ffffff" stroke="#0e5566" stroke-width="2.8"/>
+<rect x="5" y="20" width="19" height="6.4" rx="3" fill="#dcae37"/>
+<rect x="12" y="29" width="5" height="2.8" rx="1.4" fill="#17909f"/>
+<rect x="13.1" y="27.9" width="2.8" height="5" fill="#17909f"/>
+<g transform="rotate(-38 33 19)">
+<rect x="24" y="14.5" width="19" height="9" rx="4.5" fill="#17909f"/>
+<path d="M24 19a4.5 4.5 0 0 1 4.5-4.5h5v9h-5A4.5 4.5 0 0 1 24 19z" fill="#0e5566"/>
+</g>`,
+EFS:`<rect x="16" y="16" width="16" height="25" rx="7" fill="#0e5566"/>
+<rect x="16" y="25" width="16" height="6" fill="#dcae37"/>
+<rect x="18.5" y="8.5" width="11" height="4.6" rx="2.3" fill="#17909f"/>
+<path d="M19 12.6 h12" stroke="#17909f" stroke-width="3.4" stroke-linecap="round"/>
+<rect x="33" y="10.5" width="6" height="3.4" rx="1.7" fill="#17909f"/>
+<path d="M36 14 q6 6 2 13 q-2 4-6 4" stroke="#17909f" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<rect x="13" y="39" width="22" height="4" rx="2" fill="#0e5566"/>
+<path d="M8 34 q5-4 2.5-9.5 q5.5 3 5.5 8 q0 3.5-8 1.5z" fill="#dcae37"/>`,
+IPC:`<path d="M27 4 h9 v4.6 h-4.4 v7" stroke="#0e5566" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M31.4 15.6 v2.6" stroke="#0e5566" stroke-width="3.8" stroke-linecap="round"/>
+<path d="M31.4 21 q3.4 4.2 0 7 q-3.4-2.8 0-7z" fill="#17909f"/>
+<path d="M36 24 q2.8 3.6 0 6 q-2.8-2.4 0-6z" fill="#17909f"/>
+<circle cx="24" cy="27" r="2.6" fill="#ffffff"/>
+<circle cx="19" cy="23" r="2" fill="#ffffff"/>
+<circle cx="27" cy="33" r="1.5" fill="#ffffff"/>
+<rect x="8" y="21" width="3.6" height="8" rx="1.8" fill="#dcae37"/>
+<rect x="11.6" y="19" width="3.6" height="8.4" rx="1.8" fill="#dcae37"/>
+<rect x="15.2" y="19.4" width="3.6" height="8.4" rx="1.8" fill="#dcae37"/>
+<rect x="18.8" y="21" width="3.6" height="8" rx="1.8" fill="#dcae37"/>
+<path d="M8 28 q10-3 18 2 q2 4-2 6 q-4 3-9 1 q-5-2-7-9z" fill="#dcae37"/>
+<rect x="5" y="37" width="23" height="3.4" rx="1.7" fill="#0e5566"/>`,
+OGM:`<rect x="23" y="3" width="2.6" height="11" fill="#0e5566"/>
+<path d="M25.6 3.5 h8.4 l-2.6 3.4 2.6 3.4 h-8.4z" fill="#dcae37"/>
+<rect x="8" y="13" width="32" height="30" rx="3" fill="#0e5566"/>
+<rect x="20.5" y="17" width="7" height="3.4" fill="#ffffff"/>
+<rect x="22.7" y="14.8" width="2.6" height="7.8" fill="#ffffff"/>
+<rect x="12.5" y="24" width="5" height="4.4" rx="1" fill="#17909f"/>
+<rect x="21.5" y="24" width="5" height="4.4" rx="1" fill="#17909f"/>
+<rect x="30.5" y="24" width="5" height="4.4" rx="1" fill="#17909f"/>
+<rect x="12.5" y="31" width="5" height="4.4" rx="1" fill="#17909f"/>
+<rect x="30.5" y="31" width="5" height="4.4" rx="1" fill="#17909f"/>
+<rect x="20" y="30" width="8" height="13" rx="1.6" fill="#17909f"/>`,
+CAI:`<rect x="10" y="9" width="28" height="34" rx="2.5" fill="#17909f"/>
+<rect x="8" y="5" width="32" height="5" rx="2.5" fill="#0e5566"/>
+<rect x="14" y="13" width="6" height="6" rx="1.2" fill="#ffffff"/>
+<rect x="28" y="13" width="6" height="6" rx="1.2" fill="#ffffff"/>
+<rect x="14" y="23" width="6" height="6" rx="1.2" fill="#ffffff"/>
+<rect x="28" y="23" width="6" height="6" rx="1.2" fill="#ffffff"/>
+<rect x="18" y="32" width="12" height="11" rx="1.6" fill="#0e5566"/>
+<rect x="16" y="30" width="16" height="3.4" rx="1.7" fill="#dcae37"/>
+<circle cx="26.6" cy="38" r="1.3" fill="#dcae37"/>`,
+WFM:`<circle cx="13" cy="12" r="4.8" fill="#0e5566"/>
+<path d="M5 31c0-6.5 3.6-11 8-11s8 4.5 8 11z" fill="#17909f"/>
+<rect x="6" y="31" width="36" height="4.4" rx="2.2" fill="#dcae37"/>
+<rect x="9" y="35.4" width="3.4" height="7" rx="1.7" fill="#0e5566"/>
+<rect x="35.6" y="35.4" width="3.4" height="7" rx="1.7" fill="#0e5566"/>
+<rect x="24" y="17" width="17" height="12" rx="2" fill="#0e5566"/>
+<rect x="26.5" y="19.5" width="12" height="7" rx="1" fill="#17909f"/>
+<rect x="30.5" y="29" width="4" height="2.2" fill="#0e5566"/>`,
+IMT:`<rect x="5" y="8" width="21" height="32" rx="3" fill="#0e5566"/>
+<rect x="9" y="13" width="13" height="5" rx="2.5" fill="#17909f"/>
+<rect x="9" y="21.5" width="13" height="5" rx="2.5" fill="#17909f"/>
+<rect x="9" y="30" width="13" height="5" rx="2.5" fill="#dcae37"/>
+<path d="M26 15 h7 M26 24 h7 M26 33 h7" stroke="#dcae37" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="38" cy="15" r="4" fill="#17909f"/>
+<circle cx="38" cy="24" r="4" fill="#0e5566"/>
+<circle cx="38" cy="33" r="4" fill="#dcae37"/>`,
+QPI:`<rect x="4" y="39" width="40" height="3.6" rx="1.8" fill="#0e5566"/>
+<rect x="7" y="28" width="8" height="11" rx="2" fill="#17909f"/>
+<rect x="19" y="21" width="8" height="18" rx="2" fill="#0e5566"/>
+<rect x="31" y="13" width="8" height="26" rx="2" fill="#dcae37"/>
+<path d="M10 22 L21 15 L30 17 L38 8" stroke="#17909f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33 7 h7 v6.6z" fill="#17909f"/>`,
+REF:`<path d="M24 15 C20 11 14 10 6 11 v24 c8-1 14 0 18 3z" fill="#17909f"/>
+<path d="M24 15 c4-4 10-5 18-4 v24 c-8-1-14 0-18 3z" fill="#0e5566"/>
+<path d="M24 15 v23" stroke="#ffffff" stroke-width="2.2"/>
+<rect x="10" y="17" width="9" height="2.2" rx="1.1" fill="#ffffff" opacity=".85"/>
+<rect x="10" y="22" width="7" height="2.2" rx="1.1" fill="#ffffff" opacity=".85"/>
+<rect x="29" y="17" width="9" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>
+<rect x="29" y="22" width="7" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>
+<path d="M24 13 v11 l-3-2.2 -3 2.2 v-11z" fill="#dcae37"/>`,
 };
 function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
