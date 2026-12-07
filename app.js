@@ -502,7 +502,7 @@ function start(){
   };
   return `<section class="hero hstart">
       <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
-      <h1>موسوعة سلامة المرضى والجودة</h1>
+      <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="choices">
@@ -535,7 +535,7 @@ function home(){
   }).join('');
   return `<section class="hero">
       <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
-      <h1>موسوعة سلامة المرضى والجودة</h1>
+      <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، وفيديوهات الوحدات التدريبية.</p>
     </section>
     <div class="tiles">
