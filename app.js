@@ -144,7 +144,7 @@ function unitPage(key){
   const u=UNITS.find(x=>x.key===key);
   if(!u) return `<div class="empty">الفيديو غير موجود</div>`;
   const s=BY[key];
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(u.ch)}</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>
     <section class="hero"><h1><span class="hich">${chapIcon(u.ch)}</span>${esc(unitTitle(u))}</h1><p>${esc(u.key)} · فيديو وحدة تدريبية</p></section>
     <div class="vid"><video controls playsinline preload="metadata" src="${esc(u.url)}"></video></div>
     <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>
