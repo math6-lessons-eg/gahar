@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f5c6b"/><path d="M32 14l3.6 9.4L45 27l-9.4 3.6L32 40l-3.6-9.4L19 27l9.4-3.6z" fill="#c9a227"/><circle cx="44" cy="44" r="7" fill="#eaf3f4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e5566"/>
+      <stop offset="0.55" stop-color="#12798d"/>
+      <stop offset="1" stop-color="#17909f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#f2cd6b"/>
+      <stop offset="0.5" stop-color="#dcae37"/>
+      <stop offset="1" stop-color="#c1931f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="236" fill="url(#badge)"/>
+  <circle cx="512" cy="512" r="392" fill="none" stroke="#f2cd6b" stroke-opacity="0.34" stroke-width="16"/>
+  <path d="M512 150 C556 350 674 468 874 512 C674 556 556 674 512 874 C468 674 350 556 150 512 C350 468 468 350 512 150 Z" fill="url(#gold)"/>
+  <path d="M792 216 C806 268 838 300 890 314 C838 328 806 360 792 412 C778 360 746 328 694 314 C746 300 778 268 792 216 Z" fill="#f2cd6b" fill-opacity="0.92"/>
+  <circle cx="512" cy="512" r="34" fill="#0e5566"/>
+</svg>
