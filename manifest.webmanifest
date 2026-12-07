@@ -1,7 +1,7 @@
 {
-  "name": "موسوعة سلامة المرضى والجودة — جهار 2025",
-  "short_name": "جهار 2025",
-  "description": "معايير اعتماد المستشفيات ووحدات الرعاية الأولية: السياسات والفيديوهات والأدلة الكاملة.",
+  "name": "جهار في جيبك",
+  "short_name": "جهار في جيبك",
+  "description": "دليل عربي لمعايير اعتماد المستشفيات ووحدات الرعاية الأولية جهار GAHAR 2025: السياسات الاسترشادية والفيديوهات ودليل المعايير كامل.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,8 +11,23 @@
   "background_color": "#f4f6f7",
   "theme_color": "#0f5c6b",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
