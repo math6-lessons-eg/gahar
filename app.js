@@ -457,25 +457,23 @@ function videosPage(){
   eps.forEach(x=>{ const ch=epChapter(x); if(ch){ (groups[ch]=groups[ch]||[]).push(x); } });
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
-  const cards=all.map(ch=>{
-    const list=groups[ch]||[];
+  const empty=all.filter(c=>!groups[c]);
+  const cards=filled.map(ch=>{
+    const list=groups[ch];
     const stds=new Set();
     list.forEach(x=>x.codes.forEach(c=>stds.add(c)));
-    const thumb=list.length
-      ? `<span class="uthumb"><video muted playsinline preload="metadata" src="${esc(list[0].url)}#t=1.5"></video></span>`
-      : `<span class="uthumb none">${chapIcon(ch)}</span>`;
-    const sub=list.length?`${list.length} فيديو · ${stds.size} معيار`:'مفيش فيديوهات لسه';
     return `<a class="uchap" href="#/v/c/${ch}">
-      ${thumb}
+      <span class="uthumb"><video muted playsinline preload="metadata" src="${esc(list[0].url)}#t=1.5"></video></span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${sub}</span></span>
+        <span class="uk">${list.length} فيديو · ${stds.size} معيار</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   const total=new Set(filled.flatMap(c=>groups[c])).size;
+  const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${total} فيديو مقسّمة على ${all.length} فصل. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
-    <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>`;
+      <p>${total} فيديو مقسّمة على ${filled.length} فصل. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+    <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
   const list=vidEps().filter(x=>epChapter(x)===ch);
