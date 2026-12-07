@@ -1,1 +1,1 @@
-window.GAHAR_VERSION='2026-12-08-7';
+window.GAHAR_VERSION='2026-12-08-8';
