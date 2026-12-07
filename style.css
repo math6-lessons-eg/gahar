@@ -150,3 +150,14 @@ ol.pl li{margin-bottom:6px}
 .bookcard.off{opacity:.62}
 
 footer .ded{font-size:12.5px;color:var(--muted);margin:18px 0 0;line-height:1.9}
+
+/* --- watched marks, offline download, in-app handbook reader --- */
+.vrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.vbtn{flex:1 1 46%;min-height:44px;border:1px solid #cfd9dd;background:#fff;color:#123;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;line-height:1.4;cursor:pointer}
+.vbtn.on{background:#0f5c6b;color:#fff;border-color:#0f5c6b}
+.vbtn.alt{background:#eef4f5}
+.vbtn.dl{background:#e8f5ea;border-color:#b9dcc0;color:#1c5a2a}
+.tag.w{background:#e8f5ea;color:#1c5a2a}
+.tag.dl{background:#e9eef7;color:#2a4a7a}
+.reader{margin:10px 0}
+.reader iframe{width:100%;height:68vh;min-height:400px;border:1px solid #cfd9dd;border-radius:10px;background:#fff}
