@@ -8,6 +8,7 @@ const norm=s=>String(s||'').toLowerCase()
 
 const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
+let VIDS_READY=false, VIDS_FAIL=false;
 let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
 const VCACHE='gv-videos';
 let WATCH={}, DLSET=new Set();
@@ -78,14 +79,15 @@ async function boot(){
         assets=assets.concat(batch);
         if(batch.length<100) break;
       }
-      if(!assets.length) return;
+      if(!assets.length){ VIDS_READY=true; VIDS_FAIL=!Object.keys(VIDS).length; route(); return; }
       try{ localStorage.setItem('gv',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
       const before=Object.keys(VIDS).length;
       mapAssets(assets);
       const now=Object.keys(VIDS).length;
+      VIDS_READY=true; VIDS_FAIL=false;
       const v=document.querySelector('video');
       if(now!==before && !(v&&!v.paused)) route();
-    }catch(e){}
+    }catch(e){ VIDS_READY=true; VIDS_FAIL=!Object.keys(VIDS).length; route(); }
   })();
   loadUnits();
   DATA.standards.forEach(s=>{ BY[s.code+(s.frm?'-frm':'')]=s; s.norm=norm(s.code+' '+s.ar+' '+s.pname+' '+s.text); });
@@ -528,7 +530,7 @@ function home(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
-  const missN=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!VIDS[s.code]).length;
+  const missN=VIDS_READY?DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!VIDS[s.code]).length:'—';
   const used=new Set();
   const groups=GROUPS.map(g=>({t:g.t,chs:g.chs.filter(c=>CH[c])})).filter(g=>g.chs.length);
   groups.forEach(g=>g.chs.forEach(c=>used.add(c)));
@@ -952,6 +954,12 @@ window.addEventListener('afterprint',()=>{
 });
 
 function coverage(){
+  if(!VIDS_READY) return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
+    <section class="hero"><h1>خريطة التغطية</h1><p>بجيب قائمة الفيديوهات… ثانية واحدة.</p></section>
+    <div class="count">لو فضلت كده، اضغطي <a href="javascript:location.reload()">تحديث</a>.</div>`;
+  if(VIDS_FAIL) return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
+    <section class="hero"><h1>خريطة التغطية</h1><p>مقدرتش أجيب قائمة الفيديوهات دلوقتي، والأرقام هتبقى غلط من غيرها.</p></section>
+    <div class="count"><a href="javascript:location.reload()" class="covlink">حدّثي الصفحة وجرّبي تاني ←</a></div>`;
   const hrows=[]; let ht=0,hv=0;
   DATA.chapters.forEach(c=>{
     const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm);
