@@ -309,15 +309,16 @@ function unitPage(key){
   const vids=`<img class="vthumb" src="${thumbUk(u.key)}" alt="" width="640" height="360">`+list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
   const ubtns=`<div class="actions"><button class="btn alt sbtn" onclick="shareStd(this,'u/s/${esc(u.key)}')">انسخي اللينك</button><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة</button></div>`;
   const bp=(PAGES.U||{})[u.key];
+  const bps=bp?printedPage('u',bp):0;
   const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
   const i=stds.findIndex(x=>x.key===u.key);
   return `${crumb}
     <section class="detail">
-      <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}${bp?' · صفحة '+bp+' في الدليل':''}</div>
+      <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}${bp?' · صفحة '+bps+' في الدليل':''}</div>
       ${h1}
       <div class="chips"><span class="chip">وحدات الرعاية الأولية</span><span class="chip">${esc(unitChapName(u.ch))}</span><span class="chip">فيديو</span></div>
       ${ubtns}
-      ${bp?`<div class="actions"><a class="btn" href="#/b/u/${bp}">افتح في الدليل — صفحة ${bp}</a></div>`:''}
+      ${bp?`<div class="actions"><a class="btn" href="#/b/u/${bp}">افتح في الدليل — صفحة ${bps}</a></div>`:''}
       ${vids}
       <div class="note">المادة المتاحة لمعايير الوحدات هي الفيديو التدريبي؛ سياسات معايير الوحدات لسه مش مرفوعة في التطبيق.</div>
       ${u.num===null?'':pagerNav(stds,i,x=>`#/u/s/${x.key}`)}
@@ -499,29 +500,33 @@ const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
  {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'}
 ];
+const BOOK_OFF=(PAGES.OFF||{h:2,u:1});
+function printedPage(side,pdf){ const off=(side==='u')?BOOK_OFF.u:BOOK_OFF.h; return Math.max(1,(+pdf||1)-off); }
 function bookFor(s){
   const h=(PAGES.H||{})[s.code];
-  if(h) return {side:'h',page:h};
+  if(h) return {side:'h',page:h,shown:printedPage('h',h)};
   const u=(PAGES.U||{})[s.code];
-  if(u) return {side:'u',page:u};
+  if(u) return {side:'u',page:u,shown:printedPage('u',u)};
   return null;
 }
+function pageTag(code){ const b=bookFor({code:code}); return b?`<span class="tag pg">\u0635 ${b.shown}</span>`:''; }
 function bookPage(side,page){
   const b=BOOKS.find(x=>x.key===side)||BOOKS[0];
   const n=+page||1;
+  const sp=printedPage(side,n);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الدليل الكامل</div>
     <section class="detail">
-      <div class="kicker">${esc(b.title)} · صفحة ${n}</div>
+      <div class="kicker">${esc(b.title)} · صفحة ${sp}</div>
       <div class="actions">
         <a class="btn" href="${esc(b.file)}#page=${n}" target="_blank" rel="noopener">افتح الصفحة في عارض الملفات</a>
         <a class="btn alt" href="${esc(b.file)}" download>نزّل الدليل كامل</a>
       </div>
-      <div class="reader"><iframe src="${esc(b.file)}#page=${n}&view=FitH&navpanes=0" title="صفحة ${n}"></iframe></div>
+      <div class="reader"><iframe src="${esc(b.file)}#page=${n}&view=FitH&navpanes=0" title="صفحة ${sp}"></iframe></div>
       <div class="actions">
         ${n>1?`<a class="btn alt" href="#/b/${side}/${n-1}">\u2039 الصفحة السابقة</a>`:''}
         <a class="btn alt" href="#/b/${side}/${n+1}">الصفحة التالية \u203a</a>
       </div>
-      <div class="note">صفحة ${n} من ${esc(b.title)}. لو الصفحة مش ظاهرة جوه التطبيق، اضغطي «افتح الصفحة في عارض الملفات».</div>
+      <div class="note">صفحة ${sp} من ${esc(b.title)} — رقم الصفحة المطبوع في الدليل. لو الصفحة مش ظاهرة جوه التطبيق، اضغطي «افتح الصفحة في عارض الملفات».</div>
     </section>`;
 }
 
@@ -625,7 +630,7 @@ function chapter(code){
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
+        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${v?pageTag(s.code):''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
@@ -698,14 +703,14 @@ function standard(key){
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
-      <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.page+' في الدليل':''}</div>
+      <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${esc(s.ar)}</h1>
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${drive?`<div class="actions">
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
-      ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.page}</a></div>`:''}
+      ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
       <div class="actions">
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
@@ -952,7 +957,7 @@ function handout(key){
     if(!u) return '';
     code=k; title=unitTitle(u);
     chName='وحدات الرعاية الأولية · شابتر '+u.ch+' — '+unitChapName(u.ch);
-    const pg=(PAGES.U||{})[k]; page=pg?('دليل معايير وحدات الرعاية الأولية — صفحة '+pg):'';
+    const pg=(PAGES.U||{})[k]; page=pg?('دليل معايير وحدات الرعاية الأولية — صفحة '+printedPage('u',pg)):'';
     vurl=(UNITS.find(x=>x.key===k)||{}).url||'';
     path='u/s/'+k;
   } else {
@@ -962,7 +967,7 @@ function handout(key){
     stmt=((STEXT.en||{})[s.code])||'';
     body=phSecs(s);
     const bk=bookFor(s);
-    page=bk?((bk.side==='h'?'دليل معايير المستشفيات':'دليل معايير وحدات الرعاية الأولية')+' — صفحة '+bk.page):'';
+    page=bk?((bk.side==='h'?'دليل معايير المستشفيات':'دليل معايير وحدات الرعاية الأولية')+' — صفحة '+bk.shown):'';
     const v=VIDS[s.code]; vurl=v?(v.url||''):'';
     path='s/'+key;
   }
