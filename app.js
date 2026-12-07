@@ -994,9 +994,10 @@ function coverage(){
     <h2 class="sec">المستشفيات — ${ht} معيار في ${hrows.length} فصل</h2>
     <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${hrows.map(r=>blk(r,'c','s')).join('')}</div>
-    <h2 class="sec">وحدات الرعاية الأولية — ${ut} معيار في ${urows.length} شابتر</h2>
+    ${UNITS.length?`<h2 class="sec">وحدات الرعاية الأولية — ${ut} معيار في ${urows.length} شابتر</h2>
     <div class="cov"><div class="covr covhead"><span>الشابتر</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
-      ${urows.map(r=>blk(r,'u/c','u/s')).join('')}</div>
+      ${urows.map(r=>blk(r,'u/c','u/s')).join('')}</div>`
+    :`<h2 class="sec">وحدات الرعاية الأولية — 161 معيار</h2><div class="count">قائمة فيديوهات الوحدات لسه بتوصل… افتحي الصفحة تاني بعد شوية.</div>`}
     <div class="count">الأرقام بتتحدث لوحدها كل ما فيديو جديد يتنزل.</div>`;
 }
 
