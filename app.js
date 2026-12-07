@@ -6,6 +6,8 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
+const UNIT_CH={QPI:'الجودة وتحسين الأداء'};
+function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
 const VCACHE='gv-videos';
 let WATCH={}, DLSET=new Set();
@@ -187,7 +189,7 @@ WFM08:'الامتيازات الإكلينيكية'
 };
 
 function unitTitle(u){
-  if(u.num===null) return 'مقدمة الفصل — '+(CH[u.ch]?CH[u.ch].ar:u.ch);
+  if(u.num===null) return 'مقدمة الفصل — '+unitChapName(u.ch);
   const k=u.ch+String(u.num).padStart(2,'0');
   return (UT.topics&&UT.topics[k]) || UNIT_TOPICS[k] || ('معيار '+u.key);
 }
@@ -225,7 +227,7 @@ function unitsPage(){
     const uw=watchedIn(unitKeysOf(ch));
     return `<a class="uchap" href="#/u/c/${ch}">
       <span class="uthumb">${first?`<video muted playsinline preload="metadata" src="${esc(first.url)}#t=1.5"></video>`:''}</span>
-      <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
+      <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</b>
         <span class="uk">${g.stds.length} معيار · ${vids} فيديو${uw?` · شوهد ${uw} من ${vids}`:''}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
@@ -250,7 +252,7 @@ function unitChapter(ch){
         <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}${s.vids.some((vv,ix)=>isWatched('u'+s.key+':'+ix))?'<span class="tag w">\u2713 شوهد</span>':''}${s.vids.some(vv=>isDownloaded(vv.url))?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`).join('');
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
+    <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
       <p>${g.stds.length} معيار · ${UNITS.filter(u=>u.ch===ch).length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="list">${introRows}${rows}</div>`;
 }
@@ -272,7 +274,7 @@ function unitPage(key){
     <section class="detail">
       <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}${bp?' · صفحة '+bp+' في الدليل':''}</div>
       ${h1}
-      <div class="chips"><span class="chip">وحدات الرعاية الأولية</span><span class="chip">${esc(CH[u.ch]?CH[u.ch].ar:u.ch)}</span><span class="chip">فيديو</span></div>
+      <div class="chips"><span class="chip">وحدات الرعاية الأولية</span><span class="chip">${esc(unitChapName(u.ch))}</span><span class="chip">فيديو</span></div>
       ${bp?`<div class="actions"><a class="btn" href="#/b/u/${bp}">افتح في الدليل — صفحة ${bp}</a></div>`:''}
       ${vids}
       <div class="note">المادة المتاحة لمعايير الوحدات هي الفيديو التدريبي؛ سياسات معايير الوحدات لسه مش مرفوعة في التطبيق.</div>
@@ -687,7 +689,7 @@ function buildSearch(){
   });
   UNITS.forEach(u=>{
     if(seen[u.key]) return; seen[u.key]=1;
-    const t=unitTitle(u), ch=CH[u.ch]?CH[u.ch].ar:'';
+    const t=unitTitle(u), ch=unitChapName(u.ch);
     docs.push({side:'u',code:u.key,title:t,frm:false,
       f:{code:normS(u.key).replace(/ /g,''), ar:nz(t+' '+ch), pn:'', sum:'', txt:'', en:''},
       raw:{sum:'', txt:'', en:'', ar:t+' — '+ch}});
@@ -822,7 +824,7 @@ function videoChapter(ch){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/v">الفيديوهات</a> \u2039 ${esc(ch)}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
+    <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
       <p>${list.length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="list">${rows}</div>`;
 }
