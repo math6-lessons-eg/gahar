@@ -147,28 +147,71 @@ function stat(){
   </div>`;
 }
 
+
+const ICONS={
+APC:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><circle cx="12" cy="14" r="3" fill="#17909f" stroke="none"/>',
+PCC:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><path d="M17.5 11.4c1.6-1.8 4-.5 4 1.4 0 1.8-2.4 3.2-4 4.4-1.6-1.2-4-2.6-4-4.4 0-1.9 2.4-3.2 4-1.4z" fill="#17909f" stroke="none"/>',
+ACT:'<path d="M4.5 9.5A7.8 7.8 0 0 1 17.6 6"/><path d="M18.5 2.8V7h-4.2"/><path d="M19.5 14.5A7.8 7.8 0 0 1 6.4 18"/><path d="M5.5 21.2V17h4.2"/>',
+ICD:'<circle cx="9.5" cy="12" r="5.6"/><circle cx="14.5" cy="12" r="5.6" fill="#17909f" fill-opacity=".32"/>',
+CSS:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M6.5 10.5h2.4l1.4-2.6L13 14l1.5-3.5H18" stroke="#17909f"/><path d="M9.5 20h5"/>',
+DAS:'<path d="M9 3h6"/><path d="M10 3v7.6L6.6 18a2 2 0 0 0 1.8 3h7.2a2 2 0 0 0 1.8-3L14 10.6V3"/><path d="M8.2 15h7.6" stroke="#17909f"/>',
+SAS:'<path d="M3 21l7.2-7.2"/><path d="M9.4 12.8l6.8-6.8 3.8 3.8-6.8 6.8z" fill="#17909f" fill-opacity=".3"/>',
+MMS:'<rect x="8" y="3" width="8" height="18" rx="4"/><path d="M8 12a4 4 0 0 0 8 0z" fill="#17909f" fill-opacity=".35"/><path d="M8 12h8"/>',
+EFS:'<path d="M12 3l8 3v6c0 4.6-3.2 7.7-8 9-4.8-1.3-8-4.4-8-9V6z"/><path d="M12 16.5c1.6 0 2.8-1.1 2.8-2.6 0-1.8-1.9-2.4-1.9-4.4-1.9 1.3-3.7 3-3.7 4.9 0 1.2 1.2 2.1 2.8 2.1z" fill="#17909f" fill-opacity=".45" stroke="none"/>',
+IPC:'<path d="M12 3.2s6 5.4 6 9.8a6 6 0 0 1-12 0c0-4.4 6-9.8 6-9.8z" fill="#17909f" fill-opacity=".25"/><path d="M9.4 13.2l1.9 1.9 3.5-3.8"/>',
+OGM:'<rect x="9" y="3" width="6" height="4.6" rx="1.2"/><rect x="3" y="16.4" width="6" height="4.6" rx="1.2"/><rect x="15" y="16.4" width="6" height="4.6" rx="1.2"/><path d="M12 7.6V12M6 16.4V12h12v4.4" stroke="#17909f"/>',
+CAI:'<circle cx="9" cy="9" r="2.7"/><path d="M4 19.5c0-2.8 2.2-5 5-5s5 2.2 5 5"/><circle cx="17" cy="9.6" r="2.2" fill="#17909f" stroke="none"/><path d="M14.6 18.6c.3-2 1.9-3.4 4-3.4" stroke="#17909f"/>',
+WFM:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3 2.5-5.4 5.5-5.4s5.5 2.4 5.5 5.4"/><rect x="16" y="11.5" width="5" height="8" rx="1.2" fill="#17909f" fill-opacity=".3"/><path d="M17.6 14.2h1.8" stroke="#17909f"/>',
+IMT:'<rect x="4" y="3.5" width="16" height="5" rx="1.5"/><rect x="4" y="15.5" width="16" height="5" rx="1.5"/><circle cx="7.4" cy="6" r=".9" fill="#17909f" stroke="none"/><circle cx="7.4" cy="18" r=".9" fill="#17909f" stroke="none"/><path d="M12 8.5v7"/>',
+QPI:'<path d="M4 19.5h16"/><rect x="5.5" y="12.5" width="3.6" height="7" rx="1" fill="#17909f" fill-opacity=".3"/><rect x="10.4" y="9" width="3.6" height="10.5" rx="1" fill="#17909f" fill-opacity=".5"/><path d="M16.2 11.5l3.6-4.2 1.4 1.4"/><path d="M21.2 4.2v3.4h-3.4"/>',
+REF:'<path d="M4 5.6A1.6 1.6 0 0 1 5.6 4H10v16H5.6A1.6 1.6 0 0 1 4 18.4z"/><path d="M13 4h4.4A1.6 1.6 0 0 1 19 5.6v12.8a1.6 1.6 0 0 1-1.6 1.6H13z" fill="#17909f" fill-opacity=".3"/>'
+};
+function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`:''; }
+
+const GROUPS=[
+  {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
+  {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
+  {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
+  {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
+  {t:'القوى العاملة والمجتمع والمعلومات', chs:['WFM','CAI','IMT']},
+  {t:'مراجع', chs:['REF']}
+];
+
+function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; return n; }
+function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
+
 function home(){
-  const ch=DATA.chapters.map(c=>`<a class="chap" href="#/c/${c.code}">
-      <span class="c">${c.code}</span><span class="n">${esc(c.ar)}</span><span class="k">${c.n} سياسة</span></a>`).join('');
+  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
   const vids=Object.keys(VIDS).length;
-  const videoBox=vids? `<h2 class="sec">الفيديوهات</h2>
-    <a class="row" href="#/v"><span class="code">${vids}</span><span class="tt">مكتبة الفيديوهات — ${Object.keys(VIDS).length} معيار متاح بفيديو<span class="tags"><span class="tag v">اتفرج على الكل</span></span></span></a>`
-    : `<h2 class="sec">الفيديوهات</h2><div class="note">مكتبة الفيديوهات (١٣٢ فيديو بشرح كل معيار) بتترفع على التطبيق دلوقتي، وهتلاقيها على كل صفحة معيار أول ما تخلص. لحد ما تجهز، الفيديوهات المنشورة على القناة هنا: <a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">قناة دينا عادل على يوتيوب</a>.</div>`;
   const units=UNITS.length;
-  const unitsBox=units? `<h2 class="sec">فيديوهات الوحدات</h2>
-    <a class="row" href="#/u"><span class="code">${units}</span><span class="tt">فيديوهات الوحدات — ${units} فيديو في ${[...new Set(UNITS.map(u=>u.ch))].length} وحدة<span class="tags"><span class="tag v">اتفرج على الكل</span></span></span></a>
-    <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>` : '';
+  const used=new Set();
+  const groups=GROUPS.map(g=>({t:g.t,chs:g.chs.filter(c=>CH[c])})).filter(g=>g.chs.length);
+  groups.forEach(g=>g.chs.forEach(c=>used.add(c)));
+  const rest=DATA.chapters.map(c=>c.code).filter(c=>!used.has(c));
+  if(rest.length) groups.push({t:'فصول أخرى',chs:rest});
+  const blocks=groups.map(g=>{
+    const cards=g.chs.map(code=>{
+      const c=CH[code], v=vidCount(code), u=unitCount(code);
+      const bits=[c.n+' سياسة'];
+      if(v) bits.push(v+' فيديو');
+      if(u) bits.push(u+' فيديو وحدة');
+      return `<a class="chap" href="#/c/${code}"><span class="ich">${chapIcon(code)}</span><span class="ct"><span class="c">${code}</span><span class="n">${esc(c.ar)}</span><span class="k">${bits.join(' · ')}</span></span></a>`;
+    }).join('');
+    return `<div class="grp"><h3>${esc(g.t)}</h3><div class="grid">${cards}</div></div>`;
+  }).join('');
   return `<section class="hero">
       <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
       <h1>موسوعة سلامة المرضى والجودة</h1>
-      <p>كل معايير اعتماد المستشفيات جهار GAHAR 2025 في مكان واحد: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، ومرتبة بالفصول وأكواد المعايير.</p>
-      ${stat()}
+      <p>معايير جهار GAHAR 2025: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، وفيديوهات الوحدات التدريبية.</p>
     </section>
-    <h2 class="sec">الفصول</h2>
-    <div class="grid">${ch}</div>
-    ${videoBox}
-    ${unitsBox}
-    <h2 class="sec">فيديوهات منشورة على قناة يوتيوب</h2>
+    <div class="tiles">
+      <div class="tile"><b>${pols}</b><span>سياسة استرشادية</span></div>
+      <a class="tile" href="#/v"><b>${vids}</b><span>معيار بفيديو</span></a>
+      <a class="tile" href="#/u"><b>${units}</b><span>فيديو وحدة</span></a>
+    </div>
+    <h2 class="sec">الفصول — ${DATA.chapters.length} فصل في ${groups.length} مجموعات</h2>
+    ${blocks}
+    <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
     <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>`;
 }
@@ -184,7 +227,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} سياسة استرشادية</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} سياسة استرشادية</p></section>
     <div class="list">${rows}</div>`;
 }
 
@@ -261,6 +304,8 @@ function route(){
   else if(a==='u') html=b?unitPage(b):unitsPage();
   else html=home();
   $('#app').innerHTML=html;
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : 'std');
+  document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(!a) window.scrollTo({top:0});
 }
