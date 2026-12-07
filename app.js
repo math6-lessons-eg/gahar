@@ -472,7 +472,7 @@ function videosPage(){
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${total} فيديو مقسّمة على ${filled.length} فصل. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${total} فيديو مقسّمة على ${filled.length===1?"فصل":(filled.length===2?"فصلين":"فصول")}. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
