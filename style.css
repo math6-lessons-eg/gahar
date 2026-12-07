@@ -38,6 +38,8 @@ h2.sec{font-size:16px;color:var(--muted);font-weight:700;margin:22px 4px 10px}
 .tag{font-size:11.5px;border-radius:20px;padding:1px 8px;background:#eef2f3;color:var(--muted)}
 .tag.v{background:#fdf4dd;color:#8a6d10}
 .tag.p{background:#e9f5ef;color:var(--ok)}
+.tag.h{background:#e7eefc;color:#3b5c9e}
+.tag.u{background:#f3e9f8;color:#7a4b96}
 .crumb{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13.5px;margin:2px 4px 12px}
 .crumb a{color:var(--brand)}
 .detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
