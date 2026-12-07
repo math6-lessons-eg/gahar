@@ -227,16 +227,12 @@ function unitsPage(){
     const first=(g.stds[0]&&g.stds[0].vids[0])||g.intros[0];
     const vids=UNITS.filter(u=>u.ch===ch).length;
     const uw=watchedIn(unitKeysOf(ch));
-    return `<a class="uchap" href="#/u/c/${ch}">
-      <span class="uthumb">${first?`<video muted playsinline preload="metadata" src="${esc(first.url)}#t=1.5"></video>`:''}</span>
-      <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</b>
-        <span class="uk">${g.stds.length} معيار · ${vids} فيديو${uw?` · شوهد ${uw} من ${vids}`:''}</span></span>
-      <span class="uch">\u2039</span></a>`;
+    return `<a class="tch" href="#/u/c/${ch}"><span class="ticon">${chapIcon(ch)}</span><b>${esc(unitChapName(ch))}</b><span class="tn">${g.stds.length} معيار · ${vids} فيديو</span>${uw?`<span class="tc">شوهد ${uw} من ${vids}</span>`:''}</a>`;
   }).join('');
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
       <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصول. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
-    <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
+    <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
     ${bookCard('u')}`;
 }
@@ -245,11 +241,13 @@ function unitChapter(ch){
   const g=unitStdList(ch);
   if(!g.stds.length && !g.intros.length) return `<div class="empty">مفيش فيديوهات في الشابتر ده.</div>`;
   const introRows=g.intros.map(u=>`<a class="row" href="#/u/${esc(u.key)}">
+      <img class="rthumb" src="${thumbUk(u.key)}" alt="" loading="lazy">
       <span class="code">مدخل</span>
       <span class="tt">${esc(unitTitle(u))}
         <span class="tags"><span class="tag v">فيديو</span>${isWatched('u'+u.key+':0')?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(u.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`).join('');
   const rows=g.stds.map(s=>`<a class="row" href="#/u/s/${esc(s.key)}">
+      <img class="rthumb" src="${thumbUk(s.key)}" alt="" loading="lazy">
       <span class="code">${esc(s.key)}</span>
       <span class="tt">${esc(s.title)}
         <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}${s.vids.some((vv,ix)=>isWatched('u'+s.key+':'+ix))?'<span class="tag w">\u2713 شوهد</span>':''}${s.vids.some(vv=>isDownloaded(vv.url))?'<span class="tag dl">أوفلاين</span>':''}</span>
@@ -269,7 +267,7 @@ function unitPage(key){
   const h1=u.num===null
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
-  const vids=list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
+  const vids=`<img class="vthumb" src="${thumbUk(u.key)}" alt="" width="640" height="360">`+list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
   const ubtns=`<div class="actions"><button class="btn alt sbtn" onclick="shareStd(this,'u/s/${esc(u.key)}')">انسخي اللينك</button><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة</button></div>`;
   const bp=(PAGES.U||{})[u.key];
   const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
@@ -426,6 +424,8 @@ REF:`<path d="M24 15 C20 11 14 10 6 11 v24 c8-1 14 0 18 3z" fill="#17909f"/>
 <rect x="29" y="22" width="7" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>
 <path d="M24 13 v11 l-3-2.2 -3 2.2 v-11z" fill="#dcae37"/>`,
 };
+function thumbEp(ep){ return ep?('thumbs/ep'+ep+'.webp'):''; }
+function thumbUk(key){ return key?('thumbs/u-'+key+'.webp'):''; }
 function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const GROUPS=[
@@ -544,9 +544,9 @@ function home(){
       if(u) bits.push(u+' فيديو وحدة');
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="chap" href="#/c/${code}"><span class="ich">${chapIcon(code)}</span><span class="ct"><span class="c">${code}</span><span class="n">${esc(c.ar)}</span><span class="k">${bits.join(' · ')}</span></span></a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${c.n} سياسة${v?' · '+v+' فيديو':''}${u?' · '+u+' فيديو وحدة':''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
-    return `<div class="grp"><h3>${esc(g.t)}</h3><div class="grid">${cards}</div></div>`;
+    return `<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
   return `<section class="hero">
       <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
@@ -659,6 +659,7 @@ function standard(key){
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
+      ${v&&v.ep?`<img class="vthumb" src="${thumbEp(v.ep)}" alt="" width="640" height="360">`:''}
       ${video}
       ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
@@ -812,7 +813,7 @@ function videosPage(){
     const stds=new Set();
     list.forEach(x=>x.codes.forEach(c=>stds.add(c)));
     return `<a class="uchap" href="#/v/c/${ch}">
-      <span class="uthumb"><video muted playsinline preload="metadata" src="${esc(list[0].url)}#t=1.5"></video></span>
+      <span class="uthumb">${thumbEp(list[0].ep)?`<img src="${thumbEp(list[0].ep)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
         <span class="uk">${list.length} فيديو · ${stds.size} معيار</span></span>
       <span class="uch">\u2039</span></a>`;
@@ -831,6 +832,7 @@ function videoChapter(ch){
     const codes=x.codes.slice().sort();
     const title=codes.map(c=>(BY[c]||{}).ar).filter(Boolean)[0]||codes[0];
     return `<a class="row" href="#/s/${codes[0]}">
+      ${thumbEp(x.ep)?`<img class="rthumb" src="${thumbEp(x.ep)}" alt="" loading="lazy">`:''}
       <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}</span>
       <span class="tt">${esc(title)}
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}${isWatched('e'+(x.ep||codes[0]))?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(x.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
