@@ -6,12 +6,51 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
-let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[];
+let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
+const VCACHE='gv-videos';
+let WATCH={}, DLSET=new Set();
+try{ WATCH=JSON.parse(localStorage.getItem('gw')||'{}')||{}; }catch(e){ WATCH={}; }
+
+function saveWatch(){ try{ localStorage.setItem('gw',JSON.stringify(WATCH)); }catch(e){} }
+function isWatched(k){ return !!WATCH[k]; }
+function watchedIn(keys){ let c=0; keys.forEach(k=>{ if(WATCH[k]) c++; }); return c; }
+function toggleWatch(k){ if(WATCH[k]) delete WATCH[k]; else WATCH[k]=1; saveWatch(); route(); }
+function unitKeysOf(ch){ const c={},out=[]; UNITS.filter(u=>!ch||u.ch===ch).forEach(u=>{ const i=c[u.key]||0; c[u.key]=i+1; out.push('u'+u.key+':'+i); }); return out; }
+function epKeys(ch){ return vidEps().filter(x=>!ch||epChapter(x)===ch).map(x=>'e'+(x.ep||x.codes[0])); }
+async function refreshDL(){ try{ const c=await caches.open(VCACHE); const ks=await c.keys(); DLSET=new Set(ks.map(r=>r.url.split('#')[0])); }catch(e){ DLSET=new Set(); } }
+function isDownloaded(u){ return !!u && DLSET.has(u.split('#')[0]); }
+function fmtSize(b){ if(!b) return ''; const mb=b/1048576; return mb>=1 ? (Math.round(mb*10)/10)+' ميجا' : Math.max(1,Math.round(b/1024))+' ك.ب'; }
+async function dlVideo(url){
+  if(!('caches' in window)){ alert('المتصفح ده مش بيدعم المشاهدة أوفلاين.'); return; }
+  try{
+    const c=await caches.open(VCACHE);
+    let r=null;
+    try{ r=await fetch(url,{mode:'cors'}); if(r && !r.ok) r=null; }catch(e){ r=null; }
+    if(!r){ r=await fetch(url,{mode:'no-cors'}); }
+    if(!r) throw new Error('مفيش اتصال');
+    await c.put(url,r.clone());
+    await refreshDL(); route();
+  }catch(e){ alert('التحميل ما كملش: '+(e&&e.message?e.message:e)); }
+}
+async function unDlVideo(url){
+  try{ const c=await caches.open(VCACHE); await c.delete(url); await c.delete(url,{ignoreSearch:true}); }catch(e){}
+  await refreshDL(); route();
+}
+function vrow(wk,url,size){
+  const w=isWatched(wk), d=isDownloaded(url);
+  return `<div class="vrow">
+    <button class="vbtn${w?' on':''}" onclick="toggleWatch('${wk}')">${w?'\u2713 شوهد':'علّمي كمشاهَد'}</button>
+    ${d?`<button class="vbtn dl" onclick="unDlVideo('${url}')">محفوظ أوفلاين \u2713 · امسحي التحميل</button>`
+       :`<button class="vbtn alt" onclick="dlVideo('${url}')">تحميل للمشاهدة أوفلاين${size?' · '+fmtSize(size):''}</button>`}
+  </div>`;
+}
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
   const V='13';
   DATA=await (await fetch('data.json?v='+V)).json();
+  try{ PAGES=await (await fetch('pages.json?v='+V)).json(); }catch(e){ PAGES={}; }
+  try{ UT=await (await fetch('unit-titles.json?v='+V)).json(); }catch(e){ UT={order:[],topics:{}}; }
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
@@ -19,7 +58,7 @@ async function boot(){
     const ep=+m[1];
     m[2].split('-').forEach(tok=>{
       const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
-      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.url,title:''}; }
+      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.url,title:'',size:a.size||0}; }
     });
   })};
   let cached=null;
@@ -71,8 +110,8 @@ function loadUnits(){
     if(!p) return;
     const key=p.ch+(p.num!==null?'.'+String(p.num).padStart(2,'0'):'');
     const ex=UNITS.find(u=>u.key===key);
-    if(ex){ if(ex.url!==a.url||ex.file!==a.name){ ex.url=a.url; ex.file=a.name; changed=true; } return; }
-    UNITS.push({key:key,ch:p.ch,num:p.num,file:a.name,url:a.url}); changed=true;
+    if(ex){ if(ex.url!==a.url||ex.file!==a.name||ex.size!==(a.size||0)){ ex.url=a.url; ex.file=a.name; ex.size=a.size||0; changed=true; } return; }
+    UNITS.push({key:key,ch:p.ch,num:p.num,file:a.name,url:a.url,size:a.size||0}); changed=true;
   }); return changed;};
   let cached=null;
   try{ const c=JSON.parse(localStorage.getItem('gu')||'null'); if(c&&Array.isArray(c.a)&&c.a.length) cached=c; }catch(e){}
@@ -86,7 +125,7 @@ function loadUnits(){
       for(let page=1;page<=3;page++){
         const rr=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/'+rel.id+'/assets?per_page=100&page='+page);
         const jj=await rr.json();
-        const batch=(jj.assets||jj||[]).map(a=>({name:a.name,url:a.browser_download_url}));
+        const batch=(jj.assets||jj||[]).map(a=>({name:a.name,url:a.browser_download_url,size:a.size||0}));
         assets=assets.concat(batch);
         if(batch.length<100) break;
       }
@@ -143,12 +182,14 @@ WFM08:'الامتيازات الإكلينيكية'
 
 function unitTitle(u){
   if(u.num===null) return 'مقدمة الفصل — '+(CH[u.ch]?CH[u.ch].ar:u.ch);
-  return UNIT_TOPICS[u.ch+String(u.num).padStart(2,'0')] || ('معيار '+u.key);
+  const k=u.ch+String(u.num).padStart(2,'0');
+  return (UT.topics&&UT.topics[k]) || UNIT_TOPICS[k] || ('معيار '+u.key);
 }
 
 function unitChapters(){
   return [...new Set(UNITS.map(u=>u.ch))].sort((a,b)=>{
-    const ia=UNITCH.indexOf(a), ib=UNITCH.indexOf(b);
+    const order=(UT.order&&UT.order.length)?UT.order:UNITCH;
+    const ia=order.indexOf(a), ib=order.indexOf(b);
     return ((ia<0?99:ia)-(ib<0?99:ib)) || a.localeCompare(b);
   });
 }
@@ -175,10 +216,11 @@ function unitsPage(){
     const g=unitStdList(ch);
     const first=(g.stds[0]&&g.stds[0].vids[0])||g.intros[0];
     const vids=UNITS.filter(u=>u.ch===ch).length;
+    const uw=watchedIn(unitKeysOf(ch));
     return `<a class="uchap" href="#/u/c/${ch}">
       <span class="uthumb">${first?`<video muted playsinline preload="metadata" src="${esc(first.url)}#t=1.5"></video>`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${g.stds.length} معيار · ${vids} فيديو</span></span>
+        <span class="uk">${g.stds.length} معيار · ${vids} فيديو${uw?` · شوهد ${uw} من ${vids}`:''}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
@@ -194,12 +236,12 @@ function unitChapter(ch){
   const introRows=g.intros.map(u=>`<a class="row" href="#/u/${esc(u.key)}">
       <span class="code">مدخل</span>
       <span class="tt">${esc(unitTitle(u))}
-        <span class="tags"><span class="tag v">فيديو</span></span>
+        <span class="tags"><span class="tag v">فيديو</span>${isWatched('u'+u.key+':0')?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(u.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`).join('');
   const rows=g.stds.map(s=>`<a class="row" href="#/u/s/${esc(s.key)}">
       <span class="code">${esc(s.key)}</span>
       <span class="tt">${esc(s.title)}
-        <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}</span>
+        <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}${s.vids.some((vv,ix)=>isWatched('u'+s.key+':'+ix))?'<span class="tag w">\u2713 شوهد</span>':''}${s.vids.some(vv=>isDownloaded(vv.url))?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`).join('');
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
@@ -216,7 +258,7 @@ function unitPage(key){
   const h1=u.num===null
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
-  const vids=list.map(v=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>`).join('');
+  const vids=list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
   const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
   const i=stds.findIndex(x=>x.key===u.key);
   return `${crumb}
@@ -401,6 +443,32 @@ const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
  {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'}
 ];
+function bookFor(s){
+  const h=(PAGES.H||{})[s.code];
+  if(h) return {side:'h',page:h};
+  const u=(PAGES.U||{})[s.code];
+  if(u) return {side:'u',page:u};
+  return null;
+}
+function bookPage(side,page){
+  const b=BOOKS.find(x=>x.key===side)||BOOKS[0];
+  const n=+page||1;
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الدليل الكامل</div>
+    <section class="detail">
+      <div class="kicker">${esc(b.title)} · صفحة ${n}</div>
+      <div class="actions">
+        <a class="btn" href="${esc(b.file)}#page=${n}" target="_blank" rel="noopener">افتح الصفحة في عارض الملفات</a>
+        <a class="btn alt" href="${esc(b.file)}" download>نزّل الدليل كامل</a>
+      </div>
+      <div class="reader"><iframe src="${esc(b.file)}#page=${n}&view=FitH&navpanes=0" title="صفحة ${n}"></iframe></div>
+      <div class="actions">
+        ${n>1?`<a class="btn alt" href="#/b/${side}/${n-1}">\u2039 الصفحة السابقة</a>`:''}
+        <a class="btn alt" href="#/b/${side}/${n+1}">الصفحة التالية \u203a</a>
+      </div>
+      <div class="note">صفحة ${n} من ${esc(b.title)}. لو الصفحة مش ظاهرة جوه التطبيق، اضغطي «افتح الصفحة في عارض الملفات».</div>
+    </section>`;
+}
+
 function bookCard(key){
   const b=BOOKS.find(x=>x.key===key);
   if(!b) return '';
@@ -416,6 +484,7 @@ function start(){
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
   const uchs=[...new Set(UNITS.map(u=>u.ch))].length;
+  const hk=epKeys(), uk=unitKeysOf();
   const last=lastRoutes();
   const card=(key,root,icon,title,desc,stats)=>{
     const back=(last[key]&&last[key]!==root)?last[key]:null;
@@ -434,8 +503,8 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="choices">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات','سياسة استرشادية لكل معيار، والفيديو اللي بيشرحه، وملف دليل معايير جهار للمستشفيات كامل.',`${pols} سياسة · ${vids} معيار بفيديو · ${DATA.chapters.length} فصل`)}
-      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية','فيديوهات الوحدات التدريبية مرتبة بالشباتر.',`${units} فيديو · ${uchs} شباتر`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات','سياسة استرشادية لكل معيار، والفيديو اللي بيشرحه، وملف دليل معايير جهار للمستشفيات كامل.',`${pols} سياسة · ${vids} معيار بفيديو · ${DATA.chapters.length} فصل · شاهدت ${watchedIn(hk)} من ${hk.length}`)}
+      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية','فيديوهات الوحدات التدريبية مرتبة بالشباتر.',`${units} فيديو · ${uchs} شباتر · شاهدت ${watchedIn(uk)} من ${uk.length}`)}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2>${bookCard('h')}${bookCard('u')}</div>`;
 }
@@ -455,6 +524,8 @@ function home(){
       const bits=[c.n+' سياسة'];
       if(v) bits.push(v+' فيديو');
       if(u) bits.push(u+' فيديو وحدة');
+      const cw=epKeys(code);
+      if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
       return `<a class="chap" href="#/c/${code}"><span class="ich">${chapIcon(code)}</span><span class="ct"><span class="c">${code}</span><span class="n">${esc(c.ar)}</span><span class="k">${bits.join(' · ')}</span></span></a>`;
     }).join('');
     return `<div class="grp"><h3>${esc(g.t)}</h3><div class="grid">${cards}</div></div>`;
@@ -484,11 +555,11 @@ function chapter(code){
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}</span>
+        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} سياسة استرشادية</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} سياسة استرشادية${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
     <div class="list">${rows}</div>`;
 }
 
@@ -544,25 +615,27 @@ function pagerNav(list,i,hrefFn){
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
   const v=VIDS[s.code];
+  const bk=bookFor(s);
   const drive=s.pid?`https://drive.google.com/file/d/${s.pid}/view`:'';
   const dl=s.pid?`https://drive.google.com/uc?export=download&id=${s.pid}`:'';
   const video=v? `<div class="vid">${v.yt
       ? `<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
       : `<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div>
-      <div class="count">فيديو ${esc(v.dur||'')}${v.ep?' · حلقة '+v.ep:''}</div>`
+      <div class="count">فيديو ${esc(v.dur||'')}${v.ep?' · حلقة '+v.ep:''}</div>
+      ${v.yt?'':vrow('e'+(v.ep||v.code),v.url,v.size)}`
     : `<div class="vid">الفيديو قيد الرفع</div>`;
   const sibs=DATA.standards.filter(x=>x.ch===s.ch).map(x=>({code:x.code,frm:x.frm,label:x.code+' — '+x.ar}));
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
-      <div class="kicker">معيار ${esc(s.code)}${s.page?' · صفحة '+esc(s.page):''}</div>
+      <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.page+' في الدليل':''}</div>
       <h1>${esc(s.ar)}</h1>
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${drive?`<div class="actions">
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
-      ${s.page?`<div class="actions"><a class="btn alt" href="${BOOKS[0].file}#page=${encodeURIComponent(s.page)}" target="_blank" rel="noopener">صفحة ${esc(s.page)} في الكتاب الكامل</a></div>`:''}
+      ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.page}</a></div>`:''}
       ${video}
       ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
@@ -642,7 +715,7 @@ function videoChapter(ch){
     return `<a class="row" href="#/s/${codes[0]}">
       <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}</span>
       <span class="tt">${esc(title)}
-        <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}</span>
+        <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}${isWatched('e'+(x.ep||codes[0]))?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(x.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/v">الفيديوهات</a> \u2039 ${esc(ch)}</div>
@@ -661,6 +734,7 @@ function route(){
   else if(a==='s'&&b) html=standard(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
+  else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='h') html=home();
   else html=start();
   if(h) remember(a,h);
@@ -671,3 +745,5 @@ function route(){
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
 }
 boot();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+refreshDL().then(()=>{ if(DLSET.size) route(); });
