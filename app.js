@@ -10,7 +10,7 @@ let DATA=null, VIDS={}, BY={}, CH={};
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='11';
+  const V='12';
   DATA=await (await fetch('data.json?v='+V)).json();
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   try{
@@ -25,7 +25,7 @@ async function boot(){
         assets=assets.concat(batch);
         if(batch.length<100) break;
       }
-      try{ localStorage.setItem('gv',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
+      try{ const ttl=assets.length?6*3600e3:10*60e3; localStorage.setItem('gv',JSON.stringify({t:Date.now()-6*3600e3+ttl,a:assets})); }catch(e){}
     }
     (assets||[]).forEach(a=>{
       const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
