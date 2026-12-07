@@ -1,7 +1,7 @@
-const SHELL = 'gshell-v3';
+const SHELL = 'gshell-v4';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
-  './pages.json', './unit-titles.json', './search-text.json', './manifest.webmanifest',
+  './pages.json', './unit-titles.json', './search-text.json', './videos.json', './manifest.webmanifest',
   './logo-mark.png', './logo-psd.png', './favicon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
