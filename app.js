@@ -52,6 +52,7 @@ async function boot(){
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
   try{ UT=await (await fetch('unit-titles.json?v='+V+'&t='+T)).json(); }catch(e){ UT={order:[],topics:{}}; }
+  try{ STEXT=await (await fetch('search-text.json?v='+V+'&t='+T)).json(); }catch(e){ STEXT={en:{}}; }
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
@@ -88,7 +89,11 @@ async function boot(){
   DATA.standards.forEach(s=>{ BY[s.code+(s.frm?'-frm':'')]=s; s.norm=norm(s.code+' '+s.ar+' '+s.pname+' '+s.text); });
   DATA.chapters.forEach(c=>CH[c.code]=c);
   window.addEventListener('hashchange',route);
-  $('#q').addEventListener('input',()=>{ const v=$('#q').value.trim(); if(v) renderSearch(v); else route(); });
+  let qt=null;
+  $('#q').addEventListener('input',()=>{
+    clearTimeout(qt);
+    qt=setTimeout(()=>{ const v=$('#q').value.trim(); if(v) renderSearch(v); else route(); },140);
+  });
   route();
 }
 
@@ -646,28 +651,122 @@ function standard(key){
     </section>`;
 }
 
+/* ---------- بحث نص كامل ---------- */
+let SX=null, STEXT={en:{}};
+const S_TERM_MIN=1;
+function normS(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/[\u0626\u0624\u0621]/g,'')
+    .replace(/\u0649/g,'\u064A')
+    .replace(/\u0629/g,'\u0647')
+    .replace(/[\u060C\u061B\u061F\u066B\u066C\u00AB\u00BB]/g,' ')
+    .replace(/[!-\/:-@\[-`{-~]/g,' ')
+    .replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-1632))
+    .replace(/\s+/g,' ').trim();
+}
+function stem(w){
+  if(w.length>5 && (w.indexOf('\u0648\u0627\u0644')===0)) return w.slice(3);
+  if(w.length>4 && (w.indexOf('\u0627\u0644')===0)) return w.slice(2);
+  return w;
+}
+function nz(s){
+  const t=normS(s);
+  if(!t) return '';
+  return ' '+t.split(' ').map(stem).join(' ')+' ';
+}
+function nq(s){ return normS(s).split(' ').map(stem).filter(Boolean); }
+function buildSearch(){
+  if(SX) return SX;
+  const docs=[], seen={};
+  (DATA.standards||[]).forEach(s=>{
+    docs.push({side:'h',code:s.code,title:s.ar,frm:!!s.frm,
+      f:{code:normS(s.code).replace(/ /g,''), ar:nz(s.ar), pn:nz(s.pname||''), sum:nz(s.sum||''), txt:nz(s.text||''), en:nz((STEXT.en||{})[s.code]||'')},
+      raw:{sum:s.sum||'', txt:s.text||'', en:(STEXT.en||{})[s.code]||'', ar:s.ar||''}});
+  });
+  UNITS.forEach(u=>{
+    if(seen[u.key]) return; seen[u.key]=1;
+    const t=unitTitle(u), ch=CH[u.ch]?CH[u.ch].ar:'';
+    docs.push({side:'u',code:u.key,title:t,frm:false,
+      f:{code:normS(u.key).replace(/ /g,''), ar:nz(t+' '+ch), pn:'', sum:'', txt:'', en:''},
+      raw:{sum:'', txt:'', en:'', ar:t+' — '+ch}});
+  });
+  SX={docs:docs};
+  return SX;
+}
+const S_FIELDS=[['code',600],['ar',150],['pn',80],['sum',45],['en',40],['txt',18]];
+function scoreDoc(d,terms,whole){
+  const flat=d.f.code||'';
+  let codeHit=0;
+  if(whole && flat){
+    if(flat===whole) codeHit=1500;
+    else if(flat.indexOf(whole)===0) codeHit=560;
+  }
+  let total=0, matched=0;
+  for(let i=0;i<terms.length;i++){
+    const t=terms[i]; let best=0;
+    for(let k=0;k<S_FIELDS.length;k++){
+      const f=d.f[S_FIELDS[k][0]]; if(!f) continue;
+      const w=S_FIELDS[k][1];
+      if(f.indexOf(' '+t)>=0){ if(w>best) best=w; }
+      else if(t.length>2 && f.indexOf(t)>0){ if(w*0.5>best) best=w*0.5; }
+    }
+    if(best>0){ total+=best; matched++; }
+  }
+  if(!matched && !codeHit) return 0;
+  if(matched<terms.length && !codeHit) return 0;
+  return codeHit+total;
+}
+function snippetFor(d,terms){
+  const order=[['sum',d.raw.sum],['txt',d.raw.txt],['en',d.raw.en],['ar',d.raw.ar]];
+  for(let i=0;i<order.length;i++){
+    const raw=order[i][1]; if(!raw) continue;
+    const words=raw.split(/\s+/).filter(Boolean);
+    let at=-1;
+    for(let j=0;j<words.length;j++){
+      const w=stem(normS(words[j]));
+      if(!w) continue;
+      for(let k=0;k<terms.length;k++){ if(w===terms[k]||w.indexOf(terms[k])===0){ at=j; break; } }
+      if(at>=0) break;
+    }
+    if(at<0) continue;
+    const from=Math.max(0,at-7), to=Math.min(words.length,at+13);
+    const html=words.slice(from,to).map(w=>{
+      const nw=stem(normS(w));
+      const hit=terms.some(t=>nw===t||nw.indexOf(t)===0);
+      return hit?'<mark>'+esc(w)+'</mark>':esc(w);
+    }).join(' ');
+    return (from>0?'… ':'')+html+(to<words.length?' …':'');
+  }
+  return '';
+}
 function renderSearch(q){
-  const nq=norm(q);
-  const hits=DATA.standards.filter(s=>s.norm.includes(nq)).slice(0,80);
-  const rows=hits.map(s=>{
-    const v=VIDS[s.code];
-    return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
-      <span class="code">${s.code}</span>
-      <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag h">مستشفيات</span><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو</span>`:''}</span>
+  const terms=nq(q);
+  if(!terms.length){ $('#app').innerHTML='<div class="empty">اكتب كلمة أو كود معيار.</div>'; return; }
+  const whole=normS(q).replace(/ /g,'');
+  const idx=buildSearch();
+  const scored=[];
+  idx.docs.forEach(d=>{ const sc=scoreDoc(d,terms,whole); if(sc>0) scored.push({d:d,sc:sc}); });
+  scored.sort((a,b)=>b.sc-a.sc);
+  const hs=[], us=[];
+  scored.forEach(x=>{ (x.d.side==='h'?hs:us).push(x); });
+  const CAP=30;
+  const row=x=>{
+    const d=x.d, href=d.side==='h'?('#/s/'+d.code+(d.frm?'-frm':'')):('#/u/'+d.code);
+    const snip=snippetFor(d,terms);
+    return `<a class="row" href="${esc(href)}">
+      <span class="code">${esc(d.code)}${d.frm?' ن':''}</span>
+      <span class="tt">${esc(d.title)}
+        <span class="tags"><span class="tag ${d.side==='h'?'h':'u'}">${d.side==='h'?'مستشفيات':'وحدات'}</span>${d.frm?'<span class="tag p">نموذج</span>':''}</span>
+        ${snip?`<span class="snip">${snip}</span>`:''}
       </span></a>`;
-  }).join('');
-  const seen=new Set();
-  const urows=UNITS.filter(u=>norm(unitTitle(u)+' '+u.key+' '+u.ch).includes(nq)).filter(u=>{
-    if(seen.has(u.key)) return false; seen.add(u.key); return true;
-  }).map(u=>`<a class="row" href="#/u/${esc(u.key)}">
-      <span class="code">${u.num===null?'مدخل':esc(u.key)}</span>
-      <span class="tt">${esc(unitTitle(u))}
-        <span class="tags"><span class="tag u">وحدات</span><span class="tag v">فيديو</span></span>
-      </span></a>`).join('');
-  const total=hits.length+seen.size;
-  $('#app').innerHTML=`<div class="count">${total} نتيجة عن «${esc(q)}»</div>`+
-    (total?`<div class="list">${rows}${urows}</div>`:`<div class="empty">مفيش نتائج. جرّب كود المعيار (مثال ACT.08) أو كلمة أقصر.</div>`);
+  };
+  const sec=(t,list)=>list.length?`<h3 class="sec">${t} (${list.length})</h3><div class="list">${list.slice(0,CAP).map(row).join('')}</div>${list.length>CAP?`<div class="count">أول ${CAP} من ${list.length}</div>`:''}`:'';
+  const total=hs.length+us.length;
+  $('#app').innerHTML=`<div class="count">${total} نتيجة عن «${esc(q)}» — ${hs.length} في المستشفيات · ${us.length} في الوحدات</div>`+
+    (total?(sec('المستشفيات',hs)+sec('وحدات الرعاية الأولية',us))
+          :`<div class="empty">مفيش نتائج. جرّب كود المعيار (مثال ACT.08) أو كلمة أقصر.</div>`);
   window.scrollTo({top:0});
 }
 
@@ -750,3 +849,4 @@ function route(){
 boot();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 refreshDL().then(()=>{ if(DLSET.size) route(); });
+try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ buildSearch(); }catch(e){} }); }catch(e){}
