@@ -260,13 +260,15 @@ function unitPage(key){
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
   const vids=list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
+  const bp=(PAGES.U||{})[u.key];
   const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
   const i=stds.findIndex(x=>x.key===u.key);
   return `${crumb}
     <section class="detail">
-      <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}</div>
+      <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}${bp?' · صفحة '+bp+' في الدليل':''}</div>
       ${h1}
       <div class="chips"><span class="chip">وحدات الرعاية الأولية</span><span class="chip">${esc(CH[u.ch]?CH[u.ch].ar:u.ch)}</span><span class="chip">فيديو</span></div>
+      ${bp?`<div class="actions"><a class="btn" href="#/b/u/${bp}">افتح في الدليل — صفحة ${bp}</a></div>`:''}
       ${vids}
       <div class="note">المادة المتاحة لمعايير الوحدات هي الفيديو التدريبي؛ سياسات معايير الوحدات لسه مش مرفوعة في التطبيق.</div>
       ${u.num===null?'':pagerNav(stds,i,x=>`#/u/s/${x.key}`)}
