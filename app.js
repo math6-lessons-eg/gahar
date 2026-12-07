@@ -55,14 +55,23 @@ async function boot(){
 
 
 const UNITCH=['IPC','OGM','CAI','WFM'];
+function parseUnit(name){
+  let m=/([A-Z]{3})[.](\d{2})/.exec(name);
+  if(!m) m=/-([A-Z]{3})(\d{2})[-.]/.exec(name);
+  if(m) return {ch:m[1].toUpperCase(), num:+m[2]};
+  let i=/([A-Z]{3})-(?:Chapter-)?Intro/i.exec(name);
+  if(!i) i=/GAHAR-PHC-([A-Z]{3})/i.exec(name);
+  if(i) return {ch:i[1].toUpperCase(), num:null};
+  return null;
+}
+
 function loadUnits(){
   const map=(assets)=>{(assets||[]).forEach(a=>{
-    const m=/GAHAR-PHC-([A-Z]{3})(\d{2})?/i.exec(a.name||'');
-    if(!m) return;
-    const ch=m[1].toUpperCase(), num=m[2]?+m[2]:null;
-    const key=ch+(num!==null?'.'+String(num).padStart(2,'0'):'');
+    const p=parseUnit(a.name||'');
+    if(!p) return;
+    const key=p.ch+(p.num!==null?'.'+String(p.num).padStart(2,'0'):'');
     if(UNITS.some(u=>u.key===key)) return;
-    UNITS.push({key:key,ch:ch,num:num,file:a.name,url:a.url});
+    UNITS.push({key:key,ch:p.ch,num:p.num,file:a.name,url:a.url});
   })};
   let cached=null;
   try{ const c=JSON.parse(localStorage.getItem('gu')||'null'); if(c&&Array.isArray(c.a)&&c.a.length) cached=c.a; }catch(e){}
