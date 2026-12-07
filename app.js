@@ -10,16 +10,21 @@ let DATA=null, VIDS={}, BY={}, CH={};
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='10';
+  const V='11';
   DATA=await (await fetch('data.json?v='+V)).json();
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   try{
     let assets=null;
     try{ const c=JSON.parse(localStorage.getItem('gv')||'null'); if(c&&Date.now()-c.t<6*3600e3) assets=c.a; }catch(e){}
     if(!assets){
-      const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/tags/videos');
-      const j=await r.json();
-      assets=(j.assets||[]).map(a=>({name:a.name,url:a.browser_download_url}));
+      assets=[];
+      for(let page=1;page<=3;page++){
+        const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/472340408/assets?per_page=100&page='+page);
+        const j=await r.json();
+        const batch=(j.assets||j||[]).map(a=>({name:a.name,url:a.browser_download_url}));
+        assets=assets.concat(batch);
+        if(batch.length<100) break;
+      }
       try{ localStorage.setItem('gv',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
     }
     (assets||[]).forEach(a=>{
@@ -54,10 +59,8 @@ function home(){
   const ch=DATA.chapters.map(c=>`<a class="chap" href="#/c/${c.code}">
       <span class="c">${c.code}</span><span class="n">${esc(c.ar)}</span><span class="k">${c.n} سياسة</span></a>`).join('');
   const vids=Object.keys(VIDS).length;
-  const videoBox=vids? `<h2 class="sec">الفيديوهات</h2><div class="list">${
-      Object.entries(VIDS).slice(0,6).map(([code,v])=>`<a class="row" href="#/s/${code}">
-        <span class="code">${esc(code)}</span><span class="tt">${esc(v.title||code)}<span class="tags"><span class="tag v">فيديو ${esc(v.dur||'')}</span></span></span></a>`).join('')
-    }</div>`
+  const videoBox=vids? `<h2 class="sec">الفيديوهات</h2>
+    <a class="row" href="#/v"><span class="code">${vids}</span><span class="tt">مكتبة الفيديوهات — ${Object.keys(VIDS).length} معيار متاح بفيديو<span class="tags"><span class="tag v">اتفرج على الكل</span></span></span></a>`
     : `<h2 class="sec">الفيديوهات</h2><div class="note">مكتبة الفيديوهات (١٣٢ فيديو بشرح كل معيار) بتترفع على التطبيق دلوقتي، وهتلاقيها على كل صفحة معيار أول ما تخلص. لحد ما تجهز، الفيديوهات المنشورة على القناة هنا: <a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">قناة دينا عادل على يوتيوب</a>.</div>`;
   return `<section class="hero">
       <h1>موسوعة سلامة المرضى والجودة</h1>
@@ -128,12 +131,35 @@ function renderSearch(q){
   window.scrollTo({top:0});
 }
 
+function videosPage(){
+  const byEp={};
+  Object.entries(VIDS).forEach(([code,v])=>{
+    const e=v.ep||0;
+    (byEp[e]=byEp[e]||{ep:e,codes:[],url:v.url}).codes.push(code);
+  });
+  const eps=Object.values(byEp).sort((a,b)=>a.ep-b.ep);
+  const rows=eps.map(x=>{
+    const codes=x.codes.sort();
+    const title=codes.map(c=>(BY[c]||{}).ar).filter(Boolean)[0]||codes[0];
+    return `<a class="row" href="#/s/${codes[0]}">
+      <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}</span>
+      <span class="tt">${esc(title)}
+        <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}</span>
+      </span></a>`;
+  }).join('');
+  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ الفيديوهات</div>
+    <section class="hero"><h1>مكتبة الفيديوهات</h1>
+      <p>${eps.length} فيديو بيشرح ${Object.keys(VIDS).length} معيار. دوس على أي فيديو تشغله وتقرأ سياسته.</p></section>
+    <div class="list">${rows||'<div class="empty">مفيش فيديوهات لسه.</div>'}</div>`;
+}
+
 function route(){
   const h=location.hash.replace(/^#\/?/,'');
   const [a,b]=h.split('/');
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
+  else if(a==='v') html=videosPage();
   else html=home();
   $('#app').innerHTML=html;
   const q=$('#q'); if(q&&q.value) q.value='';
