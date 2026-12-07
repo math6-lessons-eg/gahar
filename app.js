@@ -159,6 +159,7 @@ function home(){
     <a class="row" href="#/u"><span class="code">${units}</span><span class="tt">فيديوهات الوحدات — ${units} فيديو في ${[...new Set(UNITS.map(u=>u.ch))].length} وحدة<span class="tags"><span class="tag v">اتفرج على الكل</span></span></span></a>
     <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>` : '';
   return `<section class="hero">
+      <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
       <h1>موسوعة سلامة المرضى والجودة</h1>
       <p>كل معايير اعتماد المستشفيات جهار GAHAR 2025 في مكان واحد: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، ومرتبة بالفصول وأكواد المعايير.</p>
       ${stat()}
