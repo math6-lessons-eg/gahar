@@ -396,6 +396,14 @@ function placeLabel(hash){
 }
 function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes(); o[side]='#/'+h; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
+const BOOK='handbook2025.pdf';
+function bookCard(){
+  return `<a class="bookcard" href="${BOOK}" target="_blank" rel="noopener">
+    <span class="ich">${chapIcon('REF')}</span>
+    <span class="bx"><b>الكتاب الكامل — دليل جهار 2025</b><span>افتحي الكتاب واقرئي منه أو روحي لصفحة معينة</span></span>
+    <span class="uch">\u2039</span></a>`;
+}
+
 function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
   const vids=Object.keys(VIDS).length;
@@ -421,7 +429,8 @@ function start(){
     <div class="choices">
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات','سياسة استرشادية لكل معيار، والفيديو اللي بيشرحه، مرتبة بالفصول.',`${pols} سياسة · ${vids} معيار بفيديو · ${DATA.chapters.length} فصل`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية','فيديوهات الوحدات التدريبية مرتبة بالشباتر.',`${units} فيديو · ${uchs} شباتر`)}
-    </div>`;
+    </div>
+    ${bookCard()}`;
 }
 
 function home(){
@@ -453,6 +462,7 @@ function home(){
       <a class="tile" href="#/v"><b>${vids}</b><span>معيار بفيديو</span></a>
       <a class="tile" href="#/u"><b>${units}</b><span>فيديو وحدة</span></a>
     </div>
+    ${bookCard()}
     <h2 class="sec">الفصول — ${DATA.chapters.length} فصل في ${groups.length} مجموعات</h2>
     ${blocks}
     <h2 class="sec">من قناة يوتيوب</h2>
@@ -545,6 +555,7 @@ function standard(key){
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
+      ${s.page?`<div class="actions"><a class="btn alt" href="${BOOK}#page=${encodeURIComponent(s.page)}" target="_blank" rel="noopener">صفحة ${esc(s.page)} في الكتاب الكامل</a></div>`:''}
       ${video}
       ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
