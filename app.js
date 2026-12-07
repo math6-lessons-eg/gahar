@@ -399,7 +399,7 @@ function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes();
 
 const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
- {key:'u',file:'handbook-phc.pdf',ready:false,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · بيتجهز وهيظهر هنا أول ما يوصل'}
+ {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'}
 ];
 function bookCard(key){
   const b=BOOKS.find(x=>x.key===key);
