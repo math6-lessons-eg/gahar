@@ -10,19 +10,25 @@ let DATA=null, VIDS={}, BY={}, CH={};
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='9';
+  const V='10';
   DATA=await (await fetch('data.json?v='+V)).json();
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   try{
-    const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/tags/videos');
-    const j=await r.json();
-    (j.assets||[]).forEach(a=>{
+    let assets=null;
+    try{ const c=JSON.parse(localStorage.getItem('gv')||'null'); if(c&&Date.now()-c.t<6*3600e3) assets=c.a; }catch(e){}
+    if(!assets){
+      const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/tags/videos');
+      const j=await r.json();
+      assets=(j.assets||[]).map(a=>({name:a.name,url:a.browser_download_url}));
+      try{ localStorage.setItem('gv',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
+    }
+    (assets||[]).forEach(a=>{
       const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
       if(!m) return;
       const ep=+m[1];
       m[2].split('-').forEach(tok=>{
         const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
-        if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.browser_download_url,title:''}; }
+        if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.url,title:''}; }
       });
     });
   }catch(e){}
