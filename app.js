@@ -507,13 +507,15 @@ function start(){
   const uchs=[...new Set(UNITS.map(u=>u.ch))].length;
   const hk=epKeys(), uk=unitKeysOf();
   const last=lastRoutes();
-  const card=(key,root,icon,title,desc,stats)=>{
+  const card=(key,root,icon,title,stats,extra)=>{
     const back=(last[key]&&last[key]!==root)?last[key]:null;
-    return `<div class="choice">
-      <a class="cmain" href="${esc(back||root)}">
-        <span class="ci">${icon}</span>
-        <span class="cx"><b>${title}</b><span class="cd">${desc}</span><span class="cn">${stats}</span>${back?`<span class="clast">آخر مكان: ${esc(placeLabel(back))}</span>`:''}</span>
-        <span class="uch">\u2039</span>
+    return `<div class="stilewrap">
+      <a class="stile" href="${esc(back||root)}">
+        <span class="ticon">${icon}</span>
+        <b>${title}</b>
+        <span class="tn">${stats}</span>
+        ${extra||''}
+        ${back?`<span class="tlast">آخر مكان: ${esc(placeLabel(back))}</span>`:''}
       </a>
       ${back?`<a class="cfresh" href="${root}">ابدئي من البداية</a>`:''}
     </div>`;
@@ -523,11 +525,11 @@ function start(){
       <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
-    <div class="choices">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات','سياسة استرشادية لكل معيار، والفيديو اللي بيشرحه، وملف دليل معايير جهار للمستشفيات كامل.',`${pols} سياسة · ${vids} معيار بفيديو · ${DATA.chapters.length} فصل · شاهدت ${watchedIn(hk)} من ${hk.length}`)}
-      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية','فيديوهات الوحدات التدريبية مرتبة بالشباتر.',`${units} فيديو · ${uchs} شباتر · شاهدت ${watchedIn(uk)} من ${uk.length}`)}
+    <div class="stiles">
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
+      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${units} فيديو · ${uchs} شباتر`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
     </div>
-    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2>${bookCard('h')}${bookCard('u')}</div>`;
+    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>`;
 }
 
 function home(){
