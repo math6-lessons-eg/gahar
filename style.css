@@ -196,9 +196,9 @@ h3.sec{margin:20px 0 8px;font-size:16px;color:#0f5c6b}
 .ph-ch{font-size:8pt;color:#555;margin-bottom:1.6mm}
 .ph-h{font-size:8.2pt;font-weight:700;color:#0f5c6b;margin:1.2mm 0 .5mm;border-inline-start:2.6px solid #0f5c6b;padding-inline-start:2mm;break-after:avoid}
 .ph-stmt{font-size:7.4pt;line-height:1.35;background:#f4f8f9;border:1px solid #dbe6e8;border-radius:2mm;padding:2mm;text-align:left}
-.ph-body{font-size:7.6pt;line-height:1.4;color:#1d3238;column-count:3;column-gap:4mm;column-rule:1px solid #e6eef0}
-.ph-meta{display:flex;justify-content:space-between;gap:3mm;flex-wrap:wrap;font-size:7pt;color:#3f5560;border-bottom:1px dashed #cbd8dc;padding-bottom:1.2mm;margin-bottom:1.6mm}
-.ph-meta .ph-url{display:inline-block;margin-inline-start:1.5mm}
+.ph-body{font-size:7.4pt;line-height:1.37;color:#1d3238;column-count:3;column-gap:4mm;column-rule:1px solid #e6eef0}
+.ph-meta{display:flex;justify-content:space-between;gap:3mm;flex-wrap:wrap;font-size:6.8pt;color:#3f5560;border-bottom:1px dashed #cbd8dc;padding-bottom:1mm;margin-bottom:1.3mm}
+.ph-meta .ph-url{display:inline-block;margin-inline-start:1.5mm;font-size:6.3pt}
 .ph-end{margin-top:2mm;border-top:1px solid #e2ebed;padding-top:1.2mm}
 .ph-p,.ph-b{margin:0 0 .65mm}
 .ph-b b{color:#0f5c6b}
