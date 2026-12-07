@@ -98,7 +98,10 @@ async function boot(){
     const ep=+m[1];
     m[2].split('-').forEach(tok=>{
       const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
-      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; const cur=VIDS[code]; if(!cur) VIDS[code]={ep:ep,url:a.url,title:'',size:a.size||0}; else if(!cur.size&&a.size) cur.size=a.size; }
+      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; const cur=VIDS[code];
+        if(!cur) VIDS[code]={ep:ep,url:a.url,title:'',size:a.size||0};
+        else if(cur.ep!==ep){ const ps=cur.parts||[{ep:cur.ep,url:cur.url,size:cur.size||0}]; if(!ps.some(x=>x.ep===ep)) ps.push({ep:ep,url:a.url,size:a.size||0}); ps.sort((x,y)=>x.ep-y.ep); cur.parts=ps; }
+        else if(!cur.size&&a.size) cur.size=a.size; }
     });
   })};
   let cached=null;
@@ -480,6 +483,8 @@ const GROUPS=[
 function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; return n; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
+function vparts(v){ return (v&&Array.isArray(v.parts)&&v.parts.length)?v.parts:[v]; }
+function arNum(n){ return String(n).replace(/\d/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]); }
 function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
 
 function lastRoutes(){ try{ return JSON.parse(localStorage.getItem('glast')||'{}')||{}; }catch(e){ return {}; } }
@@ -695,11 +700,13 @@ function standard(key){
   const bk=bookFor(s);
   const drive=s.pid?`https://drive.google.com/file/d/${s.pid}/view`:'';
   const dl=s.pid?`https://drive.google.com/uc?export=download&id=${s.pid}`:'';
-  const video=v? `<div class="vid">${v.yt
-      ? `<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
-      : `<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div>
-      <div class="count">فيديو ${esc(v.dur||'')}${v.ep?' · حلقة '+v.ep:''}</div>
-      ${v.yt?'':vrow('e'+(v.ep||v.code),v.url,v.size)}`
+  const vps=v?vparts(v):[];
+  const vblock=(pt,i)=>`${vps.length>1&&pt.ep?`<img class="vthumb" src="${thumbEp(pt.ep)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
+      ? `<iframe src="https://www.youtube.com/embed/${esc(pt.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
+      : `<video controls playsinline preload="metadata" src="${esc(pt.url)}"></video>`}</div>
+      <div class="count">${vps.length>1?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(i+1)}</b> · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}</div>
+      ${pt.yt?'':vrow('e'+(pt.ep||s.code),pt.url,pt.size)}`;
+  const video=v? vps.map(vblock).join('')
     : (vsoon? `<div class="vid soonbox">الفيديو ده بنراجعه دلوقتي — فيه عيب في النسخة الحالية، والنسخة المصححة جاية قريب وهنحطها مكانه علطول</div>` : `<div class="vid">الفيديو قيد الرفع</div>`);
   const sibs=DATA.standards.filter(x=>x.ch===s.ch).map(x=>({code:x.code,frm:x.frm,label:x.code+' — '+x.ar}));
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
@@ -717,7 +724,7 @@ function standard(key){
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
-      ${v&&v.ep?`<img class="vthumb" src="${thumbEp(v.ep)}" alt="" width="640" height="360">`:''}
+      ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep)}" alt="" width="640" height="360">`:''}
       ${video}
       ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
@@ -848,9 +855,13 @@ function renderSearch(q){
 function vidEps(){
   const byEp={};
   Object.entries(VIDS).forEach(([code,v])=>{
-    const e=v.ep||0;
-    const k=e?'e'+e:code;
-    (byEp[k]=byEp[k]||{ep:e,codes:[],url:v.url}).codes.push(code);
+    const ps=vparts(v);
+    ps.forEach((pt,i)=>{
+      const e=pt.ep||0;
+      const k=e?'e'+e:code+(ps.length>1?'#'+i:'');
+      const o=(byEp[k]=byEp[k]||{ep:e,codes:[],url:pt.url,part:ps.length>1?i+1:0,nparts:ps.length});
+      if(o.codes.indexOf(code)<0) o.codes.push(code);
+    });
   });
   return Object.values(byEp).sort((a,b)=>a.ep-b.ep);
 }
@@ -891,7 +902,7 @@ function videoChapter(ch){
     const title=codes.map(c=>(BY[c]||{}).ar).filter(Boolean)[0]||codes[0];
     return `<a class="row" href="#/s/${codes[0]}">
       ${thumbEp(x.ep)?`<img class="rthumb" src="${thumbEp(x.ep)}" alt="" loading="lazy">`:''}
-      <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}</span>
+      <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}${x.nparts>1?' · جزء '+arNum(x.part):''}</span>
       <span class="tt">${esc(title)}
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}${isWatched('e'+(x.ep||codes[0]))?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(x.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
