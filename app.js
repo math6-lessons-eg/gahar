@@ -7,6 +7,7 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/\s+/g,' ').trim();
 
 let DATA=null, VIDS={}, BY={}, CH={};
+const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
   DATA=await (await fetch('data.json')).json();
@@ -54,7 +55,10 @@ function home(){
     </section>
     <h2 class="sec">الفصول</h2>
     <div class="grid">${ch}</div>
-    ${videoBox}`;
+    ${videoBox}
+    <h2 class="sec">فيديوهات منشورة على قناة يوتيوب</h2>
+    <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
+    <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>`;
 }
 
 function chapter(code){
