@@ -66,16 +66,17 @@ function parseUnit(name){
 }
 
 function loadUnits(){
-  const map=(assets)=>{(assets||[]).forEach(a=>{
+  const map=(assets)=>{let changed=false;(assets||[]).forEach(a=>{
     const p=parseUnit(a.name||'');
     if(!p) return;
     const key=p.ch+(p.num!==null?'.'+String(p.num).padStart(2,'0'):'');
-    if(UNITS.some(u=>u.key===key)) return;
-    UNITS.push({key:key,ch:p.ch,num:p.num,file:a.name,url:a.url});
-  })};
+    const ex=UNITS.find(u=>u.key===key);
+    if(ex){ if(ex.url!==a.url||ex.file!==a.name){ ex.url=a.url; ex.file=a.name; changed=true; } return; }
+    UNITS.push({key:key,ch:p.ch,num:p.num,file:a.name,url:a.url}); changed=true;
+  }); return changed;};
   let cached=null;
-  try{ const c=JSON.parse(localStorage.getItem('gu')||'null'); if(c&&Array.isArray(c.a)&&c.a.length) cached=c.a; }catch(e){}
-  if(cached) map(cached);
+  try{ const c=JSON.parse(localStorage.getItem('gu')||'null'); if(c&&Array.isArray(c.a)&&c.a.length) cached=c; }catch(e){}
+  if(cached) map(cached.a);
   (async()=>{
     try{
       const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/tags/units');
@@ -90,11 +91,11 @@ function loadUnits(){
         if(batch.length<100) break;
       }
       if(!assets.length) return;
-      try{ localStorage.setItem('gu',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
-      const before=UNITS.length;
-      map(assets);
+      const sig=assets.map(a=>a.name).sort().join('|');
+      try{ localStorage.setItem('gu',JSON.stringify({t:Date.now(),a:assets,s:sig})); }catch(e){}
+      const changed=map(assets) || !cached || cached.s!==sig;
       const v=document.querySelector('video');
-      if(UNITS.length!==before && !(v&&!v.paused)) route();
+      if(changed && !(v&&!v.paused)) route();
     }catch(e){}
   })();
 }
