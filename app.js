@@ -216,9 +216,17 @@ function unitPage(key){
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
   const vids=list.map(v=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>`).join('');
+  const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
+  const i=stds.findIndex(x=>x.key===u.key);
   return `${crumb}
-    <section class="hero">${h1}<p>معايير وحدات الرعاية الأولية · ${esc(u.ch)} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
-    ${vids}`;
+    <section class="detail">
+      <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}</div>
+      ${h1}
+      <div class="chips"><span class="chip">وحدات الرعاية الأولية</span><span class="chip">${esc(CH[u.ch]?CH[u.ch].ar:u.ch)}</span><span class="chip">فيديو</span></div>
+      ${vids}
+      <div class="note">المادة المتاحة لمعايير الوحدات هي الفيديو التدريبي؛ سياسات معايير الوحدات لسه مش مرفوعة في التطبيق.</div>
+      ${u.num===null?'':pagerNav(stds,i,x=>`#/u/s/${x.key}`)}
+    </section>`;
 }
 
 function stat(){
@@ -467,6 +475,55 @@ function chapter(code){
     <div class="list">${rows}</div>`;
 }
 
+const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ'];
+function policySections(s){
+  const toks=String(s.text||'').split('|').map(t=>t.trim()).filter(Boolean);
+  const out=[]; let cur=null;
+  toks.forEach(t=>{
+    const m=/^(\d{1,2})\.\s*(.+)$/.exec(t);
+    if(m && PSEC.indexOf(m[2].trim())>=0){ cur={n:+m[1],t:m[2].trim(),items:[]}; out.push(cur); }
+    else if(cur){ cur.items.push(t); }
+  });
+  return out;
+}
+function pairRows(items){
+  const rows=[];
+  for(let i=2;i<items.length;i+=2) rows.push([items[i],items[i+1]||'']);
+  return rows;
+}
+function policyBody(s){
+  const secs=policySections(s);
+  if(!secs.length) return s.sum?`<div class="psec"><div class="ptxt">${esc(s.sum)}</div></div>`:'';
+  return secs.map(sec=>{
+    const it=sec.items;
+    const head=`<h2 class="sh">${sec.n?sec.n+'. ':''}${esc(sec.t)}</h2>`;
+    if(!it.length) return `<div class="psec">${head}</div>`;
+    if(sec.t==='بنود السياسة'){
+      return `<div class="psec">${head}<div class="binds">${it.map(t=>{
+        const m=/^\[(.+?)\]\s*(.*)$/.exec(t);
+        return m?`<div class="bind"><span class="bl">${esc(m[1])}</span><span class="bt">${esc(m[2])}</span></div>`
+                :`<div class="bind"><span class="bt">${esc(t)}</span></div>`;
+      }).join('')}</div></div>`;
+    }
+    if((sec.t==='التوثيق والسجلات'||sec.t==='التعريفات') && it.length>=4 && (it.length-2)%2===0){
+      return `<div class="psec">${head}<div class="evh">${esc(it[0])} · ${esc(it[1])}</div><ul class="ev">${pairRows(it).map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul></div>`;
+    }
+    if(sec.t==='إجراءات التنفيذ'||sec.t==='المراجع'){
+      return `<div class="psec">${head}<ol class="pl">${it.map(t=>`<li>${esc(t.replace(/^\d+\.\s*/,''))}</li>`).join('')}</ol></div>`;
+    }
+    return `<div class="psec">${head}<div class="ptxt">${it.map(esc).join('<br>')}</div></div>`;
+  }).join('');
+}
+function pagerNav(list,i,hrefFn){
+  if(i<0||list.length<2) return '';
+  const p=i>0?list[i-1]:null, n=i<list.length-1?list[i+1]:null;
+  if(!p&&!n) return '';
+  return `<div class="pager">
+    ${p?`<a class="pg" href="${hrefFn(p)}"><span>\u2039 السابق</span><b>${esc(p.label)}</b></a>`:'<span class="pg ghost"></span>'}
+    ${n?`<a class="pg nxt" href="${hrefFn(n)}"><span>التالي \u203a</span><b>${esc(n.label)}</b></a>`:'<span class="pg ghost"></span>'}
+  </div>`;
+}
+
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
   const v=VIDS[s.code];
@@ -477,18 +534,21 @@ function standard(key){
       : `<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div>
       <div class="count">فيديو ${esc(v.dur||'')}${v.ep?' · حلقة '+v.ep:''}</div>`
     : `<div class="vid">الفيديو قيد الرفع</div>`;
-  return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ <a href="#/c/${s.ch}">${s.ch}</a> ‹ ${s.code}</div>
+  const sibs=DATA.standards.filter(x=>x.ch===s.ch).map(x=>({code:x.code,frm:x.frm,label:x.code+' — '+x.ar}));
+  const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
       <div class="kicker">معيار ${esc(s.code)}${s.page?' · صفحة '+esc(s.page):''}</div>
       <h1>${esc(s.ar)}</h1>
-      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}</div>
+      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${drive?`<div class="actions">
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
       ${video}
-      ${s.sum?`<div class="snip">${esc(s.sum)}</div>`:''}
+      ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
+      ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
     </section>`;
 }
 
