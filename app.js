@@ -91,7 +91,7 @@ async function boot(){
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
   try{ UT=await (await fetch('unit-titles.json?v='+V+'&t='+T)).json(); }catch(e){ UT={order:[],topics:{}}; }
   try{ STEXT=await (await fetch('search-text.json?v='+V+'&t='+T)).json(); }catch(e){ STEXT={en:{}}; }
-  try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
+  try{ VIDS=await (await fetch('videos.json?v='+V+'&t='+T)).json(); }catch(e){ VIDS={}; }
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
     if(!m) return;
