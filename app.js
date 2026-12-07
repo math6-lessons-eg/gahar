@@ -908,12 +908,13 @@ function handout(key){
     <div class="ph-code">${esc(code)}</div>
     <h1 class="ph-t">${esc(title)}</h1>
     <div class="ph-ch">${esc(chName)}</div>
+    <div class="ph-meta">
+      <span class="ph-pg">${esc(page)}</span>
+      <span class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<span class="ph-url">${esc(vurl||'')}</span><span class="ph-url">${esc(absUrl(path))}</span></span>
+    </div>
     ${stmt?`<h2 class="ph-h">نص المعيار</h2><div class="ph-stmt" dir="ltr">${esc(stmt)}</div>`:''}
     ${body?`<h2 class="ph-h">السياسة الاسترشادية</h2><div class="ph-body">${body}</div>`:''}
-    <div class="ph-foot">
-      <div>${esc(page)}<br><span class="ph-note">سياسة استرشادية، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</span></div>
-      <div class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<div class="ph-url">${esc(vurl)}</div><div class="ph-url">${esc(absUrl(path))}</div></div>
-    </div>`;
+    <div class="ph-note ph-end">سياسة استرشادية مبنية على معيار جهار ${esc(code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`;
 }
 
 function handoutPage(key){
