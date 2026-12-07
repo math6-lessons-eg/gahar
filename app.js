@@ -6,7 +6,7 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
-let DATA=null, VIDS={}, BY={}, CH={};
+let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[];
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
@@ -44,6 +44,7 @@ async function boot(){
       if(now!==before && !(v&&!v.paused)) route();
     }catch(e){}
   })();
+  loadUnits();
   DATA.standards.forEach(s=>{ BY[s.code+(s.frm?'-frm':'')]=s; s.norm=norm(s.code+' '+s.ar+' '+s.pname+' '+s.text); });
   DATA.chapters.forEach(c=>CH[c.code]=c);
   window.addEventListener('hashchange',route);
@@ -51,6 +52,80 @@ async function boot(){
   route();
 }
 
+
+
+const UNITCH=['IPC','OGM','CAI','WFM'];
+function loadUnits(){
+  const map=(assets)=>{(assets||[]).forEach(a=>{
+    const m=/GAHAR-PHC-([A-Z]{3})(\d{2})?/i.exec(a.name||'');
+    if(!m) return;
+    const ch=m[1].toUpperCase(), num=m[2]?+m[2]:null;
+    const key=ch+(num!==null?'.'+String(num).padStart(2,'0'):'');
+    if(UNITS.some(u=>u.key===key)) return;
+    UNITS.push({key:key,ch:ch,num:num,file:a.name,url:a.url});
+  })};
+  let cached=null;
+  try{ const c=JSON.parse(localStorage.getItem('gu')||'null'); if(c&&Array.isArray(c.a)&&c.a.length) cached=c.a; }catch(e){}
+  if(cached) map(cached);
+  (async()=>{
+    try{
+      const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/tags/units');
+      if(!r.ok) return;
+      const rel=await r.json();
+      let assets=[];
+      for(let page=1;page<=3;page++){
+        const rr=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/'+rel.id+'/assets?per_page=100&page='+page);
+        const jj=await rr.json();
+        const batch=(jj.assets||jj||[]).map(a=>({name:a.name,url:a.browser_download_url}));
+        assets=assets.concat(batch);
+        if(batch.length<100) break;
+      }
+      if(!assets.length) return;
+      try{ localStorage.setItem('gu',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
+      const before=UNITS.length;
+      map(assets);
+      const v=document.querySelector('video');
+      if(UNITS.length!==before && !(v&&!v.paused)) route();
+    }catch(e){}
+  })();
+}
+
+function unitTitle(u){
+  if(u.num===null) return 'مقدمة الفصل — '+(CH[u.ch]?CH[u.ch].ar:u.ch);
+  const s=BY[u.key];
+  return s? s.ar : 'فيديو '+u.key;
+}
+
+function unitsPage(){
+  const chs=[...new Set(UNITS.map(u=>u.ch))].sort((a,b)=>{
+    const ia=UNITCH.indexOf(a), ib=UNITCH.indexOf(b);
+    return ((ia<0?99:ia)-(ib<0?99:ib)) || a.localeCompare(b);
+  });
+  const blocks=chs.map(ch=>{
+    const us=UNITS.filter(u=>u.ch===ch).sort((a,b)=>(a.num===null?-1:b.num===null?1:a.num-b.num));
+    const rows=us.map(u=>`<a class="row" href="#/u/${u.key}">
+      <span class="code">${u.num===null?'مدخل':esc(u.key)}</span>
+      <span class="tt">${esc(unitTitle(u))}
+        <span class="tags"><span class="tag v">فيديو</span></span>
+      </span></a>`).join('');
+    return `<h2 class="sec">${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h2><div class="list">${rows}</div>`;
+  }).join('');
+  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ فيديوهات الوحدات</div>
+    <section class="hero"><h1>فيديوهات الوحدات</h1>
+      <p>دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+    ${blocks||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}`;
+}
+
+function unitPage(key){
+  const u=UNITS.find(x=>x.key===key);
+  if(!u) return `<div class="empty">الفيديو غير موجود</div>`;
+  const s=BY[key];
+  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(u.ch)}</div>
+    <section class="hero"><h1>${esc(unitTitle(u))}</h1><p>${esc(u.key)} · فيديو وحدة تدريبية</p></section>
+    <div class="vid"><video controls playsinline preload="metadata" src="${esc(u.url)}"></video></div>
+    <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>
+    ${s?`<div class="list"><a class="row" href="#/s/${s.code}"><span class="code">${s.code}</span><span class="tt">${esc(s.ar)}<span class="tags"><span class="tag p">سياسة استرشادية</span></span></span></a></div>`:''}`;
+}
 
 function stat(){
   const p=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
@@ -69,6 +144,10 @@ function home(){
   const videoBox=vids? `<h2 class="sec">الفيديوهات</h2>
     <a class="row" href="#/v"><span class="code">${vids}</span><span class="tt">مكتبة الفيديوهات — ${Object.keys(VIDS).length} معيار متاح بفيديو<span class="tags"><span class="tag v">اتفرج على الكل</span></span></span></a>`
     : `<h2 class="sec">الفيديوهات</h2><div class="note">مكتبة الفيديوهات (١٣٢ فيديو بشرح كل معيار) بتترفع على التطبيق دلوقتي، وهتلاقيها على كل صفحة معيار أول ما تخلص. لحد ما تجهز، الفيديوهات المنشورة على القناة هنا: <a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">قناة دينا عادل على يوتيوب</a>.</div>`;
+  const units=UNITS.length;
+  const unitsBox=units? `<h2 class="sec">فيديوهات الوحدات</h2>
+    <a class="row" href="#/u"><span class="code">${units}</span><span class="tt">فيديوهات الوحدات — ${units} فيديو في ${[...new Set(UNITS.map(u=>u.ch))].length} وحدة<span class="tags"><span class="tag v">اتفرج على الكل</span></span></span></a>
+    <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>` : '';
   return `<section class="hero">
       <h1>موسوعة سلامة المرضى والجودة</h1>
       <p>كل معايير اعتماد المستشفيات جهار GAHAR 2025 في مكان واحد: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، ومرتبة بالفصول وأكواد المعايير.</p>
@@ -77,6 +156,7 @@ function home(){
     <h2 class="sec">الفصول</h2>
     <div class="grid">${ch}</div>
     ${videoBox}
+    ${unitsBox}
     <h2 class="sec">فيديوهات منشورة على قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
     <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>`;
@@ -167,6 +247,7 @@ function route(){
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
   else if(a==='v') html=videosPage();
+  else if(a==='u') html=b?unitPage(b):unitsPage();
   else html=home();
   $('#app').innerHTML=html;
   const q=$('#q'); if(q&&q.value) q.value='';
