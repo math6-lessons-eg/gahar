@@ -118,7 +118,7 @@ function unitsPage(){
       <span class="tt">${esc(unitTitle(u))}
         <span class="tags"><span class="tag v">فيديو</span></span>
       </span></a>`).join('');
-    return `<h2 class="sec">${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h2><div class="list">${rows}</div>`;
+    return `<h2 class="sec ute"><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h2><div class="list">${rows}</div>`;
   }).join('');
   return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ فيديوهات الوحدات</div>
     <section class="hero"><h1>فيديوهات الوحدات</h1>
@@ -131,7 +131,7 @@ function unitPage(key){
   if(!u) return `<div class="empty">الفيديو غير موجود</div>`;
   const s=BY[key];
   return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(u.ch)}</div>
-    <section class="hero"><h1>${esc(unitTitle(u))}</h1><p>${esc(u.key)} · فيديو وحدة تدريبية</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(u.ch)}</span>${esc(unitTitle(u))}</h1><p>${esc(u.key)} · فيديو وحدة تدريبية</p></section>
     <div class="vid"><video controls playsinline preload="metadata" src="${esc(u.url)}"></video></div>
     <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>
     ${s?`<div class="list"><a class="row" href="#/s/${s.code}"><span class="code">${s.code}</span><span class="tt">${esc(s.ar)}<span class="tags"><span class="tag p">سياسة استرشادية</span></span></span></a></div>`:''}`;
