@@ -10,7 +10,7 @@ let DATA=null, VIDS={}, BY={}, CH={};
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='7';
+  const V='8';
   DATA=await (await fetch('data.json?v='+V)).json();
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   DATA.standards.forEach(s=>{ BY[s.code+(s.frm?'-frm':'')]=s; s.norm=norm(s.code+' '+s.ar+' '+s.pname+' '+s.text); });
@@ -22,7 +22,7 @@ async function boot(){
 
 
 function stat(){
-  const p=DATA.standards.filter(s=>!s.frm).length;
+  const p=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
   const f=DATA.standards.filter(s=>s.frm).length;
   return `<div class="stats">
     <div class="stat"><b>${p}</b><span>سياسة استرشادية</span></div>
@@ -60,7 +60,7 @@ function chapter(code){
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':'سياسة'}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}</span>
+        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ ${code}</div>
@@ -101,7 +101,7 @@ function renderSearch(q){
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':'سياسة'}</span>${v?`<span class="tag v">فيديو</span>`:''}</span>
+        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو</span>`:''}</span>
       </span></a>`;
   }).join('');
   $('#app').innerHTML=`<div class="count">${hits.length} نتيجة عن «${esc(q)}»</div>`+
