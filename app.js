@@ -13,11 +13,46 @@ let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}
 const VCACHE='gv-videos';
 let WATCH={}, DLSET=new Set();
 try{ WATCH=JSON.parse(localStorage.getItem('gw')||'{}')||{}; }catch(e){ WATCH={}; }
+if(!Object.keys(WATCH).length){ try{ const b=JSON.parse(localStorage.getItem('gw2')||'null'); if(b&&b.m&&Object.keys(b.m).length) WATCH=b.m; }catch(e){} }
 
-function saveWatch(){ try{ localStorage.setItem('gw',JSON.stringify(WATCH)); }catch(e){} }
+function saveWatch(){ try{ localStorage.setItem('gw',JSON.stringify(WATCH)); localStorage.setItem('gw2',JSON.stringify({t:Date.now(),m:WATCH})); }catch(e){} }
 function isWatched(k){ return !!WATCH[k]; }
 function watchedIn(keys){ let c=0; keys.forEach(k=>{ if(WATCH[k]) c++; }); return c; }
 function toggleWatch(k){ if(WATCH[k]) delete WATCH[k]; else WATCH[k]=1; saveWatch(); route(); }
+
+function watchCount(){ return Object.keys(WATCH).filter(k=>WATCH[k]).length; }
+function exportProgress(){
+  const data={app:'gahar-fi-jebak', v:1, at:new Date().toISOString(), marks:WATCH};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  const a=document.createElement('a');
+  a.href=url; a.download='تقدم-جهار-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  const st=document.getElementById('pgstat');
+  if(st) st.textContent='اتصدّر ملف التقدم — احتفظي بيه في مكان آمن (واتساب لنفسك أو درايف).';
+}
+function importProgress(input){
+  const f=input.files&&input.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let added=0;
+    try{
+      const j=JSON.parse(String(r.result));
+      const marks=(j&&j.marks)||(j&&j.watch)||(j&&j.m)||null;
+      if(!marks||typeof marks!=='object') throw new Error('bad');
+      Object.keys(marks).forEach(k=>{ if(marks[k]&&!WATCH[k]){ WATCH[k]=1; added++; } });
+      saveWatch(); route();
+      const st=document.getElementById('pgstat');
+      if(st) st.textContent='اتضاف '+added+' علامة جديدة · إجمالي علاماتك '+watchCount()+' — محفوظ على هذا الجهاز.';
+      alert('تم الاستيراد: '+added+' علامة جديدة، والإجمالي '+watchCount()+' علامة.');
+    }catch(e){ alert('الملف ده مش ملف تقدم صالح.'); }
+    input.value='';
+  };
+  r.readAsText(f);
+}
+
 function unitKeysOf(ch){ const c={},out=[]; UNITS.filter(u=>!ch||u.ch===ch).forEach(u=>{ const i=c[u.key]||0; c[u.key]=i+1; out.push('u'+u.key+':'+i); }); return out; }
 function epKeys(ch){ return vidEps().filter(x=>!ch||epChapter(x)===ch).map(x=>'e'+(x.ep||x.codes[0])); }
 async function refreshDL(){ try{ const c=await caches.open(VCACHE); const ks=await c.keys(); DLSET=new Set(ks.map(r=>r.url.split('#')[0])); }catch(e){ DLSET=new Set(); } }
@@ -529,7 +564,17 @@ function start(){
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${units} فيديو · ${uchs} شباتر`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
     </div>
-    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>`;
+    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
+    <div class="pgcard">
+      <b>تقدمك</b>
+      <span id="pgstat">محفوظ على هذا الجهاز · ${watchCount()} علامة «شوهد»</span>
+      <div class="pgbtns">
+        <button class="vbtn" onclick="exportProgress()">تصدير التقدم</button>
+        <button class="vbtn alt" onclick="document.getElementById('pgfile').click()">استيراد التقدم</button>
+        <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
+      </div>
+      <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
+    </div>`;
 }
 
 function home(){
