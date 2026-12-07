@@ -6,7 +6,7 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
-const UNIT_CH={QPI:'الجودة وتحسين الأداء'};
+const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
 const VCACHE='gv-videos';
@@ -964,7 +964,12 @@ function coverage(){
   Object.keys(PAGES.U||{}).forEach(k=>{ const ch=k.slice(0,3); (byCh[ch]=byCh[ch]||[]).push(k); });
   const have=new Set(UNITS.filter(u=>u.num!==null).map(u=>u.key));
   const urows=[]; let ut=0,uv=0;
-  Object.keys(byCh).sort().forEach(ch=>{
+  const uorder=(UT.order&&UT.order.length)?UT.order:[];
+  const chKeys=Object.keys(byCh).sort((a,b)=>{
+    const ia=uorder.indexOf(a), ib=uorder.indexOf(b);
+    return ((ia<0?90:ia)-(ib<0?90:ib)) || a.localeCompare(b);
+  });
+  chKeys.forEach(ch=>{
     const keys=byCh[ch].sort();
     const miss=keys.filter(k=>!have.has(k));
     ut+=keys.length; uv+=keys.length-miss.length;
