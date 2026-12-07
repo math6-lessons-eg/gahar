@@ -467,7 +467,7 @@ REF:`<path d="M24 15 C20 11 14 10 6 11 v24 c8-1 14 0 18 3z" fill="#17909f"/>
 <rect x="29" y="22" width="7" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>
 <path d="M24 13 v11 l-3-2.2 -3 2.2 v-11z" fill="#dcae37"/>`,
 };
-function thumbEp(ep){ return ep?('thumbs/ep'+ep+'.webp'):''; }
+function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
 function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
@@ -701,11 +701,17 @@ function standard(key){
   const drive=s.pid?`https://drive.google.com/file/d/${s.pid}/view`:'';
   const dl=s.pid?`https://drive.google.com/uc?export=download&id=${s.pid}`:'';
   const vps=v?vparts(v):[];
-  const vblock=(pt,i)=>`${vps.length>1&&pt.ep?`<img class="vthumb" src="${thumbEp(pt.ep)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
+  const pp=(PAGES&&PAGES.PP)?(PAGES.PP[s.code]||{}):{};
+  const vkey=pt=>'e'+(pt.ep||s.code)+(pt.part?('p'+pt.part):'');
+  const vblock=(pt,i)=>{
+    const num=pt.part||(vps.length>1?i+1:0);
+    const pnum=num?(pp[num]||null):null;
+    return `${num&&pt.ep?`<img class="vthumb" src="${thumbEp(pt.ep,pt.part)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
       ? `<iframe src="https://www.youtube.com/embed/${esc(pt.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
       : `<video controls playsinline preload="metadata" src="${esc(pt.url)}"></video>`}</div>
-      <div class="count">${vps.length>1?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(i+1)}</b> · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}</div>
-      ${pt.yt?'':vrow('e'+(pt.ep||s.code),pt.url,pt.size)}`;
+      <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}</div>
+      ${pt.yt?'':vrow(vkey(pt),pt.url,pt.size)}`;
+  };
   const video=v? vps.map(vblock).join('')
     : (vsoon? `<div class="vid soonbox">الفيديو ده بنراجعه دلوقتي — فيه عيب في النسخة الحالية، والنسخة المصححة جاية قريب وهنحطها مكانه علطول</div>` : `<div class="vid">الفيديو قيد الرفع</div>`);
   const sibs=DATA.standards.filter(x=>x.ch===s.ch).map(x=>({code:x.code,frm:x.frm,label:x.code+' — '+x.ar}));
@@ -724,7 +730,7 @@ function standard(key){
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
-      ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep)}" alt="" width="640" height="360">`:''}
+      ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
       ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
@@ -858,8 +864,9 @@ function vidEps(){
     const ps=vparts(v);
     ps.forEach((pt,i)=>{
       const e=pt.ep||0;
-      const k=e?'e'+e:code+(ps.length>1?'#'+i:'');
-      const o=(byEp[k]=byEp[k]||{ep:e,codes:[],url:pt.url,part:ps.length>1?i+1:0,nparts:ps.length});
+      const num=pt.part||(ps.length>1?i+1:0);
+      const k=e?('e'+e+(num?'#'+num:'')):code+(ps.length>1?'#'+i:'');
+      const o=(byEp[k]=byEp[k]||{ep:e,codes:[],url:pt.url,part:num,nparts:ps.length});
       if(o.codes.indexOf(code)<0) o.codes.push(code);
     });
   });
@@ -882,7 +889,7 @@ function videosPage(){
     const stds=new Set();
     list.forEach(x=>x.codes.forEach(c=>stds.add(c)));
     return `<a class="uchap" href="#/v/c/${ch}">
-      <span class="uthumb">${thumbEp(list[0].ep)?`<img src="${thumbEp(list[0].ep)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
+      <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
         <span class="uk">${list.length} فيديو · ${stds.size} معيار</span></span>
       <span class="uch">\u2039</span></a>`;
@@ -901,7 +908,7 @@ function videoChapter(ch){
     const codes=x.codes.slice().sort();
     const title=codes.map(c=>(BY[c]||{}).ar).filter(Boolean)[0]||codes[0];
     return `<a class="row" href="#/s/${codes[0]}">
-      ${thumbEp(x.ep)?`<img class="rthumb" src="${thumbEp(x.ep)}" alt="" loading="lazy">`:''}
+      ${thumbEp(x.ep,x.part)?`<img class="rthumb" src="${thumbEp(x.ep,x.part)}" alt="" loading="lazy">`:''}
       <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}${x.nparts>1?' · جزء '+arNum(x.part):''}</span>
       <span class="tt">${esc(title)}
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}${isWatched('e'+(x.ep||codes[0]))?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(x.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
