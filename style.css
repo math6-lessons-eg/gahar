@@ -85,8 +85,8 @@ nav.tabs svg{width:20px;height:20px;display:block}
 .hich{flex:0 0 56px;width:56px;height:56px;border-radius:15px;background:#eef6f7;display:flex;align-items:center;justify-content:center}
 .hich svg{width:44px;height:44px;display:block}
 h2.sec.ute{display:flex;align-items:center;gap:9px;color:var(--brand);font-size:15px}
-.ich.sm{flex:0 0 36px;width:36px;height:36px;border-radius:10px}
-.ich.sm svg{width:28px;height:28px}
+.ich.sm{flex:0 0 38px;width:38px;height:38px;border-radius:11px}
+.ich.sm svg{width:30px;height:30px}
 .ulist{display:flex;flex-direction:column;gap:10px}
 .uchap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;gap:11px;align-items:center}
 .uchap:active{transform:scale(.99)}
@@ -94,7 +94,7 @@ h2.sec.ute{display:flex;align-items:center;gap:9px;color:var(--brand);font-size:
 .uthumb video{width:100%;height:100%;object-fit:cover;display:block}
 .ut{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
 .ut b{font-size:14.5px;line-height:1.45;display:flex;align-items:center;gap:7px;color:var(--ink)}
-.ut b .ich.sm{flex:0 0 30px;width:30px;height:30px;border-radius:9px}
-.ut b .ich.sm svg{width:23px;height:23px}
+.ut b .ich.sm{flex:0 0 40px;width:40px;height:40px;border-radius:11px}
+.ut b .ich.sm svg{width:32px;height:32px}
 .uk{font-size:12.5px;color:var(--muted)}
 .uch{flex:0 0 auto;color:var(--muted);font-size:20px;line-height:1;padding-inline-start:2px}
