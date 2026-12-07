@@ -49,8 +49,9 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 async function boot(){
   const V='13';
   DATA=await (await fetch('data.json?v='+V)).json();
-  try{ PAGES=await (await fetch('pages.json?v='+V)).json(); }catch(e){ PAGES={}; }
-  try{ UT=await (await fetch('unit-titles.json?v='+V)).json(); }catch(e){ UT={order:[],topics:{}}; }
+  const T=Date.now();
+  try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
+  try{ UT=await (await fetch('unit-titles.json?v='+V+'&t='+T)).json(); }catch(e){ UT={order:[],topics:{}}; }
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
