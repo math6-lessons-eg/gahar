@@ -305,6 +305,16 @@ function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; 
 function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
 
 function lastRoutes(){ try{ return JSON.parse(localStorage.getItem('glast')||'{}')||{}; }catch(e){ return {}; } }
+function placeLabel(hash){
+  const p=String(hash||'').replace(/^#\//,'').split('/');
+  if(p[0]==='c'&&p[1]) return 'فصل '+p[1]+(CH[p[1]]?' — '+CH[p[1]].ar:'');
+  if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
+  if(p[0]==='v') return 'مكتبة الفيديوهات';
+  if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'شابتر '+p[2];
+  if(p[0]==='u'&&p[1]) return 'فيديو '+p[1];
+  if(p[0]==='u') return 'فيديوهات الوحدات';
+  return 'الرئيسية';
+}
 function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes(); o[side]='#/'+h; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
 function start(){
@@ -318,7 +328,7 @@ function start(){
     return `<div class="choice">
       <a class="cmain" href="${esc(back||root)}">
         <span class="ci">${icon}</span>
-        <span class="cx"><b>${title}</b><span class="cd">${desc}</span><span class="cn">${stats}</span></span>
+        <span class="cx"><b>${title}</b><span class="cd">${desc}</span><span class="cn">${stats}</span>${back?`<span class="clast">آخر مكان: ${esc(placeLabel(back))}</span>`:''}</span>
         <span class="uch">\u2039</span>
       </a>
       ${back?`<a class="cfresh" href="${root}">ابدئي من البداية</a>`:''}
@@ -449,8 +459,10 @@ function videosPage(){
     <div class="list">${rows||'<div class="empty">مفيش فيديوهات لسه.</div>'}</div>`;
 }
 
+let lastHash=null;
 function route(){
-  const h=location.hash.replace(/^#\/?/,'');
+  const hash=location.hash;
+  const h=hash.replace(/^#\/?/,'');
   const [a,b,c]=h.split('/');
   let html;
   if(a==='c'&&b) html=chapter(b);
@@ -464,6 +476,6 @@ function route(){
   const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : 'std'));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
-  if(!a) window.scrollTo({top:0});
+  if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
 }
 boot();
