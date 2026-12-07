@@ -13,11 +13,21 @@ async function boot(){
   const V='12';
   DATA=await (await fetch('data.json?v='+V)).json();
   try{ VIDS=await (await fetch('videos.json?v='+V)).json(); }catch(e){ VIDS={}; }
-  try{
-    let assets=null;
-    try{ const c=JSON.parse(localStorage.getItem('gv')||'null'); if(c&&Date.now()-c.t<6*3600e3) assets=c.a; }catch(e){}
-    if(!assets){
-      assets=[];
+  const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
+    const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
+    if(!m) return;
+    const ep=+m[1];
+    m[2].split('-').forEach(tok=>{
+      const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
+      if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.url,title:''}; }
+    });
+  })};
+  let cached=null;
+  try{ const c=JSON.parse(localStorage.getItem('gv')||'null'); if(c&&Array.isArray(c.a)&&c.a.length) cached=c.a; }catch(e){}
+  if(cached) mapAssets(cached);
+  (async()=>{
+    try{
+      let assets=[];
       for(let page=1;page<=3;page++){
         const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/472340408/assets?per_page=100&page='+page);
         const j=await r.json();
@@ -25,18 +35,15 @@ async function boot(){
         assets=assets.concat(batch);
         if(batch.length<100) break;
       }
-      try{ const ttl=assets.length?6*3600e3:10*60e3; localStorage.setItem('gv',JSON.stringify({t:Date.now()-6*3600e3+ttl,a:assets})); }catch(e){}
-    }
-    (assets||[]).forEach(a=>{
-      const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
-      if(!m) return;
-      const ep=+m[1];
-      m[2].split('-').forEach(tok=>{
-        const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
-        if(c){ const code=c[1].toUpperCase()+'.'+c[2]; if(!VIDS[code]) VIDS[code]={ep:ep,url:a.url,title:''}; }
-      });
-    });
-  }catch(e){}
+      if(!assets.length) return;
+      try{ localStorage.setItem('gv',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
+      const before=Object.keys(VIDS).length;
+      mapAssets(assets);
+      const now=Object.keys(VIDS).length;
+      const v=document.querySelector('video');
+      if(now!==before && !(v&&!v.paused)) route();
+    }catch(e){}
+  })();
   DATA.standards.forEach(s=>{ BY[s.code+(s.frm?'-frm':'')]=s; s.norm=norm(s.code+' '+s.ar+' '+s.pname+' '+s.text); });
   DATA.chapters.forEach(c=>CH[c.code]=c);
   window.addEventListener('hashchange',route);
