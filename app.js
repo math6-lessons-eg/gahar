@@ -843,6 +843,22 @@ function videoChapter(ch){
 /* ===== share, printable handout, coverage map ===== */
 function absUrl(path){ return location.origin+location.pathname+'#'+path; }
 
+function copyUrl(url){
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=url; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-100px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,url.length);
+    const ok=document.execCommand('copy'); ta.remove();
+    if(ok) return Promise.resolve(true);
+  }catch(e){}
+  try{ return navigator.clipboard.writeText(url).then(()=>true).catch(()=>false); }catch(e){ return Promise.resolve(false); }
+}
+function showLinkBox(btn,url){
+  const host=btn.closest('.actions')||btn.parentNode;
+  let box=host.querySelector('.linkbox');
+  if(!box){ box=document.createElement('input'); box.className='linkbox'; box.readOnly=true; host.appendChild(box); }
+  box.value=url; try{ box.focus(); box.select(); }catch(e){}
+}
 async function shareStd(btn,path){
   const url=absUrl(path);
   if(!btn.getAttribute('data-l')) btn.setAttribute('data-l',btn.textContent);
@@ -851,17 +867,8 @@ async function shareStd(btn,path){
     try{ await navigator.share({title:'جهار في جيبك', text:'معيار من معايير جهار', url:url}); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
   }
-  let ok=false;
-  try{ await navigator.clipboard.writeText(url); ok=true; }catch(e){}
-  if(!ok){
-    try{
-      const ta=document.createElement('textarea');
-      ta.value=url; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-100px';
-      document.body.appendChild(ta); ta.select();
-      ok=document.execCommand('copy'); ta.remove();
-    }catch(e){}
-  }
-  if(!ok){ window.prompt('انسخي اللينك:',url); return; }
+  const ok=await copyUrl(url);
+  if(!ok){ showLinkBox(btn,url); return; }
   btn.textContent='اتنسخ ✓'; btn.classList.add('ok');
   setTimeout(()=>{ btn.textContent=old; btn.classList.remove('ok'); },1800);
 }
