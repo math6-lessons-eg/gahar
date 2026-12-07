@@ -429,7 +429,7 @@ REF:`<path d="M24 15 C20 11 14 10 6 11 v24 c8-1 14 0 18 3z" fill="#17909f"/>
 <path d="M24 13 v11 l-3-2.2 -3 2.2 v-11z" fill="#dcae37"/>`,
 };
 function thumbEp(ep){ return ep?('thumbs/ep'+ep+'.webp'):''; }
-function thumbUk(key){ return key?('thumbs/u-'+key+'.webp'):''; }
+function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
 function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const GROUPS=[
