@@ -128,6 +128,10 @@ function loadUnits(){
   if(cached) map(cached.a);
   (async()=>{
     try{
+      const rj=await fetch('units.json?t='+Date.now());
+      if(rj.ok){ const uj=await rj.json(); if(Array.isArray(uj)&&uj.length){ const b4=UNITS.length; map(uj); if(UNITS.length!==b4) route(); } }
+    }catch(e){}
+    try{
       const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/tags/units');
       if(!r.ok) return;
       const rel=await r.json();
