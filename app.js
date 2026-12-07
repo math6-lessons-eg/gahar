@@ -755,7 +755,7 @@ function renderSearch(q){
   const CAP=30;
   const row=x=>{
     const d=x.d, href=d.side==='h'?('#/s/'+d.code+(d.frm?'-frm':'')):('#/u/'+d.code);
-    const snip=snippetFor(d,terms);
+    const snip=d.side==='h'?snippetFor(d,terms):'';
     return `<a class="row" href="${esc(href)}">
       <span class="code">${esc(d.code)}${d.frm?' ن':''}</span>
       <span class="tt">${esc(d.title)}
