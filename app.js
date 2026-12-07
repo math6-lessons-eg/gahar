@@ -120,7 +120,7 @@ function unitsPage(){
         <span class="uk">${us.length} فيديو${std?' · '+std+' معيار':''}</span></span>
       <span class="uch">‹</span></a>`;
   }).join('');
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ فيديوهات الوحدات</div>
+  return `<div class="crumb"><a href="#/">البداية</a> ‹ فيديوهات الوحدات</div>
     <section class="hero"><h1>فيديوهات الوحدات</h1>
       <p>دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>`;
@@ -134,7 +134,7 @@ function unitChapter(ch){
       <span class="tt">${esc(unitTitle(u))}
         <span class="tags"><span class="tag v">فيديو</span></span>
       </span></a>`).join('');
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(ch)}</div>
+  return `<div class="crumb"><a href="#/">البداية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</h1>
       <p>${us.length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="list">${rows}</div>`;
@@ -144,7 +144,7 @@ function unitPage(key){
   const u=UNITS.find(x=>x.key===key);
   if(!u) return `<div class="empty">الفيديو غير موجود</div>`;
   const s=BY[key];
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>
+  return `<div class="crumb"><a href="#/">البداية</a> ‹ <a href="#/u">فيديوهات الوحدات</a> ‹ <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>
     <section class="hero"><h1><span class="hich">${chapIcon(u.ch)}</span>${esc(unitTitle(u))}</h1><p>${esc(u.key)} · فيديو وحدة تدريبية</p></section>
     <div class="vid"><video controls playsinline preload="metadata" src="${esc(u.url)}"></video></div>
     <div class="count">دينا عادل مسؤول التدريب بإدارة سلامة المرضى</div>
@@ -304,6 +304,37 @@ const GROUPS=[
 function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; return n; }
 function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
 
+function lastRoutes(){ try{ return JSON.parse(localStorage.getItem('glast')||'{}')||{}; }catch(e){ return {}; } }
+function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes(); o[side]='#/'+h; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
+
+function start(){
+  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
+  const vids=Object.keys(VIDS).length;
+  const units=UNITS.length;
+  const uchs=[...new Set(UNITS.map(u=>u.ch))].length;
+  const last=lastRoutes();
+  const card=(key,root,icon,title,desc,stats)=>{
+    const back=(last[key]&&last[key]!==root)?last[key]:null;
+    return `<div class="choice">
+      <a class="cmain" href="${esc(back||root)}">
+        <span class="ci">${icon}</span>
+        <span class="cx"><b>${title}</b><span class="cd">${desc}</span><span class="cn">${stats}</span></span>
+        <span class="uch">\u2039</span>
+      </a>
+      ${back?`<a class="cfresh" href="${root}">ابدئي من البداية</a>`:''}
+    </div>`;
+  };
+  return `<section class="hero hstart">
+      <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
+      <h1>موسوعة سلامة المرضى والجودة</h1>
+      <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
+    </section>
+    <div class="choices">
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات','سياسة استرشادية لكل معيار، والفيديو اللي بيشرحه، مرتبة بالفصول.',`${pols} سياسة · ${vids} معيار بفيديو · ${DATA.chapters.length} فصل`)}
+      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية','فيديوهات الوحدات التدريبية مرتبة بالشباتر.',`${units} فيديو · ${uchs} شباتر`)}
+    </div>`;
+}
+
 function home(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
   const vids=Object.keys(VIDS).length;
@@ -350,7 +381,7 @@ function chapter(code){
         <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':'سياسة')}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}</span>
       </span></a>`;
   }).join('');
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ ${code}</div>
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} سياسة استرشادية</p></section>
     <div class="list">${rows}</div>`;
 }
@@ -365,7 +396,7 @@ function standard(key){
       : `<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div>
       <div class="count">فيديو ${esc(v.dur||'')}${v.ep?' · حلقة '+v.ep:''}</div>`
     : `<div class="vid">الفيديو قيد الرفع</div>`;
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ <a href="#/c/${s.ch}">${s.ch}</a> ‹ ${s.code}</div>
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ <a href="#/c/${s.ch}">${s.ch}</a> ‹ ${s.code}</div>
     <section class="detail">
       <div class="kicker">معيار ${esc(s.code)}${s.page?' · صفحة '+esc(s.page):''}</div>
       <h1>${esc(s.ar)}</h1>
@@ -412,7 +443,7 @@ function videosPage(){
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}</span>
       </span></a>`;
   }).join('');
-  return `<div class="crumb"><a href="#/">الرئيسية</a> ‹ الفيديوهات</div>
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
       <p>${eps.length} فيديو بيشرح ${Object.keys(VIDS).length} معيار. دوس على أي فيديو تشغله وتقرأ سياسته.</p></section>
     <div class="list">${rows||'<div class="empty">مفيش فيديوهات لسه.</div>'}</div>`;
@@ -426,9 +457,11 @@ function route(){
   else if(a==='s'&&b) html=standard(b);
   else if(a==='v') html=videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):(b?unitPage(b):unitsPage());
-  else html=home();
+  else if(a==='h') html=home();
+  else html=start();
+  if(h) remember(a,h);
   $('#app').innerHTML=html;
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : 'std');
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : 'std'));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(!a) window.scrollTo({top:0});
