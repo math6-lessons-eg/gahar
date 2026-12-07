@@ -235,6 +235,7 @@ function unitsPage(){
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
       <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصول. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
+    <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
     ${bookCard('u')}`;
 }
 
@@ -267,6 +268,7 @@ function unitPage(key){
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
   const vids=list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
+  const ubtns=`<div class="actions"><button class="btn alt sbtn" onclick="shareStd(this,'u/s/${esc(u.key)}')">انسخي اللينك</button><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة</button></div>`;
   const bp=(PAGES.U||{})[u.key];
   const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
   const i=stds.findIndex(x=>x.key===u.key);
@@ -275,6 +277,7 @@ function unitPage(key){
       <div class="kicker">معيار وحدات ${esc(u.num===null?'مدخل':u.key)} · ${esc(u.ch)}${bp?' · صفحة '+bp+' في الدليل':''}</div>
       ${h1}
       <div class="chips"><span class="chip">وحدات الرعاية الأولية</span><span class="chip">${esc(unitChapName(u.ch))}</span><span class="chip">فيديو</span></div>
+      ${ubtns}
       ${bp?`<div class="actions"><a class="btn" href="#/b/u/${bp}">افتح في الدليل — صفحة ${bp}</a></div>`:''}
       ${vids}
       <div class="note">المادة المتاحة لمعايير الوحدات هي الفيديو التدريبي؛ سياسات معايير الوحدات لسه مش مرفوعة في التطبيق.</div>
@@ -441,6 +444,8 @@ function placeLabel(hash){
   if(p[0]==='c'&&p[1]) return 'فصل '+p[1]+(CH[p[1]]?' — '+CH[p[1]].ar:'');
   if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
   if(p[0]==='v') return 'مكتبة الفيديوهات';
+  if(p[0]==='cov') return 'خريطة التغطية';
+  if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
   if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'شابتر '+p[2];
   if(p[0]==='u'&&p[1]) return 'معيار وحدات '+p[1];
@@ -523,6 +528,7 @@ function home(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
+  const missN=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!VIDS[s.code]).length;
   const used=new Set();
   const groups=GROUPS.map(g=>({t:g.t,chs:g.chs.filter(c=>CH[c])})).filter(g=>g.chs.length);
   groups.forEach(g=>g.chs.forEach(c=>used.add(c)));
@@ -549,6 +555,7 @@ function home(){
       <div class="tile"><b>${pols}</b><span>سياسة استرشادية</span></div>
       <a class="tile" href="#/v"><b>${vids}</b><span>معيار بفيديو</span></a>
       <a class="tile" href="#/u"><b>${units}</b><span>فيديو وحدة</span></a>
+      <a class="tile" href="#/cov"><b>${missN}</b><span>معيار بدون فيديو</span></a>
     </div>
     ${bookCard('h')}
     <h2 class="sec">الفصول — ${DATA.chapters.length} فصل في ${groups.length} مجموعات</h2>
@@ -646,6 +653,10 @@ function standard(key){
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.page}</a></div>`:''}
+      <div class="actions">
+        <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
+        <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
+      </div>
       ${video}
       ${policyBody(s)}
       <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
@@ -829,6 +840,145 @@ function videoChapter(ch){
     <div class="list">${rows}</div>`;
 }
 
+/* ===== share, printable handout, coverage map ===== */
+function absUrl(path){ return location.origin+location.pathname+'#'+path; }
+
+async function shareStd(btn,path){
+  const url=absUrl(path);
+  if(!btn.getAttribute('data-l')) btn.setAttribute('data-l',btn.textContent);
+  const old=btn.getAttribute('data-l');
+  if(navigator.share){
+    try{ await navigator.share({title:'جهار في جيبك', text:'معيار من معايير جهار', url:url}); return; }
+    catch(e){ if(e&&e.name==='AbortError') return; }
+  }
+  let ok=false;
+  try{ await navigator.clipboard.writeText(url); ok=true; }catch(e){}
+  if(!ok){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=url; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-100px';
+      document.body.appendChild(ta); ta.select();
+      ok=document.execCommand('copy'); ta.remove();
+    }catch(e){}
+  }
+  if(!ok){ window.prompt('انسخي اللينك:',url); return; }
+  btn.textContent='اتنسخ ✓'; btn.classList.add('ok');
+  setTimeout(()=>{ btn.textContent=old; btn.classList.remove('ok'); },1800);
+}
+
+function phSecs(s){
+  const secs=policySections(s);
+  if(!secs.length) return s.sum?`<div class="ph-b">${esc(s.sum)}</div>`:'';
+  return secs.map(sec=>{
+    const it=sec.items||[];
+    let body='';
+    if(it.length && sec.t==='بنود السياسة'){
+      body=it.map(t=>{ const m=/^\[(.+?)\]\s*(.*)$/.exec(t);
+        return m?`<div class="ph-b"><b>${esc(m[1])}</b> ${esc(m[2])}</div>`:`<div class="ph-b">${esc(t)}</div>`; }).join('');
+    } else if(it.length){
+      body=it.map(t=>`<div class="ph-b">${esc(String(t).replace(/^\d+\.\s*/,''))}</div>`).join('');
+    }
+    return `<h2 class="ph-h">${sec.n?sec.n+'. ':''}${esc(sec.t)}</h2>${body}`;
+  }).join('');
+}
+
+function handout(key){
+  const isU=String(key).indexOf('u:')===0;
+  let code,title,chName,stmt='',body='',page='',vurl='',path;
+  if(isU){
+    const k=String(key).slice(2), u=UNITS.find(x=>x.key===k);
+    if(!u) return '';
+    code=k; title=unitTitle(u);
+    chName='وحدات الرعاية الأولية · شابتر '+u.ch+' — '+unitChapName(u.ch);
+    const pg=(PAGES.U||{})[k]; page=pg?('دليل معايير وحدات الرعاية الأولية — صفحة '+pg):'';
+    vurl=(UNITS.find(x=>x.key===k)||{}).url||'';
+    path='u/s/'+k;
+  } else {
+    const s=BY[key]; if(!s) return '';
+    code=s.code+(s.frm?' (نموذج)':''); title=s.ar;
+    chName=(CH[s.ch]?CH[s.ch].ar:s.ch)+(s.frm?' · نموذج مرافق':'');
+    stmt=((STEXT.en||{})[s.code])||'';
+    body=phSecs(s);
+    const bk=bookFor(s);
+    page=bk?((bk.side==='h'?'دليل معايير المستشفيات':'دليل معايير وحدات الرعاية الأولية')+' — صفحة '+bk.page):'';
+    const v=VIDS[s.code]; vurl=v?(v.url||''):'';
+    path='s/'+key;
+  }
+  return `<div class="ph-head"><span class="ph-brand">جهار في جيبك · إدارة سلامة المرضى</span><span class="ph-sub">${isU?'وحدات الرعاية الأولية':'المستشفيات'} · معايير جهار GAHAR 2025</span></div>
+    <div class="ph-code">${esc(code)}</div>
+    <h1 class="ph-t">${esc(title)}</h1>
+    <div class="ph-ch">${esc(chName)}</div>
+    ${stmt?`<h2 class="ph-h">نص المعيار</h2><div class="ph-stmt" dir="ltr">${esc(stmt)}</div>`:''}
+    ${body?`<h2 class="ph-h">السياسة الاسترشادية</h2><div class="ph-body">${body}</div>`:''}
+    <div class="ph-foot">
+      <div>${esc(page)}<br><span class="ph-note">سياسة استرشادية، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</span></div>
+      <div class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<div class="ph-url">${esc(vurl)}</div><div class="ph-url">${esc(absUrl(path))}</div></div>
+    </div>`;
+}
+
+function handoutPage(key){
+  const k=decodeURIComponent(key||'');
+  const h=handout(k);
+  if(!h) return `<div class="empty">المعيار غير موجود</div>`;
+  const back=k.indexOf('u:')===0?('#/u/s/'+k.slice(2)):('#/s/'+k);
+  return `<div class="handout">${h}
+    <div class="ph-actions noprint">
+      <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
+      <button class="btn alt sbtn" onclick="shareStd(this,'p/${esc(k)}')">انسخي اللينك</button>
+      <a class="btn alt" href="${esc(back)}">رجوع للمعيار</a>
+    </div></div>`;
+}
+
+function printStd(key){
+  const html=handout(key); if(!html) return;
+  let root=document.getElementById('printroot');
+  if(!root){ root=document.createElement('div'); root.id='printroot'; document.body.appendChild(root); }
+  root.innerHTML=html;
+  document.body.classList.add('printing');
+  try{ window.print(); }catch(e){}
+  setTimeout(()=>{ document.body.classList.remove('printing'); },800);
+}
+window.addEventListener('afterprint',()=>{
+  document.body.classList.remove('printing');
+  const r=document.getElementById('printroot'); if(r) r.innerHTML='';
+});
+
+function coverage(){
+  const hrows=[]; let ht=0,hv=0;
+  DATA.chapters.forEach(c=>{
+    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm);
+    if(!stds.length) return;
+    const miss=stds.filter(s=>!VIDS[s.code]).map(s=>s.code);
+    ht+=stds.length; hv+=stds.length-miss.length;
+    hrows.push({code:c.code,name:c.ar,n:stds.length,v:stds.length-miss.length,miss:miss});
+  });
+  const byCh={};
+  Object.keys(PAGES.U||{}).forEach(k=>{ const ch=k.slice(0,3); (byCh[ch]=byCh[ch]||[]).push(k); });
+  const have=new Set(UNITS.filter(u=>u.num!==null).map(u=>u.key));
+  const urows=[]; let ut=0,uv=0;
+  Object.keys(byCh).sort().forEach(ch=>{
+    const keys=byCh[ch].sort();
+    const miss=keys.filter(k=>!have.has(k));
+    ut+=keys.length; uv+=keys.length-miss.length;
+    urows.push({code:ch,name:unitChapName(ch),n:keys.length,v:keys.length-miss.length,miss:miss});
+  });
+  const pct=(a,b)=>b?(Math.round(a*1000/b)/10)+'٪':'—';
+  const blk=(r,href,chip)=>`<div class="covblk">
+      <a class="covr" href="#/${href}/${esc(r.code)}"><span class="cvc">${esc(r.code)} — ${esc(r.name)}</span><span>${r.n}</span><span>${r.v}</span><span class="${r.miss.length?'miss':'zero'}">${r.miss.length}</span></a>
+      ${r.miss.length?`<div class="covmiss">${r.miss.map(m=>`<a class="mchip" href="#/${chip}/${esc(m)}">${esc(m)}</a>`).join('')}</div>`:''}
+    </div>`;
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
+    <section class="hero"><h1>خريطة التغطية</h1>
+      <p>المستشفيات: ${hv} من ${ht} معيار معاهم فيديو (${pct(hv,ht)}) · الوحدات: ${uv} من ${ut} (${pct(uv,ut)}). الأكواد اللي تحت كل فصل هي اللي لسه ملهاش فيديو — دوسي عليها تفتح المعيار.</p></section>
+    <h2 class="sec">المستشفيات — ${ht} معيار في ${hrows.length} فصل</h2>
+    <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
+      ${hrows.map(r=>blk(r,'c','s')).join('')}</div>
+    <h2 class="sec">وحدات الرعاية الأولية — ${ut} معيار في ${urows.length} شابتر</h2>
+    <div class="cov"><div class="covr covhead"><span>الشابتر</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
+      ${urows.map(r=>blk(r,'u/c','u/s')).join('')}</div>
+    <div class="count">الأرقام بتتحدث لوحدها كل ما فيديو جديد يتنزل.</div>`;
+}
+
 let lastHash=null;
 function route(){
   const hash=location.hash;
@@ -840,11 +990,13 @@ function route(){
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);
+  else if(a==='cov') html=coverage();
+  else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
   else html=start();
   if(h) remember(a,h);
   $('#app').innerHTML=html;
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : 'std'));
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : 'std')));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
