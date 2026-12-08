@@ -520,7 +520,7 @@ RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e
 const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
-const IMGICONS={MR:'icons/mr.svg'};
+const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg'};
 function chapIcon(code){ if(IMGICONS[code]) return `<img class="icimg" src="${IMGICONS[code]}" alt="" aria-hidden="true">`; const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const GROUPS=[
