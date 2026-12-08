@@ -540,6 +540,7 @@ function placeLabel(hash){
   if(p[0]==='f'&&p[1]) return 'معاينة '+p[1];
   if(p[0]==='mr') return 'الملف الطبي';
   if(p[0]==='ip') return 'مشاريع التحسين';
+  if(p[0]==='mr'&&p[1]==='pdf') return 'عارض الملف الطبي';
   if(p[0]==='frm'&&p[1]&&MRPAGES[p[1]]) return MRPAGES[p[1]].t;
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
@@ -1319,13 +1320,34 @@ function fillMrLists(){
   });
 }
 
+const MRPDF={
+ '21':{t:'الملف الطبي للاعتماد — التأمين الصحي ٢٠٢١',f:'ملف-طبى-الاعتماد-21.pdf'},
+ '15':{t:'الملف الطبي — وزارة الصحة ٢٠١٥',f:'الملف-الطبى-للاعتماد-2015.pdf'}
+};
+function mrPdfPage(k){
+  const d=MRPDF[k];
+  if(!d) return `<div class="crumb"><a href="#/mr">الملف الطبي</a></div><div class="empty">الملف غير موجود</div>`;
+  const url='mr/'+encodeURIComponent(d.f);
+  return `<div class="pvwrap"><div class="pvbar">
+      <button onclick="if(history.length>1)history.back();else location.hash='#/mr'">\u2039 رجوع</button>
+      <span class="pvttl">${ltr(d.t)}</span>
+      <a href="${url}" target="_blank" rel="noopener">تاب جديد</a>
+      <a class="dl" href="${url}" download>تحميل</a>
+    </div>
+    <iframe class="pvframe" src="${url}#view=FitH&navpanes=0" title="${esc(d.t)}"></iframe>
+    <div class="pvfoot">لو الملف مش ظاهر جوه التطبيق على الموبايل، اضغطي «تاب جديد» — هيفتح في عارض المتصفح من غير ما ينزّل.</div>
+  </div>`;
+}
+
 function mrPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الملف الطبي</div>
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
       <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
     <div class="mrdl">
-      <a class="mrcard" href="mr/${encodeURIComponent('ملف-طبى-الاعتماد-21.pdf')}" download><b>الملف الطبي للاعتماد</b><span>التأمين الصحي ٢٠٢١ · 105 صفحة · PDF</span></a>
-      <a class="mrcard" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download><b>الملف الطبي — وزارة الصحة ٢٠١٥</b><span>67 صفحة · PDF</span></a>
+      <div class="mrcard"><b>الملف الطبي للاعتماد</b><span>التأمين الصحي ٢٠٢١ · 105 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/21">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('ملف-طبى-الاعتماد-21.pdf')}" download>تحميل</a></div></div>
+      <div class="mrcard"><b>الملف الطبي — وزارة الصحة ٢٠١٥</b><span>67 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/15">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download>تحميل</a></div></div>
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
     ${allFormsBlock()}
@@ -1368,6 +1390,7 @@ function route(){
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='ip') html=ipPage();
+  else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
   else if(a==='mr'&&b==='p') html=guideIndex();
   else if(a==='mr') html=mrPage();
@@ -1377,7 +1400,7 @@ function route(){
   else html=start();
   if(h) remember(a,h);
   $('#app').innerHTML=html;
-  document.body.classList.toggle('pv', a==='f'&&!!b);
+  document.body.classList.toggle('pv', (a==='f'&&!!b)||(a==='mr'&&b==='pdf'&&!!c));
   document.body.classList.toggle('mrw', a==='mr');
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();

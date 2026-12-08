@@ -365,3 +365,8 @@ body.mrw .mrdl .mrcard{flex:1 1 320px}
 .ipplay iframe,.ipplay video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .ipcard h3{margin:10px 2px 4px;font-size:15px;color:#0d6e7a;font-weight:800;line-height:1.7}
 .ipdate{margin:6px 2px 2px;font-size:12px;color:#7c9099}
+
+.mrbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mrbtns .btn{flex:1 1 auto;text-align:center;font-size:14px;padding:10px 14px}
+.mrbtns .btn.small{flex:0 0 auto;font-size:12.5px;padding:8px 12px}
+.pvfoot{flex:0 0 auto;font-size:12px;color:#5b6f77;background:#f4f8f9;border-top:1px solid #e2eaec;padding:8px 12px;text-align:center;line-height:1.7}
