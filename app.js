@@ -288,7 +288,7 @@ function unitsPage(){
   const serRow=ser.length?`<div class="list"><a class="row" href="#/u/c/SER"><img class="rthumb" src="thumbs/u-SER.webp" alt="" loading="lazy"><span class="code">مدخل</span><span class="tt">${esc(unitTitle(ser[0]))}<span class="tags"><span class="tag v">فيديو</span></span></span></a></div>`:'';
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
-      <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
+      <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختاري الفصل تشوفي معاييره وفيديوهاته.</p></section>
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
@@ -297,7 +297,7 @@ function unitsPage(){
 
 function unitChapter(ch){
   const g=unitStdList(ch);
-  if(!g.stds.length && !g.intros.length) return `<div class="empty">مفيش فيديوهات في الشابتر ده.</div>`;
+  if(!g.stds.length && !g.intros.length) return `<div class="empty">مفيش فيديوهات في الفصل ده.</div>`;
   const introRows=g.intros.map(u=>`<a class="row" href="#/u/${esc(u.key)}">
       <img class="rthumb" src="${thumbUk(u.key)}" alt="" loading="lazy">
       <span class="code">مدخل</span>
@@ -513,6 +513,7 @@ const GROUPS=[
 ];
 
 function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; return n; }
+function secVidCount(c){ return (c.codes||[]).filter(k=>VIDS[k]).length; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
 function vparts(v){ return (v&&Array.isArray(v.parts)&&v.parts.length)?v.parts:[v]; }
@@ -529,7 +530,7 @@ function placeLabel(hash){
   if(p[0]==='frm') return 'مكتبة النماذج';
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
-  if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'شابتر '+p[2];
+  if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'فصل '+p[2];
   if(p[0]==='u'&&p[1]) return 'معيار وحدات '+p[1];
   if(p[0]==='u') return 'معايير الوحدات';
   return 'الرئيسية';
@@ -637,7 +638,7 @@ function home(){
   if(rest.length) groups.push({t:'فصول أخرى',chs:rest});
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
-      const c=CH[code], v=vidCount(code), u=unitCount(code);
+      const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code)), u=unitCount(code);
       const pn=c.codes?'سياسة':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار');
       const bits=[nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')];
       if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
@@ -679,7 +680,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
     <div class="list">${rows}</div>`;
@@ -1021,7 +1022,7 @@ function handout(key){
     const k=String(key).slice(2), u=UNITS.find(x=>x.key===k);
     if(!u) return '';
     code=k; title=unitTitle(u);
-    chName='وحدات الرعاية الأولية · شابتر '+u.ch+' — '+unitChapName(u.ch);
+    chName='وحدات الرعاية الأولية · فصل '+u.ch+' — '+unitChapName(u.ch);
     const pg=(PAGES.U||{})[k]; page=pg?('دليل معايير وحدات الرعاية الأولية — صفحة '+printedPage('u',pg)):'';
     vurl=(UNITS.find(x=>x.key===k)||{}).url||'';
     path='u/s/'+k;
@@ -1119,7 +1120,7 @@ function coverage(){
     <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${hrows.map(r=>blk(r,'c','s')).join('')}</div>
     ${UNITS.length?`<h2 class="sec">وحدات الرعاية الأولية — ${nAr(ut,'معيار','معايير')} في ${nAr(urows.length,'فصل','فصول')}</h2>
-    <div class="cov"><div class="covr covhead"><span>الشابتر</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
+    <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${urows.map(r=>blk(r,'u/c','u/s')).join('')}</div>`
     :`<h2 class="sec">وحدات الرعاية الأولية — 161 معيار</h2><div class="count">قائمة فيديوهات الوحدات لسه بتوصل… افتحي الصفحة تاني بعد شوية.</div>`}
     <div class="count">الأرقام بتتحدث لوحدها كل ما فيديو جديد يتنزل.</div>`;
