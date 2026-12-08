@@ -6,7 +6,7 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
-const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض',SIP:'الإجراءات الجراحية والتداخلية'};
+const UNIT_CH={SER:'حلقات تعريفية',QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض',SIP:'الإجراءات الجراحية والتداخلية'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let VIDS_READY=false, VIDS_FAIL=false;
 let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
@@ -149,6 +149,8 @@ function parseUnit(name){
   let i=/([A-Z]{3})-(?:Chapter-)?Intro/i.exec(name);
   if(!i) i=/GAHAR-PHC-([A-Z]{3})/i.exec(name);
   if(i) return {ch:i[1].toUpperCase(), num:null};
+  const e=/PHC-Ep(\d+)/i.exec(name);
+  if(e) return {ch:'SER', num:null};
   return null;
 }
 
@@ -233,13 +235,13 @@ WFM08:'الامتيازات الإكلينيكية'
 };
 
 function unitTitle(u){
-  if(u.num===null) return 'مقدمة الفصل — '+unitChapName(u.ch);
+  if(u.num===null){ const it=(UT.intros&&UT.intros[u.key]); if(it) return it; return 'مقدمة الفصل — '+unitChapName(u.ch); }
   const k=u.ch+String(u.num).padStart(2,'0');
   return (UT.topics&&UT.topics[k]) || UNIT_TOPICS[k] || ('معيار '+u.key);
 }
 
 function unitChapters(){
-  return [...new Set(UNITS.map(u=>u.ch))].sort((a,b)=>{
+  return [...new Set(UNITS.map(u=>u.ch))].filter(ch=>ch!=='SER').sort((a,b)=>{
     const order=(UT.order&&UT.order.length)?UT.order:UNITCH;
     const ia=order.indexOf(a), ib=order.indexOf(b);
     return ((ia<0?99:ia)-(ib<0?99:ib)) || a.localeCompare(b);
@@ -271,9 +273,12 @@ function unitsPage(){
     const uw=watchedIn(unitKeysOf(ch));
     return `<a class="tch" href="#/u/c/${ch}"><span class="ticon">${chapIcon(ch)}</span><b>${esc(unitChapName(ch))}</b><span class="tn">${g.stds.length} معيار · ${vids} فيديو</span>${uw?`<span class="tc">شوهد ${uw} من ${vids}</span>`:''}</a>`;
   }).join('');
+  const ser=UNITS.filter(u=>u.ch==='SER');
+  const serRow=ser.length?`<div class="list"><a class="row" href="#/u/c/SER"><img class="rthumb" src="thumbs/u-SER.webp" alt="" loading="lazy"><span class="code">مدخل</span><span class="tt">${esc(unitTitle(ser[0]))}<span class="tags"><span class="tag v">فيديو</span></span></span></a></div>`:'';
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
       <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصول. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
+    ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
     ${bookCard('u')}`;
@@ -296,7 +301,7 @@ function unitChapter(ch){
       </span></a>`).join('');
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
-      <p>${g.stds.length} معيار · ${UNITS.filter(u=>u.ch===ch).length} فيديو · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+      <p>${ch==='SER'?`${UNITS.filter(u=>u.ch===ch).length} فيديو`:`${g.stds.length} معيار · ${UNITS.filter(u=>u.ch===ch).length} فيديو`} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="list">${introRows}${rows}</div>`;
 }
 
