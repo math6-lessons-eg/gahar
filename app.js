@@ -1475,11 +1475,10 @@ const QUIZ={id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأ
 function quizPage(){
   const emb='https://wayground.com/embed/quiz/'+QUIZ.id;
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
-    <section class="hero"><h1>${esc(QUIZ.t)}</h1>
-      <p>${nAr(QUIZ.n,'سؤال','سؤال')} · على Wayground — الكويز بيفتح جوه التطبيق. لو الإطار مش ظاهر عندك، استخدمي الزرار اللي تحت.</p></section>
-    <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
+    <h2 class="sec qzh">${esc(QUIZ.t)} · ${nAr(QUIZ.n,'سؤال','سؤال')}</h2>
     <div class="qz"><iframe src="${emb}" title="${esc(QUIZ.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <div class="note">الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(QUIZ.by)}؛ التطبيق بيعرضه زي ما هو.</div>`;
+    <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
+    <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(QUIZ.by)}.</div>`;
 }
 function route(){
   const hash=location.hash;
