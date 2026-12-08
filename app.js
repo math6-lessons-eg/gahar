@@ -1245,6 +1245,8 @@ function ipPage(){
       <p>سلسلة شرح مشروع تحسين خطوة بخطوة: الفكرة، الدورة، والنتيجة — بترتيب الحلقات.</p></section>
     <div id="ipc"><div class="empty">بجيب الفيديوهات…</div></div>`;
 }
+const AR_MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arDate(x){const m=String(x||'').split('-'); if(m.length!==3) return ''; const mo=AR_MON[parseInt(m[1],10)-1]; if(!mo) return ''; return arNum(parseInt(m[2],10))+' '+mo+' '+arNum(parseInt(m[0],10));}
 function fillIP(){
   const b=document.getElementById('ipc'); if(!b) return;
   fetch('ip.json?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
@@ -1253,7 +1255,7 @@ function fillIP(){
     const sorted=IPV.slice().sort((x,y)=>(x.n||999)-(y.n||999)||String(y.date||'').localeCompare(String(x.date||'')));
     b.innerHTML=sorted.map(v=>{
       const src=v.url?(v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'')):'';
-      const meta=[(v.n&&v.total)?`حلقة ${arNum(v.n)} من ${arNum(v.total)}`:'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?ltr(v.date):''].filter(Boolean).join(' \u00b7 ');
+      const meta=[(v.n&&v.total)?`حلقة ${arNum(v.n)} من ${arNum(v.total)}`:'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?arDate(v.date):''].filter(Boolean).join(' \u00b7 ');
       return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
   }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الفيديوهات دلوقتي.</div>'; });
 }
