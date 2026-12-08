@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v307';
+const SHELL = 'gshell-v308';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './pages.json', './unit-titles.json', './search-text.json', './videos.json', './units.json', './ip.json', './rm.json', './field.json', './manifest.webmanifest',
@@ -24,6 +24,7 @@ const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './thumbs/ep515.webp',
   './thumbs/ep516.webp',
   './thumbs/ep517.webp',
+  './thumbs/ep518.webp',
   './thumbs/ep519.webp',
   './thumbs/ep520.webp',
   './thumbs/ep522.webp',
