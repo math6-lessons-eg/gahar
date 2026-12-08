@@ -91,7 +91,14 @@ nav.tabs a span{white-space:nowrap}
 .chap{display:flex;flex-direction:row;gap:10px;align-items:flex-start}
 .ich{flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#eef6f7;display:flex;align-items:center;justify-content:center}
 .ich svg{width:34px;height:34px;display:block}
-.icimg{width:100%;height:100%;display:block;border-radius:inherit;object-fit:cover}
+.icimg{display:block;object-fit:contain;border-radius:8px}
+.ich .icimg{width:34px;height:34px}
+.hich .icimg{width:44px;height:44px;border-radius:10px}
+.ich.sm .icimg{width:30px;height:30px;border-radius:7px}
+.tch .ticon .icimg{width:66px;height:66px;border-radius:15px}
+.stile .ticon .icimg{width:66px;height:66px;border-radius:15px}
+.btiles .bookcard .ich .icimg{width:42px;height:42px;border-radius:10px}
+.ut b .ich.sm .icimg{width:32px;height:32px;border-radius:8px}
 .ct{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hero h1{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.5;font-weight:700}
 .hich{flex:0 0 56px;width:56px;height:56px;border-radius:15px;background:#eef6f7;display:flex;align-items:center;justify-content:center}
