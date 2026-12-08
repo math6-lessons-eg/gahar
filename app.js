@@ -85,7 +85,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='14';
+  const V='15';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -532,6 +532,9 @@ function bookFor(s){
   if(u) return {side:'u',page:u,shown:printedPage('u',u)};
   return null;
 }
+function reqCount(code){ return DATA.standards.filter(s=>s.ch===code&&s.req).length; }
+const ATH_NOTE='تنويه: معايير فصل ATH بتنطبق على المستشفيات الأكاديمية والتعليمية، وده نص الدليل ص٣٦٤. والدليل بيذكر الفصل في المقدمة ص٥ بوصفه «when applicable»، ولو المستشفى مش تعليمي فالمعيار اللي خارج نطاق المنشأة بيتسجّل «Not applicable» وبيتشال من البسط والمقام في حساب الدرجة (دليل التقييم ص١٥).';
+function athNote(){ return `<div class="note ath-note">${esc(ATH_NOTE)}</div>`; }
 function pageTag(code){ const b=bookFor({code:code}); return b?`<span class="tag pg">\u0635 ${b.shown}</span>`:''; }
 function bookPage(side,page){
   const b=BOOKS.find(x=>x.key===side)||BOOKS[0];
@@ -624,9 +627,9 @@ function home(){
       if(u) bits.push(u+' فيديو وحدة');
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${c.n} ${pn}${v?' · '+v+' فيديو':''}${u?' · '+u+' فيديو وحدة':''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${c.n} ${pn}${reqCount(code)?` · ${reqCount(code)} مستند مطلوب`:''}${v?' · '+v+' فيديو':''}${u?' · '+u+' فيديو وحدة':''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
-    return `<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
+    return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
   return `<section class="hero">
       <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
@@ -654,11 +657,12 @@ function chapter(code){
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${esc(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':((s.pid||s.text||s.sum)?'سياسة':'معيار'))}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
+        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار')))}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} ${DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum))?'سياسة استرشادية':'معيار'}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} ${DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum))?'سياسة استرشادية':'معيار'}${reqCount(code)?` · ${reqCount(code)} مستند مطلوب`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
+    ${code==='ATH'?athNote():''}
     <div class="list">${rows}</div>`;
 }
 
@@ -737,7 +741,7 @@ function standard(key){
     <section class="detail">
       <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${esc(s.ar)}</h1>
-      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
+      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${drive?`<div class="actions">
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
