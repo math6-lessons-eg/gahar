@@ -85,6 +85,7 @@ async function unDlVideo(url){
   try{ const c=await caches.open(VCACHE); await c.delete(url); await c.delete(url,{ignoreSearch:true}); }catch(e){}
   await refreshDL(); route();
 }
+function vsrcOf(pt){return pt.url+(pt.v?(pt.url.indexOf("?")>-1?"&":"?")+"v="+pt.v:"")}
 function vrow(wk,url,size){
   const w=isWatched(wk), d=isDownloaded(url);
   return `<div class="vrow">
@@ -781,9 +782,9 @@ function standard(key){
     const pnum=num?(pp[num]||null):null;
     return `${num&&pt.ep?`<img class="vthumb" src="${thumbEp(pt.ep,pt.part)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
       ? `<iframe src="https://www.youtube.com/embed/${esc(pt.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
-      : `<video controls playsinline preload="metadata" src="${esc(pt.url)}"></video>`}</div>
+      : `<video controls playsinline preload="metadata" src="${esc(vsrcOf(pt))}"></video>`}</div>
       <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}</div>
-      ${pt.yt?'':vrow(vkey(pt),pt.url,pt.size)}`;
+      ${pt.yt?'':vrow(vkey(pt),vsrcOf(pt),pt.size)}`;
   };
   const video=v? vps.map(vblock).join('')
     : (vsoon? `<div class="vid soonbox">الفيديو ده بنراجعه دلوقتي — فيه عيب في النسخة الحالية، والنسخة المصححة جاية قريب وهنحطها مكانه علطول</div>` : `<div class="vid">الفيديو قيد الرفع</div>`);
