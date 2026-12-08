@@ -338,3 +338,21 @@ body.pv main#app{padding:0;margin:0;max-width:none}
 /* mr page fills the width */
 body.mrw main#app{max-width:1100px}
 body.mrw .mrdl .mrcard{flex:1 1 320px}
+
+.gcard{background:#fff;border:1px solid #dde6e9;border-radius:14px;padding:12px 14px;margin:10px 0}
+.gcard h3{margin:0 0 6px;font-size:14px;color:#0d6e7a;font-weight:800}
+.gp{line-height:1.9;font-size:14px;color:#20313a;unicode-bidi:plaintext}
+.gli{line-height:1.85;font-size:14px;color:#20313a;padding-inline-start:6px}
+.gcard.gnote{background:#fff8e8;border-color:#f0dcae}
+.gcard.gconfbox{background:#fff3f0;border-color:#f3c4b8}
+.gcard.gpolbox{background:#eef6f7;border-color:#c8dfe3}
+.gflags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.gbadge{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;display:inline-block}
+.gbadge.conf{background:#ffe2d9;color:#a3311a}
+.gbadge.pol{background:#dceff2;color:#0b5d68}
+.gnav{display:flex;justify-content:space-between;gap:10px;margin:16px 0 6px}
+.grow{padding:8px 2px;border-bottom:1px solid #eef2f4}
+.grow:last-child{border-bottom:0}
+.gconf .vcode{background:#ffe2d9;color:#a3311a}
+.mrtbl td,.mrtbl th{font-size:13px}
+@media(max-width:420px){.gcard{padding:10px 11px}.gp,.gli{font-size:13.5px}}

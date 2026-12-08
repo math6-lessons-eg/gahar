@@ -1229,6 +1229,73 @@ function allFormsBlock(){
   return `<details class="vblock"><summary>نماذج الملف الطبي <span class="vn">${nAr(FORMS.length,'نموذج','نماذج')}</span></summary><div class="vlist">${FORMS.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${esc(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
 }
 
+let GUIDE=null;
+function ltr(t){
+  const e=String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return e.replace(/[A-Za-z][A-Za-z0-9\-._\/&+#]*(?: [A-Za-z0-9][A-Za-z0-9\-._\/&+#]*)*[.,:;)]?/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+}
+function gtext(s){
+  const t=String(s||'').replace(/\*\*(.+?):\*\*/g,'\n«$1»: ').replace(/\*\*/g,'');
+  return t.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>l.charAt(0)==='\u00b7'?`<div class="gli">${ltr(l.replace(/^\u00b7\s*/,'\u2022 '))}</div>`:`<div class="gp">${ltr(l)}</div>`).join('');
+}
+const GFIELDS=[['name','الاسم كما هو مطبوع'],['code','الكود المطبوع'],['req','إيه المطلوب فيها'],['fill','مين بيملاها'],['sign','مين يوقّع'],['when','إمتى'],['fsign','مين بيملا / يوقّع / إمتى'],['gahar','جهار بيطلب منها إيه'],['ask','المراجع بيسأل عن إيه'],['err','الغلط الشائع']];
+function gLoad(cb){
+  if(GUIDE){cb();return;}
+  fetch('mr/guide.json?v=1').then(r=>r.json()).then(j=>{GUIDE=j;cb();})
+    .catch(()=>{const b=document.getElementById('gc');if(b)b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>';});
+}
+function guideIndex(){
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 شرح الملف ورقة ورقة</div>
+    <section class="hero"><h1>شرح الملف ورقة ورقة</h1><p>١٠٥ صفحة في ملف التأمين الصحي ٢٠٢١، مجموعة في ٧ أبواب. كل صفحة: المطلوب فيها، مين بيملا، مين يوقّع، إمتى، وسند جهار بالكود والصفحة والنص.</p></section>
+    <div id="gc"><div class="empty">بجيب المحتوى…</div></div>`;
+}
+function fillGuideIndex(){
+  gLoad(()=>{
+    const b=document.getElementById('gc'); if(!b||!GUIDE) return;
+    b.innerHTML=GUIDE.groups.map(g=>`<details class="vblock" open><summary>${ltr(g.t)} <span class="vn">${nAr(g.pages.length,'صفحة','صفحات')}</span></summary><div class="vlist">${g.pages.map(p=>`<a class="vrow" href="#/mr/p/${p.n}"><span class="vcode">ص${p.n}</span><span class="vtt">${ltr(p.t)}</span>${p.conf?'<span class="vdur gconf">⚠ تأكيد</span>':''}</a>`).join('')}</div></details>`).join('')
+      + gNotesBlock();
+  });
+}
+function guidePage(n){
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 <a href="#/mr/p">شرح الملف</a> \u2039 ص${esc(n)}</div>
+    <div id="gc"><div class="empty">بجيب المحتوى…</div></div>`;
+}
+function fillGuidePage(n){
+  gLoad(()=>{
+    const b=document.getElementById('gc'); if(!b||!GUIDE) return;
+    const i=GUIDE.pages.findIndex(x=>String(x.n)===String(n));
+    if(i<0){ b.innerHTML='<div class="empty">الصفحة غير موجودة</div>'; return; }
+    const p=GUIDE.pages[i], prev=GUIDE.pages[i-1], next=GUIDE.pages[i+1];
+    const conf=(p.conf||[]).map(k=>GUIDE.notes[k]).filter(x=>x&&x.k==='confirm');
+    const flags=[conf.length?'<span class="gbadge conf">⚠ محتاج تأكيد</span>':'',p.pol?'<span class="gbadge pol">سياسة المستشفى</span>':''].filter(Boolean).join('');
+    const rows=GFIELDS.filter(f=>p.f[f[0]]).map(f=>`<div class="gcard"><h3>${f[1]}</h3>${gtext(p.f[f[0]])}</div>`).join('');
+    const notes=(p.x||[]).length?`<div class="gcard gnote"><h3>ملاحظات</h3>${gtext((p.x||[]).join('\n'))}</div>`:'';
+    const confBox=conf.length?`<div class="gcard gconfbox"><h3>محتاج تأكيد قبل الاعتماد</h3>${conf.map(c=>gtext(c.t)).join('')}</div>`:'';
+    const polBox=p.pol?`<div class="gcard gpolbox"><h3>سياسة المستشفى</h3>${gtext('الكتاب سايب تفاصيل الصفحة دي لسياسة المستشفى — راجعها في السياسة المكتوبة.')}</div>`:'';
+    b.innerHTML=`<section class="hero"><h1>ص${p.n} — ${ltr(p.t)}</h1><p>${p.f.code?ltr(p.f.code):'من غير كود مطبوع'} · الملف الطبي ٢٠٢١</p></section>
+      ${flags?`<div class="gflags">${flags}</div>`:''}
+      ${confBox}${polBox}${rows}${notes}
+      <div class="gnav">${prev?`<a class="btn alt" href="#/mr/p/${prev.n}">\u2039 ص${prev.n}</a>`:'<span></span>'}${next?`<a class="btn alt" href="#/mr/p/${next.n}">ص${next.n} \u203a</a>`:'<span></span>'}</div>`;
+  });
+}
+function gNotesBlock(){
+  const conf=GUIDE.notes.filter(x=>x.k==='confirm'), pol=GUIDE.notes.filter(x=>x.k==='policy');
+  if(!conf.length&&!pol.length) return '';
+  return `<h2 class="sh">علامات للمراجعة</h2>
+    ${conf.length?`<details class="vblock gconf" open><summary>محتاج تأكيد <span class="vn">${nAr(conf.length,'بند','بنود')}</span></summary><div class="vlist">${conf.map(c=>`<div class="grow">${gtext(c.t)}${(c.pages&&c.pages.length)?`<a class="vcode" href="#/mr/p/${c.pages[0]}">ص${c.pages[0]}</a>`:''}</div>`).join('')}</div></details>`:''}
+    ${pol.length?`<details class="vblock gpol"><summary>اللي الكتاب سايبه لسياسة المستشفى <span class="vn">${nAr(pol.length,'بند','بنود')}</span></summary><div class="vlist">${pol.map(c=>`<div class="grow">${gtext(c.t)}</div>`).join('')}</div></details>`:''}`;
+}
+function mrListsBlock(){
+  return `<div id="mrlists"><div class="empty">بجيب القايمتين…</div></div>`;
+}
+function fillMrLists(){
+  gLoad(()=>{
+    const b=document.getElementById('mrlists'); if(!b||!GUIDE) return;
+    b.innerHTML=GUIDE.lists.map(l=>`<h2 class="sh">${ltr(l.t)}</h2>
+      <div class="tw"><table class="mrtbl"><thead><tr>${l.h.map(h=>`<th>${ltr(h)}</th>`).join('')}</tr></thead><tbody>${l.rows.map(r=>`<tr>${r.map(c=>`<td>${ltr(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
+  });
+}
+
 function mrPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الملف الطبي</div>
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
@@ -1239,10 +1306,11 @@ function mrPage(){
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
     ${allFormsBlock()}
+    ${mrListsBlock()}
     <h2 class="sh" id="sheets">شرح الملف ورقة ورقة</h2>
-    <div class="empty">لسه بيتجهّز — هيتملى قريب.</div>
+    <div class="mrdl"><a class="mrcard" href="#/mr/p"><b>١٠٥ صفحة — صفحة بصفحة</b><span>المطلوب، مين بيملا، مين يوقّع، إمتى، وسند جهار لكل صفحة</span></a></div>
     <h2 class="sh" id="mreps">حلقات الملف الطبي</h2>
-    <div class="empty">الحلقات لسه ما نزلتش — هتظهر هنا أول ما تنزل.</div>`;
+    <div class="empty">الحلقات هتظهر هنا واحدة واحدة، وكل حلقة تتفتح لما الفيديو يبقى موجود. أول حلقة EP324 — قريب.</div>`;
 }
 
 const MRPAGES={
@@ -1276,6 +1344,8 @@ function route(){
   else if(a==='cov') html=coverage();
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
+  else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
+  else if(a==='mr'&&b==='p') html=guideIndex();
   else if(a==='mr') html=mrPage();
   else if(a==='f'&&b) html=previewPage(b,c);
   else if(a==='p'&&b) html=handoutPage(b);
@@ -1286,6 +1356,9 @@ function route(){
   document.body.classList.toggle('pv', a==='f'&&!!b);
   document.body.classList.toggle('mrw', a==='mr');
   if(a==='frm'&&b) loadSub(b);
+  if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
+  else if(a==='mr'&&b==='p') fillGuideIndex();
+  else if(a==='mr') fillMrLists();
   const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : (a==='mr' ? 'mr' : 'std')))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
