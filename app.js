@@ -466,6 +466,13 @@ REF:`<path d="M24 15 C20 11 14 10 6 11 v24 c8-1 14 0 18 3z" fill="#17909f"/>
 <rect x="29" y="17" width="9" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>
 <rect x="29" y="22" width="7" height="2.2" rx="1.1" fill="#ffffff" opacity=".7"/>
 <path d="M24 13 v11 l-3-2.2 -3 2.2 v-11z" fill="#dcae37"/>`,
+ATH:`<path d="M24 9 L43 18 L24 27 L5 18 Z" fill="#0e5566"/>
+<path d="M13 22.5 v8.5 c0 4.2 5 7.5 11 7.5 s11-3.3 11-7.5 v-8.5" fill="none" stroke="#17909f" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M39 20 v9" stroke="#dcae37" stroke-width="2.6" stroke-linecap="round"/>`,
+SIP:`<path d="M7 41 l9.5-9.5 4 4 L11 45 Z" fill="#0e5566"/>
+<path d="M20.5 29.5 L37 13 l4 4 -16.5 16.5 Z" fill="#17909f"/>
+<path d="M37 13 l4-4 4 4 -4 4 Z" fill="#dcae37"/>`,
+
 };
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
@@ -549,7 +556,7 @@ function bookCard(key){
 }
 
 function start(){
-  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
+  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
   const uchs=[...new Set(UNITS.map(u=>u.ch))].length;
@@ -591,7 +598,7 @@ function start(){
 }
 
 function home(){
-  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').length;
+  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
   const missN=VIDS_READY?DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!VIDS[s.code]).length:'—';
