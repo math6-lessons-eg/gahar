@@ -524,6 +524,7 @@ const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg',IRS:'icons/irs.svg'};
 function chapIcon(code){ if(IMGICONS[code]) return `<img class="icimg" src="${IMGICONS[code]}" alt="" aria-hidden="true">`; const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const GROUPS=[
+  {t:'جسر — أهداف السلامة العامة', chs:['GSR']},
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
   {t:'إدارة المخاطر', chs:['RSK','IRS']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
@@ -531,7 +532,6 @@ const GROUPS=[
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
   {t:'القوى العاملة والمجتمع والمعلومات', chs:['WFM','CAI','IMT']},
   {t:'التعليم والبحث', chs:['ATH']},
-  {t:'جسر — أهداف السلامة العامة', chs:['GSR']},
   {t:'مراجع', chs:['REF']}
 ];
 
