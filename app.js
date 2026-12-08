@@ -528,6 +528,7 @@ function placeLabel(hash){
   if(p[0]==='v') return 'مكتبة الفيديوهات';
   if(p[0]==='cov') return 'خريطة التغطية';
   if(p[0]==='frm') return 'مكتبة النماذج';
+  if(p[0]==='f'&&p[1]) return 'معاينة '+p[1];
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
   if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'فصل '+p[2];
@@ -1159,16 +1160,34 @@ function fLink(n,t,cls){ return `<a class="${cls||'btn'}" href="forms/${encodeUR
 function formsPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 مكتبة النماذج</div>
     <section class="hero"><h1>مكتبة النماذج</h1><p>${nAr(FORMS.length,'نموذج استرشادي','نماذج استرشادية')}، وكل نموذج معه ملف شرحه. الملفات بصيغة Word قابلة للتعديل، وأرقام الصفحات من تذييل صفحات دليل ٢٠٢٥.</p></section>
-    <div class="actions">${fLink(FORMS_INDEX,'نزّل فهرس النماذج')}</div>
+    <div class="actions"><a class="btn" href="#/f/index">عرض الفهرس</a>${fLink(FORMS_INDEX,'نزّل فهرس النماذج','btn alt')}</div>
     <div class="flist">
     ${FORMS.map(f=>`<div class="fcard">
       <div class="fhead"><span class="fcode">${esc(f.c)}</span><span class="fpg">صفحة ${f.pg}</span></div>
       <b class="fttl">${esc(f.ar)}</b>
       <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
-      <div class="fbtns">${fLink(f.f,'تحميل النموذج')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
+      <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
+      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a></div>
     </div>`).join('')}
     </div>
     <div class="note">النماذج استرشادية، ولكل مستشفى الحق في اختيار نموذج خاص به بما لا يخالف المعايير. أي تعديل على نموذج يُصدر بإصدار جديد ويُسحب القديم من التداول.</div>`;
+}
+
+function previewPage(code,kind){
+  const f=(code==='index')?{c:'',ar:'فهرس النماذج',f:FORMS_INDEX,x:''}:FORMS.find(x=>x.c===code);
+  if(!f||!f.f) return `<div class="crumb"><a href="#/frm">مكتبة النماذج</a></div><div class="empty">النموذج غير موجود</div>`;
+  const isX=(kind==='x')&&f.x;
+  const docx=isX?f.x:f.f;
+  const html='forms/preview/'+encodeURIComponent(docx.replace(/\.docx$/i,'.html'));
+  const ttl=(isX?'شرح ':'')+f.ar;
+  return `<div class="pvwrap">
+    <div class="pvbar">
+      <button onclick="if(history.length>1)history.back();else location.hash='#/frm'">\u2039 رجوع</button>
+      <span class="pvttl">${f.c?esc(f.c)+' · ':''}${esc(ttl)}</span>
+      <a class="dl" href="forms/${encodeURIComponent(docx)}" download>تحميل Word</a>
+    </div>
+    <iframe class="pvframe" src="${html}" title="${esc(ttl)}"></iframe>
+  </div>`;
 }
 
 function route(){
@@ -1183,11 +1202,13 @@ function route(){
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='cov') html=coverage();
   else if(a==='frm') html=formsPage();
+  else if(a==='f'&&b) html=previewPage(b,c);
   else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
   else html=start();
   if(h) remember(a,h);
   $('#app').innerHTML=html;
+  document.body.classList.toggle('pv', a==='f'&&!!b);
   const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : (a==='frm' ? 'frm' : 'std'))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
