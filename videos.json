@@ -175,10 +175,11 @@
   "v": "3648845"
  },
  "IPC.06": {
-  "ep": 114,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP114-IPC06-IPC09.mp4",
-  "title": "",
-  "size": 6978353
+  "ep": 577,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP577-IPC06.mp4",
+  "title": "المنظفات والمطهرات",
+  "size": 2144793,
+  "v": "2144793"
  },
  "IPC.09": {
   "ep": 580,
@@ -231,7 +232,7 @@
  "IPC.12": {
   "ep": 583,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP583-IPC12.mp4",
-  "title": "",
+  "title": "الاحتياطات القائمة على طريقة الانتقال",
   "size": 3294807,
   "v": "3294807"
  },
