@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='17';
+  const V='18';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -783,10 +783,11 @@ function pagerNav(list,i,hrefFn){
 
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
+  const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
   const v=vidOK(s.code), vsoon=vidSoon(s.code);
   const bk=bookFor(s);
-  const drive=s.pid?`https://drive.google.com/file/d/${s.pid}/view`:'';
-  const dl=s.pid?`https://drive.google.com/uc?export=download&id=${s.pid}`:'';
+  const drive=ps.pid?`https://drive.google.com/file/d/${ps.pid}/view`:'';
+  const dl=ps.pid?`https://drive.google.com/uc?export=download&id=${ps.pid}`:'';
   const vps=v?vparts(v):[];
   const pp=(PAGES&&PAGES.PP)?(PAGES.PP[s.code]||{}):{};
   const vkey=pt=>'e'+(pt.ep||s.code)+(pt.part?('p'+pt.part):'');
@@ -820,9 +821,9 @@ function standard(key){
       </div>
       ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
+      ${policyBody(ps)}
       ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
-      ${policyBody(s)}
-      ${s.gsr?`<div class="note">النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}. معيار جسر مالوش سياسة استرشادية عربية لحد الآن.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">لا يوجد مستند استرشادي لهذا المعيار.</div>`}
+      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">لا يوجد مستند استرشادي لهذا المعيار.</div>`}
       ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
     </section>`;
 }
@@ -1075,14 +1076,15 @@ function handout(key){
     path='u/s/'+k;
   } else {
     const s=BY[key]; if(!s) return '';
+    const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
     code=s.code+(s.frm?' (نموذج)':''); title=s.ar;
     chName=(CH[s.ch]?CH[s.ch].ar:s.ch)+(s.frm?' · نموذج مرافق':'');
     stmt=((STEXT.en||{})[s.code])||'';
-    body=phSecs(s);
+    body=phSecs(ps);
     const bk=bookFor(s);
     page=bk?((bk.side==='h'?'دليل معايير المستشفيات':'دليل معايير وحدات الرعاية الأولية')+' — صفحة '+bk.shown):'';
     const v=vidOK(s.code); vurl=v?(v.url||''):'';
-    hasDoc=!!(s.pid||s.text||s.sum);
+    hasDoc=!!(ps.pid||ps.text||ps.sum);
     path='s/'+key;
   }
   return `<div class="ph-head"><span class="ph-brand">جهار في جيبك · إدارة سلامة المرضى</span><span class="ph-sub">${isU?'وحدات الرعاية الأولية':'المستشفيات'} · معايير جهار GAHAR 2025</span></div>
