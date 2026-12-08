@@ -390,3 +390,9 @@ body.mrw .mrdl .mrcard{flex:1 1 320px}
 .pvfoot{flex:0 0 auto;font-size:12px;color:#5b6f77;background:#f4f8f9;border-top:1px solid #e2eaec;padding:8px 12px;text-align:center;line-height:1.7}
 
 .ticon:has(.icimg),.hich:has(.icimg),.ich:has(.icimg){background:transparent}
+.mrvid{background:#fff;border:1px solid #e3e8ea;border-radius:16px;padding:10px 12px 12px;margin:14px 0}
+.mrvidhd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#0d5c6b;font-weight:700}
+.mrvidhd span{font-size:12px;color:#6b7a80;font-weight:400}
+.mrvid .vid{margin-top:8px}
+.mrvidft{font-size:12.5px;color:#6b7a80;line-height:1.8;padding:8px 2px 0}
+.mrvid.collapsed .btn{width:100%;margin-top:10px}

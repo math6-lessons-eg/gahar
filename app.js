@@ -1375,10 +1375,34 @@ function mrPdfPage(k){
   </div>`;
 }
 
+function mrVideoSeen(){ try{ return localStorage.getItem('gmrv')==='1'; }catch(e){ return false; } }
+function mrVideoMark(){ try{ localStorage.setItem('gmrv','1'); }catch(e){} }
+function mrVideoHtml(open){
+  const hd=`<div class="mrvidhd"><b>شرح قسم الملف الطبي</b><span>2:12</span></div>`;
+  if(!open) return `<div class="mrvid collapsed" id="mrvid">${hd}<button class="btn alt" onclick="mrVideoOpen()">إعادة مشاهدة الشرح</button></div>`;
+  return `<div class="mrvid" id="mrvid">${hd}
+    <div class="vid"><video id="mrv" controls playsinline preload="metadata" poster="thumbs/mr-intro.webp" src="mr/section-intro.mp4"></video></div>
+    <div class="mrvidft">ده شرح القسم — بيظهر أول مرة تفتحي الصفحة، وتقدري تعيدي مشاهدته في أي وقت من الزرار اللي تحت.</div></div>`;
+}
+function mrVideoBlock(){ return mrVideoHtml(!mrVideoSeen()); }
+function mrVideoOpen(){
+  const b=document.getElementById('mrvid'); if(!b) return;
+  b.outerHTML=mrVideoHtml(true);
+  const v=document.getElementById('mrv'); if(!v) return;
+  v.addEventListener('play',mrVideoMark,{once:true});
+  const p=v.play(); if(p&&p.catch) p.catch(()=>{});
+}
+function mrVideoInit(){
+  const v=document.getElementById('mrv'); if(!v) return;
+  v.addEventListener('play',mrVideoMark,{once:true});
+  const p=v.play(); if(p&&p.catch) p.catch(()=>{});
+}
+
 function mrPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الملف الطبي</div>
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
       <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
+    ${mrVideoBlock()}
     <div class="mrdl">
       <div class="mrcard"><b>الملف الطبي — التأمين الصحي</b><span>105 صفحة · PDF</span>
         <div class="mrbtns"><a class="btn" href="#/mr/pdf/21">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('medical-file-health-insurance.pdf')}" download>تحميل</a></div></div>
@@ -1440,6 +1464,7 @@ function route(){
   document.body.classList.toggle('mrw', a==='mr');
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();
+  if(a==='mr'&&!b) mrVideoInit();
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();
   else if(a==='mr') fillMrLists();
