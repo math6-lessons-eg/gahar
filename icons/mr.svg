@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0D9488"/></linearGradient></defs>
+  <rect width="512" height="512" rx="113" fill="url(#bg)"/>
+  <rect x="123" y="87" width="266" height="338" rx="12" fill="#FFFFFF"/>
+  <polygon points="357.08,87 389,118.92 357.08,118.92" fill="#CED8DD"/>
+  <rect x="159" y="138" width="150" height="12" rx="6.0" fill="#CBD5E1"/>
+  <rect x="159" y="164" width="150" height="12" rx="6.0" fill="#CBD5E1"/>
+  <path d="M162 296 L206 296 L219 266 L235 330 L252 262 L268 296 L311 296" fill="none" stroke="#DC2626" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
