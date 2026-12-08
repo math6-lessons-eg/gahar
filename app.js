@@ -706,7 +706,8 @@ function chapter(code){
     <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
-    <div class="list">${rows}</div>`;
+    <div class="list">${rows}</div>
+    ${formsOf(code)}`;
 }
 
 const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ','المعيار بيطلب','شكله في الشيفت','المراجع بيسأل على إيه','الأخطاء الشائعة'];
@@ -1218,6 +1219,16 @@ function previewPage(code,kind){
   </div>`;
 }
 
+function formsOf(ch){
+  const list=FORMS.filter(f=>String(f.std).slice(0,3)===ch);
+  if(!list.length) return '';
+  return `<details class="vblock"><summary>نماذج ${esc(ch)} <span class="vn">${nAr(list.length,'نموذج','نماذج')}</span></summary><div class="vlist">${list.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${esc(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
+}
+function allFormsBlock(){
+  if(!FORMS.length) return '';
+  return `<details class="vblock"><summary>نماذج الملف الطبي <span class="vn">${nAr(FORMS.length,'نموذج','نماذج')}</span></summary><div class="vlist">${FORMS.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${esc(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
+}
+
 function mrPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الملف الطبي</div>
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
@@ -1227,6 +1238,7 @@ function mrPage(){
       <a class="mrcard" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download><b>الملف الطبي — وزارة الصحة ٢٠١٥</b><span>67 صفحة · PDF</span></a>
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
+    ${allFormsBlock()}
     <h2 class="sh" id="sheets">شرح الملف ورقة ورقة</h2>
     <div class="empty">لسه بيتجهّز — هيتملى قريب.</div>
     <h2 class="sh" id="mreps">حلقات الملف الطبي</h2>
