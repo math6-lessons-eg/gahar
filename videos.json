@@ -800,10 +800,11 @@
   "size": 2650058
  },
  "MMS.04": {
-  "ep": 295,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP295-MMS04.mp4",
-  "title": "",
-  "size": 2529445
+  "ep": 472,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP472-MMS04-GSR19.mp4",
+  "title": "تخزين الأدوية ووضع الملصقات",
+  "size": 4080301,
+  "v": "4080301"
  },
  "EFS.10": {
   "ep": 296,
@@ -1789,5 +1790,12 @@
   "title": "المطابقة الدوائية",
   "size": 4679985,
   "v": "4679985"
+ },
+ "GSR.19": {
+  "ep": 472,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP472-MMS04-GSR19.mp4",
+  "title": "تخزين الأدوية ووضع الملصقات",
+  "size": 4080301,
+  "v": "4080301"
  }
 }
