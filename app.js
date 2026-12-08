@@ -1133,6 +1133,8 @@ const FORMS=[
  {c:"ACT-08-01", ar:"سجل التسليم والتسلم بين الورديات (SBAR)", std:"ACT.08", pg:62, keep:"القسم / مكتب الوردية", ret:"سنة واحدة (لا يُدرج في الملف الطبي)", f:"GAHAR-FRM-ACT-08-01-Handover-Log.docx", x:"شرح-FRM-ACT-08-01.docx"},
  {c:"ACT-09-01", ar:"نموذج طلب رأي طبي ثانٍ", std:"ACT.09", pg:63, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-09-01-Second-Opinion-Request.docx", x:"شرح-FRM-ACT-09-01.docx"},
  {c:"ACT-10-01", ar:"نموذج طلب استشارة طبية", std:"ACT.10", pg:64, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-10-01-Consultation-Request.docx", x:"شرح-FRM-ACT-10-01.docx"},
+ {c:"ACT-13-01", ar:"سجل قبول وخروج المرضى في وحدات الرعاية الحرجة والمتخصصة", std:"ACT.13", pg:67, keep:"السجل الطبي للمريض + سجل الوحدة", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-13-01-Critical-Care-Admission-Discharge.docx", x:"شرح-FRM-ACT-13-01.docx"},
+ {c:"ACT-14-01", ar:"نموذج التحويل والإحالة بين المستشفيات", std:"ACT.14", pg:68, keep:"السجل الطبي للمريض + نسخة تُسلَّم للجهة المستقبِلة مع المريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-14-01-Inter-Hospital-Transfer.docx", x:"شرح-FRM-ACT-14-01.docx"},
  {c:"ACT-15-01", ar:"نموذج ملخص الخروج", std:"ACT.15", pg:69, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-15-01-Discharge-Summary.docx", x:"شرح-FRM-ACT-15-01.docx"},
  {c:"ICD-18-01", ar:"نموذج الأوامر الشفهية والتليفونية", std:"ICD.18", pg:96, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-18-01-Verbal-Order.docx", x:"شرح-FRM-ICD-18-01.docx"},
  {c:"ICD-19-01", ar:"نموذج إبلاغ النتائج الحرجة", std:"ICD.19", pg:97, keep:"السجل الطبي + سجل النتائج الحرجة", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-19-01-Critical-Result.docx", x:"شرح-FRM-ICD-19-01.docx"},
@@ -1143,7 +1145,9 @@ const FORMS=[
  {c:"PCC-10-01", ar:"نموذج الرفض الواعي للعلاج أو الإجراء", std:"PCC.10", pg:45, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-10-01-Informed-Refusal.docx", x:"شرح-FRM-PCC-10-01.docx"},
  {c:"PCC-13-01", ar:"سجل الوصول إلى السجل الطبي", std:"PCC.13", pg:47, keep:"إدارة المعلومات الطبية", ret:"3 سنوات على الأقل", f:"GAHAR-FRM-PCC-13-01-Medical-Record-Access-Log.docx", x:"شرح-FRM-PCC-13-01.docx"},
  {c:"PCC-14-01", ar:"سجل ممتلكات المريض المسلَّمة للمستشفى", std:"PCC.14", pg:48, keep:"قسم التمريض + نسخة في السجل الطبي", ret:"3 سنوات من تاريخ الخروج", f:"GAHAR-FRM-PCC-14-01-Patient-Belongings-Record.docx", x:"شرح-FRM-PCC-14-01.docx"},
+ {c:"PCC-15-01", ar:"سجل وقياس رضا المرضى والأسرة (داخلي / عيادات / طوارئ)", std:"PCC.15", pg:50, keep:"إدارة الجودة + مكتب خدمة المرضى", ret:"3 سنوات من تاريخ تحليل نتائج الدورة، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-15-01-Patient-Feedback-Survey.docx", x:"شرح-FRM-PCC-15-01.docx"},
  {c:"PCC-16-01", ar:"نموذج تقديم شكوى أو مقترح", std:"PCC.16", pg:51, keep:"مكتب خدمة المرضى / إدارة الجودة", ret:"3 سنوات من تاريخ إغلاق الشكوى", f:"GAHAR-FRM-PCC-16-01-Complaint-Form.docx", x:"شرح-FRM-PCC-16-01.docx"},
+ {c:"QPI-10-01", ar:"سجل الإبلاغ عن حوادث ووقائع سلامة المرضى", std:"QPI.10", pg:358, keep:"إدارة الجودة وسلامة المرضى (السجل المركزي) + نسخة في الملف الطبي لو الحادث يخص مريضًا", ret:"5 سنوات من تاريخ إغلاق الحادث، أو مدة حفظ الملف الطبي أيهما أطول، حسب سياسة المستشفى", f:"GAHAR-FRM-QPI-10-01-Incident-Reporting-Record.docx", x:"شرح-FRM-QPI-10-01.docx"},
 ];
 
 function fLink(n,t,cls){ return `<a class="${cls||'btn'}" href="forms/${encodeURIComponent(n)}" download>${t}</a>`; }
