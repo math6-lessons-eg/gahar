@@ -1,0 +1,136 @@
+{
+ "videos": [
+  {
+   "code": "RM-01",
+   "n": 1,
+   "total": 12,
+   "t": "تعريف المخاطر",
+   "dur": "6:34",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM01-What-Is-Risk.mp4",
+   "v": "8614829",
+   "size": 8614829,
+   "thumb": "thumbs/rm-01.webp"
+  },
+  {
+   "code": "RM-02",
+   "n": 2,
+   "total": 12,
+   "t": "أنواع المخاطر",
+   "dur": "5:33",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM02-Risk-Types.mp4",
+   "v": "7215796",
+   "size": 7215796,
+   "thumb": "thumbs/rm-02.webp"
+  },
+  {
+   "code": "RM-03",
+   "n": 3,
+   "total": 12,
+   "t": "تصنيف أنواع المخاطر",
+   "dur": "5:34",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM03-Risk-Types-Taxonomy.mp4",
+   "v": "7320647",
+   "size": 7320647,
+   "thumb": "thumbs/rm-03.webp"
+  },
+  {
+   "code": "RM-04",
+   "n": 4,
+   "total": 12,
+   "t": "تحديد المخاطر",
+   "dur": "5:20",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM04-Risk-Identification.mp4",
+   "v": "6964557",
+   "size": 6964557,
+   "thumb": "thumbs/rm-04.webp"
+  },
+  {
+   "code": "RM-05",
+   "n": 5,
+   "total": 12,
+   "t": "سجل المخاطر",
+   "dur": "5:11",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM05-Risk-Register.mp4",
+   "v": "6747351",
+   "size": 6747351,
+   "thumb": "thumbs/rm-05.webp"
+  },
+  {
+   "code": "RM-06",
+   "n": 6,
+   "total": 12,
+   "t": "مصفوفة التقييم",
+   "dur": "5:09",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM06-Assessment-Matrix.mp4",
+   "v": "6707339",
+   "size": 6707339,
+   "thumb": "thumbs/rm-06.webp"
+  },
+  {
+   "code": "RM-07",
+   "n": 7,
+   "total": 12,
+   "t": "FMEA و RPN",
+   "dur": "5:07",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM07-FMEA-and-RPN.mp4",
+   "v": "6615373",
+   "size": 6615373,
+   "thumb": "thumbs/rm-07.webp"
+  },
+  {
+   "code": "RM-08",
+   "n": 8,
+   "total": 12,
+   "t": "خطط المعالجة",
+   "dur": "5:16",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM08-Treatment-Plans.mp4",
+   "v": "6807504",
+   "size": 6807504,
+   "thumb": "thumbs/rm-08.webp"
+  },
+  {
+   "code": "RM-09",
+   "n": 9,
+   "total": 12,
+   "t": "الرصد والاستدامة",
+   "dur": "5:09",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM09-Monitoring-and-Sustaining.mp4",
+   "v": "6608532",
+   "size": 6608532,
+   "thumb": "thumbs/rm-09.webp"
+  },
+  {
+   "code": "RM-10",
+   "n": 10,
+   "total": 12,
+   "t": "الإبلاغ عن الحوادث",
+   "dur": "5:07",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM10-Incident-Reporting.mp4",
+   "v": "6625397",
+   "size": 6625397,
+   "thumb": "thumbs/rm-10.webp"
+  },
+  {
+   "code": "RM-11",
+   "n": 11,
+   "total": 12,
+   "t": "الأحداث الجسيمة وتحليل الجذر",
+   "dur": "5:00",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM11-Sentinel-Events-RCA.mp4",
+   "v": "6515933",
+   "size": 6515933,
+   "thumb": "thumbs/rm-11.webp"
+  },
+  {
+   "code": "RM-12",
+   "n": 12,
+   "total": 12,
+   "t": "خطة الـ٣٠ يوم",
+   "dur": "5:04",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/rm/GAHAR-RM12-Thirty-Day-Plan.mp4",
+   "v": "6531509",
+   "size": 6531509,
+   "thumb": "thumbs/rm-12.webp"
+  }
+ ]
+}

@@ -554,6 +554,7 @@ function placeLabel(hash){
   if(p[0]==='f'&&p[1]) return 'معاينة '+p[1];
   if(p[0]==='mr') return 'الملف الطبي';
   if(p[0]==='ip') return 'مشاريع التحسين';
+  if(p[0]==='rm') return 'إدارة المخاطر — النسخة المعدلة';
   if(p[0]==='mr'&&p[1]==='pdf') return 'عارض الملف الطبي';
   if(p[0]==='frm'&&p[1]&&MRPAGES[p[1]]) return MRPAGES[p[1]].t;
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
@@ -642,6 +643,7 @@ function start(){
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
+      ${card('rm','#/rm',chapIcon('RSK'),'إدارة المخاطر — النسخة المعدلة','١٢ حلقة تدريبية','<span class="tc">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span>')}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
@@ -727,6 +729,7 @@ function chapter(code){
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n?((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
+    ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
     <div class="list">${rows||'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>'}</div>
     ${formsOf(code)}`;
@@ -1279,6 +1282,31 @@ function fillIP(){
   }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الفيديوهات دلوقتي.</div>'; });
   fillField();
 }
+function rmBanner(){
+  return `<a class="sercard" href="#/rm"><span class="sercard-i">${chapIcon('RSK')}</span><span class="sercard-t"><b>إدارة المخاطر — النسخة المعدلة</b><span>١٢ حلقة تدريبية بترتيبها · دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span></span><span class="sercard-g">\u2039</span></a>`;
+}
+function rmPage(){
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 إدارة المخاطر</div>
+    <section class="hero"><h1><span class="hich">${chapIcon('RSK')}</span>إدارة المخاطر — النسخة المعدلة</h1>
+      <p>سلسلة تدريبية في ١٢ حلقة — من تعريف الخطر لحد خطة الـ٣٠ يوم، بترتيب الحلقات.</p>
+      <div class="rmcred">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</div></section>
+    <h2 class="sec">السلسلة — ١٢ حلقة</h2>
+    <div id="rmc"><div class="empty">بجيب الفيديوهات…</div></div>`;
+}
+let RMV=[];
+function fillRM(){
+  const b=document.getElementById('rmc'); if(!b) return;
+  fetch('rm.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
+    RMV=(j&&j.videos)||[];
+    if(!RMV.length){ b.innerHTML='<div class="ipsoon"><b>قريبًا</b><span>حلقات السلسلة هتنزل هنا أول ما توصل.</span></div>'; return; }
+    const sorted=RMV.slice().sort((x,y)=>(x.n||999)-(y.n||999));
+    b.innerHTML=sorted.map(v=>{
+      const src=v.url?(v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'')):'';
+      const meta=[`حلقة ${arNum(v.n)} من ${arNum(v.total||sorted.length)}`,v.dur?`فيديو ${esc(v.dur)}`:''].filter(Boolean).join(' \u00b7 ');
+      return `<div class="ipcard" id="rm-${String(v.n).padStart(2,'0')}"><div class="ipplay"><video controls playsinline preload="metadata" poster="${esc(v.thumb||'')}" src="${esc(src)}"></video></div><h3><span class="vcode">${esc(v.code)}</span> ${ltr(v.t)}</h3>${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;
+    }).join('');
+  }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب حلقات السلسلة دلوقتي.</div>'; });
+}
 function fillField(){
   const f=document.getElementById('ipf'); if(!f) return;
   fetch('field.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
@@ -1455,6 +1483,7 @@ function route(){
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='ip') html=ipPage();
+  else if(a==='rm') html=rmPage();
   else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
   else if(a==='mr'&&b==='p') html=guideIndex();
@@ -1469,11 +1498,12 @@ function route(){
   document.body.classList.toggle('mrw', a==='mr');
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();
+  if(a==='rm') fillRM();
   if(a==='mr'&&!b) mrVideoInit();
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();
   else if(a==='mr') fillMrLists();
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip') ? a : 'std')))));
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip'||a==='rm') ? a : 'std')))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
