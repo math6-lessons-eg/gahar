@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='21';
+  const V='22';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -732,7 +732,7 @@ function chapter(code){
     ${formsOf(code)}`;
 }
 
-const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ','المعيار بيطلب','شكله في الشيفت','المراجع بيسأل على إيه','الأخطاء الشائعة'];
+const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','ما يتحقق منه مقيم جهار','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ','المعيار بيطلب','شكله في الشيفت','المراجع بيسأل على إيه','الأخطاء الشائعة'];
 function policySections(s){
   const toks=String(s.text||'').split('|').map(t=>t.trim()).filter(Boolean);
   const out=[]; let cur=null;
@@ -762,7 +762,7 @@ function policyBody(s){
                 :`<div class="bind"><span class="pbt">${esc(t)}</span></div>`;
       }).join('')}</div></div>`;
     }
-    if((sec.t==='التوثيق والسجلات'||sec.t==='التعريفات') && it.length>=4 && (it.length-2)%2===0){
+    if((sec.t==='التوثيق والسجلات'||sec.t==='التعريفات'||sec.t==='ما يتحقق منه مقيم جهار') && it.length>=4 && (it.length-2)%2===0){
       return `<div class="psec">${head}<div class="evh">${esc(it[0])} · ${esc(it[1])}</div><ul class="ev">${pairRows(it).map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul></div>`;
     }
     if(sec.t==='إجراءات التنفيذ'||sec.t==='المراجع'){
