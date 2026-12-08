@@ -402,8 +402,8 @@ body.mrw .mrdl .mrcard{flex:1 1 320px}
 .rmcred{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#0d6e7a;background:#eef6f7;border:1px solid #cfe4e8;border-radius:999px;display:inline-block;padding:5px 14px}
 .ipcard h3 .vcode{font-size:12px;font-weight:800;color:#0d6e7a;direction:ltr;display:inline-block;margin-inline-end:6px}
 .sercard{display:flex;align-items:center;gap:10px;background:#eef6f7;border:1px solid #cfe4e8;border-radius:16px;padding:12px 14px;margin:12px 0;text-decoration:none}
-.sercard-i{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:#0d6e7a}
-.sercard-i svg{width:22px;height:22px}
+.sercard-i{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:#0d6e7a;overflow:hidden}
+.sercard-i svg,.sercard-i img{width:22px;height:22px;object-fit:contain;display:block}
 .sercard-t{flex:1;display:flex;flex-direction:column;gap:3px}
 .sercard-t b{font-size:14.5px;color:#0d6e7a;font-weight:800}
 .sercard-t span{font-size:12.5px;color:#557079;line-height:1.7}
