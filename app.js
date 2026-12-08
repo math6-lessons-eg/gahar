@@ -55,6 +55,17 @@ function importProgress(input){
 
 function unitKeysOf(ch){ const c={},out=[]; UNITS.filter(u=>!ch||u.ch===ch).forEach(u=>{ const i=c[u.key]||0; c[u.key]=i+1; out.push('u'+u.key+':'+i); }); return out; }
 function epKeys(ch){ return vidEps().filter(x=>!ch||epChapter(x)===ch).map(x=>'e'+(x.ep||x.codes[0])); }
+function hospStdStat(fallback){
+  let total=0, seen=0;
+  DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').forEach(s=>{
+    const v=VIDS[s.code]; if(!v) return; total++;
+    const ps=vparts(v);
+    const keys=(ps.length>1)?ps.map((pt,i)=>'e'+(pt.ep||0)+'#'+(pt.part||i+1)):[(ps[0].ep?'e'+ps[0].ep:s.code)];
+    if(keys.every(k=>WATCH[k])) seen++;
+  });
+  if(!total) return {total:(fallback||[]).length, seen:watchedIn(fallback||[])};
+  return {total:total, seen:seen};
+}
 async function refreshDL(){ try{ const c=await caches.open(VCACHE); const ks=await c.keys(); DLSET=new Set(ks.map(r=>r.url.split('#')[0])); }catch(e){ DLSET=new Set(); } }
 function isDownloaded(u){ return !!u && DLSET.has(u.split('#')[0]); }
 function fmtSize(b){ if(!b) return ''; const mb=b/1048576; return mb>=1 ? (Math.round(mb*10)/10)+' ميجا' : Math.max(1,Math.round(b/1024))+' ك.ب'; }
@@ -515,6 +526,7 @@ function placeLabel(hash){
   if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
   if(p[0]==='v') return 'مكتبة الفيديوهات';
   if(p[0]==='cov') return 'خريطة التغطية';
+  if(p[0]==='frm') return 'مكتبة النماذج';
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
   if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'شابتر '+p[2];
@@ -576,7 +588,7 @@ function start(){
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
   const uchs=unitChapters().length;
-  const hk=epKeys(), uk=unitKeysOf();
+  const hk=epKeys(), uk=unitKeysOf(), hst=hospStdStat(hk);
   const last=lastRoutes();
   const card=(key,root,icon,title,stats,extra)=>{
     const back=(last[key]&&last[key]!==root)?last[key]:null;
@@ -597,7 +609,7 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${hst.seen} من ${hst.total}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
@@ -754,6 +766,7 @@ function standard(key){
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
+      ${FORMS.some(f=>f.std===s.code)?`<div class="actions"><a class="btn alt" href="#/frm">نموذج المعيار وشرحه</a></div>`:''}
       <div class="actions">
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
@@ -1113,6 +1126,41 @@ function coverage(){
 }
 
 let lastHash=null;
+const FORMS_INDEX='00-فهرس-النماذج.docx';
+const FORMS=[
+ {c:"ACT-03-01", ar:"قائمة مراجعة الالتزام بالتعريف بالمريض", std:"ACT.03", pg:58, keep:"إدارة الجودة", ret:"3 سنوات", f:"GAHAR-FRM-ACT-03-01-Patient-Identification-Audit.docx", x:"شرح-FRM-ACT-03-01.docx"},
+ {c:"ACT-08-01", ar:"سجل التسليم والتسلم بين الورديات (SBAR)", std:"ACT.08", pg:62, keep:"القسم / مكتب الوردية", ret:"سنة واحدة (لا يُدرج في الملف الطبي)", f:"GAHAR-FRM-ACT-08-01-Handover-Log.docx", x:"شرح-FRM-ACT-08-01.docx"},
+ {c:"ACT-09-01", ar:"نموذج طلب رأي طبي ثانٍ", std:"ACT.09", pg:63, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-09-01-Second-Opinion-Request.docx", x:"شرح-FRM-ACT-09-01.docx"},
+ {c:"ACT-10-01", ar:"نموذج طلب استشارة طبية", std:"ACT.10", pg:64, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-10-01-Consultation-Request.docx", x:"شرح-FRM-ACT-10-01.docx"},
+ {c:"ACT-15-01", ar:"نموذج ملخص الخروج", std:"ACT.15", pg:69, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-15-01-Discharge-Summary.docx", x:"شرح-FRM-ACT-15-01.docx"},
+ {c:"ICD-18-01", ar:"نموذج الأوامر الشفهية والتليفونية", std:"ICD.18", pg:96, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-18-01-Verbal-Order.docx", x:"شرح-FRM-ICD-18-01.docx"},
+ {c:"ICD-19-01", ar:"نموذج إبلاغ النتائج الحرجة", std:"ICD.19", pg:97, keep:"السجل الطبي + سجل النتائج الحرجة", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-19-01-Critical-Result.docx", x:"شرح-FRM-ICD-19-01.docx"},
+ {c:"MMS-10-01", ar:"نموذج مراجعة الأدوية (المطابقة عند الانتقال)", std:"MMS.10", pg:205, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-MMS-10-01-Medication-Reconciliation.docx", x:"شرح-FRM-MMS-10-01.docx"},
+ {c:"PCC-02-01", ar:"إقرار استلام وشرح حقوق ومسؤوليات المريض", std:"PCC.02", pg:38, keep:"السجل الطبي للمريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى (لا تقل عن 3 سنوات)", f:"GAHAR-FRM-PCC-02-01-Rights-Acknowledgement.docx", x:"شرح-FRM-PCC-02-01.docx"},
+ {c:"PCC-04-01", ar:"نموذج موافقة المريض على الدخول", std:"PCC.04", pg:40, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-04-01-Admission-Consent.docx", x:"شرح-FRM-PCC-04-01.docx"},
+ {c:"PCC-08-01", ar:"نموذج الموافقة المستنيرة على إجراء", std:"PCC.08", pg:43, keep:"السجل الطبي + ملف الإجراء", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-08-01-Informed-Consent.docx", x:"شرح-FRM-PCC-08-01.docx"},
+ {c:"PCC-10-01", ar:"نموذج الرفض الواعي للعلاج أو الإجراء", std:"PCC.10", pg:45, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-10-01-Informed-Refusal.docx", x:"شرح-FRM-PCC-10-01.docx"},
+ {c:"PCC-13-01", ar:"سجل الوصول إلى السجل الطبي", std:"PCC.13", pg:47, keep:"إدارة المعلومات الطبية", ret:"3 سنوات على الأقل", f:"GAHAR-FRM-PCC-13-01-Medical-Record-Access-Log.docx", x:"شرح-FRM-PCC-13-01.docx"},
+ {c:"PCC-14-01", ar:"سجل ممتلكات المريض المسلَّمة للمستشفى", std:"PCC.14", pg:48, keep:"قسم التمريض + نسخة في السجل الطبي", ret:"3 سنوات من تاريخ الخروج", f:"GAHAR-FRM-PCC-14-01-Patient-Belongings-Record.docx", x:"شرح-FRM-PCC-14-01.docx"},
+ {c:"PCC-16-01", ar:"نموذج تقديم شكوى أو مقترح", std:"PCC.16", pg:51, keep:"مكتب خدمة المرضى / إدارة الجودة", ret:"3 سنوات من تاريخ إغلاق الشكوى", f:"GAHAR-FRM-PCC-16-01-Complaint-Form.docx", x:"شرح-FRM-PCC-16-01.docx"},
+];
+
+function fLink(n,t,cls){ return `<a class="${cls||'btn'}" href="forms/${encodeURIComponent(n)}" download>${t}</a>`; }
+function formsPage(){
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 مكتبة النماذج</div>
+    <section class="hero"><h1>مكتبة النماذج</h1><p>${nAr(FORMS.length,'نموذج استرشادي','نماذج استرشادية')}، وكل نموذج معه ملف شرحه. الملفات بصيغة Word قابلة للتعديل، وأرقام الصفحات من تذييل صفحات دليل ٢٠٢٥.</p></section>
+    <div class="actions">${fLink(FORMS_INDEX,'نزّل فهرس النماذج')}</div>
+    <div class="flist">
+    ${FORMS.map(f=>`<div class="fcard">
+      <div class="fhead"><span class="fcode">${esc(f.c)}</span><span class="fpg">صفحة ${f.pg}</span></div>
+      <b class="fttl">${esc(f.ar)}</b>
+      <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
+      <div class="fbtns">${fLink(f.f,'تحميل النموذج')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
+    </div>`).join('')}
+    </div>
+    <div class="note">النماذج استرشادية، ولكل مستشفى الحق في اختيار نموذج خاص به بما لا يخالف المعايير. أي تعديل على نموذج يُصدر بإصدار جديد ويُسحب القديم من التداول.</div>`;
+}
+
 function route(){
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
@@ -1124,12 +1172,13 @@ function route(){
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='cov') html=coverage();
+  else if(a==='frm') html=formsPage();
   else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
   else html=start();
   if(h) remember(a,h);
   $('#app').innerHTML=html;
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : 'std')));
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : (a==='frm' ? 'frm' : 'std'))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
