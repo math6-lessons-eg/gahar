@@ -1325,6 +1325,7 @@ function fillField(){
 let GUIDE=null;
 function ltr(t){
   const e=String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(!/[\u0600-\u06FF]/.test(e)) return '<bdi dir="ltr">'+e+'</bdi>';
   return e.replace(/[A-Za-z][A-Za-z0-9\-._\/&+#]*(?: [A-Za-z0-9][A-Za-z0-9\-._\/&+#]*)*[.,:;)]?/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 }
 function gtext(s){
