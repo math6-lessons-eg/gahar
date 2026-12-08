@@ -1306,7 +1306,7 @@ function gLoad(cb){
 }
 function guideIndex(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 شرح الملف ورقة ورقة</div>
-    <section class="hero"><h1>شرح الملف ورقة ورقة</h1><p>١٠٥ صفحة في ملف التأمين الصحي ٢٠٢١، مجموعة في ٧ أبواب. كل صفحة: المطلوب فيها، مين بيملا، مين يوقّع، إمتى، وسند جهار بالكود والصفحة والنص.</p></section>
+    <section class="hero"><h1>شرح الملف ورقة ورقة</h1><p>١٠٥ صفحة في ملف التأمين الصحي، مجموعة في ٧ أبواب. كل صفحة: المطلوب فيها، مين بيملا، مين يوقّع، إمتى، وسند جهار بالكود والصفحة والنص.</p></section>
     <div id="gc"><div class="empty">بجيب المحتوى…</div></div>`;
 }
 function fillGuideIndex(){
@@ -1332,7 +1332,7 @@ function fillGuidePage(n){
     const notes=(p.x||[]).length?`<div class="gcard gnote"><h3>ملاحظات</h3>${gtext((p.x||[]).join('\n'))}</div>`:'';
     const confBox=conf.length?`<div class="gcard gconfbox"><h3>محتاج تأكيد قبل الاعتماد</h3>${conf.map(c=>gtext(c.t)).join('')}</div>`:'';
     const polBox=p.pol?`<div class="gcard gpolbox"><h3>سياسة المستشفى</h3>${gtext('الكتاب سايب تفاصيل الصفحة دي لسياسة المستشفى — راجعها في السياسة المكتوبة.')}</div>`:'';
-    b.innerHTML=`<section class="hero"><h1>ص${p.n} — ${ltr(p.t)}</h1><p>${p.f.code?ltr(p.f.code):'من غير كود مطبوع'} · الملف الطبي ٢٠٢١</p></section>
+    b.innerHTML=`<section class="hero"><h1>ص${p.n} — ${ltr(p.t)}</h1><p>${p.f.code?ltr(p.f.code):'من غير كود مطبوع'} · الملف الطبي</p></section>
       ${flags?`<div class="gflags">${flags}</div>`:''}
       ${confBox}${polBox}${rows}${notes}
       <div class="gnav">${prev?`<a class="btn alt" href="#/mr/p/${prev.n}">\u2039 ص${prev.n}</a>`:'<span></span>'}${next?`<a class="btn alt" href="#/mr/p/${next.n}">ص${next.n} \u203a</a>`:'<span></span>'}</div>`;
@@ -1357,8 +1357,8 @@ function fillMrLists(){
 }
 
 const MRPDF={
- '21':{t:'الملف الطبي للاعتماد — التأمين الصحي ٢٠٢١',f:'ملف-طبى-الاعتماد-21.pdf'},
- '15':{t:'الملف الطبي — وزارة الصحة ٢٠١٥',f:'الملف-الطبى-للاعتماد-2015.pdf'}
+ '21':{t:'الملف الطبي — التأمين الصحي',f:'ملف-طبى-الاعتماد-21.pdf'},
+ '15':{t:'ملف وزارة الصحة',f:'الملف-الطبى-للاعتماد-2015.pdf'}
 };
 function mrPdfPage(k){
   const d=MRPDF[k];
@@ -1380,9 +1380,9 @@ function mrPage(){
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
       <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
     <div class="mrdl">
-      <div class="mrcard"><b>الملف الطبي للاعتماد</b><span>التأمين الصحي ٢٠٢١ · 105 صفحة · PDF</span>
+      <div class="mrcard"><b>الملف الطبي — التأمين الصحي</b><span>105 صفحة · PDF</span>
         <div class="mrbtns"><a class="btn" href="#/mr/pdf/21">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('ملف-طبى-الاعتماد-21.pdf')}" download>تحميل</a></div></div>
-      <div class="mrcard"><b>الملف الطبي — وزارة الصحة ٢٠١٥</b><span>67 صفحة · PDF</span>
+      <div class="mrcard"><b>ملف وزارة الصحة</b><span>67 صفحة · PDF</span>
         <div class="mrbtns"><a class="btn" href="#/mr/pdf/15">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download>تحميل</a></div></div>
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
@@ -1397,7 +1397,7 @@ function mrPage(){
 const MRPAGES={
  vs:{t:'الملف الطبي مقابل جهار', f:'forms/mr-vs-gahar.html', s:'الستة GSR الناقصة، وجدول مقارنة كل نموذج بالمعايير اللي بيخدمها، وقايمة الناقص.'},
  cl:{t:'بنود جهار عن الملف الطبي — بالنوع', f:'forms/mr-clauses.html', s:'77 بند على 76 معيار، مقسمين 14 قسم بنوع المستند.'},
- idx:{t:'فهرس نماذج الملفين', f:'forms/mr-forms-index.html', s:'التأمين الصحي ٢٠٢١ (105 صفحة) ووزارة الصحة ٢٠١٥ (67 صفحة) بالكود المطبوع والصفحة.'}
+ idx:{t:'فهرس نماذج الملفين', f:'forms/mr-forms-index.html', s:'التأمين الصحي (105 صفحة) ووزارة الصحة (67 صفحة) بالكود المطبوع والصفحة.'}
 };
 function mrSubPage(key){
   const p=MRPAGES[key];
