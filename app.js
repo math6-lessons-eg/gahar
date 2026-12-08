@@ -610,12 +610,13 @@ function home(){
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
       const c=CH[code], v=vidCount(code), u=unitCount(code);
-      const bits=[c.n+' سياسة'];
+      const pn=DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار';
+      const bits=[c.n+' '+pn];
       if(v) bits.push(v+' فيديو');
       if(u) bits.push(u+' فيديو وحدة');
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${c.n} سياسة${v?' · '+v+' فيديو':''}${u?' · '+u+' فيديو وحدة':''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${c.n} ${pn}${v?' · '+v+' فيديو':''}${u?' · '+u+' فيديو وحدة':''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
     return `<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
@@ -649,7 +650,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} سياسة استرشادية${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} ${DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum))?'سياسة استرشادية':'معيار'}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
     <div class="list">${rows}</div>`;
 }
 
