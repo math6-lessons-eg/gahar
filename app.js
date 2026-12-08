@@ -1357,8 +1357,8 @@ function fillMrLists(){
 }
 
 const MRPDF={
- '21':{t:'الملف الطبي — التأمين الصحي',f:'ملف-طبى-الاعتماد-21.pdf'},
- '15':{t:'ملف وزارة الصحة',f:'الملف-الطبى-للاعتماد-2015.pdf'}
+ '21':{t:'الملف الطبي — التأمين الصحي',f:'medical-file-health-insurance.pdf'},
+ '15':{t:'ملف وزارة الصحة',f:'medical-file-ministry-of-health.pdf'}
 };
 function mrPdfPage(k){
   const d=MRPDF[k];
@@ -1381,9 +1381,9 @@ function mrPage(){
       <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
     <div class="mrdl">
       <div class="mrcard"><b>الملف الطبي — التأمين الصحي</b><span>105 صفحة · PDF</span>
-        <div class="mrbtns"><a class="btn" href="#/mr/pdf/21">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('ملف-طبى-الاعتماد-21.pdf')}" download>تحميل</a></div></div>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/21">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('medical-file-health-insurance.pdf')}" download>تحميل</a></div></div>
       <div class="mrcard"><b>ملف وزارة الصحة</b><span>67 صفحة · PDF</span>
-        <div class="mrbtns"><a class="btn" href="#/mr/pdf/15">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download>تحميل</a></div></div>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/15">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('medical-file-ministry-of-health.pdf')}" download>تحميل</a></div></div>
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
     ${allFormsBlock()}
