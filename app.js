@@ -6,7 +6,7 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
-const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض'};
+const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض',SIP:'الإجراءات الجراحية والتداخلية'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let VIDS_READY=false, VIDS_FAIL=false;
 let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
@@ -477,6 +477,7 @@ const GROUPS=[
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
   {t:'القوى العاملة والمجتمع والمعلومات', chs:['WFM','CAI','IMT']},
+  {t:'التعليم والبحث', chs:['ATH']},
   {t:'مراجع', chs:['REF']}
 ];
 
