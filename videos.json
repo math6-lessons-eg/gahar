@@ -566,25 +566,11 @@
   "size": 1534095
  },
  "EFS.13": {
-  "ep": 218,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP218-EFS13-P1.mp4",
-  "title": "",
-  "size": 3637607,
-  "part": 1,
-  "parts": [
-   {
-    "ep": 218,
-    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP218-EFS13-P1.mp4",
-    "size": 3637607,
-    "part": 1
-   },
-   {
-    "ep": 218,
-    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP218-EFS13-P2.mp4",
-    "size": 3890412,
-    "part": 2
-   }
-  ]
+  "ep": 570,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP570-EFS13.mp4",
+  "title": "خطة الاستعداد للطوارئ",
+  "size": 3151148,
+  "v": "3151148"
  },
  "ICD.04": {
   "ep": 450,
