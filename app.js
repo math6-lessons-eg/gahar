@@ -1236,7 +1236,7 @@ function ltr(t){
 }
 function gtext(s){
   const t=String(s||'').replace(/\*\*(.+?):\*\*/g,'\n«$1»: ').replace(/\*\*/g,'');
-  return t.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>l.charAt(0)==='\u00b7'?`<div class="gli">${ltr(l.replace(/^\u00b7\s*/,'\u2022 '))}</div>`:`<div class="gp">${ltr(l)}</div>`).join('');
+  return t.split('\n').map(x=>x.trim()).filter(l=>l&&l!=='\u00b7'&&l!=='\u2022'&&l!=='-').map(l=>l.charAt(0)==='\u00b7'?`<div class="gli">${ltr(l.replace(/^\u00b7\s*/,'\u2022 '))}</div>`:`<div class="gp">${ltr(l)}</div>`).join('');
 }
 const GFIELDS=[['name','الاسم كما هو مطبوع'],['code','الكود المطبوع'],['req','إيه المطلوب فيها'],['fill','مين بيملاها'],['sign','مين يوقّع'],['when','إمتى'],['fsign','مين بيملا / يوقّع / إمتى'],['gahar','جهار بيطلب منها إيه'],['ask','المراجع بيسأل عن إيه'],['err','الغلط الشائع']];
 function gLoad(cb){
