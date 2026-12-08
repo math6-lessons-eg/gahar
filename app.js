@@ -570,7 +570,7 @@ function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
   const vids=Object.keys(VIDS).length;
   const units=UNITS.length;
-  const uchs=[...new Set(UNITS.map(u=>u.ch))].length;
+  const uchs=unitChapters().length;
   const hk=epKeys(), uk=unitKeysOf();
   const last=lastRoutes();
   const card=(key,root,icon,title,stats,extra)=>{
