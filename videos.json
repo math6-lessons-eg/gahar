@@ -321,10 +321,11 @@
   "v": "5719253"
  },
  "EFS.04": {
-  "ep": 135,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP135-EFS03-EFS04.mp4",
-  "title": "",
-  "size": 6694348
+  "ep": 477,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP477-EFS04-GSR24.mp4",
+  "title": "تمارين الحريق",
+  "size": 4151938,
+  "v": "4151938"
  },
  "EFS.05": {
   "ep": 136,
@@ -1829,5 +1830,12 @@
   "title": "خطة سلامة الحريق والدخان",
   "size": 5719253,
   "v": "5719253"
+ },
+ "GSR.24": {
+  "ep": 477,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP477-EFS04-GSR24.mp4",
+  "title": "تمارين الحريق",
+  "size": 4151938,
+  "v": "4151938"
  }
 }
