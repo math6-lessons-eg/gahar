@@ -123,7 +123,7 @@ async function boot(){
     try{
       let assets=[];
       for(let page=1;page<=3;page++){
-        const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/472340408/assets?per_page=100&page='+page);
+        const r=await fetch('https://api.github.com/repos/math6-lessons-eg/gahar/releases/472340408/assets?per_page=100&page='+page+'&t='+Date.now());
         const j=await r.json();
         const batch=(j.assets||j||[]).map(a=>({name:a.name,url:a.browser_download_url,size:a.size||0}));
         assets=assets.concat(batch);
