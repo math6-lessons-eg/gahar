@@ -644,6 +644,7 @@ function start(){
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
       ${card('rm','#/rm',chapIcon('RSK'),'إدارة المخاطر — النسخة المعدلة','١٢ حلقة تدريبية','<span class="tc">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span>')}
+      ${card('quiz','#/quiz',chapIcon('QPI'),'كويز الإبلاغ عن الأحداث العارضة (OVR)','25 سؤال · Wayground','<span class="tc">يفتح جوه التطبيق</span>')}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
@@ -1470,6 +1471,16 @@ function loadSub(key){
     .catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>'; });
 }
 
+const QUIZ={id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على'};
+function quizPage(){
+  const emb='https://wayground.com/embed/quiz/'+QUIZ.id;
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
+    <section class="hero"><h1>${esc(QUIZ.t)}</h1>
+      <p>${nAr(QUIZ.n,'سؤال','سؤال')} · على Wayground — الكويز بيفتح جوه التطبيق. لو الإطار مش ظاهر عندك، استخدمي الزرار اللي تحت.</p></section>
+    <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
+    <div class="qz"><iframe src="${emb}" title="${esc(QUIZ.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="note">الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(QUIZ.by)}؛ التطبيق بيعرضه زي ما هو.</div>`;
+}
 function route(){
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
@@ -1492,8 +1503,9 @@ function route(){
   else if(a==='f'&&b) html=previewPage(b,c);
   else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
+  else if(a==='quiz') html=quizPage();
   else html=start();
-  if(h) remember(a,h);
+  if(h && a!=='quiz') remember(a,h);
   $('#app').innerHTML=html;
   document.body.classList.toggle('pv', (a==='f'&&!!b)||(a==='mr'&&b==='pdf'&&!!c));
   document.body.classList.toggle('mrw', a==='mr');
