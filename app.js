@@ -6,7 +6,7 @@ const norm=s=>String(s||'').toLowerCase()
   .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/\s+/g,' ').trim();
 
-const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها'};
+const UNIT_CH={QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let VIDS_READY=false, VIDS_FAIL=false;
 let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
