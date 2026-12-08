@@ -368,6 +368,7 @@ function stat(){
 
 
 const ICONS={
+GSR:`<path d="M24 7.5l12.5 4.2v9.1c0 9.3-5.6 16-12.5 19.7-6.9-3.7-12.5-10.4-12.5-19.7v-9.1z" fill="none" stroke="#0e5566" stroke-width="3" stroke-linejoin="round"/><path d="M18 24.3l4.2 4.2 8-8.6" fill="none" stroke="#0e5566" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
 IP:`<circle cx="24" cy="24" r="15" fill="none" stroke="#0e5566" stroke-width="3" stroke-dasharray="24 6"/>
 <path d="M24 9a15 15 0 0 1 12.6 6.9" fill="none" stroke="#17909f" stroke-width="3.2"/>
 <path d="M38.4 16.6 41 10.4l-6.6.8z" fill="#17909f"/>
@@ -530,6 +531,7 @@ const GROUPS=[
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
   {t:'القوى العاملة والمجتمع والمعلومات', chs:['WFM','CAI','IMT']},
   {t:'التعليم والبحث', chs:['ATH']},
+  {t:'جسر — أهداف السلامة العامة', chs:['GSR']},
   {t:'مراجع', chs:['REF']}
 ];
 
@@ -779,7 +781,6 @@ function pagerNav(list,i,hrefFn){
   </div>`;
 }
 
-const CODEALIAS={'GSR.01':'ACT.03'};
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
   const v=vidOK(s.code), vsoon=vidSoon(s.code);
@@ -806,7 +807,7 @@ function standard(key){
     <section class="detail">
       <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${esc(s.ar)}</h1>
-      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
+      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${drive?`<div class="actions">
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
@@ -819,8 +820,9 @@ function standard(key){
       </div>
       ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
+      ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
       ${policyBody(s)}
-      ${(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">لا يوجد مستند استرشادي لهذا المعيار.</div>`}
+      ${s.gsr?`<div class="note">النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}. معيار جسر مالوش سياسة استرشادية عربية لحد الآن.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">لا يوجد مستند استرشادي لهذا المعيار.</div>`}
       ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
     </section>`;
 }
@@ -1443,7 +1445,7 @@ function route(){
   const [a,b,c]=h.split('/');
   let html;
   if(a==='c'&&b) html=chapter(b);
-  else if(a==='s'&&b){ const al=CODEALIAS[b]; html=standard(al||b); if(al) html=`<div class="note aliasnote">${esc(b)} مدموج في الكتاب جوّه ${esc(al)} — نفس الصفحة.</div>`+html; }
+  else if(a==='s'&&b) html=standard(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);

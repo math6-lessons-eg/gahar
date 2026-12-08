@@ -1632,7 +1632,7 @@
 },
 "ACT.03": {
 "ep": 433,
-"url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP433-ACT03.mp4",
+"url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP433-ACT03-GSR01.mp4",
 "title": "تحديد هوية المريض",
 "size": 4254556,
 "v": "4254556"
@@ -1650,5 +1650,12 @@
 "title": "لافتات الإرشاد والوصول للأماكن",
 "size": 3374699,
 "v": "3374699"
+},
+"GSR.01": {
+"ep": 433,
+"url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP433-ACT03-GSR01.mp4",
+"title": "تحديد هوية المريض",
+"size": 4254556,
+"v": "4254556"
 }
 }
