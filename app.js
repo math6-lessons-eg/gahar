@@ -1193,7 +1193,7 @@ function formsPage(){
     <div class="flist">
     ${FORMS.map(f=>`<div class="fcard">
       <div class="fhead"><span class="fcode">${esc(f.c)}</span><span class="fpg">صفحة ${f.pg}</span></div>
-      <b class="fttl">${esc(f.ar)}</b>
+      <b class="fttl">${ltr(f.ar)}</b>
       <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
       <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
       <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a><span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span></div>
@@ -1212,7 +1212,7 @@ function previewPage(code,kind){
   return `<div class="pvwrap">
     <div class="pvbar">
       <button onclick="if(history.length>1)history.back();else location.hash='#/frm'">\u2039 رجوع</button>
-      <span class="pvttl">${f.c?esc(f.c)+' · ':''}${esc(ttl)}</span>
+      <span class="pvttl">${f.c?ltr(f.c)+' · ':''}${ltr(ttl)}</span>
       <a class="dl" href="forms/${encodeURIComponent(docx)}" download>تحميل Word</a>
     </div>
     <iframe class="pvframe" src="${html}" title="${esc(ttl)}"></iframe>
@@ -1222,11 +1222,11 @@ function previewPage(code,kind){
 function formsOf(ch){
   const list=FORMS.filter(f=>String(f.std).slice(0,3)===ch);
   if(!list.length) return '';
-  return `<details class="vblock"><summary>نماذج ${esc(ch)} <span class="vn">${nAr(list.length,'نموذج','نماذج')}</span></summary><div class="vlist">${list.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${esc(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
+  return `<details class="vblock"><summary>نماذج ${esc(ch)} <span class="vn">${nAr(list.length,'نموذج','نماذج')}</span></summary><div class="vlist">${list.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${ltr(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
 }
 function allFormsBlock(){
   if(!FORMS.length) return '';
-  return `<details class="vblock"><summary>نماذج الملف الطبي <span class="vn">${nAr(FORMS.length,'نموذج','نماذج')}</span></summary><div class="vlist">${FORMS.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${esc(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
+  return `<details class="vblock"><summary>نماذج الملف الطبي <span class="vn">${nAr(FORMS.length,'نموذج','نماذج')}</span></summary><div class="vlist">${FORMS.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${ltr(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
 }
 
 let GUIDE=null;
