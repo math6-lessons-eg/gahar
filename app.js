@@ -1278,7 +1278,8 @@ function fillField(){
   fetch('field.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
     const list=((j&&j.projects)||[]).slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||(x.n||999)-(y.n||999));
     if(!list.length){
-      f.innerHTML='<div class="ipsoon"><b>جاهز للمشاريع</b><span>المشاريع اللي بتتنفذ في المستشفى هتنزل هنا أول ما توصل — كل مشروع بفيديوه، وعنوانه، والمكان اللي اتعمل فيه.</span></div>';
+      f.innerHTML='<div class="ipsoon"><b>جاهز للمشاريع</b><span>المشاريع اللي بتتنفذ في المستشفى هتنزل هنا أول ما توصل — كل مشروع بفيديوه، وعنوانه، والمكان اللي اتعمل فيه.</span></div>'
+        +'<div class="ipslots">'+[1,2,3].map(n=>`<div class="ipslot"><div class="ipslot-ph">${chapIcon('IP')}</div><div class="ipslot-t">مشروع من الميدان ${arNum(n)}</div><div class="ipslot-s">المكان جاهز للفيديو</div><span class="ipslot-b">قريب</span></div>`).join('')+'</div>';
       return;
     }
     f.innerHTML=list.map(v=>{
