@@ -621,7 +621,6 @@ function start(){
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
     </div>
-    ${hospVidBlock()}
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
       <b>تقدمك</b>
@@ -685,6 +684,7 @@ function home(){
     ${bookCard('h')}
     <h2 class="sec">الفصول — ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
+    ${hospVidBlock()}
     <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
     <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>`;
