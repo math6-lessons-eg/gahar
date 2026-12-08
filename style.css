@@ -315,5 +315,5 @@ body.pv main#app{padding:0;margin:0;max-width:none}
 .tblwrap::-webkit-scrollbar{height:8px}
 .tblwrap::-webkit-scrollbar-thumb{background:#c3d1d6;border-radius:4px}
 .mrc table{width:max-content;min-width:100%;border-collapse:collapse;font-size:13px}
-.mrc td,.mrc th{border:1px solid #d7e0e3;padding:6px 8px;vertical-align:top;text-align:right;unicode-bidi:plaintext;line-height:1.7}
+.mrc td,.mrc th{border:1px solid #d7e0e3;padding:6px 8px;vertical-align:top;text-align:right;unicode-bidi:plaintext;line-height:1.7;min-width:74px;max-width:330px;overflow-wrap:break-word}
 .mrc th{background:#eef6f7;font-weight:700}
