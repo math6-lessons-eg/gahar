@@ -85,7 +85,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='15';
+  const V='16';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -480,6 +480,9 @@ SIP:`<path d="M7 41 l9.5-9.5 4 4 L11 45 Z" fill="#0e5566"/>
 SER:`<rect x="5" y="10" width="38" height="26" rx="4" fill="#0e5566"/>
 <path d="M21 17.5 L31.5 23 L21 28.5 Z" fill="#ffffff"/>
 <rect x="14" y="39" width="20" height="3.4" rx="1.7" fill="#17909f"/>`,
+RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e5566"/>
+<path d="M24 16 v9" stroke="#dcae37" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="24" cy="31" r="2.2" fill="#dcae37"/>`,
 
 };
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
@@ -488,6 +491,7 @@ function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48"
 
 const GROUPS=[
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
+  {t:'إدارة المخاطر', chs:['RSK']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
@@ -592,7 +596,7 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.filter(c=>c.code!=='REF').length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${units} فيديو · ${uchs} شباتر`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
@@ -621,7 +625,7 @@ function home(){
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
       const c=CH[code], v=vidCount(code), u=unitCount(code);
-      const pn=DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار';
+      const pn=c.codes?'سياسة':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار');
       const bits=[c.n+' '+pn];
       if(v) bits.push(v+' فيديو');
       if(u) bits.push(u+' فيديو وحدة');
@@ -643,7 +647,7 @@ function home(){
       <a class="tile" href="#/cov"><b>${missN}</b><span>معيار بدون فيديو</span></a>
     </div>
     ${bookCard('h')}
-    <h2 class="sec">الفصول — ${DATA.chapters.filter(c=>c.code!=='REF').length} فصل في ${groups.length} مجموعات</h2>
+    <h2 class="sec">الفصول — ${DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length} فصل في ${groups.length} مجموعات</h2>
     ${blocks}
     <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
@@ -652,7 +656,8 @@ function home(){
 
 function chapter(code){
   const c=CH[code]; if(!c) return `<div class="empty">الفصل غير موجود</div>`;
-  const rows=DATA.standards.filter(s=>s.ch===code).map(s=>{
+  const list=c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code);
+  const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
@@ -661,8 +666,9 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>فصل ${code} — ${c.n} ${DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum))?'سياسة استرشادية':'معيار'}${reqCount(code)?` · ${reqCount(code)} مستند مطلوب`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n} ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?'سياسة استرشادية':'معيار'}${reqCount(code)?` · ${reqCount(code)} مستند مطلوب`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
     ${code==='ATH'?athNote():''}
+    ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
     <div class="list">${rows}</div>`;
 }
 
@@ -904,7 +910,7 @@ function videosPage(){
   eps.forEach(x=>{ const ch=epChapter(x); if(ch){ (groups[ch]=groups[ch]||[]).push(x); } });
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
-  const empty=all.filter(c=>!groups[c]);
+  const empty=all.filter(c=>!groups[c] && !(CH[c]&&CH[c].codes));
   const cards=filled.map(ch=>{
     const list=groups[ch];
     const stds=new Set();
