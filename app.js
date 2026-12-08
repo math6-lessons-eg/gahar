@@ -356,6 +356,9 @@ function stat(){
 
 
 const ICONS={
+MR:`<rect x="6" y="4" width="28" height="32" rx="3" fill="#ffffff" stroke="#0e5566" stroke-width="2.8"/>
+<rect x="11" y="9" width="18" height="6" rx="2" fill="#17909f" opacity=".22"/>
+<path d="M11 20h18M11 25h18M11 30h11" stroke="#17909f" stroke-width="2.6" stroke-linecap="round"/>`,
 APC:`<rect x="7" y="5" width="26" height="30" rx="3" fill="#ffffff" stroke="#0e5566" stroke-width="2.8"/>
 <rect x="12" y="12" width="15" height="2.8" rx="1.4" fill="#17909f"/>
 <rect x="12" y="18" width="11" height="2.8" rx="1.4" fill="#17909f"/>
@@ -529,6 +532,7 @@ function placeLabel(hash){
   if(p[0]==='cov') return 'خريطة التغطية';
   if(p[0]==='frm') return 'مكتبة النماذج';
   if(p[0]==='f'&&p[1]) return 'معاينة '+p[1];
+  if(p[0]==='mr') return 'الملف الطبي';
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
   if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'فصل '+p[2];
@@ -613,6 +617,7 @@ function start(){
     <div class="stiles">
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${hst.seen} من ${hst.total}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
+      ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
@@ -1190,6 +1195,25 @@ function previewPage(code,kind){
   </div>`;
 }
 
+function mrPage(){
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 الملف الطبي</div>
+    <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
+      <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
+    <div class="mrdl">
+      <a class="mrcard" href="mr/${encodeURIComponent('ملف-طبى-الاعتماد-21.pdf')}" download><b>الملف الطبي للاعتماد</b><span>التأمين الصحي ٢٠٢١ · 105 صفحة · PDF</span></a>
+      <a class="mrcard" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download><b>الملف الطبي — وزارة الصحة ٢٠١٥</b><span>67 صفحة · PDF</span></a>
+    </div>
+    <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها. وكل أرقام الصفحات تحت هي <b>رقم الصفحة المطبوع</b> في كتاب المعايير — صفحة الـPDF = المطبوع + 2.</div>
+    <div id="mrc" class="mrc"><div class="empty">بجيب المحتوى…</div></div>
+    <h2 class="sh" id="eps">الحلقات</h2>
+    <div class="empty">الحلقات جاية قريب.</div>`;
+}
+function loadMr(){
+  const b=document.getElementById('mrc'); if(!b) return;
+  fetch('mr/content.html?v=1').then(r=>r.text()).then(t=>{ b.innerHTML=t; })
+    .catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>'; });
+}
+
 function route(){
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
@@ -1202,6 +1226,7 @@ function route(){
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='cov') html=coverage();
   else if(a==='frm') html=formsPage();
+  else if(a==='mr') html=mrPage();
   else if(a==='f'&&b) html=previewPage(b,c);
   else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
@@ -1209,6 +1234,7 @@ function route(){
   if(h) remember(a,h);
   $('#app').innerHTML=html;
   document.body.classList.toggle('pv', a==='f'&&!!b);
+  if(a==='mr') loadMr();
   const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : (a==='frm' ? 'frm' : 'std'))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';

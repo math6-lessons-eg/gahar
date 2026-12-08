@@ -298,3 +298,22 @@ body.pv main#app{padding:0;margin:0;max-width:none}
 .pvbar a,.pvbar button{background:rgba(255,255,255,.18);border:0;color:#fff;font:inherit;font-size:13px;padding:7px 11px;border-radius:10px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .pvbar a.dl{background:#fff;color:#0f5c6b;font-weight:700}
 .pvframe{flex:1 1 auto;width:100%;border:0;background:#fff}
+
+/* medical file */
+.mrdl{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.mrcard{flex:1 1 200px;display:block;background:#fff;border:1px solid #e3e8ea;border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit}
+.mrcard b{display:block;font-size:15px;color:#12232b;line-height:1.6}
+.mrcard span{font-size:12px;color:#6b7a80;line-height:1.8}
+.mrc{margin-top:6px}
+.mrc h1{font-size:18px;margin:18px 0 8px;color:#0d3b45}
+.mrc h2{font-size:16px;margin:16px 0 6px;color:#0d3b45}
+.mrc h3{font-size:15px;margin:14px 0 6px;color:#0f5c6b}
+.mrc p,.mrc li{font-size:14px;line-height:1.9;color:#22343c}
+.mrc ul{padding-inline-start:18px}
+.mrc hr{border:0;border-top:1px solid #e3e8ea;margin:16px 0}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;position:relative}
+.tblwrap::-webkit-scrollbar{height:8px}
+.tblwrap::-webkit-scrollbar-thumb{background:#c3d1d6;border-radius:4px}
+.mrc table{width:max-content;min-width:100%;border-collapse:collapse;font-size:13px}
+.mrc td,.mrc th{border:1px solid #d7e0e3;padding:6px 8px;vertical-align:top;text-align:right;unicode-bidi:plaintext;line-height:1.7}
+.mrc th{background:#eef6f7;font-weight:700}
