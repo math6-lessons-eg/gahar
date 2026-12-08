@@ -427,10 +427,11 @@
   "size": 1767732
  },
  "MMS.06": {
-  "ep": 195,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP195-MMS06.mp4",
-  "title": "",
-  "size": 2350531
+  "ep": 473,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP473-MMS06-GSR20.mp4",
+  "title": "الأدوية عالية الخطورة والإلكتروليتات المركزة",
+  "size": 4091379,
+  "v": "4091379"
  },
  "EFS.11": {
   "ep": 196,
@@ -1797,5 +1798,12 @@
   "title": "تخزين الأدوية ووضع الملصقات",
   "size": 4080301,
   "v": "4080301"
+ },
+ "GSR.20": {
+  "ep": 473,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP473-MMS06-GSR20.mp4",
+  "title": "الأدوية عالية الخطورة والإلكتروليتات المركزة",
+  "size": 4091379,
+  "v": "4091379"
  }
 }
