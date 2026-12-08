@@ -1242,16 +1242,19 @@ let IPV=null;
 function ipPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 مشاريع التحسين</div>
     <section class="hero"><h1><span class="hich">${chapIcon('IP')}</span>مشاريع التحسين</h1>
-      <p>فيديوهات مشاريع التحسين بالمستشفى: الفكرة، الدورة، والنتيجة — بترتيب من الأحدث.</p></section>
+      <p>سلسلة شرح مشروع تحسين خطوة بخطوة: الفكرة، الدورة، والنتيجة — بترتيب الحلقات.</p></section>
     <div id="ipc"><div class="empty">بجيب الفيديوهات…</div></div>`;
 }
 function fillIP(){
   const b=document.getElementById('ipc'); if(!b) return;
-  fetch('ip.json?v=1').then(r=>r.json()).then(j=>{
+  fetch('ip.json?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
     IPV=(j&&j.videos)||[];
     if(!IPV.length){ b.innerHTML='<div class="ipsoon"><b>قريبًا</b><span>فيديوهات مشاريع التحسين هتنزل هنا أول ما توصل — كل فيديو بعنوانه ووصفه.</span></div>'; return; }
-    const sorted=IPV.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
-    b.innerHTML=sorted.map(v=>`<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div><h3>${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${v.date?`<div class="ipdate">${ltr(v.date)}</div>`:''}</div>`).join('');
+    const sorted=IPV.slice().sort((x,y)=>(x.n||999)-(y.n||999)||String(y.date||'').localeCompare(String(x.date||'')));
+    b.innerHTML=sorted.map(v=>{
+      const src=v.url?(v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'')):'';
+      const meta=[(v.n&&v.total)?`حلقة ${arNum(v.n)} من ${arNum(v.total)}`:'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?ltr(v.date):''].filter(Boolean).join(' \u00b7 ');
+      return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
   }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الفيديوهات دلوقتي.</div>'; });
 }
 let GUIDE=null;
