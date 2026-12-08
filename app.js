@@ -477,6 +477,9 @@ ATH:`<path d="M24 9 L43 18 L24 27 L5 18 Z" fill="#0e5566"/>
 SIP:`<path d="M7 41 l9.5-9.5 4 4 L11 45 Z" fill="#0e5566"/>
 <path d="M20.5 29.5 L37 13 l4 4 -16.5 16.5 Z" fill="#17909f"/>
 <path d="M37 13 l4-4 4 4 -4 4 Z" fill="#dcae37"/>`,
+SER:`<rect x="5" y="10" width="38" height="26" rx="4" fill="#0e5566"/>
+<path d="M21 17.5 L31.5 23 L21 28.5 Z" fill="#ffffff"/>
+<rect x="14" y="39" width="20" height="3.4" rx="1.7" fill="#17909f"/>`,
 
 };
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
