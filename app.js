@@ -1246,7 +1246,7 @@ function mrSubPage(key){
 }
 function loadSub(key){
   const p=MRPAGES[key], b=document.getElementById('subc'); if(!p||!b) return;
-  fetch(p.f+'?v=1').then(r=>r.text()).then(t=>{ b.innerHTML=t; })
+  fetch(p.f+'?v=2').then(r=>r.text()).then(t=>{ b.innerHTML=t; })
     .catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>'; });
 }
 
