@@ -124,7 +124,7 @@ async function boot(){
       const now=Object.keys(VIDS).length;
       VIDS_READY=true; VIDS_FAIL=false;
       const v=document.querySelector('video');
-      if(now!==before && !(v&&!v.paused)) route();
+      if(!(v&&!v.paused)) route();
     }catch(e){ VIDS_READY=true; VIDS_FAIL=!Object.keys(VIDS).length; route(); }
   })();
   loadUnits();
@@ -271,13 +271,13 @@ function unitsPage(){
     const first=(g.stds[0]&&g.stds[0].vids[0])||g.intros[0];
     const vids=UNITS.filter(u=>u.ch===ch).length;
     const uw=watchedIn(unitKeysOf(ch));
-    return `<a class="tch" href="#/u/c/${ch}"><span class="ticon">${chapIcon(ch)}</span><b>${esc(unitChapName(ch))}</b><span class="tn">${g.stds.length} معيار · ${vids} فيديو</span>${uw?`<span class="tc">شوهد ${uw} من ${vids}</span>`:''}</a>`;
+    return `<a class="tch" href="#/u/c/${ch}"><span class="ticon">${chapIcon(ch)}</span><b>${esc(unitChapName(ch))}</b><span class="tn">${nAr(g.stds.length,'معيار','معايير')} · ${nAr(vids,'فيديو','فيديوهات')}</span>${uw?`<span class="tc">شوهد ${uw} من ${vids}</span>`:''}</a>`;
   }).join('');
   const ser=UNITS.filter(u=>u.ch==='SER');
   const serRow=ser.length?`<div class="list"><a class="row" href="#/u/c/SER"><img class="rthumb" src="thumbs/u-SER.webp" alt="" loading="lazy"><span class="code">مدخل</span><span class="tt">${esc(unitTitle(ser[0]))}<span class="tags"><span class="tag v">فيديو</span></span></span></a></div>`:'';
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
-      <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصل. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
+      <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
@@ -301,7 +301,7 @@ function unitChapter(ch){
       </span></a>`).join('');
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
-      <p>${ch==='SER'?`${UNITS.filter(u=>u.ch===ch).length} فيديو`:`${g.stds.length} معيار · ${UNITS.filter(u=>u.ch===ch).length} فيديو`} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+      <p>${ch==='SER'?nAr(UNITS.filter(u=>u.ch===ch).length,'فيديو','فيديوهات'):`${nAr(g.stds.length,'معيار','معايير')} · ${nAr(UNITS.filter(u=>u.ch===ch).length,'فيديو','فيديوهات')}`} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="list">${introRows}${rows}</div>`;
 }
 
@@ -485,6 +485,7 @@ RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e
 <circle cx="24" cy="31" r="2.2" fill="#dcae37"/>`,
 
 };
+const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
 function chapIcon(code){ const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
@@ -596,8 +597,8 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
-      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${units} فيديو · ${uchs} شباتر`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
+      ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
@@ -626,12 +627,12 @@ function home(){
     const cards=g.chs.map(code=>{
       const c=CH[code], v=vidCount(code), u=unitCount(code);
       const pn=c.codes?'سياسة':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار');
-      const bits=[c.n+' '+pn];
-      if(v) bits.push(v+' فيديو');
-      if(u) bits.push(u+' فيديو وحدة');
+      const bits=[nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')];
+      if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
+      if(u) bits.push(nAr(u,'فيديو وحدة','فيديوهات وحدة'));
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${c.n} ${pn}${reqCount(code)?` · ${reqCount(code)} مستند مطلوب`:''}${v?' · '+v+' فيديو':''}${u?' · '+u+' فيديو وحدة':''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}${u?' · '+nAr(u,'فيديو وحدة','فيديوهات وحدة'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
     return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
@@ -647,7 +648,7 @@ function home(){
       <a class="tile" href="#/cov"><b>${missN}</b><span>معيار بدون فيديو</span></a>
     </div>
     ${bookCard('h')}
-    <h2 class="sec">الفصول — ${DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length} فصل في ${groups.length} مجموعات</h2>
+    <h2 class="sec">الفصول — ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
     <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
@@ -666,7 +667,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n} ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?'سياسة استرشادية':'معيار'}${reqCount(code)?` · ${reqCount(code)} مستند مطلوب`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${epKeys(code).length} فيديو`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
     <div class="list">${rows}</div>`;
@@ -790,13 +791,14 @@ function nz(s){
   if(!t) return '';
   return ' '+t.split(' ').map(stem).join(' ')+' ';
 }
-function nq(s){ return normS(s).split(' ').map(stem).filter(Boolean); }
+function arDigits(s){ return String(s==null?'':s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-(d.charCodeAt(0)>=0x06F0?0x06F0:0x0660))); }
+function nq(s){ return normS(arDigits(s)).split(' ').map(stem).filter(Boolean); }
 function buildSearch(){
   if(SX) return SX;
   const docs=[], seen={};
   (DATA.standards||[]).forEach(s=>{
     docs.push({side:'h',code:s.code,title:s.ar,frm:!!s.frm,
-      f:{code:normS(s.code).replace(/ /g,''), ar:nz(s.ar), pn:nz(s.pname||''), sum:nz(s.sum||''), txt:nz(s.text||''), en:nz((STEXT.en||{})[s.code]||'')},
+      f:{code:normS(s.code).replace(/ /g,''), ar:nz(s.ar), pn:nz(s.pname||''), sum:nz(s.sum||''), txt:nz(s.text||''), en:nz((STEXT.en||{})[s.code]||''), pg:' '+String(s.page||'')+' '},
       raw:{sum:s.sum||'', txt:s.text||'', en:(STEXT.en||{})[s.code]||'', ar:s.ar||''}});
   });
   UNITS.forEach(u=>{
@@ -809,7 +811,7 @@ function buildSearch(){
   SX={docs:docs};
   return SX;
 }
-const S_FIELDS=[['code',600],['ar',150],['pn',80],['sum',45],['en',40],['txt',18]];
+const S_FIELDS=[['code',600],['pg',300],['ar',150],['pn',80],['sum',45],['en',40],['txt',18]];
 function scoreDoc(d,terms,whole){
   const flat=d.f.code||'';
   let codeHit=0;
@@ -856,7 +858,10 @@ function snippetFor(d,terms){
   return '';
 }
 function renderSearch(q){
-  const terms=nq(q);
+  let q2=q;
+  const pm=/^(ص|صفحه|صفحه)?\s*(\d+)$/.exec(normS(arDigits(q)).trim());
+  if(pm) q2=pm[2];
+  const terms=nq(q2);
   if(!terms.length){ $('#app').innerHTML='<div class="empty">اكتب كلمة أو كود معيار.</div>'; return; }
   const whole=normS(q).replace(/ /g,'');
   const idx=buildSearch();
@@ -918,14 +923,14 @@ function videosPage(){
     return `<a class="uchap" href="#/v/c/${ch}">
       <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${list.length} فيديو · ${stds.size} معيار</span></span>
+        <span class="uk">${nAr(list.length,'فيديو','فيديوهات')} · ${nAr(stds.size,'معيار','معايير')}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   const total=new Set(filled.flatMap(c=>groups[c])).size;
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${total} فيديو مقسّمة على ${filled.length} ${filled.length===1?"فصل":(filled.length===2?"فصلين":"فصول")}. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(total,'فيديو','فيديوهات')} مقسّمة على ${nAr(filled.length,'فصل','فصول')}. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
@@ -1097,10 +1102,10 @@ function coverage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1>
       <p>المستشفيات: ${hv} من ${ht} معيار معاهم فيديو (${pct(hv,ht)}) · الوحدات: ${uv} من ${ut} (${pct(uv,ut)}). الأكواد اللي تحت كل فصل هي اللي لسه ملهاش فيديو — دوسي عليها تفتح المعيار.</p></section>
-    <h2 class="sec">المستشفيات — ${ht} معيار في ${hrows.length} فصل</h2>
+    <h2 class="sec">المستشفيات — ${nAr(ht,'معيار','معايير')} في ${nAr(hrows.length,'فصل','فصول')}</h2>
     <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${hrows.map(r=>blk(r,'c','s')).join('')}</div>
-    ${UNITS.length?`<h2 class="sec">وحدات الرعاية الأولية — ${ut} معيار في ${urows.length} شابتر</h2>
+    ${UNITS.length?`<h2 class="sec">وحدات الرعاية الأولية — ${nAr(ut,'معيار','معايير')} في ${nAr(urows.length,'فصل','فصول')}</h2>
     <div class="cov"><div class="covr covhead"><span>الشابتر</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${urows.map(r=>blk(r,'u/c','u/s')).join('')}</div>`
     :`<h2 class="sec">وحدات الرعاية الأولية — 161 معيار</h2><div class="count">قائمة فيديوهات الوحدات لسه بتوصل… افتحي الصفحة تاني بعد شوية.</div>`}
