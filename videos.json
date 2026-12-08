@@ -72,23 +72,11 @@
   "size": 7207786
  },
  "DAS.15": {
-  "ep": 104,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP104-DAS14-DAS15.mp4",
+  "ep": 365,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP365-DAS15.mp4",
   "title": "",
-  "size": 7207786,
-  "parts": [
-   {
-    "ep": 104,
-    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP104-DAS14-DAS15.mp4",
-    "size": 7207786
-   },
-   {
-    "ep": 365,
-    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP365-DAS15.mp4",
-    "size": 6483138
-   }
-  ],
-  "v": "7207786"
+  "size": 6483138,
+  "v": "6483138"
  },
  "DAS.16": {
   "ep": 105,
