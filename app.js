@@ -104,6 +104,7 @@ async function boot(){
   try{ UT=await (await fetch('unit-titles.json?v='+V+'&t='+T)).json(); }catch(e){ UT={order:[],topics:{}}; }
   try{ STEXT=await (await fetch('search-text.json?v='+V+'&t='+T)).json(); }catch(e){ STEXT={en:{}}; }
   try{ VIDS=await (await fetch('videos.json?v='+V+'&t='+T)).json(); }catch(e){ VIDS={}; }
+  const VJSON=new Set(Object.keys(VIDS));
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
     if(!m) return;
@@ -112,6 +113,7 @@ async function boot(){
       const c=/^([A-Z]{3})(\d{2})$/i.exec(tok);
       if(c){ const code=c[1].toUpperCase()+'.'+c[2]; const cur=VIDS[code];
         if(!cur) VIDS[code]={ep:ep,url:a.url,title:'',size:a.size||0};
+        else if(VJSON.has(code)){ if(cur.ep===ep&&!cur.size&&a.size) cur.size=a.size; }
         else if(cur.ep!==ep){ const ps=cur.parts||[{ep:cur.ep,url:cur.url,size:cur.size||0}]; if(!ps.some(x=>x.ep===ep)) ps.push({ep:ep,url:a.url,size:a.size||0}); ps.sort((x,y)=>x.ep-y.ep); cur.parts=ps; }
         else if(!cur.size&&a.size) cur.size=a.size; }
     });
