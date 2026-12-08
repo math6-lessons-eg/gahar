@@ -1271,8 +1271,9 @@ function route(){
   if(h) remember(a,h);
   $('#app').innerHTML=html;
   document.body.classList.toggle('pv', a==='f'&&!!b);
+  document.body.classList.toggle('mrw', a==='mr');
   if(a==='frm'&&b) loadSub(b);
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : (a==='frm' ? 'frm' : 'std'))));
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : (a==='mr' ? 'mr' : 'std')))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
