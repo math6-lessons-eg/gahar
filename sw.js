@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v53';
+const SHELL = 'gshell-v54';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './pages.json', './unit-titles.json', './search-text.json', './videos.json', './units.json', './manifest.webmanifest',
