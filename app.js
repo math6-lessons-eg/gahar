@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='18';
+  const V='19';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -520,12 +520,12 @@ RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e
 const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
-const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg'};
+const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg',IRS:'icons/irs.svg'};
 function chapIcon(code){ if(IMGICONS[code]) return `<img class="icimg" src="${IMGICONS[code]}" alt="" aria-hidden="true">`; const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const GROUPS=[
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
-  {t:'إدارة المخاطر', chs:['RSK']},
+  {t:'إدارة المخاطر', chs:['RSK','IRS']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
@@ -685,11 +685,11 @@ function home(){
     const cards=g.chs.map(code=>{
       const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code));
       const pn=c.codes?'سياسة':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار');
-      const bits=[nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')];
+      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):'قريبًا')];
       if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):'قريبًا')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
     return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
@@ -725,10 +725,10 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${(c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n?((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
-    <div class="list">${rows}</div>
+    <div class="list">${rows||'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>'}</div>
     ${formsOf(code)}`;
 }
 
