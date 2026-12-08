@@ -133,6 +133,14 @@ async function boot(){
       try{ localStorage.setItem('gv',JSON.stringify({t:Date.now(),a:assets})); }catch(e){}
       const before=Object.keys(VIDS).length;
       mapAssets(assets);
+      const freshEps=new Set(assets.map(a=>{const m=/^GAHAR-EP(\d+)-/i.exec(a.name||'');return m?+m[1]:0}).filter(Boolean));
+      Object.keys(VIDS).forEach(k=>{const c=VIDS[k]; if(c&&Array.isArray(c.parts)){
+        const ps=c.parts.filter(p=>freshEps.has(p.ep));
+        if(ps.length!==c.parts.length){
+          if(ps.length===1){ const p=ps[0]; c.ep=p.ep; c.url=p.url; c.size=p.size||0; delete c.parts; }
+          else if(ps.length>1){ c.parts=ps; }
+        }
+      }});
       const now=Object.keys(VIDS).length;
       VIDS_READY=true; VIDS_FAIL=false;
       const v=document.querySelector('video');
