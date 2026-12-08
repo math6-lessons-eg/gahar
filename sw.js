@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v317';
+const SHELL = 'gshell-v318';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './pages.json', './unit-titles.json', './search-text.json', './videos.json', './units.json', './ip.json', './rm.json', './field.json', './manifest.webmanifest',
@@ -55,6 +55,7 @@ const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './thumbs/ep547.webp',
   './thumbs/ep548.webp',
   './thumbs/ep549.webp',
+  './thumbs/ep550.webp',
   './thumbs/ep521.webp','./thumbs/rm-01.webp','./thumbs/rm-02.webp','./thumbs/rm-03.webp','./thumbs/rm-04.webp','./thumbs/rm-05.webp','./thumbs/rm-06.webp','./thumbs/rm-07.webp','./thumbs/rm-08.webp','./thumbs/rm-09.webp','./thumbs/rm-10.webp','./thumbs/rm-11.webp','./thumbs/rm-12.webp'];
 
 self.addEventListener('install', e => {
