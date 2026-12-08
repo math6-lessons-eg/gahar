@@ -397,4 +397,4 @@ body.mrw .mrdl .mrcard{flex:1 1 320px}
 .mrvidft{font-size:12.5px;color:#6b7a80;line-height:1.8;padding:8px 2px 0}
 .mrvid.collapsed .btn{width:100%;margin-top:10px}
 
-.entxt{white-space:pre-wrap;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:13px;line-height:1.75;color:#22343b;background:#f7fafb;border:1px solid #e3e8ea;border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+.entxt{white-space:pre-wrap;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:13px;line-height:1.75;color:#22343b;background:#f7fafb;border:1px solid #e3e8ea;border-radius:12px;padding:12px 14px;overflow-wrap:break-word}

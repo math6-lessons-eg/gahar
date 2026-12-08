@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='16';
+  const V='17';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -661,7 +661,7 @@ function hospVidBlock(){
   const eps=vidEps();
   const rows=eps.map(x=>{
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
-    return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${esc(t)}</span><span class="vdur">${esc(d)}</span></a>`;
+    return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(d)}</span></a>`;
   }).join('');
   return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(Object.keys(VIDS).length,'فيديو','فيديوهات')} في ${eps.length} ملف</span></summary><div class="vlist">${rows}</div></details>`;
 }
@@ -720,7 +720,7 @@ function chapter(code){
     const v=vidOK(s.code), vs=vidSoon(s.code);
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
-      <span class="tt">${esc(s.ar)}
+      <span class="tt">${ltr(s.ar)}
         <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار')))}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
@@ -806,7 +806,7 @@ function standard(key){
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
       <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
-      <h1>${esc(s.ar)}</h1>
+      <h1>${ltr(s.ar)}</h1>
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${drive?`<div class="actions">
         <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
@@ -938,7 +938,7 @@ function renderSearch(q){
     const snip=d.side==='h'?snippetFor(d,terms):'';
     return `<a class="row" href="${esc(href)}">
       <span class="code">${esc(d.code)}${d.frm?' ن':''}</span>
-      <span class="tt">${esc(d.title)}
+      <span class="tt">${ltr(d.title)}
         <span class="tags"><span class="tag ${d.side==='h'?'h':'u'}">${d.side==='h'?'مستشفيات':'وحدات'}</span>${d.frm?'<span class="tag p">نموذج</span>':''}</span>
         ${snip?`<span class="snip">${snip}</span>`:''}
       </span></a>`;
@@ -1003,7 +1003,7 @@ function videoChapter(ch){
     return `<a class="row" href="#/s/${codes[0]}">
       ${thumbEp(x.ep,x.part)?`<img class="rthumb" src="${thumbEp(x.ep,x.part)}" alt="" loading="lazy">`:''}
       <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}${x.nparts>1?' · جزء '+arNum(x.part):''}</span>
-      <span class="tt">${esc(title)}
+      <span class="tt">${ltr(title)}
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}${isWatched('e'+(x.ep||codes[0]))?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(x.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
@@ -1087,7 +1087,7 @@ function handout(key){
   }
   return `<div class="ph-head"><span class="ph-brand">جهار في جيبك · إدارة سلامة المرضى</span><span class="ph-sub">${isU?'وحدات الرعاية الأولية':'المستشفيات'} · معايير جهار GAHAR 2025</span></div>
     <div class="ph-code">${esc(code)}</div>
-    <h1 class="ph-t">${esc(title)}</h1>
+    <h1 class="ph-t">${ltr(title)}</h1>
     <div class="ph-ch">${esc(chName)}</div>
     <div class="ph-meta">
       <span class="ph-pg">${esc(page)}</span>
