@@ -664,10 +664,11 @@
   "size": 3131952
  },
  "MMS.07": {
-  "ep": 252,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP252-MMS07.mp4",
-  "title": "",
-  "size": 2455876
+  "ep": 474,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP474-MMS07-GSR21.mp4",
+  "title": "الأدوية المتشابهة في الشكل والنطق",
+  "size": 4163782,
+  "v": "4163782"
  },
  "OGM.05": {
   "ep": 253,
@@ -1805,5 +1806,12 @@
   "title": "الأدوية عالية الخطورة والإلكتروليتات المركزة",
   "size": 4091379,
   "v": "4091379"
+ },
+ "GSR.21": {
+  "ep": 474,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP474-MMS07-GSR21.mp4",
+  "title": "الأدوية المتشابهة في الشكل والنطق",
+  "size": 4163782,
+  "v": "4163782"
  }
 }
