@@ -791,7 +791,7 @@ function standard(key){
         <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
-      ${FORMS.some(f=>f.std===s.code)?`<div class="actions"><a class="btn alt" href="#/frm">نموذج المعيار وشرحه</a></div>`:''}
+      ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a><span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span></div>`:''})()}
       <div class="actions">
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
