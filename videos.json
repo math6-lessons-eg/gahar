@@ -341,10 +341,11 @@
   "v": "4613571"
  },
  "EFS.07": {
-  "ep": 137,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP137-EFS07.mp4",
-  "title": "",
-  "size": 4287258
+  "ep": 479,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP479-EFS07-GSR26.mp4",
+  "title": "خطة السلامة والأمن",
+  "size": 4116603,
+  "v": "4116603"
  },
  "EFS.08": {
   "ep": 138,
@@ -1845,5 +1846,12 @@
   "title": "خطة إدارة المواد الخطرة والنفايات",
   "size": 4613571,
   "v": "4613571"
+ },
+ "GSR.26": {
+  "ep": 479,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP479-EFS07-GSR26.mp4",
+  "title": "خطة السلامة والأمن",
+  "size": 4116603,
+  "v": "4116603"
  }
 }
