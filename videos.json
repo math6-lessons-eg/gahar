@@ -35,16 +35,18 @@
   "v": "3018822"
  },
  "DAS.06": {
-  "ep": 99,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP99-DAS06.mp4",
-  "title": "",
-  "size": 7114099
+  "ep": 494,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP494-DAS06.mp4",
+  "title": "فحص تحت الإشراف",
+  "size": 2829890,
+  "v": "2829890"
  },
  "DAS.07": {
-  "ep": 100,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP100-DAS07.mp4",
-  "title": "",
-  "size": 6856328
+  "ep": 495,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP495-DAS07.mp4",
+  "title": "الإبلاغ عن نتائج الأشعة في الوقت المعتمد",
+  "size": 3076290,
+  "v": "3076290"
  },
  "DAS.10": {
   "ep": 101,
