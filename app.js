@@ -779,6 +779,7 @@ function pagerNav(list,i,hrefFn){
   </div>`;
 }
 
+const CODEALIAS={'GSR.01':'ACT.03'};
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
   const v=vidOK(s.code), vsoon=vidSoon(s.code);
@@ -1442,7 +1443,7 @@ function route(){
   const [a,b,c]=h.split('/');
   let html;
   if(a==='c'&&b) html=chapter(b);
-  else if(a==='s'&&b) html=standard(b);
+  else if(a==='s'&&b){ const al=CODEALIAS[b]; html=standard(al||b); if(al) html=`<div class="note aliasnote">${esc(b)} مدموج في الكتاب جوّه ${esc(al)} — نفس الصفحة.</div>`+html; }
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);
