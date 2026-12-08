@@ -531,10 +531,11 @@
   "v": "3220559"
  },
  "OGM.12": {
-  "ep": 201,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP201-OGM12.mp4",
-  "title": "",
-  "size": 1825093
+  "ep": 604,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP604-OGM12.mp4",
+  "title": "نظام فواتير المرضى",
+  "size": 2614111,
+  "v": "2614111"
  },
  "OGM.16": {
   "ep": 202,
@@ -626,10 +627,11 @@
   "v": "2050371"
  },
  "OGM.10": {
-  "ep": 226,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP226-OGM10.mp4",
-  "title": "",
-  "size": 4593666
+  "ep": 602,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP602-OGM10.mp4",
+  "title": "سلسلة التوريد",
+  "size": 2513509,
+  "v": "2513509"
  },
  "CSS.06": {
   "ep": 484,
@@ -639,25 +641,11 @@
   "v": "3749413"
  },
  "OGM.14": {
-  "ep": 231,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP231-OGM14-P1.mp4",
-  "title": "",
-  "size": 4034967,
-  "part": 1,
-  "parts": [
-   {
-    "ep": 231,
-    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP231-OGM14-P1.mp4",
-    "size": 4034967,
-    "part": 1
-   },
-   {
-    "ep": 231,
-    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP231-OGM14-P2.mp4",
-    "size": 4442826,
-    "part": 2
-   }
-  ]
+  "ep": 606,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP606-OGM14.mp4",
+  "title": "ثقافة السلامة والجودة",
+  "size": 3788227,
+  "v": "3788227"
  },
  "CAI.01": {
   "ep": 232,
@@ -751,10 +739,11 @@
   "v": "3840010"
  },
  "OGM.13": {
-  "ep": 256,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP256-OGM13.mp4",
-  "title": "",
-  "size": 2492999
+  "ep": 605,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP605-OGM13.mp4",
+  "title": "الخدمات المتعاقد عليها",
+  "size": 2555113,
+  "v": "2555113"
  },
  "OGM.17": {
   "ep": 257,
@@ -806,10 +795,11 @@
   "size": 1876860
  },
  "OGM.09": {
-  "ep": 273,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP273-OGM09.mp4",
-  "title": "",
-  "size": 2539475
+  "ep": 601,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP601-OGM09.mp4",
+  "title": "مشرف لكل قسم",
+  "size": 2535257,
+  "v": "2535257"
  },
  "ICD.02": {
   "ep": 448,
@@ -910,10 +900,11 @@
   "v": "2216582"
  },
  "OGM.11": {
-  "ep": 301,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP301-OGM11.mp4",
-  "title": "",
-  "size": 2676507
+  "ep": 603,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP603-OGM11.mp4",
+  "title": "تخزين ومخزون",
+  "size": 3054252,
+  "v": "3054252"
  },
  "CAI.02": {
   "ep": 302,
