@@ -638,14 +638,13 @@ function home(){
   if(rest.length) groups.push({t:'فصول أخرى',chs:rest});
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
-      const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code)), u=unitCount(code);
+      const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code));
       const pn=c.codes?'سياسة':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار');
       const bits=[nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')];
       if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
-      if(u) bits.push(nAr(u,'فيديو وحدة','فيديوهات وحدة'));
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}${u?' · '+nAr(u,'فيديو وحدة','فيديوهات وحدة'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
     return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
