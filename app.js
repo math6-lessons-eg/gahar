@@ -357,6 +357,11 @@ function stat(){
 
 
 const ICONS={
+IP:`<circle cx="24" cy="24" r="15" fill="none" stroke="#0e5566" stroke-width="3" stroke-dasharray="24 6"/>
+<path d="M24 9a15 15 0 0 1 12.6 6.9" fill="none" stroke="#17909f" stroke-width="3.2"/>
+<path d="M38.4 16.6 41 10.4l-6.6.8z" fill="#17909f"/>
+<circle cx="24" cy="24" r="6.2" fill="#dcae37"/>
+<path d="M21 24.2l2.3 2.3 4.1-4.8" stroke="#ffffff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
 MR:`<rect x="6" y="4" width="28" height="32" rx="3" fill="#ffffff" stroke="#0e5566" stroke-width="2.8"/>
 <rect x="11" y="9" width="18" height="6" rx="2" fill="#17909f" opacity=".22"/>
 <path d="M11 20h18M11 25h18M11 30h11" stroke="#17909f" stroke-width="2.6" stroke-linecap="round"/>`,
@@ -534,6 +539,7 @@ function placeLabel(hash){
   if(p[0]==='frm') return 'مكتبة النماذج';
   if(p[0]==='f'&&p[1]) return 'معاينة '+p[1];
   if(p[0]==='mr') return 'الملف الطبي';
+  if(p[0]==='ip') return 'مشاريع التحسين';
   if(p[0]==='frm'&&p[1]&&MRPAGES[p[1]]) return MRPAGES[p[1]].t;
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
@@ -620,6 +626,7 @@ function start(){
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${hst.seen} من ${hst.total}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
+      ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">فيديوهات المشاريع — قريبًا</span>')}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
@@ -1229,6 +1236,22 @@ function allFormsBlock(){
   return `<details class="vblock"><summary>نماذج الملف الطبي <span class="vn">${nAr(FORMS.length,'نموذج','نماذج')}</span></summary><div class="vlist">${FORMS.map(f=>`<a class="vrow" href="#/f/${esc(f.c)}"><span class="vcode">${esc(f.c)}</span><span class="vtt">${ltr(f.ar)}</span><span class="vdur">ص ${f.pg}</span></a>`).join('')}</div></details>`;
 }
 
+let IPV=null;
+function ipPage(){
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 مشاريع التحسين</div>
+    <section class="hero"><h1><span class="hich">${chapIcon('IP')}</span>مشاريع التحسين</h1>
+      <p>فيديوهات مشاريع التحسين بالمستشفى: الفكرة، الدورة، والنتيجة — بترتيب من الأحدث.</p></section>
+    <div id="ipc"><div class="empty">بجيب الفيديوهات…</div></div>`;
+}
+function fillIP(){
+  const b=document.getElementById('ipc'); if(!b) return;
+  fetch('ip.json?v=1').then(r=>r.json()).then(j=>{
+    IPV=(j&&j.videos)||[];
+    if(!IPV.length){ b.innerHTML='<div class="ipsoon"><b>قريبًا</b><span>فيديوهات مشاريع التحسين هتنزل هنا أول ما توصل — كل فيديو بعنوانه ووصفه.</span></div>'; return; }
+    const sorted=IPV.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
+    b.innerHTML=sorted.map(v=>`<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(v.url)}"></video>`}</div><h3>${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${v.date?`<div class="ipdate">${ltr(v.date)}</div>`:''}</div>`).join('');
+  }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الفيديوهات دلوقتي.</div>'; });
+}
 let GUIDE=null;
 function ltr(t){
   const e=String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1344,6 +1367,7 @@ function route(){
   else if(a==='cov') html=coverage();
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
+  else if(a==='ip') html=ipPage();
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
   else if(a==='mr'&&b==='p') html=guideIndex();
   else if(a==='mr') html=mrPage();
@@ -1356,10 +1380,11 @@ function route(){
   document.body.classList.toggle('pv', a==='f'&&!!b);
   document.body.classList.toggle('mrw', a==='mr');
   if(a==='frm'&&b) loadSub(b);
+  if(a==='ip') fillIP();
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();
   else if(a==='mr') fillMrLists();
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : (a==='mr' ? 'mr' : 'std')))));
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip') ? a : 'std')))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
