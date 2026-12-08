@@ -636,11 +636,12 @@ function start(){
 
 function hospVidBlock(){
   if(!VIDS_READY||!Object.keys(VIDS).length) return '';
-  const rows=vidEps().map(x=>{
+  const eps=vidEps();
+  const rows=eps.map(x=>{
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
     return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${esc(t)}</span><span class="vdur">${esc(d)}</span></a>`;
   }).join('');
-  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(Object.keys(VIDS).length,'فيديو','فيديوهات')}</span></summary><div class="vlist">${rows}</div></details>`;
+  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(Object.keys(VIDS).length,'فيديو','فيديوهات')} في ${eps.length} ملف</span></summary><div class="vlist">${rows}</div></details>`;
 }
 function unitVidBlock(){
   if(!UNITS.length) return '';
