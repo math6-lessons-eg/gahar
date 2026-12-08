@@ -628,7 +628,7 @@ function start(){
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${hst.seen} من ${hst.total}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
-      ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">فيديوهات المشاريع — قريبًا</span>')}
+      ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
@@ -1243,7 +1243,10 @@ function ipPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 مشاريع التحسين</div>
     <section class="hero"><h1><span class="hich">${chapIcon('IP')}</span>مشاريع التحسين</h1>
       <p>سلسلة شرح مشروع تحسين خطوة بخطوة: الفكرة، الدورة، والنتيجة — بترتيب الحلقات.</p></section>
-    <div id="ipc"><div class="empty">بجيب الفيديوهات…</div></div>`;
+    <h2 class="sec">سلسلة الشرح — خطوة بخطوة</h2>
+    <div id="ipc"><div class="empty">بجيب الفيديوهات…</div></div>
+    <h2 class="sec">مشاريع من الميدان</h2>
+    <div id="ipf"><div class="empty">بجيب المشاريع…</div></div>`;
 }
 const AR_MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function arDate(x){const m=String(x||'').split('-'); if(m.length!==3) return ''; const mo=AR_MON[parseInt(m[1],10)-1]; if(!mo) return ''; return arNum(parseInt(m[2],10))+' '+mo+' '+arNum(parseInt(m[0],10));}
@@ -1258,6 +1261,21 @@ function fillIP(){
       const meta=[(v.n&&v.total)?`حلقة ${arNum(v.n)} من ${arNum(v.total)}`:'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?arDate(v.date):''].filter(Boolean).join(' \u00b7 ');
       return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
   }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الفيديوهات دلوقتي.</div>'; });
+  fillField();
+}
+function fillField(){
+  const f=document.getElementById('ipf'); if(!f) return;
+  fetch('field.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
+    const list=((j&&j.projects)||[]).slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||(x.n||999)-(y.n||999));
+    if(!list.length){
+      f.innerHTML='<div class="ipsoon"><b>جاهز للمشاريع</b><span>المشاريع اللي بتتنفذ في المستشفى هتنزل هنا أول ما توصل — كل مشروع بفيديوه، وعنوانه، والمكان اللي اتعمل فيه.</span></div>';
+      return;
+    }
+    f.innerHTML=list.map(v=>{
+      const src=v.url?(v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'')):'';
+      const meta=[v.place?esc(v.place):'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?arDate(v.date):''].filter(Boolean).join(' \u00b7 ');
+      return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
+  }).catch(()=>{ f.innerHTML='<div class="empty">مش قادر أجيب المشاريع دلوقتي.</div>'; });
 }
 let GUIDE=null;
 function ltr(t){
