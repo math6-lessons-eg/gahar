@@ -783,7 +783,7 @@ function standard(key){
     return `${num&&pt.ep?`<img class="vthumb" src="${thumbEp(pt.ep,pt.part)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
       ? `<iframe src="https://www.youtube.com/embed/${esc(pt.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
       : `<video controls playsinline preload="metadata" src="${esc(vsrcOf(pt))}"></video>`}</div>
-      <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}</div>
+      <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}${v.title?' · '+esc(v.title):''}</div>
       ${pt.yt?'':vrow(vkey(pt),vsrcOf(pt),pt.size)}`;
   };
   const video=v? vps.map(vblock).join('')
