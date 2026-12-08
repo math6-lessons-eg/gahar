@@ -815,10 +815,11 @@
   "size": 2698270
  },
  "IPC.04": {
-  "ep": 297,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP297-IPC04.mp4",
-  "title": "",
-  "size": 2678264
+  "ep": 475,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP475-IPC04-GSR22.mp4",
+  "title": "نظافة الأيدي",
+  "size": 4326534,
+  "v": "4326534"
  },
  "OGM.03": {
   "ep": 298,
@@ -1813,5 +1814,12 @@
   "title": "الأدوية المتشابهة في الشكل والنطق",
   "size": 4163782,
   "v": "4163782"
+ },
+ "GSR.22": {
+  "ep": 475,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP475-IPC04-GSR22.mp4",
+  "title": "نظافة الأيدي",
+  "size": 4326534,
+  "v": "4326534"
  }
 }
