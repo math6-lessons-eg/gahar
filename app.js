@@ -533,6 +533,7 @@ function placeLabel(hash){
   if(p[0]==='frm') return 'مكتبة النماذج';
   if(p[0]==='f'&&p[1]) return 'معاينة '+p[1];
   if(p[0]==='mr') return 'الملف الطبي';
+  if(p[0]==='frm'&&p[1]&&MRPAGES[p[1]]) return MRPAGES[p[1]].t;
   if(p[0]==='p'&&p[1]) return 'ورقة معيار '+String(p[1]).replace('u:','');
   if(p[0]==='u'&&p[1]==='s'&&p[2]) return 'معيار وحدات '+p[2];
   if(p[0]==='u'&&p[1]==='c'&&p[2]) return 'فصل '+p[2];
@@ -1166,6 +1167,11 @@ function formsPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 مكتبة النماذج</div>
     <section class="hero"><h1>مكتبة النماذج</h1><p>${nAr(FORMS.length,'نموذج استرشادي','نماذج استرشادية')}، وكل نموذج معه ملف شرحه. الملفات بصيغة Word قابلة للتعديل، وأرقام الصفحات من تذييل صفحات دليل ٢٠٢٥.</p></section>
     <div class="actions"><a class="btn" href="#/f/index">عرض الفهرس</a>${fLink(FORMS_INDEX,'نزّل فهرس النماذج','btn alt')}</div>
+    <div class="fsub">
+      <a href="#/frm/vs"><b>الملف الطبي مقابل جهار</b><span>الستة GSR · جدول المقارنة · قايمة الناقص</span></a>
+      <a href="#/frm/cl"><b>بنود جهار عن الملف الطبي — بالنوع</b><span>77 بند على 76 معيار في 14 قسم</span></a>
+      <a href="#/frm/idx"><b>فهرس نماذج الملفين</b><span>105 + 67 صفحة بالأكواد والصفحات</span></a>
+    </div>
     <div class="flist">
     ${FORMS.map(f=>`<div class="fcard">
       <div class="fhead"><span class="fcode">${esc(f.c)}</span><span class="fpg">صفحة ${f.pg}</span></div>
@@ -1203,14 +1209,26 @@ function mrPage(){
       <a class="mrcard" href="mr/${encodeURIComponent('ملف-طبى-الاعتماد-21.pdf')}" download><b>الملف الطبي للاعتماد</b><span>التأمين الصحي ٢٠٢١ · 105 صفحة · PDF</span></a>
       <a class="mrcard" href="mr/${encodeURIComponent('الملف-الطبى-للاعتماد-2015.pdf')}" download><b>الملف الطبي — وزارة الصحة ٢٠١٥</b><span>67 صفحة · PDF</span></a>
     </div>
-    <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها. وكل أرقام الصفحات تحت هي <b>رقم الصفحة المطبوع</b> في كتاب المعايير — صفحة الـPDF = المطبوع + 2.</div>
-    <div id="mrc" class="mrc"><div class="empty">بجيب المحتوى…</div></div>
-    <h2 class="sh" id="eps">الحلقات</h2>
-    <div class="empty">الحلقات جاية قريب.</div>`;
+    <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
+    <h2 class="sh" id="sheets">شرح الملف ورقة ورقة</h2>
+    <div class="empty">لسه بيتجهّز — هيتملى قريب.</div>`;
 }
-function loadMr(){
-  const b=document.getElementById('mrc'); if(!b) return;
-  fetch('mr/content.html?v=1').then(r=>r.text()).then(t=>{ b.innerHTML=t; })
+
+const MRPAGES={
+ vs:{t:'الملف الطبي مقابل جهار', f:'forms/mr-vs-gahar.html', s:'الستة GSR الناقصة، وجدول مقارنة كل نموذج بالمعايير اللي بيخدمها، وقايمة الناقص.'},
+ cl:{t:'بنود جهار عن الملف الطبي — بالنوع', f:'forms/mr-clauses.html', s:'77 بند على 76 معيار، مقسمين 14 قسم بنوع المستند.'},
+ idx:{t:'فهرس نماذج الملفين', f:'forms/mr-forms-index.html', s:'التأمين الصحي ٢٠٢١ (105 صفحة) ووزارة الصحة ٢٠١٥ (67 صفحة) بالكود المطبوع والصفحة.'}
+};
+function mrSubPage(key){
+  const p=MRPAGES[key];
+  if(!p) return `<div class="crumb"><a href="#/frm">مكتبة النماذج</a></div><div class="empty">الصفحة غير موجودة</div>`;
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/frm">مكتبة النماذج</a> \u2039 ${esc(p.t)}</div>
+    <section class="hero"><h1>${esc(p.t)}</h1><p>${esc(p.s)}</p></section>
+    <div id="subc" class="mrc"><div class="empty">بجيب المحتوى…</div></div>`;
+}
+function loadSub(key){
+  const p=MRPAGES[key], b=document.getElementById('subc'); if(!p||!b) return;
+  fetch(p.f+'?v=1').then(r=>r.text()).then(t=>{ b.innerHTML=t; })
     .catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>'; });
 }
 
@@ -1225,6 +1243,7 @@ function route(){
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='cov') html=coverage();
+  else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='mr') html=mrPage();
   else if(a==='f'&&b) html=previewPage(b,c);
@@ -1234,7 +1253,7 @@ function route(){
   if(h) remember(a,h);
   $('#app').innerHTML=html;
   document.body.classList.toggle('pv', a==='f'&&!!b);
-  if(a==='mr') loadMr();
+  if(a==='frm'&&b) loadSub(b);
   const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : (a==='frm' ? 'frm' : 'std'))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
