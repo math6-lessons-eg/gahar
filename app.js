@@ -277,7 +277,7 @@ function unitsPage(){
   const serRow=ser.length?`<div class="list"><a class="row" href="#/u/c/SER"><img class="rthumb" src="thumbs/u-SER.webp" alt="" loading="lazy"><span class="code">مدخل</span><span class="tt">${esc(unitTitle(ser[0]))}<span class="tags"><span class="tag v">فيديو</span></span></span></a></div>`:'';
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
-      <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصول. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
+      <p>${unitStats().stds} معيار و${UNITS.length} فيديو مقسّمة على ${chs.length} فصل. اختاري الشابتر تشوفي معاييره وفيديوهاته.</p></section>
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
@@ -592,7 +592,7 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${pols} سياسة · ${DATA.chapters.filter(c=>c.code!=='REF').length} فصل · ${vids} فيديو`,`<span class="tc">شاهدت ${watchedIn(hk)} من ${hk.length}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${units} فيديو · ${uchs} شباتر`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
     </div>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
@@ -643,7 +643,7 @@ function home(){
       <a class="tile" href="#/cov"><b>${missN}</b><span>معيار بدون فيديو</span></a>
     </div>
     ${bookCard('h')}
-    <h2 class="sec">الفصول — ${DATA.chapters.length} فصل في ${groups.length} مجموعات</h2>
+    <h2 class="sec">الفصول — ${DATA.chapters.filter(c=>c.code!=='REF').length} فصل في ${groups.length} مجموعات</h2>
     ${blocks}
     <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
@@ -666,7 +666,7 @@ function chapter(code){
     <div class="list">${rows}</div>`;
 }
 
-const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ'];
+const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ','المعيار بيطلب','شكله في الشيفت','المراجع بيسأل على إيه','الأخطاء الشائعة'];
 function policySections(s){
   const toks=String(s.text||'').split('|').map(t=>t.trim()).filter(Boolean);
   const out=[]; let cur=null;
@@ -754,7 +754,7 @@ function standard(key){
       ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
       ${policyBody(s)}
-      <div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>
+      ${(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">لا يوجد مستند استرشادي لهذا المعيار.</div>`}
       ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
     </section>`;
 }
@@ -992,7 +992,7 @@ function phSecs(s){
 
 function handout(key){
   const isU=String(key).indexOf('u:')===0;
-  let code,title,chName,stmt='',body='',page='',vurl='',path;
+  let code,title,chName,stmt='',body='',page='',vurl='',path,hasDoc=false;
   if(isU){
     const k=String(key).slice(2), u=UNITS.find(x=>x.key===k);
     if(!u) return '';
@@ -1010,6 +1010,7 @@ function handout(key){
     const bk=bookFor(s);
     page=bk?((bk.side==='h'?'دليل معايير المستشفيات':'دليل معايير وحدات الرعاية الأولية')+' — صفحة '+bk.shown):'';
     const v=vidOK(s.code); vurl=v?(v.url||''):'';
+    hasDoc=!!(s.pid||s.text||s.sum);
     path='s/'+key;
   }
   return `<div class="ph-head"><span class="ph-brand">جهار في جيبك · إدارة سلامة المرضى</span><span class="ph-sub">${isU?'وحدات الرعاية الأولية':'المستشفيات'} · معايير جهار GAHAR 2025</span></div>
@@ -1022,7 +1023,7 @@ function handout(key){
     </div>
     ${stmt?`<h2 class="ph-h">نص المعيار</h2><div class="ph-stmt" dir="ltr">${esc(stmt)}</div>`:''}
     ${body?`<h2 class="ph-h">السياسة الاسترشادية</h2><div class="ph-body">${body}</div>`:''}
-    <div class="ph-note ph-end">سياسة استرشادية مبنية على معيار جهار ${esc(code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`;
+    ${hasDoc?`<div class="ph-note ph-end">سياسة استرشادية مبنية على معيار جهار ${esc(code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="ph-note ph-end">لا يوجد مستند استرشادي لهذا المعيار.</div>`}`;
 }
 
 function handoutPage(key){
@@ -1061,14 +1062,14 @@ function coverage(){
     <div class="count"><a href="javascript:location.reload()" class="covlink">حدّثي الصفحة وجرّبي تاني ←</a></div>`;
   const hrows=[]; let ht=0,hv=0;
   DATA.chapters.forEach(c=>{
-    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm);
+    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm&&c.code!=='REF');
     if(!stds.length) return;
     const miss=stds.filter(s=>!VIDS[s.code]).map(s=>s.code);
     ht+=stds.length; hv+=stds.length-miss.length;
     hrows.push({code:c.code,name:c.ar,n:stds.length,v:stds.length-miss.length,miss:miss});
   });
   const byCh={};
-  Object.keys(PAGES.U||{}).forEach(k=>{ const ch=k.slice(0,3); (byCh[ch]=byCh[ch]||[]).push(k); });
+  Object.keys(PAGES.U||{}).forEach(k=>{ if(k.indexOf('GSR.')===0) return; const ch=k.slice(0,3); (byCh[ch]=byCh[ch]||[]).push(k); });
   const have=new Set(UNITS.filter(u=>u.num!==null).map(u=>u.key));
   const urows=[]; let ut=0,uv=0;
   const uorder=(UT.order&&UT.order.length)?UT.order:[];
