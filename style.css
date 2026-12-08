@@ -322,3 +322,16 @@ body.pv main#app{padding:0;margin:0;max-width:none}
 .fsub a{display:block;background:#eef6f7;border:1px solid #d7e6e9;border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
 .fsub a b{display:block;font-size:14px;color:#0d5a68;line-height:1.6}
 .fsub a span{font-size:12px;color:#6b7a80;line-height:1.7}
+/* video blocks inside sections */
+.vblock{margin:16px 0;border:1px solid #d7e6e9;border-radius:14px;background:#fff;overflow:hidden}
+.vblock>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-size:14px;color:#0d5a68;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eef6f7}
+.vblock>summary::-webkit-details-marker{display:none}
+.vblock>summary::after{content:'\2039';transform:rotate(-90deg);transition:transform .2s;font-size:16px;color:#0d5a68}
+.vblock[open]>summary::after{transform:rotate(90deg)}
+.vblock .vn{font-weight:600;font-size:12px;color:#6b7a80;margin-inline-start:auto;margin-inline-end:8px}
+.vlist{max-height:60vh;overflow:auto}
+.vrow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #eef2f4;text-decoration:none;color:inherit}
+.vrow .vcode{font-size:12px;font-weight:700;color:#0d6e7a;direction:ltr;min-width:64px}
+.vrow .vtt{flex:1;font-size:13px;line-height:1.6;color:#22343c}
+.vrow .vdur{font-size:11px;color:#6b7a80;direction:ltr}
+.btn.off{opacity:.55;pointer-events:none;cursor:default}

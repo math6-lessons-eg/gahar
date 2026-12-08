@@ -292,7 +292,8 @@ function unitsPage(){
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
-    ${bookCard('u')}`;
+    ${bookCard('u')}
+    ${unitVidBlock()}`;
 }
 
 function unitChapter(ch){
@@ -620,6 +621,7 @@ function start(){
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
     </div>
+    ${hospVidBlock()}
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
       <b>تقدمك</b>
@@ -631,6 +633,20 @@ function start(){
       </div>
       <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
     </div>`;
+}
+
+function hospVidBlock(){
+  if(!VIDS_READY||!Object.keys(VIDS).length) return '';
+  const rows=vidEps().map(x=>{
+    const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
+    return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${esc(t)}</span><span class="vdur">${esc(d)}</span></a>`;
+  }).join('');
+  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(Object.keys(VIDS).length,'فيديو','فيديوهات')}</span></summary><div class="vlist">${rows}</div></details>`;
+}
+function unitVidBlock(){
+  if(!UNITS.length) return '';
+  const rows=UNITS.map(u=>`<a class="vrow" href="#/u/${esc(u.key)}"><span class="vcode">${esc(u.key)}</span><span class="vtt">${esc(unitTitle(u))}</span></a>`).join('');
+  return `<details class="vblock"><summary>فيديوهات الوحدات <span class="vn">${nAr(UNITS.length,'فيديو','فيديوهات')}</span></summary><div class="vlist">${rows}</div></details>`;
 }
 
 function home(){
@@ -1178,7 +1194,7 @@ function formsPage(){
       <b class="fttl">${esc(f.ar)}</b>
       <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
       <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
-      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a></div>
+      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a><span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span></div>
     </div>`).join('')}
     </div>
     <div class="note">النماذج استرشادية، ولكل مستشفى الحق في اختيار نموذج خاص به بما لا يخالف المعايير. أي تعديل على نموذج يُصدر بإصدار جديد ويُسحب القديم من التداول.</div>`;
@@ -1211,7 +1227,9 @@ function mrPage(){
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
     <h2 class="sh" id="sheets">شرح الملف ورقة ورقة</h2>
-    <div class="empty">لسه بيتجهّز — هيتملى قريب.</div>`;
+    <div class="empty">لسه بيتجهّز — هيتملى قريب.</div>
+    <h2 class="sh" id="mreps">حلقات الملف الطبي</h2>
+    <div class="empty">الحلقات لسه ما نزلتش — هتظهر هنا أول ما تنزل.</div>`;
 }
 
 const MRPAGES={
