@@ -1984,7 +1984,7 @@ function quizRender(){
   }).join('');
   const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">المعيار ${esc(q.std)} · صفحة ${esc(String(q.page||''))}</span></div>`:'';
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
-  const namebox=k===0?`<div class="qzcard"><div class="qzstd">اسمك (اختياري)</div><div class="qzq" style="font-size:15px">لو كتبت اسمك، نتيجتك هتتسجل وتظهر في لوحة النتائج.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)"></div>`:'';
+  const namebox=k===0?`<div class="qzcard"><div class="qzstd">اسمك (اختياري)</div><div class="qzq" style="font-size:15px">لو كتبت اسمك، بيتسجل مع إجاباتك في شيت خاص بإدارة تدريب السلامة المرضى، عشان يتابعوا مستوى التدريب. مفيش حد تاني بيشوفه، ولو سبته فاضي نتيجتك مش بتتسجل.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)"></div>`:'';
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
     ${namebox}
@@ -2035,11 +2035,11 @@ function quizRecord(right,n){
   scoresEndpoint().then(function(url){
     if(!url){ if(el) el.textContent='النتيجة ماتسجلتش — لوحة النتائج لسه مش متوصلة.'; return; }
     return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({name:name,code:String(QZ.code||'').toUpperCase(),score:right,total:n}),redirect:'follow'})
+      body:JSON.stringify({name:name,code:String(QZ.code||'').toUpperCase(),answers:(QZ.pick||[]).slice()}),redirect:'follow'})
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(!el) return;
-        if(j&&j.ok) el.textContent='النتيجة اتسجلت باسم '+name+' في لوحة النتائج.';
+        if(j&&j.ok) el.textContent='النتيجة اتسجلت باسم '+name+' — الدرجة عند إدارة التدريب، والصفحة دي بتعرض المتوسط بس.';
         else if(j&&j.error==='too_many_attempts') el.textContent='النتيجة ماتسجلتش — وصلتي لحد المحاولات المسموحة لنفس الاسم النهاردة.';
         else el.textContent='النتيجة ماتسجلتش — الخدمة رفضت الطلب.';
       });
@@ -2048,7 +2048,7 @@ function quizRecord(right,n){
 function leaderboardPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 لوحة النتائج</div>
     <h2 class="sec">لوحة نتائج الكويزات</h2>
-    <div class="note">أعلى ٣ أسماء ومتوسط الدرجات لكل فصل — من نتايج اللي كتبوا اسمهم.</div>
+    <div class="note">متوسط الدرجات وعدد المحاولات لكل فصل. الأسماء والدرجات التفصيلية عند إدارة التدريب بس.</div>
     <div id="lbr"><div class="empty">بجيب النتايج…</div></div>`;
 }
 function fillLeaderboard(){
@@ -2059,9 +2059,8 @@ function fillLeaderboard(){
       const list=(j&&j.chapters)||[];
       if(!list.length){ b.innerHTML='<div class="empty">مفيش نتايج مسجلة لسه.</div>'; return; }
       b.innerHTML=list.map(function(c){
-        const top=((c.top)||[]).map(function(t,i){ return `<div class="ipdate">${arNum(i+1)}. ${esc(t.name)} — ${arNum(t.score)} من ${arNum(c.n)}</div>`; }).join('');
         return `<div class="ipcard"><h3><span class="vcode">${esc(c.code)}</span> ${esc(c.title||'')}</h3>
-          <div class="ipdate">متوسط الفصل ${esc(String(c.avg))} من ${arNum(c.n)} · ${arNum(c.count)} محاولة</div>${top}</div>`;
+          <div class="ipdate">متوسط الدرجة ${esc(String(c.avg))} من ${arNum(c.n)} · ${arNum(c.count)} محاولة</div></div>`;
       }).join('');
     });
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب النتايج دلوقتي.</div>'; });
