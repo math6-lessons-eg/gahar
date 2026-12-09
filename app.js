@@ -1657,3 +1657,69 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     }, 350);
   });
 })();
+
+/* ===== 2026-12-09: عدّاد زيارات وأقسام (بدون كوكيز ولا بيانات شخصية) ===== */
+(function(){
+  var NS='gahar-dina-2025', QK='gq', GK='gg';
+  var GOV={'القاهرة':'cairo','الجيزة':'giza','الإسكندرية':'alex','الاسكندرية':'alex','الدقهلية':'dakahlia','الشرقية':'sharqia','المنوفية':'monufia','القليوبية':'qalyubia','البحيرة':'beheira','الغربية':'gharbia','بورسعيد':'portsaid','دمياط':'damietta','الإسماعيلية':'ismailia','السويس':'suez','كفر الشيخ':'kafrelsheikh','الفيوم':'fayoum','بني سويف':'benisuef','المنيا':'minya','أسيوط':'assiut','اسيوط':'assiut','سوهاج':'sohag','قنا':'qena','الأقصر':'luxor','أسوان':'aswan','البحر الأحمر':'redsea','الوادي الجديد':'newvalley','مطروح':'matrouh','شمال سيناء':'northsinai','جنوب سيناء':'southsinai'};
+  function send(k){
+    if(!k) return;
+    if(navigator.onLine===false){ queue(k); return; }
+    try{
+      fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+encodeURIComponent(k),
+            {cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'})
+        .then(function(r){ if(!r.ok) queue(k); })
+        .catch(function(){ queue(k); });
+    }catch(e){ queue(k); }
+  }
+  function queue(k){
+    try{
+      var a=JSON.parse(localStorage.getItem(QK)||'[]');
+      if(a.length<25){ a.push(k); localStorage.setItem(QK,JSON.stringify(a)); }
+    }catch(e){}
+  }
+  function flush(){
+    try{
+      var a=JSON.parse(localStorage.getItem(QK)||'[]');
+      if(!a.length) return;
+      localStorage.removeItem(QK);
+      for(var i=0;i<a.length;i++) send(a[i]);
+    }catch(e){}
+  }
+  function keyFor(){
+    var h=(location.hash||'').replace(/^#\/?/,''), p=h.split('/').filter(Boolean);
+    if(!p.length) return 'home';
+    var a=p[0];
+    if(a==='b'&&p[1]) return 'b-'+p[1];
+    if(a==='f') return 'form';
+    if(a==='p'||a==='u'&&p[1]==='s') return 'std';
+    var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'mr','ip':'ip','rm':'rm','s2':'series','quiz':'quiz'};
+    return m[a]||'home';
+  }
+  function device(){ return (window.matchMedia&&matchMedia('(max-width:820px)').matches)?'d-m':'d-d'; }
+  function geo(){
+    var g=''; try{ g=sessionStorage.getItem(GK)||''; }catch(e){}
+    if(g){ send(g); return; }
+    try{
+      fetch('https://ipwho.is/?fields=country_code,region',{cache:'no-store',referrerPolicy:'no-referrer'})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          var reg=(d&&d.region)||'', cc=(d&&d.country_code)||'';
+          var k=GOV[reg.trim()]?('g-'+GOV[reg.trim()]):(cc?('g-'+cc.toLowerCase()):'g-other');
+          try{ sessionStorage.setItem(GK,k); }catch(e){}
+          send(k);
+        }).catch(function(){ send('g-other'); });
+    }catch(e){ send('g-other'); }
+  }
+  function boot(){
+    var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    flush(); send('v'); send('dd-'+ds); send(device()); geo(); send(keyFor());
+    var last=keyFor();
+    window.addEventListener('hashchange',function(){
+      var k=keyFor(); if(k===last) return; last=k; send(k);
+    });
+  }
+  if(document.readyState==='complete') setTimeout(boot,1200);
+  else window.addEventListener('load',function(){ setTimeout(boot,1200); });
+  window.addEventListener('online',flush);
+})();

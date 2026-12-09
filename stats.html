@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123a6b">
+<title>إحصائيات — جهار في جيبك</title>
+<style>
+:root{--brand:#123a6b;--brand2:#0f2f57;--gold:#e8b32a;--ink:#12233d;--muted:#5d6d85;--bg:#eef2f8;--card:#fff;--line:#dfe6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.top{background:linear-gradient(160deg,#123a6b,#0f2f57);color:#fff;padding:18px 16px 22px;border-bottom:3px solid var(--gold)}
+.top h1{margin:0;font-size:19px}
+.top p{margin:6px 0 0;font-size:12.5px;color:#cfdcef;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:20px;box-shadow:0 6px 18px rgba(16,42,80,.08);padding:16px;margin:0 0 14px}
+h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{background:linear-gradient(160deg,#123a6b,#0f2f57);color:#fff;border-radius:18px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:12px;color:#cfdcef}
+.bar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.bar .n{flex:0 0 132px;color:#33445c}
+.bar .t{flex:1;background:#eef3fb;border-radius:8px;height:12px;overflow:hidden}
+.bar .f{height:100%;background:linear-gradient(90deg,#e8b32a,#f0c040);border-radius:8px;min-width:2px}
+.bar .v{flex:0 0 52px;text-align:left;font-weight:700;color:var(--brand2)}
+.lock{max-width:380px;margin:44px auto;text-align:center}
+.lock input{width:100%;padding:12px 14px;border:1.6px solid #d7e2f2;border-radius:14px;font:inherit;text-align:center;background:#fff}
+.lock button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(160deg,#f0c040,#e8b32a);color:#22303f;font:inherit;font-weight:800}
+.err{color:#b4232a;font-size:12.5px;margin-top:8px;min-height:16px}
+.note{font-size:12px;color:var(--muted);line-height:1.9}
+.empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13.5px;line-height:2}
+.pill{display:inline-block;background:#fdf3da;color:#8a6a08;border-radius:999px;padding:3px 10px;font-size:11.5px;margin-inline-start:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>إحصائيات «جهار في جيبك»</h1>
+  <p>صفحة خاصة — عدّادات مجمّعة بس، من غير أي بيانات شخصية عن الزوار.</p>
+</header>
+<div class="wrap">
+
+  <div id="lock" class="card lock">
+    <h2>الصفحة محمية بكلمة سر</h2>
+    <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="كلمة السر">
+    <button id="go" type="button">دخول</button>
+    <div id="err" class="err"></div>
+    <div class="note">الصفحة مش مفهرسة في جوجل ومش موجودة في أي قائمة في التطبيق.</div>
+  </div>
+
+  <div id="out" hidden>
+    <div id="prog" class="card note">بجيب الأرقام… <span id="pc">0</span>%</div>
+    <div id="body" hidden></div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var NS='gahar-dina-2025';
+  var HASH='516fb66ba0fb752eaea47c58f10b79fb1e74caf9af54a12b3d3d4cfbd3fa70d2';
+  var SECT=[['home','الرئيسية / شاشة البداية'],['hosp','المستشفيات'],['phc','وحدات الرعاية الأولية'],['videos','مكتبة الفيديوهات'],['units','الوحدات'],['forms','مكتبة النماذج'],['form','صفحة نموذج'],['std','صفحة معيار/سياسة'],['mr','الملف الطبي'],['ip','مشاريع التحسين'],['rm','إدارة المخاطر'],['series','سلاسل تدريبية مستقلة'],['quiz','الكويز']];
+  var BOOKS=[['b-h','دليل معايير جهار — المستشفيات'],['b-u','دليل معايير جهار — وحدات الرعاية الأولية'],['b-ph','دليل الاعتماد المبدئي — المستشفيات'],['b-pu','دليل الاعتماد المبدئي — الرعاية الأولية']];
+  var DEVS=[['d-m','موبايل'],['d-d','لابتوب / ديسكتوب']];
+  var GOVS=['cairo','giza','alex','dakahlia','sharqia','monufia','qalyubia','beheira','gharbia','portsaid','damietta','ismailia','suez','kafrelsheikh','fayoum','benisuef','minya','assiut','sohag','qena','luxor','aswan','redsea','newvalley','matrouh','northsinai','southsinai'];
+  var GOVAR={'cairo':'القاهرة','giza':'الجيزة','alex':'الإسكندرية','dakahlia':'الدقهلية','sharqia':'الشرقية','monufia':'المنوفية','qalyubia':'القليوبية','beheira':'البحيرة','gharbia':'الغربية','portsaid':'بورسعيد','damietta':'دمياط','ismailia':'الإسماعيلية','suez':'السويس','kafrelsheikh':'كفر الشيخ','fayoum':'الفيوم','benisuef':'بني سويف','minya':'المنيا','assiut':'أسيوط','sohag':'سوهاج','qena':'قنا','luxor':'الأقصر','aswan':'أسوان','redsea':'البحر الأحمر','newvalley':'الوادي الجديد','matrouh':'مطروح','northsinai':'شمال سيناء','southsinai':'جنوب سيناء'};
+
+  function dayStr(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  var days=[]; for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); days.push(dayStr(d)); }
+  var KEYS=['v'].concat(days.map(function(x){return 'dd-'+x;}))
+    .concat(SECT.map(function(x){return x[0];}))
+    .concat(BOOKS.map(function(x){return x[0];}))
+    .concat(DEVS.map(function(x){return x[0];}))
+    .concat(GOVS.map(function(g){return 'g-'+g;}))
+    .concat(['g-eg','g-sa','g-ae','g-kw','g-qa','g-other']);
+
+  function get(k){
+    return fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+encodeURIComponent(k),{cache:'no-store',referrerPolicy:'no-referrer'})
+      .then(function(r){ return r.ok?r.json():{value:0}; })
+      .then(function(j){ return +((j&&j.value)||0)||0; })
+      .catch(function(){ return 0; });
+  }
+  function loadAll(cb){
+    var vals={}, i=0, done=0, total=KEYS.length;
+    function batch(){
+      if(i>=total){ cb(vals); return; }
+      var chunk=KEYS.slice(i,i+10); i+=10;
+      Promise.all(chunk.map(function(k){ return get(k).then(function(v){ vals[k]=v; }); }))
+        .then(function(){
+          done=Math.min(total,done+chunk.length);
+          document.getElementById('pc').textContent=Math.round(done/total*100);
+          setTimeout(batch,3500);
+        });
+    }
+    batch();
+  }
+  function sha(s){
+    var b=new TextEncoder().encode(s);
+    return crypto.subtle.digest('SHA-256',b).then(function(h){
+      return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    });
+  }
+  function row(name,val,max){
+    var w=max>0?Math.max(2,Math.round(val/max*100)):0;
+    return '<div class="bar"><span class="n">'+name+'</span><span class="t"><span class="f" style="width:'+w+'%"></span></span><span class="v">'+val+'</span></div>';
+  }
+  function block(title,rows){
+    var max=0; rows.forEach(function(r){ if(r[1]>max) max=r[1]; });
+    var shown=rows.filter(function(r){return r[1]>0;});
+    if(!shown.length) return '<div class="card"><h2>'+title+'</h2><div class="empty">مفيش بيانات كفاية لسه في القسم ده.</div></div>';
+    return '<div class="card"><h2>'+title+'</h2>'+shown.map(function(r){return row(r[0],r[1],max);}).join('')+'</div>';
+  }
+  function render(v){
+    var total=v['v']||0;
+    var d7=0,d30=0;
+    for(var i=0;i<30;i++){ var n=v['dd-'+days[i]]||0; d30+=n; if(i<7) d7+=n; }
+    var out='';
+    if(total<3){
+      out+='<div class="card"><div class="empty">لسه مفيش بيانات كفاية.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.<br><span class="pill">إجمالي اللي اتسجل: '+total+'</span></div></div>';
+    }
+    out+='<div class="card"><h2>الزيارات</h2><div class="kpis">'
+      +'<div class="kpi"><b>'+total+'</b><span>إجمالي الزيارات</span></div>'
+      +'<div class="kpi"><b>'+d7+'</b><span>آخر 7 أيام</span></div>'
+      +'<div class="kpi"><b>'+d30+'</b><span>آخر 30 يوم</span></div>'
+      +'</div></div>';
+    out+=block('أكثر الأقسام فتحًا', SECT.map(function(s){return [s[1],v[s[0]]||0];}));
+    out+=block('الكتب', BOOKS.map(function(b){return [b[1],v[b[0]]||0];}));
+    out+=block('الأجهزة', DEVS.map(function(d){return [d[1],v[d[0]]||0];}));
+    var geo=GOVS.map(function(g){return [GOVAR[g]||g, v['g-'+g]||0];});
+    [['eg','مصر (غير محدد)'],['sa','السعودية'],['ae','الإمارات'],['kw','الكويت'],['qa','قطر'],['other','غير معروف']].forEach(function(c){ geo.push([c[1], v['g-'+c[0]]||0]); });
+    out+=block('المحافظات / البلد', geo);
+    out+='<div class="card note">الأرقام دي عدّادات مجمّعة على خدمة عدّ مجانية بدون حساب: مفيش كوكيز، مفيش معرّف للزائر، ومفيش تخزين لعنوان IP عندنا. المحافظة بتتحدد مرة واحدة في الجلسة من خدمة جغرافية مجانية. لو النت قاطع، الحدث بيتخزن على الجهاز وبيتبعت أول ما يرجع.</div>';
+    document.getElementById('body').innerHTML=out;
+    document.getElementById('prog').hidden=true;
+    document.getElementById('body').hidden=false;
+  }
+  document.getElementById('go').addEventListener('click',function(){
+    var pw=document.getElementById('pw').value||'';
+    sha(pw).then(function(h){
+      if(h!==HASH){ document.getElementById('err').textContent='كلمة السر غلط.'; return; }
+      document.getElementById('err').textContent='';
+      document.getElementById('lock').hidden=true;
+      document.getElementById('out').hidden=false;
+      try{ sessionStorage.setItem('gsok','1'); }catch(e){}
+      loadAll(render);
+    });
+  });
+  document.getElementById('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('go').click(); });
+})();
+</script>
+</body>
+</html>
