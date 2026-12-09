@@ -52,6 +52,7 @@ h2.sec{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0;margin
 .detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 .detail h1{font-size:20px;margin:6px 0 4px;line-height:1.5}
 .kicker{font-size:13px;color:var(--muted)}
+.docname{font-size:13.5px;color:var(--muted);margin:2px 0 10px;line-height:1.6}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .chip{background:#eef6f7;color:var(--brand);border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
 .actions{display:flex;flex-direction:column;gap:9px;margin:14px 0 4px}
