@@ -667,7 +667,7 @@ function start(){
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
       ${card('rm','#/rm',chapIcon('RSK'),'إدارة المخاطر — النسخة المعدلة','١٢ حلقة تدريبية','<span class="tc">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span>')}
-      ${card('quiz','#/quiz',chapIcon('QPI'),'كويز الإبلاغ عن الأحداث العارضة (OVR)','25 سؤال · Wayground','<span class="tc">يفتح جوه التطبيق</span>')}
+      ${card('quiz','#/qz',chapIcon('QPI'),'الكويز','كويز المستشفى وكويز الوحدات · تصحيح فوري وسبب من المعيار','<span class="tc">يفتح جوه التطبيق</span>')}
     </div>
     <section class="s2sec">
       <h2 class="sec">سلاسل تدريبية مستقلة</h2>
@@ -1857,9 +1857,9 @@ function quizPage(){
     }).join('')}`;
 }
 function quizIndexPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 كويزات المعايير</div>
-    <section class="hero"><h1>كويزات المعايير</h1>
-      <p>أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال.</p></section>
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
+    <section class="hero"><h1>الكويز</h1>
+      <p>قسمين: كويز المستشفى وكويز الوحدات. أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال. والكويزات المشتركة بينهم موجودة في القسمين.</p></section>
     <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>`;
 }
 var QZFILES={};
@@ -1878,12 +1878,40 @@ function fillQuizIndex(){
           <span>${arNum(c.n||20)} سؤال · تصحيح فوري وسبب من المعيار</span>
         </a>`;
       }).join('');
-      return `<h2 class="sec">${esc(sec.title||'')}</h2>${sec.note?`<div class="note">${esc(sec.note)}</div>`:''}<div class="qzg">${cards}</div>`;
+      const shared=((j&&j.shared)||[]).map(function(code){
+        const key=String(code||'').toUpperCase();
+        let qi=-1; QUIZES.forEach(function(q,ix){ if(String(q.code||'').toUpperCase()===key) qi=ix; });
+        if(qi<0) return '';
+        const qq=QUIZES[qi];
+        return `<a class="qzc qzcx" href="#/qx/${esc(key.toLowerCase())}">
+          <b>${esc(qq.t)}</b>
+          <span>${arNum(qq.n||25)} سؤال · كود جلسة ${esc(qq.code||'')} · مشترك بين القسمين</span>
+        </a>`;
+      }).join('');
+      return `<h2 class="sec">${esc(sec.title||'')}</h2>${sec.note?`<div class="note">${esc(sec.note)}</div>`:''}<div class="qzg">${cards}</div>${shared?`<h3 class="qzs">كويزات مشتركة</h3><div class="qzg">${shared}</div>`:''}`;
     }).join('');
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب كويزات المعايير دلوقتي.</div>'; });
 }
+function quizExtPage(code){
+  const key=String(code||'').toUpperCase();
+  let i=-1; QUIZES.forEach(function(q,ix){ if(String(q.code||'').toUpperCase()===key) i=ix; });
+  if(i<0) return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/qz">الكويز</a></div><div class="empty">الكويز ده مش موجود.</div>`;
+  const q=QUIZES[i], emb='https://wayground.com/embed/quiz/'+q.id;
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
+    <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
+    <div class="qjoin">
+      <div class="qjrow"><span class="qjl">كود الجلسة</span><span class="qjcode" dir="ltr">${esc(q.code||'')}</span></div>
+      <div class="qjrow"><span class="qjl">اللينك</span><a class="qjurl" dir="ltr" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a></div>
+      ${q.note?`<div class="qjnote">${esc(q.note)}</div>`:''}
+      <button type="button" class="btn qjbtn" id="qjc${i}" onclick="quizCopy(${i})">انسخ رسالة للطلبة</button>
+      <textarea class="qjfb" id="qjf${i}" readonly hidden rows="4"></textarea>
+    </div>
+    <div class="qz"><iframe src="${emb}" title="${esc(q.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="actions"><a class="btn alt" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
+    <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
+}
 function quizRunPage(code){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">كويزات المعايير</a></div>
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">الكويز</a></div>
     <div id="qzr"><div class="empty">بجيب الأسئلة…</div></div>`;
 }
 function quizFile(key){
@@ -2024,7 +2052,8 @@ function route(){
   else if(a==='f'&&b) html=previewPage(b,c);
   else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
-  else if(a==='quiz') html=quizPage();
+  else if(a==='quiz'){ location.replace('#/qz'); return; }
+  else if(a==='qx'&&b) html=quizExtPage(b);
   else if(a==='qz'&&b) html=quizRunPage(b);
   else if(a==='qz') html=quizIndexPage();
   else html=start();
