@@ -1534,7 +1534,7 @@
   {
    "n": 154,
    "code": "OGM.10",
-   "t": "سلسلة التوريد",
+   "t": "تحديد عمليات إدارة سلسلة التوريد",
    "place": "محور الكفاءة · كل المستشفى",
    "dur": "2:21",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP870-OGM10.mp4",
@@ -1544,7 +1544,7 @@
   {
    "n": 155,
    "code": "OGM.11",
-   "t": "تخزين ومخزون",
+   "t": "تحديد عمليات إدارة التخزين والمخزون والجرد",
    "place": "محور الكفاءة · كل المستشفى",
    "dur": "2:37",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP871-OGM11.mp4",
@@ -1554,7 +1554,7 @@
   {
    "n": 156,
    "code": "OGM.14",
-   "t": "ثقافة السلامة والجودة",
+   "t": "بناء ثقافة السلامة والجودة داخل المستشفى",
    "place": "محور الفاعلية · كل المستشفى",
    "dur": "3:44",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP874-OGM14.mp4",
@@ -1564,7 +1564,7 @@
   {
    "n": 157,
    "code": "OGM.15",
-   "t": "الإدارة الأخلاقية",
+   "t": "إنشاء إطار لضمان الإدارة الأخلاقية",
    "place": "محور الفاعلية · كل المستشفى",
    "dur": "2:09",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP875-OGM15.mp4",
@@ -1620,6 +1620,16 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP880-CAI03.mp4",
    "v": "4031567",
    "thumb": "thumbs/ep880.webp"
+  },
+  {
+   "n": 163,
+   "code": "CAI.04",
+   "t": "أنشطة المشاركة المجتمعية",
+   "place": "محور الفاعلية · كل المستشفى",
+   "dur": "1:40",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP881-CAI04.mp4",
+   "v": "2561385",
+   "thumb": "thumbs/ep881.webp"
   }
  ]
 }
