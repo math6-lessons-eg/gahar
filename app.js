@@ -630,6 +630,13 @@ function bookCard(key){
     : `<div class="bookcard off">${inner}</div>`;
 }
 
+function chapCount(){
+  const used=new Set();
+  GROUPS.forEach(g=>g.chs.forEach(c=>{ if(CH[c]&&!CH[c].hide) used.add(c); }));
+  DATA.chapters.forEach(c=>{ if(!used.has(c.code)&&!(CH[c.code]&&CH[c.code].hide)&&!SERCH[c.code]) used.add(c.code); });
+  return used.size;
+}
+
 function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
   const epsN=vidEps().length;
@@ -655,7 +662,7 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes&&!SERCH[c.code]).length,'فصل','فصول')} · ${nAr(epsN,'حلقة فيديو','حلقة فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(chapCount(),'فصل','فصول')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
@@ -689,7 +696,7 @@ function hospVidBlock(){
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
     return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(d)}</span></a>`;
   }).join('');
-  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(eps.length,'حلقة','حلقات')} تغطي ${nAr(DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&VIDS[s.code]).length,'معيار','معايير')}</span></summary><div class="vlist">${rows}</div></details>`;
+  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(eps.length,'فيديو','فيديو')} تغطي ${nAr(DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&VIDS[s.code]).length,'معيار','معايير')}</span></summary><div class="vlist">${rows}</div></details>`;
 }
 function unitVidBlock(){
   if(!UNITS.length) return '';
@@ -728,7 +735,7 @@ function home(){
       <a class="tile" href="#/cov"><b>${missN}</b><span>معيار بدون فيديو</span></a>
     </div>
     ${bookCard('h')}
-    <h2 class="sec">الفصول — ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
+    <h2 class="sec">الفصول — ${nAr(chapCount(),'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
     ${hospVidBlock()}
     <h2 class="sec">من قناة يوتيوب</h2>
@@ -1043,7 +1050,7 @@ function videosPage(){
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${nAr(total,'حلقة فيديو','حلقة فيديو')} مقسّمة على ${nAr(filled.length,'فصل','فصول')}. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(eps.length,'فيديو','فيديو')} — ${nAr(total,'حلقة','حلقة')} مرتبة على ${nAr(filled.length,'فصل','فصل')}، و${nAr(eps.length-total,'فيديو','فيديو')} شرح نماذج وسلسلة OVR جوه صفحات المعايير. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
@@ -1216,7 +1223,7 @@ function coverage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1>
       <p>المستشفيات: ${hv} من ${ht} معيار معاهم فيديو (${pct(hv,ht)}) · الوحدات: ${uv} من ${ut} (${pct(uv,ut)}). الأكواد اللي تحت كل فصل هي اللي لسه ملهاش فيديو — دوسي عليها تفتح المعيار.</p></section>
-    <h2 class="sec">المستشفيات — ${nAr(ht,'معيار','معايير')} في ${nAr(hrows.length,'فصل','فصول')}</h2>
+    <h2 class="sec">المستشفيات — ${nAr(ht,'معيار','معايير')}، كلهم معاهم فيديو</h2>
     <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${hrows.map(r=>blk(r,'c','s')).join('')}</div>
     ${UNITS.length?`<h2 class="sec">وحدات الرعاية الأولية — ${nAr(ut,'معيار','معايير')} في ${nAr(urows.length,'فصل','فصول')}</h2>
