@@ -1811,13 +1811,10 @@ function loadSub(key){
 }
 
 const QUIZ={id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على'};
-/* كود دخول الجلسة المباشرة — بيتغير كل لعبة من السطر ده بس */
-const QUIZ_JOIN={gc:'55396011',url:'https://wayground.com/join?gc=55396011'};
 function quizPage(){
   const emb='https://wayground.com/embed/quiz/'+QUIZ.id;
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
     <h2 class="sec qzh">${esc(QUIZ.t)} · ${nAr(QUIZ.n,'سؤال','سؤال')}</h2>
-    <div class="actions qjoin"><a class="btn" href="${esc(QUIZ_JOIN.url)}" target="_blank" rel="noopener">ادخل اللعبة — كود الجلسة ${esc(QUIZ_JOIN.gc)}</a></div>
     <div class="qz"><iframe src="${emb}" title="${esc(QUIZ.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
     <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(QUIZ.by)}.</div>`;
