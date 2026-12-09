@@ -54,6 +54,12 @@
      "title": "تحسين الجودة (QPI)",
      "n": 20,
      "file": "quiz/units/qpi.json"
+    },
+    {
+     "code": "APC",
+     "title": "متطلبات وشروط الاعتماد (APC)",
+     "n": 20,
+     "file": "quiz/units/apc.json"
     }
    ]
   }
