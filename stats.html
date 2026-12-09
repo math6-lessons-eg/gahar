@@ -150,14 +150,17 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;background:linear-
     return step();
   }
   function load(keys,onProgress){
-    return pace(keys,800,onProgress).then(function(){
-      var miss=keys.filter(function(k){ return fails[k] && !(k in vals); });
-      if(!miss.length) return null;
-      return sleep(3200).then(function(){
+    var tries=0;
+    function round(gap,wait){
+      return sleep(wait).then(function(){ return pace(keys,gap,onProgress); }).then(function(){
+        var miss=keys.filter(function(k){ return fails[k] && !(k in vals); });
+        if(!miss.length || tries>=2) return null;
+        tries++;
         miss.forEach(function(k){ delete fails[k]; });
-        return pace(miss,1100,onProgress);
+        return round(1300,2600);
       });
-    });
+    }
+    return round(1000,0);
   }
 
   function sumKeys(ks){ var t=0,miss=0; ks.forEach(function(k){ if(k in vals) t+=vals[k]; else miss++; }); return {t:t,miss:miss}; }
