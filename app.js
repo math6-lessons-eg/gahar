@@ -1032,7 +1032,7 @@ function videosPage(){
   const cards=filled.map(ch=>{
     const list=groups[ch];
     const stds=new Set();
-    list.forEach(x=>x.codes.forEach(c=>stds.add(c)));
+    list.forEach(x=>x.codes.forEach(c=>{ const st=BY[c]; if(st&&st.ch===ch) stds.add(c); }));
     return `<a class="uchap" href="#/v/c/${ch}">
       <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
