@@ -1968,7 +1968,8 @@ function fillQuizRun(code){
   }).then(function(j){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
-    QZ={title:j.title||('كويز '+code),intro:j.intro||'',qs:qs,i:0,pick:new Array(qs.length).fill(null)};
+    let nm=''; try{ nm=localStorage.getItem('gqname')||''; }catch(e){}
+    QZ={title:j.title||('كويز '+code),code:key,intro:j.intro||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm};
     quizRender();
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
 }
@@ -1983,8 +1984,10 @@ function quizRender(){
   }).join('');
   const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">المعيار ${esc(q.std)} · صفحة ${esc(String(q.page||''))}</span></div>`:'';
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
+  const namebox=k===0?`<div class="qzcard"><div class="qzstd">اسمك (اختياري)</div><div class="qzq" style="font-size:15px">لو كتبت اسمك، نتيجتك هتتسجل وتظهر في لوحة النتائج.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)"></div>`:'';
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
+    ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
     <div class="qzcard">
       <div class="qzstd">${esc(q.std)} · ${esc(String(q.page?'صفحة '+q.page:''))}</div>
@@ -2008,6 +2011,7 @@ function quizResult(){
       <div class="qzscorel">${arNum(pct)}٪ صح</div>
       <div class="qzscorebar"><i style="width:${pct}%"></i></div>
     </div>
+    <div class="note" id="qzsave"></div>
     <h2 class="sec">اللي غلطت فيه</h2>
     ${list}
     <div class="actions"><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
@@ -2016,9 +2020,51 @@ function quizResult(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function quizRestart(){ if(!QZ) return; QZ.i=0; QZ.pick=QZ.pick.map(()=>null); quizRender(); }
+let SCORES=null;
+function scoresEndpoint(){
+  if(SCORES!==null) return Promise.resolve(SCORES);
+  return fetch('data/scores-endpoint.json?t='+Date.now()).then(function(r){ return r.json(); })
+    .then(function(j){ SCORES=(j&&j.url)||''; return SCORES; })
+    .catch(function(){ SCORES=''; return ''; });
+}
+function quizName(v){ if(!QZ) return; QZ.name=String(v||'').slice(0,30); try{ localStorage.setItem('gqname',QZ.name); }catch(e){} }
 function quizRecord(right,n){
-  /* مكان تسجيل النتائج — محجوز لحد ما يتقرر شكل التسجيل. مفيش أي كتابة هنا دلوقتي. */
-  return;
+  const name=String((QZ&&QZ.name)||'').trim();
+  const el=document.getElementById('qzsave');
+  if(!name){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اسم مكتوب. لو عايزة تظهر في لوحة النتائج اكتب اسمك قبل ما تبدأ.'; return; }
+  scoresEndpoint().then(function(url){
+    if(!url){ if(el) el.textContent='النتيجة ماتسجلتش — لوحة النتائج لسه مش متوصلة.'; return; }
+    return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({name:name,code:String(QZ.code||'').toUpperCase(),score:right,total:n}),redirect:'follow'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!el) return;
+        if(j&&j.ok) el.textContent='النتيجة اتسجلت باسم '+name+' في لوحة النتائج.';
+        else if(j&&j.error==='too_many_attempts') el.textContent='النتيجة ماتسجلتش — وصلتي لحد المحاولات المسموحة لنفس الاسم النهاردة.';
+        else el.textContent='النتيجة ماتسجلتش — الخدمة رفضت الطلب.';
+      });
+  }).catch(function(){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اتصال.'; });
+}
+function leaderboardPage(){
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 لوحة النتائج</div>
+    <h2 class="sec">لوحة نتائج الكويزات</h2>
+    <div class="note">أعلى ٣ أسماء ومتوسط الدرجات لكل فصل — من نتايج اللي كتبوا اسمهم.</div>
+    <div id="lbr"><div class="empty">بجيب النتايج…</div></div>`;
+}
+function fillLeaderboard(){
+  const b=document.getElementById('lbr'); if(!b) return;
+  scoresEndpoint().then(function(url){
+    if(!url){ b.innerHTML='<div class="empty">لوحة النتائج لسه مش متوصلة بالخدمة. أول ما تتوصل هتظهر هنا.</div>'; return; }
+    return fetch(url+(url.indexOf('?')>-1?'&':'?')+'t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
+      const list=(j&&j.chapters)||[];
+      if(!list.length){ b.innerHTML='<div class="empty">مفيش نتايج مسجلة لسه.</div>'; return; }
+      b.innerHTML=list.map(function(c){
+        const top=((c.top)||[]).map(function(t,i){ return `<div class="ipdate">${arNum(i+1)}. ${esc(t.name)} — ${arNum(t.score)} من ${arNum(c.n)}</div>`; }).join('');
+        return `<div class="ipcard"><h3><span class="vcode">${esc(c.code)}</span> ${esc(c.title||'')}</h3>
+          <div class="ipdate">متوسط الفصل ${esc(String(c.avg))} من ${arNum(c.n)} · ${arNum(c.count)} محاولة</div>${top}</div>`;
+      }).join('');
+    });
+  }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب النتايج دلوقتي.</div>'; });
 }
 
 const LIBBOOKS=[
@@ -2091,6 +2137,7 @@ function route(){
   else if(a==='qx'&&b) html=quizExtPage(b);
   else if(a==='qz'&&b) html=quizRunPage(b);
   else if(a==='qz') html=quizIndexPage();
+  else if(a==='lb') html=leaderboardPage();
   else html=start();
   if(h && a!=='quiz') remember(a,h);
   $('#app').innerHTML=html;
@@ -2100,6 +2147,7 @@ function route(){
   if(a==='lib') libInit();
   if(a==='qz'&&b) fillQuizRun(b);
   else if(a==='qz') fillQuizIndex();
+  else if(a==='lb') fillLeaderboard();
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();
   if(a==='rm') fillRM();
