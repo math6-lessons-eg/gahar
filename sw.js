@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v434';
+const SHELL = 'gshell-v435';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './pages.json', './unit-titles.json', './search-text.json', './videos.json', './units.json', './ip.json', './rm.json', './field.json', './manifest.webmanifest',
@@ -197,7 +197,9 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== VIDS).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks
+        .filter(k => (k.startsWith('gshell-') || k.startsWith('gv-')) && k !== SHELL && k !== VIDS)
+        .map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
