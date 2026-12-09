@@ -352,6 +352,16 @@
    "thumb": "thumbs/ep738.webp"
   },
   {
+   "n": 36,
+   "code": "PCC.01",
+   "t": "ثقافة محورها المريض",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "3:22",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP739-PCC01.mp4",
+   "v": "4979162",
+   "thumb": "thumbs/ep739.webp"
+  },
+  {
    "n": 37,
    "code": "PCC.02",
    "t": "حقوق المرضى وأسرهم",
@@ -370,16 +380,6 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP741-PCC03.mp4",
    "v": "4136124",
    "thumb": "thumbs/ep741.webp"
-  },
-  {
-   "n": 36,
-   "code": "PCC.01",
-   "t": "ثقافة محورها المريض",
-   "place": "كل المستشفى · كل العاملين",
-   "dur": "3:22",
-   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP739-PCC01.mp4",
-   "v": "4979162",
-   "thumb": "thumbs/ep739.webp"
   },
   {
    "n": 39,
@@ -563,16 +563,6 @@
   },
   {
    "n": 57,
-   "code": "ACT.06",
-   "t": "إدارة تدفق المرضى وتقييم المخاطر",
-   "place": "كل المستشفى · كل العاملين",
-   "dur": "3:05",
-   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP759-ACT06.mp4",
-   "v": "4447297",
-   "thumb": "thumbs/ep759.webp"
-  },
-  {
-   "n": 58,
    "code": "ACT.05",
    "t": "الإرشاد المكاني واللوحات الإرشادية",
    "place": "كل المستشفى · كل العاملين",
@@ -580,6 +570,16 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP758-ACT05.mp4",
    "v": "4420299",
    "thumb": "thumbs/ep758.webp"
+  },
+  {
+   "n": 58,
+   "code": "ACT.06",
+   "t": "إدارة تدفق المرضى وتقييم المخاطر",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "3:05",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP759-ACT06.mp4",
+   "v": "4447297",
+   "thumb": "thumbs/ep759.webp"
   },
   {
    "n": 59,
