@@ -1204,7 +1204,7 @@
   {
    "n": 121,
    "code": "DAS.29",
-   "t": "اختيار وتفتيش الدم المورد",
+   "t": "بنوك الدم المتعاقد عليها",
    "place": "كل المستشفى · كل العاملين",
    "dur": "3:56",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP822-DAS29.mp4",
@@ -1270,6 +1270,16 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP843-SAS21.mp4",
    "v": "3936939",
    "thumb": "thumbs/ep843.webp"
+  },
+  {
+   "n": 128,
+   "code": "SAS.22",
+   "t": "تقييم ما قبل التهدئة وخطة التهدئة",
+   "place": "محور محورية المريض · كل المستشفى",
+   "dur": "2:03",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP844-SAS22.mp4",
+   "v": "2902236",
+   "thumb": "thumbs/ep844.webp"
   }
  ]
 }
