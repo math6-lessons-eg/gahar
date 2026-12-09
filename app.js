@@ -574,8 +574,9 @@ function placeLabel(hash){
   if(p[0]==='u') return 'معايير الوحدات';
   return 'الرئيسية';
 }
-function hospRoute(h){ return /^#\/(c|s|m|pol|v|cov|p|lib|b)(\/|$)/.test(String(h||'')); }
-function remember(a,h){ const side=(a==='u')?'u':'h'; const href='#/'+h; if(side==='h'&&!hospRoute(href)) return; try{ const o=lastRoutes(); o[side]=href; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
+function routeSection(h){ const a=String(h||'').replace(/^#\/?/,'').split('/')[0]; return (window.ROUTE_SECTION||{})[a]||null; }
+function hospRoute(h){ return routeSection(h)==='h'; }
+function remember(a,h){ const href='#/'+h; const side=routeSection(href); if(!side) return; try{ const o=lastRoutes(); o[side]=href; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
 const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
