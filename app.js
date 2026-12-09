@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='58';
+  const V='59';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1241,7 +1241,7 @@ const FORMS=[
  {c:"PCC-10-01", v:"FRM-PCC-10-01", ar:"نموذج الرفض الواعي للعلاج أو الإجراء", std:"PCC.10", pg:45, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-10-01-Informed-Refusal.docx", x:"شرح-FRM-PCC-10-01.docx"},
  {c:"PCC-11-01", v:"FRM-PCC-11-01", ar:"سجل الجولات الأسبوعية على راحة الإقامة وقياس الضوضاء", std:"PCC.11", pg:46, keep:"إدارة الجودة + إدارة الصيانة والخدمات المساندة", ret:"3 سنوات من تاريخ الجولة، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-11-01-Comfort-Rounds-Noise-Log.docx", x:"شرح-FRM-PCC-11-01.docx"},
  {c:"PCC-13-01", v:"FRM-PCC-13-01", ar:"سجل الوصول إلى السجل الطبي", std:"PCC.13", pg:47, keep:"إدارة المعلومات الطبية", ret:"3 سنوات على الأقل", f:"GAHAR-FRM-PCC-13-01-Medical-Record-Access-Log.docx", x:"شرح-FRM-PCC-13-01.docx"},
- {c:"PCC-14-01", ar:"سجل ممتلكات المريض المسلَّمة للمستشفى", std:"PCC.14", pg:48, keep:"قسم التمريض + نسخة في السجل الطبي", ret:"3 سنوات من تاريخ الخروج", f:"GAHAR-FRM-PCC-14-01-Patient-Belongings-Record.docx", x:"شرح-FRM-PCC-14-01.docx"},
+ {c:"PCC-14-01", v:"FRM-PCC-14-01", ar:"سجل ممتلكات المريض المسلَّمة للمستشفى", std:"PCC.14", pg:48, keep:"قسم التمريض + نسخة في السجل الطبي", ret:"3 سنوات من تاريخ الخروج", f:"GAHAR-FRM-PCC-14-01-Patient-Belongings-Record.docx", x:"شرح-FRM-PCC-14-01.docx"},
  {c:"PCC-15-01", ar:"سجل وقياس رضا المرضى والأسرة (داخلي / عيادات / طوارئ)", std:"PCC.15", pg:50, keep:"إدارة الجودة + مكتب خدمة المرضى", ret:"3 سنوات من تاريخ تحليل نتائج الدورة، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-15-01-Patient-Feedback-Survey.docx", x:"شرح-FRM-PCC-15-01.docx"},
  {c:"PCC-16-01", ar:"نموذج تقديم شكوى أو مقترح", std:"PCC.16", pg:51, keep:"مكتب خدمة المرضى / إدارة الجودة", ret:"3 سنوات من تاريخ إغلاق الشكوى", f:"GAHAR-FRM-PCC-16-01-Complaint-Form.docx", x:"شرح-FRM-PCC-16-01.docx"},
  {c:"QPI-10-01", ar:"سجل الإبلاغ عن حوادث ووقائع سلامة المرضى", std:"QPI.10", pg:358, keep:"إدارة الجودة وسلامة المرضى (السجل المركزي) + نسخة في الملف الطبي لو الحادث يخص مريضًا", ret:"5 سنوات من تاريخ إغلاق الحادث، أو مدة حفظ الملف الطبي أيهما أطول، حسب سياسة المستشفى", f:"GAHAR-FRM-QPI-10-01-Incident-Reporting-Record.docx", x:"شرح-FRM-QPI-10-01.docx"},
