@@ -409,3 +409,4 @@ body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
 
 .stilewrap .cfresh{display:none!important}
 body.pv #app{animation:none!important}
+.updbar{position:sticky!important;top:0;inset-inline:auto!important}
