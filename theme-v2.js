@@ -35,8 +35,9 @@
     }
     /* كارت قناة اليوتيوب مستقل في الرئيسية */
     var st=document.querySelector('#app .stiles');
-    if(st&&!st.querySelector('.ytwrap')&&window.CHANNEL){
-      var th=CHANNEL.slice(0,3).map(function(id){return '<span class="ytm"><img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt="" loading="lazy"></span>';}).join('');
+    var CH_=(typeof CHANNEL!=='undefined')?CHANNEL:null;
+    if(st&&!st.querySelector('.ytwrap')&&CH_){
+      var th=CH_.slice(0,3).map(function(id){return '<span class="ytm"><img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt="" loading="lazy"></span>';}).join('');
       var w=document.createElement('div'); w.className='stilewrap ytwrap';
       w.innerHTML='<a class="stile ytile" href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener"><span class="ticon yt">'+th+'<span class="ytplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 7.8v8.4l7-4.2z" fill="#fff"/></svg></span></span><b>قناة اليوتيوب</b><span class="tn">كل فيديوهات الشرح على القناة — بتفتح في يوتيوب</span><span class="tc">youtube.com/@sarahadel918</span></a>';
       st.appendChild(w);
