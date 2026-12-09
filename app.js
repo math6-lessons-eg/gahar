@@ -54,7 +54,7 @@ function importProgress(input){
 }
 
 function unitKeysOf(ch){ const c={},out=[]; UNITS.filter(u=>!ch||u.ch===ch).forEach(u=>{ const i=c[u.key]||0; c[u.key]=i+1; out.push('u'+u.key+':'+i); }); return out; }
-function epKeys(ch){ if(SERCH[ch]) return DATA.standards.filter(s=>s.ch===ch&&VIDS[s.code]).map(s=>'e'+s.code); return vidEps().filter(x=>!ch||epChapter(x)===ch).map(x=>'e'+(x.ep||x.codes[0])); }
+function epKeys(ch){ if(SERCH[ch]) return DATA.standards.filter(s=>s.ch===ch&&VIDS[s.code]).map(s=>'e'+s.code); return vidEps().filter(x=>!ch||epChapters(x).indexOf(ch)>=0).map(x=>'e'+(x.ep||x.codes[0])); }
 function hospStdStat(fallback){
   let total=0, seen=0;
   DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]).forEach(s=>{
@@ -1005,7 +1005,6 @@ function renderSearch(q){
 function vidEps(){
   const byEp={};
   Object.entries(VIDS).forEach(([code,v])=>{
-    if(isSer(BY[code])) return;
     const ps=vparts(v);
     ps.forEach((pt,i)=>{
       const e=pt.ep||0;
@@ -1017,15 +1016,16 @@ function vidEps(){
   });
   return Object.values(byEp).sort((a,b)=>a.ep-b.ep);
 }
-function epChapter(x){
-  const codes=x.codes.slice().sort();
-  for(const c of codes){ const s=BY[c]; if(s&&s.ch) return s.ch; }
-  return null;
+function epChapters(x){
+  const out=[];
+  x.codes.forEach(c=>{ const s=BY[c]; if(s&&s.ch&&out.indexOf(s.ch)<0) out.push(s.ch); });
+  return out;
 }
+function epChapter(x){ const a=epChapters(x); return a.length?a[0]:null; }
 function videosPage(){
   const eps=vidEps();
   const groups={};
-  eps.forEach(x=>{ const ch=epChapter(x); if(ch){ (groups[ch]=groups[ch]||[]).push(x); } });
+  eps.forEach(x=>{ epChapters(x).forEach(ch=>{ if(ch){ (groups[ch]=groups[ch]||[]).push(x); } }); });
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
   const empty=all.filter(c=>!groups[c] && !(CH[c]&&CH[c].codes) && !SERCH[c] && c!=='REF' && !vidOK((CH[c]&&CH[c].vid)||c));
@@ -1036,18 +1036,18 @@ function videosPage(){
     return `<a class="uchap" href="#/v/c/${ch}">
       <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${ch==='APP'?nAr(list.length,'ملحق','ملاحق'):nAr(list.length,'حلقة','حلقات')+' · '+nAr(stds.size,'معيار','معايير')}</span></span>
+        <span class="uk">${ch==='APP'?nAr(list.length,'ملحق','ملاحق'):((list.every(x=>!x.ep)?nAr(list.length,'فيديو','فيديو'):nAr(list.length,'حلقة','حلقات'))+' · '+nAr(stds.size,'معيار','معايير'))}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   const total=new Set(filled.flatMap(c=>groups[c])).size;
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${nAr(eps.length,'فيديو','فيديو')} — ${nAr(total,'حلقة','حلقة')} مرتبة على ${nAr(filled.length,'فصل','فصل')} فيها فيديوهات (من ${nAr(chapCount(),'فصل','فصل')} في الكتاب)، و${nAr(eps.length-total,'فيديو','فيديو')} شرح نماذج وسلسلة OVR جوه صفحات المعايير. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(eps.length,'فيديو','فيديو')} — منها ${nAr(eps.filter(x=>x.ep).length,'حلقة','حلقة')} مرقّمة، مرتبة على ${nAr(filled.length,'فصل','فصل')} فيها فيديوهات (من ${nAr(chapCount(),'فصل','فصل')} في الكتاب). اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
-  const list=vidEps().filter(x=>epChapter(x)===ch);
+  const list=vidEps().filter(x=>epChapters(x).indexOf(ch)>=0);
   if(!list.length) return `<div class="empty">مفيش فيديوهات في الفصل ده.</div>`;
   const rows=list.map(x=>{
     const codes=x.codes.slice().sort();
