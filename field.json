@@ -670,6 +670,46 @@
       "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP768-ACT16.mp4",
       "v": "5627084",
       "thumb": "thumbs/ep768.webp"
+    },
+    {
+      "n": 68,
+      "code": "ICD.01",
+      "t": "تقديم رعاية موحدة لكل المرضى",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "3:29",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP769-ICD01.mp4",
+      "v": "5000526",
+      "thumb": "thumbs/ep769.webp"
+    },
+    {
+      "n": 69,
+      "code": "ICD.02",
+      "t": "خدمات الإسعاف قبل الوصول للمستشفى",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "2:50",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP770-ICD02.mp4",
+      "v": "4127003",
+      "thumb": "thumbs/ep770.webp"
+    },
+    {
+      "n": 70,
+      "code": "ICD.03",
+      "t": "خدمات الطوارئ حسب القانون واللوائح",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "3:16",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP771-ICD03.mp4",
+      "v": "4657635",
+      "thumb": "thumbs/ep771.webp"
+    },
+    {
+      "n": 71,
+      "code": "ICD.04",
+      "t": "الخطوط الإرشادية لرعاية الطوارئ",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "2:43",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP772-ICD04.mp4",
+      "v": "3956569",
+      "thumb": "thumbs/ep772.webp"
     }
   ]
 }
