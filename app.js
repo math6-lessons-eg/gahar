@@ -749,14 +749,14 @@ function chapter(code){
   const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
     const ptag=SERCH[s.ch]?'حلقة':s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار'))));
-    return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
+    return `<a class="row" href="${s.ch==='APP'?'#/m/'+s.n:'#/s/'+s.code+(s.frm?'-frm':'')}">
       <span class="code">${esc(s.lbl||s.code)}</span>
       <span class="tt">${ltr(s.ar)}
         <span class="tags"><span class="tag p">${ptag}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(c.n&&c.n!==ek.length)?` · ${nAr(ek.length,'حلقة','حلقات')} تغطي ${nAr(c.n,'معيار','معايير')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(!c.n)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>
     ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
@@ -859,19 +859,21 @@ function standard(key){
     : (vsoon? `<div class="vid soonbox">الفيديو ده بنراجعه دلوقتي — فيه عيب في النسخة الحالية، والنسخة المصححة جاية قريب وهنحطها مكانه علطول</div>` : `<div class="vid">الفيديو قيد الرفع</div>`);
   const sibs=DATA.standards.filter(x=>x.ch===s.ch).map(x=>({code:x.code,frm:x.frm,label:x.code+' — '+x.ar}));
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
-  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
+  const crumbMid=s.ch==='APP'?`<a href="#/c/APP">${esc((CH.APP&&CH.APP.ar)||'الملاحق')}</a>`:`<a href="#/c/${s.ch}">${s.ch}</a>`;
+  const crumbTail=s.ch==='APP'?esc(s.lbl||'ملحق'):esc(s.code);
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 ${crumbMid} \u2039 ${crumbTail}</div>
     <section class="detail">
       <div class="kicker">${isSer(s)?`حلقة ${arNum(+s.n)} من ${arNum(CH[s.ch]?CH[s.ch].n:s.n)} · ${esc(CH[s.ch]?CH[s.ch].ar:'')}`:`${s.ch==='APP'?esc(s.lbl||'ملحق'):'معيار '+esc(s.code)}`}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${ltr(s.ar)}</h1>
       ${s.dt?`<div class="docname">مستند السياسة: ${esc(s.dt)}</div>`:""}
-      <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
+      <div class="chips"><span class="chip">${esc(s.ch==='APP'?(s.lbl||'ملحق'):s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
       ${hasPol?`<div class="actions">
         <a class="btn" href="#/pol/${s.code}">اقرأ ${s.frm?'النموذج':'السياسة'} — النص كامل جوه التطبيق</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
       ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${(fm.v&&VIDS[fm.v])?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
       <div class="actions">
-        <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
+        <button class="btn alt sbtn" onclick="shareStd(this,'${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
       ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
@@ -880,7 +882,7 @@ function standard(key){
       ${policyBody(ps)}
       ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
       ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">${isSer(s)?'سلسلة تدريبية مستقلة — حلقات على وحدات الرعاية الأولية، مش جزء من كتاب المستشفيات وملهاش أكواد حلقاته.':'ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.'}</div>`}
-      ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
+      ${pagerNav(sibs,i,x=>{const st=BY[x.code];return (st&&st.ch==='APP')?('#/m/'+st.n):('#/s/'+x.code+(x.frm?'-frm':''));})}
     </section>`;
 }
 
@@ -916,6 +918,7 @@ function buildSearch(){
   if(SX && SX.sig===sig) return SX;
   const docs=[], seen={};
   (DATA.standards||[]).forEach(s=>{
+    if(s.frm) return;
     docs.push({side:'h',code:s.code,title:s.ar,frm:!!s.frm,
       f:{code:s.lbl?'':normS(s.code).replace(/ /g,''), ar:nz(s.ar), pn:nz(s.pname||''), sum:nz(s.sum||''), txt:nz(s.text||''), en:nz((STEXT.en||{})[s.code]||''), pg:' '+String(s.page||'')+' '},
       raw:{sum:s.sum||'', txt:s.text||'', en:(STEXT.en||{})[s.code]||'', ar:s.ar||''}});
@@ -992,7 +995,7 @@ function renderSearch(q){
   scored.forEach(x=>{ (x.d.side==='h'?hs:us).push(x); });
   const CAP=30;
   const row=x=>{
-    const d=x.d, href=d.side==='h'?('#/s/'+d.code+(d.frm?'-frm':'')):('#/u/'+d.code);
+    const d=x.d, _ap=(d.side==='h'&&BY[d.code]&&BY[d.code].ch==='APP')?('#/m/'+BY[d.code].n):null, href=_ap||(d.side==='h'?('#/s/'+d.code+(d.frm?'-frm':'')):('#/u/'+d.code));
     const snip=d.side==='h'?snippetFor(d,terms):'';
     return `<a class="row" href="${esc(href)}">
       <span class="code">${esc(d.code)}${d.frm?' ن':''}</span>
@@ -1035,7 +1038,7 @@ function videosPage(){
   eps.forEach(x=>{ const ch=epChapter(x); if(ch){ (groups[ch]=groups[ch]||[]).push(x); } });
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
-  const empty=all.filter(c=>!groups[c] && !(CH[c]&&CH[c].codes));
+  const empty=all.filter(c=>!groups[c] && !(CH[c]&&CH[c].codes) && !SERCH[c] && c!=='REF' && !vidOK((CH[c]&&CH[c].vid)||c));
   const cards=filled.map(ch=>{
     const list=groups[ch];
     const stds=new Set();
@@ -1043,14 +1046,14 @@ function videosPage(){
     return `<a class="uchap" href="#/v/c/${ch}">
       <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${nAr(list.length,'حلقة','حلقات')} · ${nAr(stds.size,'معيار','معايير')}</span></span>
+        <span class="uk">${ch==='APP'?nAr(list.length,'ملحق','ملاحق'):nAr(list.length,'حلقة','حلقات')+' · '+nAr(stds.size,'معيار','معايير')}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   const total=new Set(filled.flatMap(c=>groups[c])).size;
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${nAr(eps.length,'فيديو','فيديو')} — ${nAr(total,'حلقة','حلقة')} مرتبة على ${nAr(filled.length,'فصل','فصل')}، و${nAr(eps.length-total,'فيديو','فيديو')} شرح نماذج وسلسلة OVR جوه صفحات المعايير. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(eps.length,'فيديو','فيديو')} — ${nAr(total,'حلقة','حلقة')} مرتبة على ${nAr(filled.length,'فصل','فصل')} فيها فيديوهات (من ${nAr(chapCount(),'فصل','فصل')} في الكتاب)، و${nAr(eps.length-total,'فيديو','فيديو')} شرح نماذج وسلسلة OVR جوه صفحات المعايير. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
@@ -1596,6 +1599,7 @@ function route(){
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
+  else if(a==='m'&&b){ const ap=DATA.standards.find(x=>x.ch==='APP'&&String(x.n)===String(b)); html=ap?standard(ap.code):`<div class="empty">الملحق غير موجود</div>`; }
   else if(a==='pol'&&b) html=policyPage(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
