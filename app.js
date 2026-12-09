@@ -2247,6 +2247,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     if(a==='b'&&p[1]) return 'b-'+p[1];
     if(a==='f') return 'form';
     if(a==='p'||a==='u'&&p[1]==='s') return 'std';
+    if(a==='lib') return 'lib';
     var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'mr','ip':'ip','rm':'rm','s2':'series','quiz':'quiz','more':'more'};
     return m[a]||'home';
   }

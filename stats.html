@@ -94,7 +94,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;background:linear-
   'use strict';
   var NS='gahar-dina-2028';
   var HASH='516fb66ba0fb752eaea47c58f10b79fb1e74caf9af54a12b3d3d4cfbd3fa70d2'; // sha256('matrouh2025')
-  var SECT=[['home','الرئيسية / شاشة البداية'],['hosp','المستشفيات'],['phc','وحدات الرعاية الأولية'],['videos','مكتبة الفيديوهات'],['units','الوحدات'],['forms','مكتبة النماذج'],['form','صفحة نموذج'],['std','صفحة معيار/سياسة'],['mr','الملف الطبي'],['ip','مشاريع التحسين'],['rm','إدارة المخاطر'],['series','سلاسل تدريبية مستقلة'],['quiz','الكويز'],['more','المزيد']];
+  var SECT=[['home','الرئيسية / شاشة البداية'],['hosp','المستشفيات'],['phc','وحدات الرعاية الأولية'],['videos','مكتبة الفيديوهات'],['units','الوحدات'],['forms','مكتبة النماذج'],['form','صفحة نموذج'],['std','صفحة معيار/سياسة'],['mr','الملف الطبي'],['ip','مشاريع التحسين'],['rm','إدارة المخاطر'],['series','سلاسل تدريبية مستقلة'],['quiz','الكويز'],['more','المزيد'],['lib','مكتبة الكتب']];
   var BOOKS=[['b-h','دليل معايير جهار — المستشفيات'],['b-u','دليل معايير جهار — وحدات الرعاية الأولية'],['b-ph','دليل الاعتماد المبدئي — المستشفيات'],['b-pu','دليل الاعتماد المبدئي — الرعاية الأولية']];
   var DEVS=[['d-m','موبايل'],['d-d','لابتوب / ديسكتوب']];
   var GOVS=['cairo','giza','alex','dakahlia','sharqia','monufia','qalyubia','beheira','gharbia','portsaid','damietta','ismailia','suez','kafrelsheikh','fayoum','benisuef','minya','assiut','sohag','qena','luxor','aswan','redsea','newvalley','matrouh','northsinai','southsinai'];
@@ -112,7 +112,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;background:linear-
   var MORE_DAYS=days.slice(7).map(function(x){return 'dd-'+x;});
   var MORE_GEO=GOVS.map(function(g){return 'g-'+g;}).concat(COUNTRIES.map(function(c){return 'g-'+c[0];}));
 
-  var vals={}, fails={}, loading=false;
+  var vals={}, fails={}, loading=false, daysLoaded=false;
   function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 
   // abacus: 200 = {value:n} · 404 = key not created yet (means zero) · 429 = too many requests
@@ -174,7 +174,12 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;background:linear-
     var max=0; rows.forEach(function(r){ if(r[1] in vals && vals[r[1]]>max) max=vals[r[1]]; });
     var shown=rows.filter(function(r){ if(!(r[1] in vals)) return !loading; return vals[r[1]]>0; });
     var html='<div class="card"><h2>'+esc(title)+'</h2>';
-    if(!shown.length) html+='<div class="empty">مفيش بيانات كافية لسه في القسم ده.</div>';
+    if(!shown.length){
+      var anyFail=rows.some(function(r){ return fails[r[1]] && !(r[1] in vals); });
+      if(loading) html+='<div class="empty">بيتحمّل… الأرقام بتوصل واحدة واحدة.</div>';
+      else if(anyFail) html+='<div class="empty">مش قادر أقرا العدّادات دي دلوقتي. اضغط تحديث بعد شوية.</div>';
+      else html+='<div class="empty">العدّادات دي بصفر — محدش فتح القسم ده من بعد ما العدّاد اتشغّل.</div>';
+    }
     else html+=shown.map(function(r){ return bar(r[0],r[1],max); }).join('');
     if(moreId) html+='<button class="more" data-more="'+moreId+'">'+esc(moreLabel)+'</button>';
     html+='</div>';
@@ -194,19 +199,19 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;background:linear-
       var total=('visits' in vals)?vals['visits']:null;
       var out='';
 
-      var mainNum=(s30.miss===0)?s30.t:(s7.miss===0?s7.t:total);
+      var have30=(daysLoaded && s30.miss===0);
+      var mainNum=have30?s30.t:(s7.miss===0?s7.t:total);
       if(mainNum!==null && mainNum<3){
         out+='<div class="card"><div class="empty">مفيش بيانات كافية لسه.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.</div></div>';
       }
 
       out+='<div class="card"><h2>الزيارات</h2><div class="kpis">'
-        + kpi(s30.miss===0?String(s30.t):'…','زيارات آخر 30 يوم', s30.miss>0)
-        + kpi(s7.miss===0?String(s7.t):'…','آخر 7 أيام', s7.miss>0)
+        + (have30 ? kpi(String(s30.t),'زيارات آخر 30 يوم',false)
+                  : kpi(s7.miss===0?String(s7.t):'…','زيارات آخر 7 أيام', s7.miss>0))
         + kpi(total===null?'…':String(total),'إجمالي من بداية العدّاد', total===null)
         + '</div>';
-      if(s30.miss>0){
-        out+='<div class="note">آخر 30 يوم ناقصه '+s30.miss+' يوم لسه ما اتقراوش.</div>';
-        out+='<button class="more" data-more="days">اقرأ باقي أيام الشهر (بياخد شوية)</button>';
+      if(!have30){
+        out+='<button class="more" data-more="days">اقرأ زيارات آخر 30 يوم كاملة (بياخد شوية)</button>';
       }
       out+='</div>';
 
@@ -274,6 +279,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;background:linear-
     var pg=document.getElementById('prog'); if(pg){ pg.hidden=false; tick(0,keys.length,0); }
     load(keys,function(i,n){ tick(i,n,0); }).then(function(){
       if(pg) pg.hidden=true;
+      if(id==='days') daysLoaded=true;
       render();
     });
   });
