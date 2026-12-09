@@ -1882,7 +1882,7 @@ function quizRender(){
   const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">المعيار ${esc(q.std)} · صفحة ${esc(String(q.page||''))}</span></div>`:'';
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
-    <div class="qzmeta"><span>سؤال ${nAr(k+1,'','')} من ${nAr(n,'','')}</span><span>${arNum(k+1)} من ${arNum(n)}</span></div>
+    <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
     <div class="qzbar"><i style="width:${bar}%"></i></div>
     <div class="qzcard">
       <div class="qzstd">${esc(q.std)} · ${esc(String(q.page?'صفحة '+q.page:''))}</div>
