@@ -574,7 +574,7 @@ function placeLabel(hash){
   if(p[0]==='u') return 'معايير الوحدات';
   return 'الرئيسية';
 }
-function hospRoute(h){ return /^#\/(c|s|m|pol|v|cov|frm|f|p|lib|b)(\/|$)/.test(String(h||'')); }
+function hospRoute(h){ return /^#\/(c|s|m|pol|v|cov|p|lib|b)(\/|$)/.test(String(h||'')); }
 function remember(a,h){ const side=(a==='u')?'u':'h'; const href='#/'+h; if(side==='h'&&!hospRoute(href)) return; try{ const o=lastRoutes(); o[side]=href; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
 const BOOKS=[
