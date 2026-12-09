@@ -36,6 +36,12 @@
      "title": "التقييم والمشاركة المجتمعية (CAI)",
      "n": 20,
      "file": "quiz/units/cai.json"
+    },
+    {
+     "code": "WFM",
+     "title": "إدارة الموارد البشرية (WFM)",
+     "n": 20,
+     "file": "quiz/units/wfm.json"
     }
    ]
   }
