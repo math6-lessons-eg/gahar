@@ -17,6 +17,18 @@
      "title": "أهداف السلامة العامة (GSR)",
      "n": 20,
      "file": "quiz/gsr.json"
+    },
+    {
+     "code": "APC",
+     "title": "شروط الاعتماد ومتطلباته (APC)",
+     "n": 12,
+     "file": "quiz/hospital/APC.json"
+    },
+    {
+     "code": "PCC",
+     "title": "ثقافة محورية المريض (PCC)",
+     "n": 20,
+     "file": "quiz/hospital/PCC.json"
     }
    ]
   },
