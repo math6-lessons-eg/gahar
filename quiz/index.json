@@ -72,6 +72,12 @@
      "title": "متطلبات وشروط الاعتماد (APC)",
      "n": 20,
      "file": "quiz/units/apc.json"
+    },
+    {
+     "code": "EFS",
+     "title": "سلامة البيئة والمنشآت (EFS)",
+     "n": 20,
+     "file": "quiz/units/efs.json"
     }
    ]
   }
