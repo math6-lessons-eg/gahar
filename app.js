@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='63';
+  const V='64';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1222,7 +1222,7 @@ const FORMS_INDEX='00-فهرس-النماذج.docx';
 const FORMS=[
  {c:"ACT-03-01", v:"FRM-ACT-03-01", ar:"قائمة مراجعة الالتزام بالتعريف بالمريض", std:"ACT.03", pg:58, keep:"إدارة الجودة", ret:"3 سنوات", f:"GAHAR-FRM-ACT-03-01-Patient-Identification-Audit.docx", x:"شرح-FRM-ACT-03-01.docx"},
  {c:"ACT-08-01", v:"FRM-ACT-08-01", ar:"سجل التسليم والتسلم بين الورديات (SBAR)", std:"ACT.08", pg:62, keep:"القسم / مكتب الوردية", ret:"سنة واحدة (لا يُدرج في الملف الطبي)", f:"GAHAR-FRM-ACT-08-01-Handover-Log.docx", x:"شرح-FRM-ACT-08-01.docx"},
- {c:"ACT-09-01", ar:"نموذج طلب رأي طبي ثانٍ", std:"ACT.09", pg:63, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-09-01-Second-Opinion-Request.docx", x:"شرح-FRM-ACT-09-01.docx"},
+ {c:"ACT-09-01", v:"FRM-ACT-09-01", ar:"نموذج طلب رأي طبي ثانٍ", std:"ACT.09", pg:63, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-09-01-Second-Opinion-Request.docx", x:"شرح-FRM-ACT-09-01.docx"},
  {c:"ACT-10-01", ar:"نموذج طلب استشارة طبية", std:"ACT.10", pg:64, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-10-01-Consultation-Request.docx", x:"شرح-FRM-ACT-10-01.docx"},
  {c:"ACT-11-01", ar:"سجل الرأي متعدد التخصصات ومحضر الاجتماع", std:"ACT.11", pg:65, keep:"السجل الطبي للمريض + سجل اللجنة الطبية", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-11-01-MDT-Meeting-Minutes.docx", x:"شرح-FRM-ACT-11-01.docx"},
  {c:"ACT-12-01", ar:"سجل النقل الداخلي للمرضى وإصابات المناولة", std:"ACT.12", pg:66, keep:"سجل القسم + إدارة السلامة والصحة المهنية", ret:"3 سنوات من تاريخ النقل، وإصابات المناولة 5 سنوات أو حسب سياسة المستشفى", f:"GAHAR-FRM-ACT-12-01-Internal-Transport-Handling-Log.docx", x:"شرح-FRM-ACT-12-01.docx"},
