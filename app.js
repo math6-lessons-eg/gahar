@@ -1812,7 +1812,7 @@ function loadSub(key){
 }
 
 const QUIZES=[
- {id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على',code:'59874475',url:'https://wayground.com/join?gc=59874475',note:'مفتوح لحد ما يتقفل'},
+ {id:'6b1855b5ae335954dc348411',k:'OVR',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على',code:'59874475',url:'https://wayground.com/join?gc=59874475',note:'مفتوح لحد ما يتقفل'},
  {id:'6b18f89bb17331612461d883',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'مفتوح لحد ما يتقفل'}
 ];
 function quizMsg(q){ return 'كويز '+q.t+'\nاللينك: '+q.url+'\nالكود: '+q.code+'\nاكتبوا اسمكم واضغطوا Start'; }
@@ -1881,7 +1881,7 @@ function fillQuizIndex(){
       }).join('');
       const shared=((j&&j.shared)||[]).map(function(code){
         const key=String(code||'').toUpperCase();
-        let qi=-1; QUIZES.forEach(function(q,ix){ if(String(q.code||'').toUpperCase()===key) qi=ix; });
+        let qi=-1; QUIZES.forEach(function(q,ix){ if(String(q.k||'').toUpperCase()===key) qi=ix; });
         if(qi<0) return '';
         const qq=QUIZES[qi];
         return `<a class="qzc qzcx" href="#/qx/${esc(key.toLowerCase())}">
@@ -1895,7 +1895,7 @@ function fillQuizIndex(){
 }
 function quizExtPage(code){
   const key=String(code||'').toUpperCase();
-  let i=-1; QUIZES.forEach(function(q,ix){ if(String(q.code||'').toUpperCase()===key) i=ix; });
+  let i=-1; QUIZES.forEach(function(q,ix){ if(String(q.k||'').toUpperCase()===key) i=ix; });
   if(i<0) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a></div><div class="empty">الكويز ده مش موجود.</div>`;
   const q=QUIZES[i], emb='https://wayground.com/embed/quiz/'+q.id;
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
