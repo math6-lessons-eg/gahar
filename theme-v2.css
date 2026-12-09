@@ -406,3 +406,5 @@ body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
 .stile .ticon.yt{display:block;padding:8px}
 .stile .ticon.yt .ytm:nth-child(n+2){display:none}
 .stile .ticon.yt .ytm{aspect-ratio:16/9;width:100%}
+
+.stilewrap .cfresh{display:none!important}

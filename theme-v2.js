@@ -31,6 +31,7 @@
         }
         var par=grps[0].parentNode; par.insertBefore(first,grps[0]); first.classList.add('flatgrid');
         for(var g2=0;g2<grps.length;g2++) grps[g2].remove();
+        document.querySelectorAll('#app h2.sec').forEach(function(h){ h.textContent=h.textContent.replace(/\s*في\s+.*مجموع.*$/,''); });
       }
     }
     /* كارت قناة اليوتيوب مستقل في الرئيسية */
