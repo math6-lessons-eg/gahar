@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='51';
+  const V='52';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -534,8 +534,6 @@ const GROUPS=[
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
   {t:'التعليم والبحث', chs:['ATH']},
   {t:'الملاحق', chs:['APP']},
-  {t:'سلسلة إزاي تعدّي المعيار', chs:['S2A']},
-  {t:'سلسلة مؤشرات الأداء', chs:['S2B']},
   {t:'إدارة المخاطر', chs:['RSK','IRS']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
@@ -658,6 +656,12 @@ function start(){
       ${card('rm','#/rm',chapIcon('RSK'),'إدارة المخاطر — النسخة المعدلة','١٢ حلقة تدريبية','<span class="tc">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span>')}
       ${card('quiz','#/quiz',chapIcon('QPI'),'كويز الإبلاغ عن الأحداث العارضة (OVR)','25 سؤال · Wayground','<span class="tc">يفتح جوه التطبيق</span>')}
     </div>
+    <section class="s2sec">
+      <h2 class="sec">سلاسل تدريبية مستقلة</h2>
+      <div class="s2note">سلاسل لوحدها، بره كتاب المستشفيات وكتاب الوحدات — على مجالات وحدات الرعاية الأولية.</div>
+      <a class="sercard" href="#/c/S2A"><span class="sercard-i">${chapIcon('S2A')}</span><span class="sercard-t"><b>إزاي تعدّي المعيار</b><span>${nAr((CH.S2A||{}).n||14,'حلقة','حلقات')} · من مكافحة العدوى لحد ثقافة الرعاية المتمركزة حول المريض</span></span><span class="sercard-g">\u2039</span></a>
+      <a class="sercard" href="#/c/S2B"><span class="sercard-i">${chapIcon('S2B')}</span><span class="sercard-t"><b>مؤشرات الأداء</b><span>${nAr((CH.S2B||{}).n||8,'حلقة','حلقات')} · من تحديد المؤشر لحد استدامة التحسين</span></span><span class="sercard-g">\u2039</span></a>
+    </section>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
     <div class="pgcard">
       <b>تقدمك</b>
@@ -694,7 +698,7 @@ function home(){
   const used=new Set();
   const groups=GROUPS.map(g=>({t:g.t,chs:g.chs.filter(c=>CH[c]&&!CH[c].hide)})).filter(g=>g.chs.length);
   groups.forEach(g=>g.chs.forEach(c=>used.add(c)));
-  const rest=DATA.chapters.map(c=>c.code).filter(c=>!used.has(c)&&!(CH[c]&&CH[c].hide));
+  const rest=DATA.chapters.map(c=>c.code).filter(c=>!used.has(c)&&!(CH[c]&&CH[c].hide)&&!SERCH[c]);
   if(rest.length) groups.push({t:'فصول أخرى',chs:rest});
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
