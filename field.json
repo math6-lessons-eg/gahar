@@ -760,6 +760,16 @@
       "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP777-ICD09.mp4",
       "v": "4344900",
       "thumb": "thumbs/ep777.webp"
+    },
+    {
+      "n": 77,
+      "code": "ICD.13",
+      "t": "تقييم الاحتياجات الغذائية وإدارتها",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "3:11",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP778-ICD13.mp4",
+      "v": "4578746",
+      "thumb": "thumbs/ep778.webp"
     }
   ]
 }
