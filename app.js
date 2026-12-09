@@ -1862,13 +1862,25 @@ function quizIndexPage(){
       <p>أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال.</p></section>
     <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>`;
 }
+var QZFILES={};
 function fillQuizIndex(){
   const b=document.getElementById('qzi'); if(!b) return;
-  fetch('quiz/index.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
-    const ch=(j&&j.chapters)||[];
-    if(!ch.length){ b.innerHTML='<div class="empty">مفيش كويزات لسه.</div>'; return; }
-    b.innerHTML=ch.map(c=>`<a class="sercard" href="#/qz/${esc(c.code)}"><span class="sercard-i qzi-i">${esc(c.code)}</span><span class="sercard-t"><b>${esc(c.title)}</b><span>${nAr(c.n,'سؤال','سؤال')} · تصحيح وسبب بعد كل سؤال</span></span><span class="sercard-g">\u2039</span></a>`).join('');
-  }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الكويزات دلوقتي.</div>'; });
+  fetch('quiz/index.json?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
+    const secs=(j&&j.sections)||[];
+    if(!secs.length){ b.innerHTML='<div class="empty">مفيش كويزات لسه.</div>'; return; }
+    QZFILES={};
+    b.innerHTML=secs.map(function(sec){
+      const cards=((sec.chapters)||[]).map(function(c){
+        const code=String(c.code||'').toUpperCase();
+        QZFILES[code]=c.file||('quiz/'+code.toLowerCase()+'.json');
+        return `<a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
+          <b>${esc(c.title||code)}</b>
+          <span>${arNum(c.n||20)} سؤال · تصحيح فوري وسبب من المعيار</span>
+        </a>`;
+      }).join('');
+      return `<h2 class="sec">${esc(sec.title||'')}</h2>${sec.note?`<div class="note">${esc(sec.note)}</div>`:''}<div class="qzg">${cards}</div>`;
+    }).join('');
+  }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب كويزات المعايير دلوقتي.</div>'; });
 }
 function quizRunPage(code){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">كويزات المعايير</a></div>
@@ -1876,12 +1888,14 @@ function quizRunPage(code){
 }
 function fillQuizRun(code){
   const b=document.getElementById('qzr'); if(!b) return;
-  fetch('quiz/'+String(code).toLowerCase()+'.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
+  const key=String(code||'').toUpperCase();
+  const file=QZFILES[key]||('quiz/'+key.toLowerCase()+'.json');
+  fetch(file+'?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
     QZ={title:j.title||('كويز '+code),intro:j.intro||'',qs:qs,i:0,pick:new Array(qs.length).fill(null)};
     quizRender();
-  }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
+  }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
 }
 function quizRender(){
   const b=document.getElementById('qzr'); if(!b||!QZ) return;
