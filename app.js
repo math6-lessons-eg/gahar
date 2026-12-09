@@ -574,7 +574,8 @@ function placeLabel(hash){
   if(p[0]==='u') return 'معايير الوحدات';
   return 'الرئيسية';
 }
-function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes(); o[side]='#/'+h; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
+function hospRoute(h){ return /^#\/(c|s|m|pol|v|cov|frm|f|p|lib|b)(\/|$)/.test(String(h||'')); }
+function remember(a,h){ const side=(a==='u')?'u':'h'; const href='#/'+h; if(side==='h'&&!hospRoute(href)) return; try{ const o=lastRoutes(); o[side]=href; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
 const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
@@ -645,7 +646,7 @@ function start(){
   const hk=epKeys(), uk=unitKeysOf(), hst=hospStdStat(hk);
   const last=lastRoutes();
   const card=(key,root,icon,title,stats,extra)=>{
-    const back=(last[key]&&last[key]!==root)?last[key]:null;
+    const back=(last[key]&&last[key]!==root&&(key!=='h'||hospRoute(last[key])))?last[key]:null;
     return `<div class="stilewrap">
       <a class="stile" href="${esc(back||root)}">
         <span class="ticon">${icon}</span>
