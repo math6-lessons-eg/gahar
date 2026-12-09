@@ -87,7 +87,7 @@
         var btn=document.createElement('button'); btn.type='button'; btn.className='trbtn'; btn.setAttribute('aria-expanded','false'); btn.textContent='ترجمة للعربي';
         var box=document.createElement('div'); box.className='trbox'; box.dir='rtl'; box.hidden=true; box.textContent=txt;
         btn.addEventListener('click',function(){ var o=box.hidden; box.hidden=!o; btn.setAttribute('aria-expanded',String(o)); btn.textContent=o?'إخفاء الترجمة':'ترجمة للعربي'; });
-        bar.appendChild(btn); en.insertAdjacentElement('afterend',bar); bar.insertAdjacentElement('afterend',box);
+        bar.appendChild(btn); en.insertAdjacentElement('beforebegin',bar); bar.insertAdjacentElement('afterend',box);
       });
     });
   }
