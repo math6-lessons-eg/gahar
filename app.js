@@ -1886,11 +1886,23 @@ function quizRunPage(code){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">كويزات المعايير</a></div>
     <div id="qzr"><div class="empty">بجيب الأسئلة…</div></div>`;
 }
+function quizFile(key){
+  if(QZFILES[key]) return Promise.resolve(QZFILES[key]);
+  return fetch('quiz/index.json?v=2&t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
+    ((j&&j.sections)||[]).forEach(function(sec){
+      ((sec.chapters)||[]).forEach(function(c){
+        QZFILES[String(c.code||'').toUpperCase()]=c.file||('quiz/'+String(c.code||'').toLowerCase()+'.json');
+      });
+    });
+    return QZFILES[key]||('quiz/units/'+key.toLowerCase()+'.json');
+  }).catch(function(){ return 'quiz/units/'+key.toLowerCase()+'.json'; });
+}
 function fillQuizRun(code){
   const b=document.getElementById('qzr'); if(!b) return;
   const key=String(code||'').toUpperCase();
-  const file=QZFILES[key]||('quiz/'+key.toLowerCase()+'.json');
-  fetch(file+'?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
+  quizFile(key).then(function(file){
+    return fetch(file+'?v=2&t='+Date.now()).then(function(r){ return r.json(); });
+  }).then(function(j){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
     QZ={title:j.title||('كويز '+code),intro:j.intro||'',qs:qs,i:0,pick:new Array(qs.length).fill(null)};
