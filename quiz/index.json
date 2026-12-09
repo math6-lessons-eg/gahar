@@ -53,6 +53,18 @@
      "title": "خدمات التشخيص والمساندة (DAS)",
      "n": 20,
      "file": "quiz/hospital/DAS.json"
+    },
+    {
+     "code": "H-SAS",
+     "title": "الجراحة والتخدير (SAS)",
+     "n": 20,
+     "file": "quiz/hospital/SAS.json"
+    },
+    {
+     "code": "H-MMS",
+     "title": "إدارة الأدوية (MMS)",
+     "n": 20,
+     "file": "quiz/hospital/MMS.json"
     }
    ]
   },
