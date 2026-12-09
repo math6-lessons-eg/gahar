@@ -1,1 +1,115 @@
-{"v": 5, "projects": [{"n": 1, "code": "IP.01", "t": "تقليل زمن الانتظار في العيادة الخارجية", "place": "عيادة الباطنة · مستشفى إكس", "dur": "3:31", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP704-IP01.mp4", "v": "5129653", "thumb": "thumbs/ep704.webp"}, {"n": 2, "code": "IP.02", "t": "الالتزام بنظافة الأيدي · اللحظات الخمس", "place": "قسم داخلي · مستشفى إكس", "dur": "2:47", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP705-IP02.mp4", "v": "4111438", "thumb": "thumbs/ep705.webp"}, {"n": 3, "code": "IP.03", "t": "تقليل سقوط المرضى في الأقسام الداخلية", "place": "قسمين داخليين · مستشفى إكس", "dur": "2:40", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP706-IP03.mp4", "v": "3975218", "thumb": "thumbs/ep706.webp"}, {"n": 4, "code": "GSR.01", "t": "تحديد هوية المريض بهويتين", "place": "قسم داخلي · مستشفى إكس", "dur": "3:46", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP707-ACT03.mp4", "v": "5569801", "thumb": "thumbs/ep707.webp"}, {"n": 5, "code": "GSR.02", "t": "الأوامر الشفهية والهاتفية", "place": "قسم داخلي · وردية ليل · مستشفى إكس", "dur": "3:31", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP708-ICD18.mp4", "v": "5154480", "thumb": "thumbs/ep708.webp"}, {"n": 6, "code": "GSR.03", "t": "تبليغ النتائج الحرجة في وقتها", "place": "المعمل وقسم داخلي · مستشفى إكس", "dur": "3:23", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4", "v": "5131547", "thumb": "thumbs/ep709.webp"}, {"n": 7, "code": "GSR.04", "t": "تسليم المريض بين الورديات", "place": "قسم داخلي · مستشفى إكس", "dur": "4:15", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP710-ACT08.mp4", "v": "6179853", "thumb": "thumbs/ep710.webp"}, {"n": 8, "code": "GSR.05", "t": "خطر السقوط وخطة الوقاية", "place": "قسم داخلي · مستشفى إكس", "dur": "4:58", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP711-ICD10.mp4", "v": "6987342", "thumb": "thumbs/ep711.webp"}, {"n": 9, "code": "GSR.06", "t": "منع قرح الضغط", "place": "قسم داخلي · مستشفى إكس", "dur": "4:34", "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP712-ICD11.mp4", "v": "6456670", "thumb": "thumbs/ep712.webp"}]}
+{
+ "v": 5,
+ "projects": [
+  {
+   "n": 1,
+   "code": "IP.01",
+   "t": "تقليل زمن الانتظار في العيادة الخارجية",
+   "place": "عيادة الباطنة · مستشفى إكس",
+   "dur": "3:31",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP704-IP01.mp4",
+   "v": "5129653",
+   "thumb": "thumbs/ep704.webp"
+  },
+  {
+   "n": 2,
+   "code": "IP.02",
+   "t": "الالتزام بنظافة الأيدي · اللحظات الخمس",
+   "place": "قسم داخلي · مستشفى إكس",
+   "dur": "2:47",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP705-IP02.mp4",
+   "v": "4111438",
+   "thumb": "thumbs/ep705.webp"
+  },
+  {
+   "n": 3,
+   "code": "IP.03",
+   "t": "تقليل سقوط المرضى في الأقسام الداخلية",
+   "place": "قسمين داخليين · مستشفى إكس",
+   "dur": "2:40",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP706-IP03.mp4",
+   "v": "3975218",
+   "thumb": "thumbs/ep706.webp"
+  },
+  {
+   "n": 4,
+   "code": "GSR.01",
+   "t": "تحديد هوية المريض بهويتين",
+   "place": "قسم داخلي · مستشفى إكس",
+   "dur": "3:46",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP707-ACT03.mp4",
+   "v": "5569801",
+   "thumb": "thumbs/ep707.webp"
+  },
+  {
+   "n": 5,
+   "code": "GSR.02",
+   "t": "الأوامر الشفهية والهاتفية",
+   "place": "قسم داخلي · وردية ليل · مستشفى إكس",
+   "dur": "3:31",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP708-ICD18.mp4",
+   "v": "5154480",
+   "thumb": "thumbs/ep708.webp"
+  },
+  {
+   "n": 6,
+   "code": "GSR.03",
+   "t": "تبليغ النتائج الحرجة في وقتها",
+   "place": "المعمل وقسم داخلي · مستشفى إكس",
+   "dur": "3:23",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4",
+   "v": "5131547",
+   "thumb": "thumbs/ep709.webp"
+  },
+  {
+   "n": 7,
+   "code": "GSR.04",
+   "t": "تسليم المريض بين الورديات",
+   "place": "قسم داخلي · مستشفى إكس",
+   "dur": "4:15",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP710-ACT08.mp4",
+   "v": "6179853",
+   "thumb": "thumbs/ep710.webp"
+  },
+  {
+   "n": 8,
+   "code": "GSR.05",
+   "t": "خطر السقوط وخطة الوقاية",
+   "place": "قسم داخلي · مستشفى إكس",
+   "dur": "4:58",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP711-ICD10.mp4",
+   "v": "6987342",
+   "thumb": "thumbs/ep711.webp"
+  },
+  {
+   "n": 9,
+   "code": "GSR.06",
+   "t": "منع قرح الضغط",
+   "place": "قسم داخلي · مستشفى إكس",
+   "dur": "4:34",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP712-ICD11.mp4",
+   "v": "6456670",
+   "thumb": "thumbs/ep712.webp"
+  },
+  {
+   "n": 10,
+   "code": "GSR.07",
+   "t": "منع الجلطات الوريدية",
+   "place": "قسم داخلي · مستشفى إكس",
+   "dur": "4:58",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP713-ICD12.mp4",
+   "v": "6992617",
+   "thumb": "thumbs/ep713.webp"
+  },
+  {
+   "n": 11,
+   "code": "GSR.08",
+   "t": "إدارة الإنذارات الحرجة",
+   "place": "قسم داخلي · وحدة مراقبة",
+   "dur": "4:45",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP714-CSS02.mp4",
+   "v": "6895804",
+   "thumb": "thumbs/ep714.webp"
+  }
+ ]
+}
