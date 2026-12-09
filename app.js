@@ -1239,7 +1239,13 @@ function coverage(){
 let lastHash=null;
 const FORMS_INDEX='00-فهرس-النماذج.docx';
 const FORMS=[
+ {c:"ACT-01-01", v:"FRM-ACT-01-01", ar:"سجل قرارات رفض الخدمة والحواجز", std:"ACT.01", pg:56, keep:"خدمة المرضى", ret:"5 سنوات", f:"GAHAR-FRM-ACT-01-01-Access-Refusal-and-Barriers-Log.docx", x:"شرح-FRM-ACT-01-01.docx"},
+ {c:"ACT-02-01", v:"FRM-ACT-02-01", ar:"سجل عملية تسجيل المرضى والتدريب عليها", std:"ACT.02", pg:57, keep:"إدارة الدخول", ret:"5 سنوات", f:"GAHAR-FRM-ACT-02-01-Registration-Compliance-Log.docx", x:"شرح-FRM-ACT-02-01.docx"},
  {c:"ACT-03-01", v:"FRM-ACT-03-01", ar:"قائمة مراجعة الالتزام بالتعريف بالمريض", std:"ACT.03", pg:58, keep:"إدارة الجودة", ret:"3 سنوات", f:"GAHAR-FRM-ACT-03-01-Patient-Identification-Audit.docx", x:"شرح-FRM-ACT-03-01.docx"},
+ {c:"ACT-04-01", v:"FRM-ACT-04-01", ar:"سجل قائمة الانتظار ودخول المرضى", std:"ACT.04", pg:59, keep:"إدارة الدخول", ret:"5 سنوات", f:"GAHAR-FRM-ACT-04-01-Hospitalization-Waitlist-Log.docx", x:"شرح-FRM-ACT-04-01.docx"},
+ {c:"ACT-05-01", v:"FRM-ACT-05-01", ar:"سجل صيانة لافتات الإرشاد", std:"ACT.05", pg:60, keep:"الصيانة", ret:"5 سنوات", f:"GAHAR-FRM-ACT-05-01-Signage-Maintenance-Log.docx", x:"شرح-FRM-ACT-05-01.docx"},
+ {c:"ACT-06-01", v:"FRM-ACT-06-01", ar:"سجل إدارة حركة المرضى", std:"ACT.06", pg:60, keep:"إدارة العمليات", ret:"5 سنوات", f:"GAHAR-FRM-ACT-06-01-Patient-Flow-Log.docx", x:"شرح-FRM-ACT-06-01.docx"},
+ {c:"ACT-07-01", v:"FRM-ACT-07-01", ar:"سجل الطبيب المسؤول عن رعاية المريض", std:"ACT.07", pg:61, keep:"إدارة السجلات الطبية", ret:"10 سنوات", f:"GAHAR-FRM-ACT-07-01-Responsible-Physician-Log.docx", x:"شرح-FRM-ACT-07-01.docx"},
  {c:"ACT-08-01", v:"FRM-ACT-08-01", ar:"سجل التسليم والتسلم بين الورديات (SBAR)", std:"ACT.08", pg:62, keep:"القسم / مكتب الوردية", ret:"سنة واحدة (لا يُدرج في الملف الطبي)", f:"GAHAR-FRM-ACT-08-01-Handover-Log.docx", x:"شرح-FRM-ACT-08-01.docx"},
  {c:"ACT-09-01", v:"FRM-ACT-09-01", ar:"نموذج طلب رأي طبي ثانٍ", std:"ACT.09", pg:63, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-09-01-Second-Opinion-Request.docx", x:"شرح-FRM-ACT-09-01.docx"},
  {c:"ACT-10-01", v:"FRM-ACT-10-01", ar:"نموذج طلب استشارة طبية", std:"ACT.10", pg:64, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-10-01-Consultation-Request.docx", x:"شرح-FRM-ACT-10-01.docx"},
