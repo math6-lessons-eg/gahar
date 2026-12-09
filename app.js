@@ -297,7 +297,7 @@ function unitsPage(){
   }).join('');
   const ser=UNITS.filter(u=>u.ch==='SER');
   const serRow=ser.length?`<div class="list"><a class="row" href="#/u/c/SER"><img class="rthumb" src="thumbs/u-SER.webp" alt="" loading="lazy"><span class="code">مدخل</span><span class="tt">${esc(unitTitle(ser[0]))}<span class="tags"><span class="tag v">فيديو</span></span></span></a></div>`:'';
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 معايير وحدات الرعاية الأولية</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
       <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختاري الفصل تشوفي معاييره وفيديوهاته.</p></section>
     ${serRow}
@@ -322,7 +322,7 @@ function unitChapter(ch){
       <span class="tt">${esc(s.title)}
         <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}${s.vids.some((vv,ix)=>isWatched('u'+s.key+':'+ix))?'<span class="tag w">\u2713 شوهد</span>':''}${s.vids.some(vv=>isDownloaded(vv.url))?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`).join('');
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
       <p>${ch==='SER'?nAr(UNITS.filter(u=>u.ch===ch).length,'فيديو','فيديوهات'):`${nAr(g.stds.length,'معيار','معايير')} · ${nAr(UNITS.filter(u=>u.ch===ch).length,'فيديو','فيديوهات')}`} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
     <div class="list">${introRows}${rows}</div>`;
@@ -333,7 +333,7 @@ function unitPage(key){
   if(!list.length) return `<div class="empty">المعيار غير موجود</div>`;
   const u=list[0];
   const title=unitTitle(u);
-  const crumb=`<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>`;
+  const crumb=`<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 <a href="#/u/c/${esc(u.ch)}">${esc(u.ch)}</a></div>`;
   const h1=u.num===null
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
@@ -654,7 +654,7 @@ function start(){
         ${extra||''}
         ${back?`<span class="tlast">آخر مكان: ${esc(placeLabel(back))}</span>`:''}
       </a>
-      ${back?`<a class="cfresh" href="${root}">ابدئي من البداية</a>`:''}
+      ${back?`<a class="cfresh" href="${root}">ارجعي للرئيسية</a>`:''}
     </div>`;
   };
   return `<section class="hero hstart">
@@ -1189,10 +1189,10 @@ window.addEventListener('afterprint',()=>{
 });
 
 function coverage(){
-  if(!VIDS_READY) return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
+  if(!VIDS_READY) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1><p>بجيب قائمة الفيديوهات… ثانية واحدة.</p></section>
     <div class="count">لو فضلت كده، اضغطي <a href="javascript:location.reload()">تحديث</a>.</div>`;
-  if(VIDS_FAIL) return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
+  if(VIDS_FAIL) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1><p>مقدرتش أجيب قائمة الفيديوهات دلوقتي، والأرقام هتبقى غلط من غيرها.</p></section>
     <div class="count"><a href="javascript:location.reload()" class="covlink">حدّثي الصفحة وجرّبي تاني ←</a></div>`;
   const hrows=[]; let ht=0,hv=0;
@@ -1223,7 +1223,7 @@ function coverage(){
       <a class="covr" href="#/${href}/${esc(r.code)}"><span class="cvc">${esc(r.code)} — ${esc(r.name)}</span><span>${r.n}</span><span>${r.v}</span><span class="${r.miss.length?'miss':'zero'}">${r.miss.length}</span></a>
       ${r.miss.length?`<div class="covmiss">${r.miss.map(m=>`<a class="mchip" href="#/${chip}/${esc(m)}">${esc(m)}</a>`).join('')}</div>`:''}
     </div>`;
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1>
       <p>المستشفيات: ${hv} من ${ht} معيار معاهم فيديو (${pct(hv,ht)}) · الوحدات: ${uv} من ${ut} (${pct(uv,ut)}). الأكواد اللي تحت كل فصل هي اللي لسه ملهاش فيديو — دوسي عليها تفتح المعيار.</p></section>
     <h2 class="sec">المستشفيات — ${nAr(ht,'معيار','معايير')}، كلهم معاهم فيديو</h2>
@@ -1535,7 +1535,7 @@ const FORMS=[
 
 function fLink(n,t,cls){ return `<a class="${cls||'btn'}" href="forms/${encodeURIComponent(n)}" download>${t}</a>`; }
 function formsPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 مكتبة النماذج</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 مكتبة النماذج</div>
     <section class="hero"><h1>مكتبة النماذج</h1><p>${nAr(FORMS.length,'نموذج استرشادي','نماذج استرشادية')}، وكل نموذج معه ملف شرحه. الملفات بصيغة Word قابلة للتعديل، وأرقام الصفحات من تذييل صفحات دليل ٢٠٢٥.</p></section>
     <div class="actions"><a class="btn" href="#/f/index">عرض الفهرس</a>${fLink(FORMS_INDEX,'نزّل فهرس النماذج','btn alt')}</div>
     <div class="fsub">
@@ -1589,13 +1589,13 @@ function allFormsBlock(){
 let IPV=null;
 function morePage(){
   const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21v-4.6a8 8 0 0 1 16 0V21" fill="none" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/><rect x="11" y="21" width="26" height="18.5" rx="5" fill="none" stroke="#2f5f9e" stroke-width="3.2"/><circle cx="24" cy="29" r="2.6" fill="#2f5f9e"/><path d="M24 31.4v4.2" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/></svg>';
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 المزيد</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المزيد</div>
     <section class="hero"><h1>المزيد</h1><p>صفحات وإعدادات مش جزء من التصفح اليومي.</p></section>
     <div class="booksec"><a class="bookcard" href="stats.html" target="_blank" rel="noopener noreferrer"><span class="ich">${lock}</span><span class="bx"><b>إحصائيات التطبيق</b><span>صفحة خاصة بكلمة سر · تفتح في تاب جديد</span></span><span class="uch">\u2039</span></a></div>
     <p class="note2">صفحة الإحصائيات محمية بكلمة سر، مش مفهرسة في جوجل، ومش بتظهر في أي قائمة تانية في التطبيق.</p>`;
 }
 function ipPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 مشاريع التحسين</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 مشاريع التحسين</div>
     <section class="hero"><h1><span class="hich">${chapIcon('IP')}</span>مشاريع التحسين</h1>
       <p>سلسلة شرح مشروع تحسين خطوة بخطوة: الفكرة، الدورة، والنتيجة — بترتيب الحلقات.</p></section>
     <h2 class="sec">سلسلة الشرح — خطوة بخطوة</h2>
@@ -1622,7 +1622,7 @@ function rmBanner(){
   return `<a class="sercard" href="#/rm"><span class="sercard-i">${chapIcon('RSK')}</span><span class="sercard-t"><b>إدارة المخاطر — النسخة المعدلة</b><span>١٢ حلقة تدريبية بترتيبها · دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span></span><span class="sercard-g">\u2039</span></a>`;
 }
 function rmPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 إدارة المخاطر</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 إدارة المخاطر</div>
     <section class="hero"><h1><span class="hich">${chapIcon('RSK')}</span>إدارة المخاطر — النسخة المعدلة</h1>
       <p>سلسلة تدريبية في ١٢ حلقة — من تعريف الخطر لحد خطة الـ٣٠ يوم، بترتيب الحلقات.</p>
       <div class="rmcred">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</div></section>
@@ -1679,7 +1679,7 @@ function gLoad(cb){
     .catch(()=>{const b=document.getElementById('gc');if(b)b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>';});
 }
 function guideIndex(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 شرح الملف ورقة ورقة</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 شرح الملف ورقة ورقة</div>
     <section class="hero"><h1>شرح الملف ورقة ورقة</h1><p>١٠٥ صفحة في ملف التأمين الصحي، مجموعة في ٧ أبواب. كل صفحة: المطلوب فيها، مين بيملا، مين يوقّع، إمتى، وسند جهار بالكود والصفحة والنص.</p></section>
     <div id="gc"><div class="empty">بجيب المحتوى…</div></div>`;
 }
@@ -1691,7 +1691,7 @@ function fillGuideIndex(){
   });
 }
 function guidePage(n){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 <a href="#/mr/p">شرح الملف</a> \u2039 ص${esc(n)}</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/mr">الملف الطبي</a> \u2039 <a href="#/mr/p">شرح الملف</a> \u2039 ص${esc(n)}</div>
     <div id="gc"><div class="empty">بجيب المحتوى…</div></div>`;
 }
 function fillGuidePage(n){
@@ -1773,7 +1773,7 @@ function mrVideoInit(){
 }
 
 function mrPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 الملف الطبي</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الملف الطبي</div>
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
       <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
     ${mrVideoBlock()}
@@ -1800,7 +1800,7 @@ const MRPAGES={
 function mrSubPage(key){
   const p=MRPAGES[key];
   if(!p) return `<div class="crumb"><a href="#/frm">مكتبة النماذج</a></div><div class="empty">الصفحة غير موجودة</div>`;
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/frm">مكتبة النماذج</a> \u2039 ${esc(p.t)}</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/frm">مكتبة النماذج</a> \u2039 ${esc(p.t)}</div>
     <section class="hero"><h1>${esc(p.t)}</h1><p>${esc(p.s)}</p></section>
     <div id="subc" class="mrc"><div class="empty">بجيب المحتوى…</div></div>`;
 }
@@ -1838,7 +1838,7 @@ function quizCopy(i){
   showBox();
 }
 function quizPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الكويز</div>
     <a class="sercard" href="#/qz"><span class="sercard-i qzi-i">Q</span><span class="sercard-t"><b>كويزات المعايير</b><span>أسئلة جوه التطبيق من نص المعايير — فصل GSR جاهز (٢٠ سؤال)</span></span><span class="sercard-g">\u2039</span></a>
     ${QUIZES.map(function(q,i){
       const emb='https://wayground.com/embed/quiz/'+q.id;
@@ -1857,7 +1857,7 @@ function quizPage(){
     }).join('')}`;
 }
 function quizIndexPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الكويز</div>
     <section class="hero"><h1>الكويز</h1>
       <p>قسمين: كويز المستشفى وكويز الوحدات. أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال. والكويزات المشتركة بينهم موجودة في القسمين.</p></section>
     <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>`;
@@ -1895,9 +1895,9 @@ function fillQuizIndex(){
 function quizExtPage(code){
   const key=String(code||'').toUpperCase();
   let i=-1; QUIZES.forEach(function(q,ix){ if(String(q.code||'').toUpperCase()===key) i=ix; });
-  if(i<0) return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/qz">الكويز</a></div><div class="empty">الكويز ده مش موجود.</div>`;
+  if(i<0) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a></div><div class="empty">الكويز ده مش موجود.</div>`;
   const q=QUIZES[i], emb='https://wayground.com/embed/quiz/'+q.id;
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
     <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
     <div class="qjoin">
       <div class="qjrow"><span class="qjl">كود الجلسة</span><span class="qjcode" dir="ltr">${esc(q.code||'')}</span></div>
@@ -1911,7 +1911,7 @@ function quizExtPage(code){
     <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
 }
 function quizRunPage(code){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">الكويز</a></div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">الكويز</a></div>
     <div id="qzr"><div class="empty">بجيب الأسئلة…</div></div>`;
 }
 function quizFile(key){
@@ -1996,7 +1996,7 @@ const LIBBOOKS=[
 function libraryPage(showAll){
   const items=LIBBOOKS.map(b=>`<button class="lbi" type="button" data-h="${esc(b.hash)}"><b>${esc(b.label)}</b><span>${esc(b.sub)}</span></button>`).join('');
   const cards=`<div class="card"><h2 class="sec">الكتب الأربعة</h2><div class="btiles">${BOOKS.map(b=>bookCard(b.key)).join('')}</div></div>`;
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 مكتبة معايير GAHAR</div>
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 مكتبة معايير GAHAR</div>
     <section class="hero libhero">
       <h1>مكتبة معايير GAHAR</h1>
       <div class="libselwrap">
@@ -2155,18 +2155,24 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     /* 2) مش في البداية → ارجع لشاشة البداية */
     var h=location.hash||'';
     if(h && h!=='#/' && h!=='#'){ location.hash='#/'; try{ window.scrollTo(0,0); }catch(e){} return; }
-    /* 3) إحنا في البداية → جرّب تقفل التطبيق */
+    /* 3) إحنا في الشاشة الرئيسية → اطلع من التطبيق نفسه */
     try{ window.close(); }catch(e){}
     setTimeout(function(){
       if(document.hidden || window.closed) return;
       var ref=''; try{ ref=document.referrer||''; }catch(e){}
-      if(ref && ref.indexOf(location.origin)!==0){ location.href=ref; return; }
-      if(isStandalone()){
-        showTip('<b>لإغلاق التطبيق:</b> اسحب لفوق من آخر الشاشة أو اضغط زرار الهوم، أو اقفله من التطبيقات المفتوحة.');
-        return;
-      }
-      if(history.length>1){ history.back(); return; }
-      showTip('<b>إنت في شاشة البداية:</b> اقفل التاب من المتصفح (زرار ×) أو اسحب الصفحة لتحت.');
+      /* لو التطبيق اتفتح من لينك في موقع/تطبيق تاني، نرجع له */
+      if(ref && ref.indexOf(location.origin)!==0){ location.replace(ref); return; }
+      /* وإلا نرجع لآخر صفحة قبل التطبيق في نفس التاب (لو موجودة) */
+      if(depth>0){ try{ history.go(-(depth+1)); }catch(e){} }
+      else if(history.length>1){ try{ history.go(-history.length); }catch(e){} }
+      setTimeout(function(){
+        if(document.hidden || window.closed) return;
+        if(isStandalone()){
+          showTip('<b>لإغلاق التطبيق:</b> اسحب لفوق من آخر الشاشة أو اضغط زرار الهوم، أو اقفله من التطبيقات المفتوحة.');
+          return;
+        }
+        showTip('<b>مفيش صفحة قبل التطبيق:</b> اقفل التاب من المتصفح (زرار ×) أو ارجع بزر الرجوع.');
+      }, 550);
     }, 250);
   });
 })();
