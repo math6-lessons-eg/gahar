@@ -1592,3 +1592,29 @@ setTimeout(paintInstall,1500);
 
 refreshDL().then(()=>{ if(DLSET.size) route(); });
 try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ buildSearch(); }catch(e){} }); }catch(e){}
+
+/* ===== شريط التحديث داخل التطبيق ===== */
+(function(){
+  var bar=document.getElementById('updbar'); if(!bar) return;
+  var snoozed=false;
+  try{ if(sessionStorage.getItem('gupd')==='off') snoozed=true; }catch(e){}
+  function show(){ bar.hidden=false; }
+  function hide(){ bar.hidden=true; }
+  function check(){
+    if(snoozed) return;
+    fetch('version.js?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+      var m=/GAHAR_VERSION='([^']+)'/.exec(t);
+      var cur=window.GAHAR_VERSION||'';
+      if(m && cur && m[1]!==cur) show();
+    }).catch(function(){});
+  }
+  var now=document.getElementById('upd-now'), later=document.getElementById('upd-later');
+  if(now) now.addEventListener('click',function(){
+    try{ if(navigator.serviceWorker&&navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({t:'update'}); }catch(e){}
+    location.replace(location.pathname+'?u='+Date.now()+location.hash);
+  });
+  if(later) later.addEventListener('click',function(){ snoozed=true; hide(); try{sessionStorage.setItem('gupd','off');}catch(e){} });
+  window.__gaharCheckUpdate=check;
+  setTimeout(check,2500); setInterval(check,60000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+})();
