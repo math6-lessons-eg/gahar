@@ -1813,7 +1813,7 @@ function loadSub(key){
 
 const QUIZES=[
  {id:'6b1855b5ae335954dc348411',k:'OVR',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على',code:'59874475',url:'https://wayground.com/join?gc=59874475',note:'مفتوح لحد ما يتقفل'},
- {id:'6b18f89bb17331612461d883',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'مفتوح لحد ما يتقفل'}
+ {id:'6b18f89bb17331612461d883',k:'EQR',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'مفتوح لحد ما يتقفل'}
 ];
 function quizMsg(q){ return 'كويز '+q.t+'\nاللينك: '+q.url+'\nالكود: '+q.code+'\nاكتبوا اسمكم واضغطوا Start'; }
 function quizCopy(i){
