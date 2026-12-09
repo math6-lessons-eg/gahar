@@ -669,7 +669,7 @@ function start(){
       <a class="sercard" href="#/c/S2A"><span class="sercard-i">${chapIcon('S2A')}</span><span class="sercard-t"><b>إزاي تعدّي المعيار</b><span>${nAr((CH.S2A||{}).n||14,'حلقة','حلقات')} · من مكافحة العدوى لحد ثقافة الرعاية المتمركزة حول المريض</span></span><span class="sercard-g">\u2039</span></a>
       <a class="sercard" href="#/c/S2B"><span class="sercard-i">${chapIcon('S2B')}</span><span class="sercard-t"><b>مؤشرات الأداء</b><span>${nAr((CH.S2B||{}).n||8,'حلقة','حلقات')} · من تحديد المؤشر لحد استدامة التحسين</span></span><span class="sercard-g">\u2039</span></a>
     </section>
-    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}${bookCard('ph')}${bookCard('pu')}</div></div>
+    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><a class="bookcard" href="#/lib"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>مكتبة معايير GAHAR</b><span>٤ كتب · دليل المعايير ودليل الاعتماد المبدئي</span></span><span class="uch">\u2039</span></a></div>
     <div class="pgcard">
       <b>تقدمك</b>
       <span id="pgstat">محفوظ على هذا الجهاز · ${watchCount()} علامة «شوهد»</span>
@@ -1529,6 +1529,44 @@ function quizPage(){
     <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
     <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(QUIZ.by)}.</div>`;
 }
+const LIBBOOKS=[
+ {hash:'#/lib/all',label:'كل كتب جهار 2025',sub:'الكتب الأربعة مع بعض في صفحة واحدة'},
+ {hash:'#/b/ph/1',label:'دليل الاعتماد المبدئي - المستشفيات',sub:'177 صفحة · النسخة العربية الرسمية 2025'},
+ {hash:'#/b/pu/5',label:'دليل الاعتماد المبدئي - الرعاية الأولية',sub:'123 صفحة · النسخة العربية الرسمية 2025'},
+ {hash:'#/b/u/1',label:'دليل معايير الرعاية الأولية 2025',sub:'357 صفحة'},
+ {hash:'#/b/h/1',label:'دليل معايير المستشفيات 2025',sub:'406 صفحة'}
+];
+function libraryPage(showAll){
+  const items=LIBBOOKS.map(b=>`<button class="lbi" type="button" data-h="${esc(b.hash)}"><b>${esc(b.label)}</b><span>${esc(b.sub)}</span></button>`).join('');
+  const cards=showAll?`<div class="card"><h2 class="sec">الكتب الأربعة</h2><div class="btiles">${BOOKS.map(b=>bookCard(b.key)).join('')}</div></div>`:'';
+  return `<div class="crumb"><a href="#/">\u2192 رجوع</a></div>
+    <section class="hero libhero">
+      <h1>مكتبة معايير GAHAR</h1>
+      <div class="libselwrap">
+        <button class="libsel" id="libsel" type="button" aria-expanded="false"><span>اختار كتاباً من القائمة</span><i>\u25be</i></button>
+        <div class="libmenu" id="libmenu" hidden>${items}</div>
+      </div>
+      <input class="libq" id="lq" type="search" placeholder="بحث بالكلمة أو بالكود" autocomplete="off">
+      <p class="libhint">اختار كتاباً من القائمة بالأعلى، أو ابحث بالكود أو الكلمة في كل المعايير.</p>
+    </section>
+    ${cards}`;
+}
+function libInit(){
+  const sel=document.getElementById('libsel'), menu=document.getElementById('libmenu'), q=document.getElementById('lq');
+  if(sel&&menu){
+    sel.addEventListener('click',function(){ menu.hidden=!menu.hidden; sel.setAttribute('aria-expanded',String(!menu.hidden)); });
+    menu.addEventListener('click',function(e){
+      const b=e.target.closest?e.target.closest('.lbi'):null;
+      if(b){ location.hash=b.getAttribute('data-h'); }
+    });
+  }
+  if(q){
+    q.addEventListener('input',function(){
+      const hq=document.getElementById('q');
+      if(hq){ hq.value=q.value; hq.dispatchEvent(new Event('input',{bubbles:true})); }
+    });
+  }
+}
 function route(){
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
@@ -1540,6 +1578,7 @@ function route(){
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);
+  else if(a==='lib') html=libraryPage(b==='all');
   else if(a==='cov') html=coverage();
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
@@ -1558,6 +1597,7 @@ function route(){
   $('#app').innerHTML=html;
   document.body.classList.toggle('pv', (a==='f'&&!!b)||(a==='mr'&&b==='pdf'&&!!c));
   document.body.classList.toggle('mrw', a==='mr');
+  if(a==='lib') libInit();
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();
   if(a==='rm') fillRM();
