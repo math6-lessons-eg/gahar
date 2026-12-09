@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='61';
+  const V='62';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1220,7 +1220,7 @@ function coverage(){
 let lastHash=null;
 const FORMS_INDEX='00-فهرس-النماذج.docx';
 const FORMS=[
- {c:"ACT-03-01", ar:"قائمة مراجعة الالتزام بالتعريف بالمريض", std:"ACT.03", pg:58, keep:"إدارة الجودة", ret:"3 سنوات", f:"GAHAR-FRM-ACT-03-01-Patient-Identification-Audit.docx", x:"شرح-FRM-ACT-03-01.docx"},
+ {c:"ACT-03-01", v:"FRM-ACT-03-01", ar:"قائمة مراجعة الالتزام بالتعريف بالمريض", std:"ACT.03", pg:58, keep:"إدارة الجودة", ret:"3 سنوات", f:"GAHAR-FRM-ACT-03-01-Patient-Identification-Audit.docx", x:"شرح-FRM-ACT-03-01.docx"},
  {c:"ACT-08-01", ar:"سجل التسليم والتسلم بين الورديات (SBAR)", std:"ACT.08", pg:62, keep:"القسم / مكتب الوردية", ret:"سنة واحدة (لا يُدرج في الملف الطبي)", f:"GAHAR-FRM-ACT-08-01-Handover-Log.docx", x:"شرح-FRM-ACT-08-01.docx"},
  {c:"ACT-09-01", ar:"نموذج طلب رأي طبي ثانٍ", std:"ACT.09", pg:63, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-09-01-Second-Opinion-Request.docx", x:"شرح-FRM-ACT-09-01.docx"},
  {c:"ACT-10-01", ar:"نموذج طلب استشارة طبية", std:"ACT.10", pg:64, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-10-01-Consultation-Request.docx", x:"شرح-FRM-ACT-10-01.docx"},
