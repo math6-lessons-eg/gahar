@@ -1,0 +1,32 @@
+/* theme-v2.js — تحسينات الواجهة فقط (لا تغيّر البيانات ولا المنطق) */
+(function(){
+  var MAP=[
+    [/المستشفيات/,['APC','ICD','QPI','EFS','IPC','MMS']],
+    [/وحدات/,['APC','IPC','OGM','QPI','PCC','SIP']],
+    [/الملف الطبي/,['MR','ACT','IMT','ICD']],
+    [/التحسين/,['QPI','OGM','WFM','QPI']],
+    [/المخاطر/,['RSK','EFS','RSK','IPC']],
+    [/الكويز/,['QPI','GSR','QPI','GSR']]
+  ];
+  function deco(){
+    document.querySelectorAll('.stiles .stile').forEach(function(card){
+      var t=card.querySelector('.ticon'); if(!t||t.dataset.mini) return;
+      var title=(card.querySelector('b')||{}).textContent||'';
+      var hit=null; for(var i=0;i<MAP.length;i++){ if(MAP[i][0].test(title)){hit=MAP[i];break;} }
+      if(!hit||!window.chapIcon) return;
+      var codes=hit[1];
+      t.dataset.mini='1'; t.className=t.className+' multi n'+codes.length;
+      t.innerHTML=codes.map(function(c){ return '<span class="mi">'+chapIcon(c)+'</span>'; }).join('');
+    });
+    document.querySelectorAll('.empty').forEach(function(e){
+      if(e.dataset.st) return; var x=e.textContent||'';
+      e.dataset.st='1';
+      if(/^بجيب/.test(x.trim())) e.classList.add('is-loading');
+      else if(/مش قادر/.test(x)) e.classList.add('is-error');
+    });
+  }
+  var app=document.getElementById('app');
+  if(app&&window.MutationObserver){ new MutationObserver(function(){ deco(); }).observe(app,{childList:true,subtree:true}); }
+  window.addEventListener('hashchange',function(){ setTimeout(deco,40); });
+  deco(); setTimeout(deco,200); setTimeout(deco,900);
+})();
