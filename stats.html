@@ -21,20 +21,23 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
 .kpi{background:linear-gradient(160deg,#123a6b,#0f2f57);color:#fff;border-radius:18px;padding:14px}
 .kpi b{display:block;font-size:26px;line-height:1.2}
 .kpi span{font-size:12px;color:#cfdcef}
-.kpi b.miss{color:#e8b32a}
-.bar .v.fail{flex:0 0 130px;font-weight:600;font-size:11.5px;color:#8a6a08}
+.kpi b.miss{color:#e8b32a;font-size:20px}
 .bar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
 .bar .n{flex:0 0 132px;color:#33445c}
 .bar .t{flex:1;background:#eef3fb;border-radius:8px;height:12px;overflow:hidden}
 .bar .f{height:100%;background:linear-gradient(90deg,#e8b32a,#f0c040);border-radius:8px;min-width:2px}
 .bar .v{flex:0 0 52px;text-align:left;font-weight:700;color:var(--brand2)}
+.bar .v.fail{flex:0 0 132px;font-weight:600;font-size:11.5px;color:#8a6a08}
 .lock{max-width:380px;margin:44px auto;text-align:center}
 .lock input{width:100%;padding:12px 14px;border:1.6px solid #d7e2f2;border-radius:14px;font:inherit;text-align:center;background:#fff}
 .lock button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(160deg,#f0c040,#e8b32a);color:#22303f;font:inherit;font-weight:800}
 .err{color:#b4232a;font-size:12.5px;margin-top:8px;min-height:16px}
 .note{font-size:12px;color:var(--muted);line-height:1.9}
 .empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13.5px;line-height:2}
-.pill{display:inline-block;background:#fdf3da;color:#8a6a08;border-radius:999px;padding:3px 10px;font-size:11.5px;margin-inline-start:6px}
+.more{margin-top:12px;width:100%;padding:11px;border:1.6px solid #d7e2f2;border-radius:14px;background:#f7faff;color:var(--brand2);font:inherit;font-weight:700;font-size:13px}
+.more:disabled{opacity:.6}
+.lockbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.lockbar button{border:1.4px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font:inherit;font-size:12px;color:var(--brand2)}
 </style>
 </head>
 <body>
@@ -53,119 +56,204 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
   </div>
 
   <div id="out" hidden>
-    <div id="prog" class="card note">بجيب الأرقام… <span id="pc">0</span>%</div>
-    <div id="body" hidden></div>
+    <div id="prog" class="card note">بجيب الأرقام… <span id="pc">0</span> من <span id="pt">0</span></div>
+    <div id="body"></div>
   </div>
 
 </div>
 <script>
 (function(){
+  'use strict';
   var NS='gahar-dina-2025';
-  var HASH='516fb66ba0fb752eaea47c58f10b79fb1e74caf9af54a12b3d3d4cfbd3fa70d2';
+  var HASH='516fb66ba0fb752eaea47c58f10b79fb1e74caf9af54a12b3d3d4cfbd3fa70d2'; // sha256('matrouh2025')
   var SECT=[['home','الرئيسية / شاشة البداية'],['hosp','المستشفيات'],['phc','وحدات الرعاية الأولية'],['videos','مكتبة الفيديوهات'],['units','الوحدات'],['forms','مكتبة النماذج'],['form','صفحة نموذج'],['std','صفحة معيار/سياسة'],['mr','الملف الطبي'],['ip','مشاريع التحسين'],['rm','إدارة المخاطر'],['series','سلاسل تدريبية مستقلة'],['quiz','الكويز']];
   var BOOKS=[['b-h','دليل معايير جهار — المستشفيات'],['b-u','دليل معايير جهار — وحدات الرعاية الأولية'],['b-ph','دليل الاعتماد المبدئي — المستشفيات'],['b-pu','دليل الاعتماد المبدئي — الرعاية الأولية']];
   var DEVS=[['d-m','موبايل'],['d-d','لابتوب / ديسكتوب']];
   var GOVS=['cairo','giza','alex','dakahlia','sharqia','monufia','qalyubia','beheira','gharbia','portsaid','damietta','ismailia','suez','kafrelsheikh','fayoum','benisuef','minya','assiut','sohag','qena','luxor','aswan','redsea','newvalley','matrouh','northsinai','southsinai'];
-  var GOVAR={'cairo':'القاهرة','giza':'الجيزة','alex':'الإسكندرية','dakahlia':'الدقهلية','sharqia':'الشرقية','monufia':'المنوفية','qalyubia':'القليوبية','beheira':'البحيرة','gharbia':'الغربية','portsaid':'بورسعيد','damietta':'دمياط','ismailia':'الإسماعيلية','suez':'السويس','kafrelsheikh':'كفر الشيخ','fayoum':'الفيوم','benisuef':'بني سويف','minya':'المنيا','assiut':'أسيوط','sohag':'سوهاج','qena':'قنا','luxor':'الأقصر','aswan':'أسوان','redsea':'البحر الأحمر','newvalley':'الوادي الجديد','matrouh':'مطروح','northsinai':'شمال سيناء','southsinai':'جنوب سيناء'};
+  var GOVAR={cairo:'القاهرة',giza:'الجيزة',alex:'الإسكندرية',dakahlia:'الدقهلية',sharqia:'الشرقية',monufia:'المنوفية',qalyubia:'القليوبية',beheira:'البحيرة',gharbia:'الغربية',portsaid:'بورسعيد',damietta:'دمياط',ismailia:'الإسماعيلية',suez:'السويس',kafrelsheikh:'كفر الشيخ',fayoum:'الفيوم',benisuef:'بني سويف',minya:'المنيا',assiut:'أسيوط',sohag:'سوهاج',qena:'قنا',luxor:'الأقصر',aswan:'أسوان',redsea:'البحر الأحمر',newvalley:'الوادي الجديد',matrouh:'مطروح',northsinai:'شمال سيناء',southsinai:'جنوب سيناء'};
+  var COUNTRIES=[['eg','مصر (غير محدد)'],['sa','السعودية'],['ae','الإمارات'],['kw','الكويت'],['qa','قطر'],['other','غير معروف']];
 
-  function dayStr(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
-  var days=[]; for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); days.push(dayStr(d)); }
+  function pad(n){ return ('0'+n).slice(-2); }
+  function dayStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  var days=[]; (function(){ for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); days.push(dayStr(d)); } })();
 
-  var P1=['visits'].concat(days.slice(0,7).map(function(x){return 'dd-'+x;}))
+  var CORE=['visits'].concat(days.slice(0,7).map(function(x){return 'dd-'+x;}))
     .concat(SECT.map(function(x){return x[0];}))
     .concat(BOOKS.map(function(x){return x[0];}))
     .concat(DEVS.map(function(x){return x[0];}));
-  var P2=days.slice(7).map(function(x){return 'dd-'+x;})
-    .concat(GOVS.map(function(g){return 'g-'+g;}))
-    .concat(['g-eg','g-sa','g-ae','g-kw','g-qa','g-other']);
+  var MORE_DAYS=days.slice(7).map(function(x){return 'dd-'+x;});
+  var MORE_GEO=GOVS.map(function(g){return 'g-'+g;}).concat(COUNTRIES.map(function(c){return 'g-'+c[0];}));
 
-  var vals={}, fails={};
+  var vals={}, fails={}, loading=false;
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+  // abacus: 200 = {value:n} · 404 = key not created yet (means zero) · 429 = too many requests
   function once(k){
-    return fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+encodeURIComponent(k),{cache:'no-store',referrerPolicy:'no-referrer'})
-      .then(function(r){ if(r.status===404) return {value:0}; if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-      .then(function(j){ if(j&&j.error) return 0; return +((j&&j.value)||0)||0; });
+    var url='https://abacus.jasoncameron.dev/get/'+NS+'/'+encodeURIComponent(k);
+    return fetch(url,{cache:'no-store',referrerPolicy:'no-referrer'}).then(function(r){
+      if(r.status===404) return 0;
+      if(r.status===429){ var e=new Error('rl'); e.rl=true; throw e; }
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json().then(function(j){ if(j&&j.error) return 0; return +((j&&j.value)||0)||0; });
+    });
   }
-  function get(k){ return once(k).catch(function(){ return new Promise(function(res){setTimeout(res,1800);}).then(function(){ return once(k); }).catch(function(){ return null; }); }); }
+  function get(k){
+    return once(k).catch(function(e){
+      var wait=(e&&e.rl)?2200:800;
+      return sleep(wait).then(function(){ return once(k); });
+    }).catch(function(){ return null; });
+  }
 
-  function run(keys,cb){
-    var i=0,total=keys.length,done=0;
-    function batch(){
-      if(i>=total){ cb(); return; }
-      var chunk=keys.slice(i,i+6); i+=6;
-      Promise.all(chunk.map(function(k){
-        return get(k).then(function(v){ if(v===null){ fails[k]=1; } else { vals[k]=v; } });
-      })).then(function(){
-        done=Math.min(total,done+chunk.length);
-        var el=document.getElementById('pc'); if(el) el.textContent=Math.round(done/total*100);
-        setTimeout(batch,3200);
+  // paced: one request every gap ms keeps us well under the service limit (~16 requests / 10s)
+  function pace(keys,gap,onProgress){
+    var i=0;
+    function step(){
+      if(i>=keys.length) return Promise.resolve();
+      var k=keys[i++];
+      if(k in vals || k in fails){ if(onProgress) onProgress(i,keys.length); return sleep(40).then(step); }
+      return get(k).then(function(v){
+        if(v===null) fails[k]=1; else { vals[k]=v; delete fails[k]; }
+        if(onProgress) onProgress(i,keys.length);
+        return sleep(gap).then(step);
       });
     }
-    batch();
+    return step();
+  }
+  function load(keys,onProgress){
+    return pace(keys,750,onProgress).then(function(){
+      var miss=keys.filter(function(k){ return fails[k] && !(k in vals); });
+      if(!miss.length) return null;
+      return sleep(2600).then(function(){
+        miss.forEach(function(k){ delete fails[k]; });
+        return pace(miss,1100,onProgress);
+      });
+    });
   }
 
-  function num(k){ return (k in vals)?String(vals[k]):'—'; }
   function sumKeys(ks){ var t=0,miss=0; ks.forEach(function(k){ if(k in vals) t+=vals[k]; else miss++; }); return {t:t,miss:miss}; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
   function bar(name,k,max){
-    if(!(k in vals)) return '<div class="bar"><span class="n">'+name+'</span><span class="t"></span><span class="v fail">مش قادر أقراه دلوقتي</span></div>';
+    if(!(k in vals)) return '<div class="bar"><span class="n">'+esc(name)+'</span><span class="t"></span><span class="v fail">مش قادر أقراه دلوقتي</span></div>';
     var v=vals[k], w=max>0?Math.max(2,Math.round(v/max*100)):0;
-    return '<div class="bar"><span class="n">'+name+'</span><span class="t"><span class="f" style="width:'+w+'%"></span></span><span class="v">'+v+'</span></div>';
+    return '<div class="bar"><span class="n">'+esc(name)+'</span><span class="t"><span class="f" style="width:'+w+'%"></span></span><span class="v">'+v+'</span></div>';
   }
-  function block(title,rows){
+  function block(title,rows,moreId,moreLabel){
     var max=0; rows.forEach(function(r){ if(r[1] in vals && vals[r[1]]>max) max=vals[r[1]]; });
-    var shown=rows.filter(function(r){ return (r[1] in vals && vals[r[1]]>0) || !(r[1] in vals); });
-    if(!shown.length) return '<div class="card"><h2>'+title+'</h2><div class="empty">مفيش بيانات كافية لسه في القسم ده.</div></div>';
-    return '<div class="card"><h2>'+title+'</h2>'+shown.map(function(r){return bar(r[0],r[1],max);}).join('')+'</div>';
+    var shown=rows.filter(function(r){ return !(r[1] in vals) || vals[r[1]]>0; });
+    var html='<div class="card"><h2>'+esc(title)+'</h2>';
+    if(!shown.length) html+='<div class="empty">مفيش بيانات كافية لسه في القسم ده.</div>';
+    else html+=shown.map(function(r){ return bar(r[0],r[1],max); }).join('');
+    if(moreId) html+='<button class="more" data-more="'+moreId+'">'+esc(moreLabel)+'</button>';
+    html+='</div>';
+    return html;
+  }
+  function kpi(big,small,missing){
+    return '<div class="kpi"><b'+(missing?' class="miss"':'')+'>'+big+'</b><span>'+esc(small)+'</span></div>';
   }
 
-  function kpi(big,small,missing){
-    return '<div class="kpi"><b'+(missing?' class="miss"':'')+'>'+big+'</b><span>'+small+'</span></div>';
-  }
   function render(){
-    var out='';
-    var s7=sumKeys(days.slice(0,7).map(function(x){return 'dd-'+x;}));
-    var s30=sumKeys(days.slice(0,30).map(function(x){return 'dd-'+x;}));
-    var total=(('visits' in vals)?vals['visits']:null);
-    var main = (s30.miss===0)? s30.t : (s7.miss===0? s7.t : total);
-    if(main!==null && main<3){
-      out+='<div class="card"><div class="empty">مفيش بيانات كافية لسه.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.</div></div>';
+    var body=document.getElementById('body');
+    if(!body) return;
+    try{
+      var d7=days.slice(0,7).map(function(x){return 'dd-'+x;});
+      var d30=days.map(function(x){return 'dd-'+x;});
+      var s7=sumKeys(d7), s30=sumKeys(d30);
+      var total=('visits' in vals)?vals['visits']:null;
+      var out='';
+
+      var mainNum=(s30.miss===0)?s30.t:(s7.miss===0?s7.t:total);
+      if(mainNum!==null && mainNum<3){
+        out+='<div class="card"><div class="empty">مفيش بيانات كافية لسه.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.</div></div>';
+      }
+
+      out+='<div class="card"><h2>الزيارات</h2><div class="kpis">'
+        + kpi(s30.miss===0?String(s30.t):'…','زيارات آخر 30 يوم', s30.miss>0)
+        + kpi(s7.miss===0?String(s7.t):'…','آخر 7 أيام', s7.miss>0)
+        + kpi(total===null?'…':String(total),'إجمالي من بداية العدّاد', total===null)
+        + '</div>';
+      if(s30.miss>0){
+        out+='<div class="note">آخر 30 يوم ناقصه '+s30.miss+' يوم لسه ما اتقراوش.</div>';
+        out+='<button class="more" data-more="days">اقرأ باقي أيام الشهر (بياخد شوية)</button>';
+      }
+      out+='</div>';
+
+      out+=block('أكثر الأقسام فتحًا', SECT.map(function(s){return [s[1],s[0]];}));
+      out+=block('الكتب', BOOKS.map(function(b){return [b[1],b[0]];}));
+      out+=block('الأجهزة', DEVS.map(function(d){return [d[1],d[0]];}));
+
+      var geo=GOVS.map(function(g){ return [GOVAR[g]||g,'g-'+g]; });
+      COUNTRIES.forEach(function(c){ geo.push([c[1],'g-'+c[0]]); });
+      var geoPending=!MORE_GEO.some(function(k){ return (k in vals); });
+      out+=block('المحافظات / البلد', geo, geoPending?'geo':null, 'اقرأ المحافظات والبلاد');
+
+      var nf=Object.keys(fails).length;
+      if(nf) out+='<div class="card note">'+nf+' عدّاد مش قادر أقراه دلوقتي. اضغط تحديث في الصفحة بعد شوية وهيكمل — الأرقام التانية كلها حقيقية.</div>';
+      out+='<div class="card note">عدّادات مجمّعة على خدمة عدّ مجانية بدون حساب: مفيش كوكيز، مفيش معرّف للزائر، ومفيش تخزين لعنوان IP عندنا. المحافظة بتتحدد مرة واحدة في الجلسة من خدمة جغرافية مجانية. لو النت قاطع، الحدث بيتخزن على الجهاز وبيتبعت أول ما يرجع.</div>';
+      out+='<div class="lockbar"><span>الصفحة دي خاصة — متشاركهاش.</span><button type="button" id="locknow">اقفل الصفحة</button></div>';
+
+      body.innerHTML=out;
+      var lb=document.getElementById('locknow');
+      if(lb) lb.addEventListener('click',lockNow);
+    }catch(e){
+      body.innerHTML='<div class="card note">حصل خطأ في عرض الأرقام: '+esc((e&&e.message)||e)+'</div>';
     }
-    out+='<div class="card"><h2>الزيارات</h2><div class="kpis">'
-      + kpi(s30.miss===0?s30.t:'…','زيارات آخر 30 يوم', s30.miss>0)
-      + kpi(s7.miss===0?s7.t:'…','آخر 7 أيام', s7.miss>0)
-      + kpi(total===null?'…':total,'إجمالي من بداية العدّاد', total===null)
-      +'</div>'+(s30.miss>0?'<div class="note">بيتحسب… ('+s30.miss+' يوم لسه)</div>':'')+'</div>';
-    out+=block('أكثر الأقسام فتحًا', SECT.map(function(s){return [s[1],s[0]];}));
-    out+=block('الكتب', BOOKS.map(function(b){return [b[1],b[0]];}));
-    out+=block('الأجهزة', DEVS.map(function(d){return [d[1],d[0]];}));
-    var geo=GOVS.map(function(g){return [GOVAR[g]||g,'g-'+g];});
-    [['eg','مصر (غير محدد)'],['sa','السعودية'],['ae','الإمارات'],['kw','الكويت'],['qa','قطر'],['other','غير معروف']].forEach(function(c){ geo.push([c[1],'g-'+c[0]]); });
-    out+=block('المحافظات / البلد', geo);
-    var nf=Object.keys(fails).length;
-    if(nf) out+='<div class="card note">'+nf+' عدّاد مش قادر أقراه دلوقتي (الخدمة المجانية بتحدّد عدد الطلبات). أعد تحميل الصفحة بعد شوية وهيكمل.</div>';
-    out+='<div class="card note">عدّادات مجمّعة على خدمة عدّ مجانية بدون حساب: مفيش كوكيز، مفيش معرّف للزائر، ومفيش تخزين لعنوان IP عندنا. المحافظة بتتحدد مرة واحدة في الجلسة من خدمة جغرافية مجانية. لو النت قاطع، الحدث بيتخزن على الجهاز وبيتبعت أول ما يرجع.</div>';
-    document.getElementById('body').innerHTML=out;
-    document.getElementById('prog').hidden=true;
-    document.getElementById('body').hidden=false;
+  }
+
+  var shown=0;
+  function tick(i,n,every){
+    var pc=document.getElementById('pc'), pt=document.getElementById('pt'), pg=document.getElementById('prog');
+    if(pt) pt.textContent=n;
+    if(pc) pc.textContent=i;
+    if(pg && i>=n) pg.hidden=true;
+    shown++;
+    if(every && shown%every===0) render();
+  }
+
+  function lockNow(){
+    vals={}; fails={};
+    document.getElementById('body').innerHTML='';
+    document.getElementById('out').hidden=true;
+    document.getElementById('lock').hidden=false;
+    document.getElementById('pw').value='';
   }
 
   function start(){
     document.getElementById('lock').hidden=true;
     document.getElementById('out').hidden=false;
     document.getElementById('prog').hidden=false;
-    document.getElementById('body').hidden=true;
-    run(P1,function(){
+    document.getElementById('body').innerHTML='<div class="card note">بجيب الأرقام…</div>';
+    tick(0,CORE.length,0);
+    loading=true;
+    load(CORE,function(i,n){ tick(i,n,4); }).then(function(){
+      loading=false;
+      var pg=document.getElementById('prog'); if(pg) pg.hidden=true;
       render();
-      run(P2,function(){ render(); });
     });
   }
 
+  document.getElementById('body').addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('[data-more]'):null;
+    if(!b) return;
+    var id=b.getAttribute('data-more');
+    var keys = id==='days'? MORE_DAYS : (id==='geo'? MORE_GEO : null);
+    if(!keys) return;
+    b.disabled=true; b.textContent='بقرأ… (بياخد شوية)';
+    var pg=document.getElementById('prog'); if(pg){ pg.hidden=false; tick(0,keys.length,0); }
+    load(keys,function(i,n){ tick(i,n,0); }).then(function(){
+      if(pg) pg.hidden=true;
+      render();
+    });
+  });
+
   document.getElementById('go').addEventListener('click',function(){
     var pw=document.getElementById('pw').value||'';
+    var err=document.getElementById('err');
+    if(!(window.crypto&&crypto.subtle)){ err.textContent='المتصفح ده مش بيدعم التحقق هنا. افتحها على كروم أو سفاري حديث.'; return; }
     crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)).then(function(h){
-      var hex=Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
-      if(hex!==HASH){ document.getElementById('err').textContent='كلمة السر غلط.'; return; }
-      document.getElementById('err').textContent='';
+      var hex=Array.prototype.map.call(new Uint8Array(h),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+      if(hex!==HASH){ err.textContent='كلمة السر غلط.'; return; }
+      err.textContent='';
       start();
     });
   });
