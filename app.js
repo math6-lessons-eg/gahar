@@ -1618,3 +1618,29 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
   setTimeout(check,2500); setInterval(check,60000);
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
 })();
+
+/* ===== 2026-12-09: زر الخروج ===== */
+(function(){
+  var b=document.getElementById('exbtn'); if(!b) return;
+  var tip=null, tt=null;
+  function isStandalone(){
+    try{ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }
+    catch(e){ return false; }
+  }
+  function showTip(html){
+    if(!tip){ tip=document.createElement('div'); tip.className='exittip'; document.body.appendChild(tip); }
+    tip.innerHTML=html; tip.style.display='block';
+    clearTimeout(tt); tt=setTimeout(function(){ tip.style.display='none'; }, 6500);
+  }
+  b.addEventListener('click', function(){
+    try{ window.close(); }catch(e){}
+    setTimeout(function(){
+      if(document.hidden || window.closed) return;
+      var ref=''; try{ ref=document.referrer||''; }catch(e){}
+      if(ref && ref.indexOf(location.origin)!==0){ location.href=ref; return; }
+      if(!isStandalone() && history.length>1){ history.back(); return; }
+      if(isStandalone()) showTip('<b>لإغلاق التطبيق:</b> اسحب لفوق من آخر الشاشة أو اضغط زرار الهوم، أو اقفله من التطبيقات المفتوحة.');
+      else showTip('<b>مفيش صفحة قبل التطبيق:</b> اقفل التاب من المتصفح (زرار ×) أو اسحب الصفحة لتحت.');
+    }, 350);
+  });
+})();
