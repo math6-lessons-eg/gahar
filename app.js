@@ -1810,14 +1810,19 @@ function loadSub(key){
     .catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب المحتوى دلوقتي.</div>'; });
 }
 
-const QUIZ={id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على'};
+const QUIZES=[
+ {id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على'},
+ {id:'6b18f89bb17331612461d883',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على'}
+];
 function quizPage(){
-  const emb='https://wayground.com/embed/quiz/'+QUIZ.id;
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
-    <h2 class="sec qzh">${esc(QUIZ.t)} · ${nAr(QUIZ.n,'سؤال','سؤال')}</h2>
-    <div class="qz"><iframe src="${emb}" title="${esc(QUIZ.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    ${QUIZES.map(function(q){
+      const emb='https://wayground.com/embed/quiz/'+q.id;
+      return `<h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
+    <div class="qz"><iframe src="${emb}" title="${esc(q.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
-    <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(QUIZ.by)}.</div>`;
+    <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
+    }).join('')}`;
 }
 const LIBBOOKS=[
  {hash:'#/lib/all',label:'كل كتب جهار 2025',sub:'الكتب الأربعة مع بعض في صفحة واحدة'},
