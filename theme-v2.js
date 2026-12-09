@@ -57,11 +57,38 @@
       var ic=window.chapIcon?chapIcon(code):'';
       if(ic) a.insertAdjacentHTML('afterbegin','<span class="ticon">'+ic+'</span>');
     });
+    trDeco();
     document.querySelectorAll('.empty').forEach(function(e){
       if(e.dataset.st) return; var x=e.textContent||'';
       e.dataset.st='1';
       if(/^بجيب/.test(x.trim())) e.classList.add('is-loading');
       else if(/مش قادر/.test(x)) e.classList.add('is-error');
+    });
+  }
+
+  /* زرار «ترجمة للعربي» جنب النص الإنجليزي للمعيار (صفحة المعيار والهاندأوت). الترجمة من data/text-ar.json: كود -> نص عربي.
+     لو الكود مش موجود في الملف (أو الملف مش موجود) الزرار مايظهرش، ومفيش أي رسالة خطأ. النص الإنجليزي المصدر مابيتغيرش. */
+  var TRP=null;
+  function trData(){
+    if(!TRP) TRP=fetch('data/text-ar.json?t='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ return (j&&typeof j.ar==='object'&&j.ar)||j||{}; }).catch(function(){ return {}; });
+    return TRP;
+  }
+  function trCode(){
+    var m=location.hash.replace(/^#\/?/,'').split('/'); if(m[0]!=='s'&&m[0]!=='p') return '';
+    try{ return decodeURIComponent(m[1]||'').replace(/-frm$/,'').toUpperCase(); }catch(e){ return ''; }
+  }
+  function trDeco(){
+    var code=trCode(); if(!code) return;
+    document.querySelectorAll('#app .entxt:not([data-tr]),#app .ph-stmt:not([data-tr])').forEach(function(en){
+      en.setAttribute('data-tr','1');
+      trData().then(function(map){
+        var txt=map[code]; if(typeof txt!=='string'||!txt.trim()||!en.isConnected) return;
+        var bar=document.createElement('div'); bar.className='trbar noprint';
+        var btn=document.createElement('button'); btn.type='button'; btn.className='trbtn'; btn.setAttribute('aria-expanded','false'); btn.textContent='ترجمة للعربي';
+        var box=document.createElement('div'); box.className='trbox'; box.dir='rtl'; box.hidden=true; box.textContent=txt;
+        btn.addEventListener('click',function(){ var o=box.hidden; box.hidden=!o; btn.setAttribute('aria-expanded',String(o)); btn.textContent=o?'إخفاء الترجمة':'ترجمة للعربي'; });
+        bar.appendChild(btn); en.insertAdjacentElement('afterend',bar); bar.insertAdjacentElement('afterend',box);
+      });
     });
   }
   var app=document.getElementById('app');

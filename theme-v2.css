@@ -412,3 +412,10 @@ body.pv #app{animation:none!important}
 .updbar{position:sticky!important;top:0;inset-inline:auto!important}
 @media screen and (max-width:720px){.ph-body{column-count:1;font-size:14px;line-height:1.85}.ph-t{font-size:19px}.ph-brand{font-size:13px}.ph-sub,.ph-ch{font-size:12px}.ph-code{font-size:13px}}
 @media screen and (min-width:721px) and (max-width:1000px){.ph-body{column-count:2;font-size:13px;line-height:1.8}}
+
+.trbar{margin:8px 0 0;display:flex;justify-content:flex-start}
+.trbtn{display:inline-flex;align-items:center;gap:6px;border:1.4px solid var(--p300);background:linear-gradient(150deg,#fff,var(--tint2));color:var(--p800);font:inherit;font-size:13px;font-weight:800;padding:8px 16px;border-radius:99px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.trbtn::before{content:"\0639\0631";font-size:11px;background:var(--p700);color:#fff;border-radius:6px;padding:1px 5px}
+.trbtn:active{transform:scale(.97)}.trbtn[aria-expanded=true]{background:var(--p700);color:#fff}.trbtn[aria-expanded=true]::before{background:#fff;color:var(--p700)}
+.trbox{margin:8px 0 4px;padding:12px 14px;background:var(--tint2);border:1px solid #cfe0e4;border-right:4px solid var(--gold);border-radius:14px;font-size:15px;line-height:1.9;color:#12353f;white-space:pre-wrap;text-align:right;animation:rise .25s var(--ease) backwards}
+.trbox[hidden]{display:none}
