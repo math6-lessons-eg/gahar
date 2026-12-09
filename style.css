@@ -502,3 +502,12 @@ nav.tabs a.on{color:#0f2f57;background:var(--gold)}
 .lbi span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
 .libq{width:100%;margin-top:12px;padding:12px 14px;border:1.6px solid #dfe6f1;border-radius:16px;font:inherit;font-size:13.5px;background:#fff;text-align:start;color:#12233d}
 .libhint{font-size:12px;color:var(--muted);line-height:1.9;margin:10px 2px 0}
+
+/* 2026-12-09: لوجو الهيدر = اللوجو الكامل (بدون قص) ومقاس يخلي الحلقة تتقرأ */
+.brand{gap:10px}
+.mark{width:76px;height:76px}
+.bt b{font-size:17.5px}
+.bt small{font-size:12px}
+.top{padding:16px 16px 18px}
+.top .mtr{height:112px}
+@media(max-width:390px){.top .mtr{height:104px}}
