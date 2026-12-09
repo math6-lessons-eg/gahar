@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v437';
+const SHELL = 'gshell-v438';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
   './pages.json', './unit-titles.json', './search-text.json', './videos.json', './units.json', './ip.json', './rm.json', './field.json', './manifest.webmanifest',
@@ -188,7 +188,11 @@ const ASSETS = ['./', './index.html', './app.js', './style.css', './data.json',
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(SHELL)
-      .then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+      .then(c => Promise.all(ASSETS.map(u =>
+        fetch(new Request(u, { cache: 'reload' }))
+          .then(r => (r && r.ok ? c.put(new Request(u), r) : null))
+          .catch(() => null)
+      )))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
