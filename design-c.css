@@ -31,3 +31,6 @@ nav.tabs svg,.ich svg,.icimg{stroke-width:1.6}
 .btn.alt{color:var(--brand);background:#fff}
 .btn.off,.btn.soon{color:#8a9aa3;background:#eef2f3}
 .hero a,.hero .btn.alt{color:var(--brand)}
+.exbtn{color:#1b2a33;border:1px solid #e0d9c8;background:#fff}
+.sw input{border-radius:8px;background:#fff;box-shadow:none;border:1px solid #e8e2d5}
+.mag{color:#a99a7d}
