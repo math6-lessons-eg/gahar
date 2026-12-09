@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='76';
+  const V='77';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1597,6 +1597,7 @@ function route(){
   $('#app').innerHTML=html;
   document.body.classList.toggle('pv', (a==='f'&&!!b)||(a==='mr'&&b==='pdf'&&!!c));
   document.body.classList.toggle('mrw', a==='mr');
+  document.body.classList.toggle('libw', a==='lib');
   if(a==='lib') libInit();
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();
