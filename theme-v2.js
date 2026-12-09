@@ -33,6 +33,28 @@
         for(var g2=0;g2<grps.length;g2++) grps[g2].remove();
       }
     }
+    /* كارت قناة اليوتيوب مستقل في الرئيسية */
+    var st=document.querySelector('#app .stiles');
+    if(st&&!st.querySelector('.ytwrap')&&window.CHANNEL){
+      var th=CHANNEL.slice(0,3).map(function(id){return '<span class="ytm"><img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt="" loading="lazy"></span>';}).join('');
+      var w=document.createElement('div'); w.className='stilewrap ytwrap';
+      w.innerHTML='<a class="stile ytile" href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener"><span class="ticon yt">'+th+'<span class="ytplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 7.8v8.4l7-4.2z" fill="#fff"/></svg></span></span><b>قناة اليوتيوب</b><span class="tn">كل فيديوهات الشرح على القناة — بتفتح في يوتيوب</span><span class="tc">youtube.com/@sarahadel918</span></a>';
+      st.appendChild(w);
+    }
+    /* القناة اتنقلت من صفحة المستشفيات للرئيسية */
+    document.querySelectorAll('#app h2.sec').forEach(function(h){
+      if(/من قناة يوتيوب/.test(h.textContent)){
+        var n=h.nextElementSibling; if(n&&n.classList.contains('strip')){ var c=n.nextElementSibling; if(c&&c.classList.contains('count')&&c.querySelector('a[href*="youtube"]')) c.remove(); n.remove(); }
+        h.remove();
+      }
+    });
+    /* كروت الكويز: أيقونة الفصل */
+    document.querySelectorAll('#app .qzci .qzc:not([data-i])').forEach(function(a){
+      a.setAttribute('data-i','1');
+      var cd=a.querySelector('.qzcode'); var code=cd?cd.textContent.replace(/كود/,'').trim():'';
+      var ic=window.chapIcon?chapIcon(code):'';
+      if(ic) a.insertAdjacentHTML('afterbegin','<span class="ticon">'+ic+'</span>');
+    });
     document.querySelectorAll('.empty').forEach(function(e){
       if(e.dataset.st) return; var x=e.textContent||'';
       e.dataset.st='1';
