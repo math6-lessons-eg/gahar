@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='55';
+  const V='56';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1238,7 +1238,7 @@ const FORMS=[
  {c:"PCC-02-01", v:"FRM-PCC-02-01", ar:"إقرار استلام وشرح حقوق ومسؤوليات المريض", std:"PCC.02", pg:38, keep:"السجل الطبي للمريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى (لا تقل عن 3 سنوات)", f:"GAHAR-FRM-PCC-02-01-Rights-Acknowledgement.docx", x:"شرح-FRM-PCC-02-01.docx"},
  {c:"PCC-04-01", v:"FRM-PCC-04-01", ar:"نموذج موافقة المريض على الدخول", std:"PCC.04", pg:40, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-04-01-Admission-Consent.docx", x:"شرح-FRM-PCC-04-01.docx"},
  {c:"PCC-08-01", v:"FRM-PCC-08-01", ar:"نموذج الموافقة المستنيرة على إجراء", std:"PCC.08", pg:43, keep:"السجل الطبي + ملف الإجراء", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-08-01-Informed-Consent.docx", x:"شرح-FRM-PCC-08-01.docx"},
- {c:"PCC-10-01", ar:"نموذج الرفض الواعي للعلاج أو الإجراء", std:"PCC.10", pg:45, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-10-01-Informed-Refusal.docx", x:"شرح-FRM-PCC-10-01.docx"},
+ {c:"PCC-10-01", v:"FRM-PCC-10-01", ar:"نموذج الرفض الواعي للعلاج أو الإجراء", std:"PCC.10", pg:45, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-10-01-Informed-Refusal.docx", x:"شرح-FRM-PCC-10-01.docx"},
  {c:"PCC-11-01", ar:"سجل الجولات الأسبوعية على راحة الإقامة وقياس الضوضاء", std:"PCC.11", pg:46, keep:"إدارة الجودة + إدارة الصيانة والخدمات المساندة", ret:"3 سنوات من تاريخ الجولة، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-11-01-Comfort-Rounds-Noise-Log.docx", x:"شرح-FRM-PCC-11-01.docx"},
  {c:"PCC-13-01", ar:"سجل الوصول إلى السجل الطبي", std:"PCC.13", pg:47, keep:"إدارة المعلومات الطبية", ret:"3 سنوات على الأقل", f:"GAHAR-FRM-PCC-13-01-Medical-Record-Access-Log.docx", x:"شرح-FRM-PCC-13-01.docx"},
  {c:"PCC-14-01", ar:"سجل ممتلكات المريض المسلَّمة للمستشفى", std:"PCC.14", pg:48, keep:"قسم التمريض + نسخة في السجل الطبي", ret:"3 سنوات من تاريخ الخروج", f:"GAHAR-FRM-PCC-14-01-Patient-Belongings-Record.docx", x:"شرح-FRM-PCC-14-01.docx"},
