@@ -551,3 +551,14 @@ nav.tabs a.on{color:#0f2f57;background:var(--gold)}
 .qzwa{color:#1c5a2a;font-size:14px;margin-top:6px;font-weight:700}
 .qzwhy{color:#4b5b68;font-size:13px;line-height:1.7;margin-top:6px}
 .qzallgood{background:#f0f9f1;border:1px solid #bfe0c6;color:#1c5a2a;border-radius:14px;padding:12px;text-align:center}
+
+/* ===== كود ولينك الجلسة جنب كل كويز ===== */
+.qjoin{background:#fff;border:1px solid #e4ecf2;border-radius:16px;padding:12px;margin:8px 0 10px;box-shadow:0 2px 8px rgba(20,40,60,.05);max-width:100%;overflow:hidden}
+.qjrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qjl{font-size:13px;color:#7b8a97;flex:0 0 auto}
+.qjcode{font-weight:800;font-size:26px;letter-spacing:2px;color:var(--brand);background:#eef6f7;border-radius:12px;padding:4px 12px;direction:ltr}
+.qjurl{font-size:13px;color:#2f5f9e;direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:break-all;flex:1 1 100%}
+.qjnote{font-size:12.5px;color:#6b5a24;background:#fffaf0;border:1px solid #f0e2bd;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.qjbtn{width:100%;font-size:15px;padding:11px}
+.qjbtn.ok{background:#e8f5ea;color:#1c5a2a;box-shadow:none}
+.qjfb{width:100%;font-family:inherit;font-size:13px;line-height:1.6;border:1px solid #d7e2f2;border-radius:12px;padding:10px;margin-top:8px;direction:rtl;box-sizing:border-box}

@@ -1811,96 +1811,37 @@ function loadSub(key){
 }
 
 const QUIZES=[
- {id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على'},
- {id:'6b18f89bb17331612461d883',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على'}
+ {id:'6b1855b5ae335954dc348411',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على',code:'59874475',url:'https://wayground.com/join?gc=59874475',note:'مفتوح لحد ما يتقفل'},
+ {id:'6b18f89bb17331612461d883',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'متاح لحد 10 ديسمبر 8:45 ص'}
 ];
+function quizMsg(q){ return 'كويز '+q.t+'\nاللينك: '+q.url+'\nالكود: '+q.code+'\nاكتبوا اسمكم واضغطوا Start'; }
+function quizCopy(i){
+  const q=QUIZES[i]; if(!q||!q.url) return;
+  const msg=quizMsg(q);
+  const btn=document.getElementById('qjc'+i), fb=document.getElementById('qjf'+i);
+  const done=function(){ if(!btn) return; if(!btn.dataset.o) btn.dataset.o=btn.textContent; btn.textContent='اتنسخ ✓'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=btn.dataset.o; btn.classList.remove('ok'); },1600); };
+  const fallback=function(){ if(fb){ fb.value=msg; fb.hidden=false; fb.focus(); fb.select(); } };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg).then(done).catch(fallback); }
+  else { try{ const ta=document.createElement('textarea'); ta.value=msg; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,msg.length); const ok=document.execCommand('copy'); document.body.removeChild(ta); if(ok){ done(); return; } }catch(e){} fallback(); }
+}
 function quizPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
-    <a class="sercard" href="#/qz"><span class="sercard-i qzi-i">Q</span><span class="sercard-t"><b>كويزات المعايير</b><span>أسئلة جوه التطبيق من نص المعايير — فصل GSR جاهز</span></span><span class="sercard-g">\u2039</span></a>
-    ${QUIZES.map(function(q){
+    <a class="sercard" href="#/qz"><span class="sercard-i qzi-i">Q</span><span class="sercard-t"><b>كويزات المعايير</b><span>أسئلة جوه التطبيق من نص المعايير — فصل GSR جاهز (٢٠ سؤال)</span></span><span class="sercard-g">\u2039</span></a>
+    ${QUIZES.map(function(q,i){
       const emb='https://wayground.com/embed/quiz/'+q.id;
+      const join=q.url?`<div class="qjoin">
+        <div class="qjrow"><span class="qjl">كود الجلسة</span><span class="qjcode" dir="ltr">${esc(q.code||'')}</span></div>
+        <div class="qjrow"><span class="qjl">اللينك</span><a class="qjurl" dir="ltr" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a></div>
+        ${q.note?`<div class="qjnote">${esc(q.note)}</div>`:''}
+        <button type="button" class="btn qjbtn" id="qjc${i}" onclick="quizCopy(${i})">انسخ رسالة للطلبة</button>
+        <textarea class="qjfb" id="qjf${i}" readonly hidden rows="4"></textarea>
+      </div>`:'';
       return `<h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
+    ${join}
     <div class="qz"><iframe src="${emb}" title="${esc(q.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <div class="actions"><a class="btn" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
+    <div class="actions"><a class="btn alt" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
     <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
     }).join('')}`;
-}
-/* ===== كويزات المعايير (جوه التطبيق) ===== */
-let QZ=null;
-function quizIndexPage(){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 كويزات المعايير</div>
-    <section class="hero"><h1>كويزات المعايير</h1>
-      <p>أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال.</p></section>
-    <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>`;
-}
-function fillQuizIndex(){
-  const b=document.getElementById('qzi'); if(!b) return;
-  fetch('quiz/index.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
-    const ch=(j&&j.chapters)||[];
-    if(!ch.length){ b.innerHTML='<div class="empty">مفيش كويزات لسه.</div>'; return; }
-    b.innerHTML=ch.map(c=>`<a class="sercard" href="#/qz/${esc(c.code)}"><span class="sercard-i qzi-i">${esc(c.code)}</span><span class="sercard-t"><b>${esc(c.title)}</b><span>${nAr(c.n,'سؤال','سؤال')} · تصحيح وسبب بعد كل سؤال</span></span><span class="sercard-g">\u2039</span></a>`).join('');
-  }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الكويزات دلوقتي.</div>'; });
-}
-function quizRunPage(code){
-  return `<div class="crumb"><a href="#/">البداية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">كويزات المعايير</a></div>
-    <div id="qzr"><div class="empty">بجيب الأسئلة…</div></div>`;
-}
-function fillQuizRun(code){
-  const b=document.getElementById('qzr'); if(!b) return;
-  fetch('quiz/'+String(code).toLowerCase()+'.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{
-    const qs=(j&&j.questions)||[];
-    if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
-    QZ={title:j.title||('كويز '+code),intro:j.intro||'',qs:qs,i:0,pick:new Array(qs.length).fill(null)};
-    quizRender();
-  }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
-}
-function quizRender(){
-  const b=document.getElementById('qzr'); if(!b||!QZ) return;
-  const n=QZ.qs.length, k=QZ.i, q=QZ.qs[k], pick=QZ.pick[k], done=pick!==null;
-  const bar=Math.round(((k+(done?1:0))/n)*100);
-  const opts=q.opts.map((o,j)=>{
-    let cls='qzopt';
-    if(done){ if(j===q.a) cls+=' ok'; else if(j===pick) cls+=' no'; else cls+=' dim'; }
-    return `<button type="button" class="${cls}" onclick="quizPick(${j})"${done?' disabled':''}>${esc(o)}</button>`;
-  }).join('');
-  const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">المعيار ${esc(q.std)} · صفحة ${esc(String(q.page||''))}</span></div>`:'';
-  const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
-  b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
-    <div class="qzmeta"><span>سؤال ${nAr(k+1,'','')} من ${nAr(n,'','')}</span><span>${arNum(k+1)} من ${arNum(n)}</span></div>
-    <div class="qzbar"><i style="width:${bar}%"></i></div>
-    <div class="qzcard">
-      <div class="qzstd">${esc(q.std)} · ${esc(String(q.page?'صفحة '+q.page:''))}</div>
-      <div class="qzq">${esc(q.q)}</div>
-      <div class="qzopts">${opts}</div>
-      ${fb}
-    </div>
-    ${next}`;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; quizRender(); }
-function quizNext(){ if(!QZ) return; if(QZ.i<QZ.qs.length-1){ QZ.i++; quizRender(); } else quizResult(); }
-function quizResult(){
-  const b=document.getElementById('qzr'); if(!b||!QZ) return;
-  const n=QZ.qs.length, right=QZ.qs.filter((q,i)=>QZ.pick[i]===q.a).length;
-  const pct=Math.round((right/n)*100);
-  const wrong=QZ.qs.map((q,i)=>({q:q,i:i})).filter(x=>QZ.pick[x.i]!==x.q.a);
-  const list=wrong.length?wrong.map(x=>`<div class="qzwrong"><div class="qzwq">${esc(x.q.q)}</div><div class="qzwa">الإجابة الصح: ${esc(x.q.opts[x.q.a])}</div><div class="qzwhy">${esc(x.q.why)}</div><div class="qzref">المعيار ${esc(x.q.std)} · صفحة ${esc(String(x.q.page||''))}</div></div>`).join(''):'<div class="qzallgood">كل الإجابات صح.</div>';
-  b.innerHTML=`<div class="qzres">
-      <div class="qzscore">${arNum(right)} من ${arNum(n)}</div>
-      <div class="qzscorel">${arNum(pct)}٪ صح</div>
-      <div class="qzscorebar"><i style="width:${pct}%"></i></div>
-    </div>
-    <h2 class="sec">اللي غلطت فيه</h2>
-    ${list}
-    <div class="actions"><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
-    <div class="actions"><a class="btn alt" href="#/qz">كويزات تانية</a></div>`;
-  quizRecord(right,n);
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function quizRestart(){ if(!QZ) return; QZ.i=0; QZ.pick=QZ.pick.map(()=>null); quizRender(); }
-function quizRecord(right,n){
-  /* مكان تسجيل النتائج — محجوز لحد ما يتقرر شكل التسجيل. مفيش أي كتابة هنا دلوقتي. */
-  return;
 }
 const LIBBOOKS=[
  {hash:'#/lib/all',label:'كل كتب جهار 2025',sub:'الكتب الأربعة مع بعض في صفحة واحدة'},
