@@ -29,6 +29,18 @@
      "title": "ثقافة محورية المريض (PCC)",
      "n": 20,
      "file": "quiz/hospital/PCC.json"
+    },
+    {
+     "code": "H-ACT",
+     "title": "الوصول واستمرارية الرعاية (ACT)",
+     "n": 20,
+     "file": "quiz/hospital/ACT.json"
+    },
+    {
+     "code": "H-ICD",
+     "title": "الرعاية الإكلينيكية والتشخيصية (ICD)",
+     "n": 20,
+     "file": "quiz/hospital/ICD.json"
     }
    ]
   },
