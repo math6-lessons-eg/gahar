@@ -1622,7 +1622,8 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
 /* ===== 2026-12-09: زر الخروج ===== */
 (function(){
   var b=document.getElementById('exbtn'); if(!b) return;
-  var tip=null, tt=null;
+  var tip=null, tt=null, depth=0;
+  window.addEventListener('hashchange', function(){ depth++; });
   function isStandalone(){
     try{ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true; }
     catch(e){ return false; }
@@ -1638,9 +1639,14 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
       if(document.hidden || window.closed) return;
       var ref=''; try{ ref=document.referrer||''; }catch(e){}
       if(ref && ref.indexOf(location.origin)!==0){ location.href=ref; return; }
-      if(!isStandalone() && history.length>1){ history.back(); return; }
-      if(isStandalone()) showTip('<b>لإغلاق التطبيق:</b> اسحب لفوق من آخر الشاشة أو اضغط زرار الهوم، أو اقفله من التطبيقات المفتوحة.');
-      else showTip('<b>مفيش صفحة قبل التطبيق:</b> اقفل التاب من المتصفح (زرار ×) أو اسحب الصفحة لتحت.');
+      if(isStandalone()){
+        showTip('<b>لإغلاق التطبيق:</b> اسحب لفوق من آخر الشاشة أو اضغط زرار الهوم، أو اقفله من التطبيقات المفتوحة.');
+        return;
+      }
+      var steps=1+depth;
+      if(depth>0 && history.length>steps){ history.go(-steps); return; }
+      if(history.length>1){ history.back(); return; }
+      showTip('<b>مفيش صفحة قبل التطبيق:</b> اقفل التاب من المتصفح (زرار ×) أو اسحب الصفحة لتحت.');
     }, 350);
   });
 })();
