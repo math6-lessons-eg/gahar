@@ -82,8 +82,8 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
   var vals={}, fails={};
   function once(k){
     return fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+encodeURIComponent(k),{cache:'no-store',referrerPolicy:'no-referrer'})
-      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-      .then(function(j){ return +((j&&j.value)||0)||0; });
+      .then(function(r){ if(r.status===404) return {value:0}; if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){ if(j&&j.error) return 0; return +((j&&j.value)||0)||0; });
   }
   function get(k){ return once(k).catch(function(){ return new Promise(function(res){setTimeout(res,1800);}).then(function(){ return once(k); }).catch(function(){ return null; }); }); }
 
