@@ -1,1 +1,0 @@
-window.GAHAR_VERSION='2026-12-09-612';

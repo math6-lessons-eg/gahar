@@ -84,6 +84,12 @@
      "title": "تقديم الرعاية المتكاملة (ICD)",
      "n": 20,
      "file": "quiz/units/icd.json"
+    },
+    {
+     "code": "MMS",
+     "title": "إدارة الأدوية وسلامتها (MMS)",
+     "n": 20,
+     "file": "quiz/units/mms.json"
     }
    ]
   }
