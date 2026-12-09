@@ -580,7 +580,7 @@ const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
  {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'},
  {key:'ph',file:'prov-hospitals.pdf',ready:true,entry:1,title:'دليل الاعتماد المبدئي — المستشفيات',sub:'معايير الاعتماد المبدئي للمستشفيات 2025 · النسخة العربية الرسمية'},
- {key:'pu',file:'prov-phc.pdf',ready:true,entry:3,title:'دليل الاعتماد المبدئي — الرعاية الأولية',sub:'معايير الاعتماد المبدئي لوحدات الرعاية الأولية 2025 · النسخة العربية الرسمية'}
+ {key:'pu',file:'prov-phc.pdf',ready:true,entry:5,title:'دليل الاعتماد المبدئي — الرعاية الأولية',sub:'معايير الاعتماد المبدئي لوحدات الرعاية الأولية 2025 · النسخة العربية الرسمية'}
 ];
 const BOOK_OFF=(PAGES.OFF||{h:2,u:1});
 function printedPage(side,pdf){
