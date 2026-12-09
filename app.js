@@ -1701,7 +1701,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
 
 /* ===== 2026-12-09: عدّاد زيارات وأقسام (بدون كوكيز ولا بيانات شخصية) ===== */
 (function(){
-  var NS='gahar-dina-2025', QK='gq', GK='gg';
+  var NS='gahar-dina-2027', QK='gq', GK='gg';
   var GOV={'القاهرة':'cairo','الجيزة':'giza','الإسكندرية':'alex','الاسكندرية':'alex','الدقهلية':'dakahlia','الشرقية':'sharqia','المنوفية':'monufia','القليوبية':'qalyubia','البحيرة':'beheira','الغربية':'gharbia','بورسعيد':'portsaid','دمياط':'damietta','الإسماعيلية':'ismailia','السويس':'suez','كفر الشيخ':'kafrelsheikh','الفيوم':'fayoum','بني سويف':'benisuef','المنيا':'minya','أسيوط':'assiut','اسيوط':'assiut','سوهاج':'sohag','قنا':'qena','الأقصر':'luxor','أسوان':'aswan','البحر الأحمر':'redsea','الوادي الجديد':'newvalley','مطروح':'matrouh','شمال سيناء':'northsinai','جنوب سيناء':'southsinai'};
   function send(k){
     if(!k) return;
