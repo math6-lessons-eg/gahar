@@ -1670,6 +1670,26 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP885-CAI08.mp4",
    "v": "3121794",
    "thumb": "thumbs/ep885.webp"
+  },
+  {
+   "n": 168,
+   "code": "OGM.12",
+   "t": "نظام فواتير المرضى",
+   "place": "محور الكفاءة · كل المستشفى",
+   "dur": "2:04",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP872-OGM12.mp4",
+   "v": "2899831",
+   "thumb": "thumbs/ep872.webp"
+  },
+  {
+   "n": 169,
+   "code": "OGM.13",
+   "t": "الخدمات المتعاقد عليها",
+   "place": "محور الفاعلية · كل المستشفى",
+   "dur": "1:32",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP873-OGM13.mp4",
+   "v": "2314648",
+   "thumb": "thumbs/ep873.webp"
   }
  ]
 }
