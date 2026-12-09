@@ -1147,7 +1147,7 @@ function handout(key){
     <div class="ph-ch">${esc(chName)}</div>
     <div class="ph-meta">
       <span class="ph-pg">${esc(page)}</span>
-      <span class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<span class="ph-url">${esc(vurl||'')}</span><span class="ph-url">${esc(absUrl(path))}</span></span>
+      <span class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<span class="ph-url">${esc(vurl||'')}</span><span class="ph-url">${esc(absUrl(path))}</span><span class="ph-lnks noprint">${vurl?`<a class="btn alt" href="${esc(vurl)}" target="_blank" rel="noopener">افتحي الفيديو</a>`:''}<a class="btn alt" href="${esc(absUrl(path))}">لينك الورقة</a></span></span>
     </div>
     ${stmt?`<h2 class="ph-h">نص المعيار</h2><div class="ph-stmt" dir="ltr">${esc(stmt)}</div>`:''}
     ${body?`<h2 class="ph-h">السياسة الاسترشادية</h2><div class="ph-body">${body}</div>`:''}

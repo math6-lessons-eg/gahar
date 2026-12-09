@@ -419,3 +419,5 @@ body.pv #app{animation:none!important}
 .trbtn:active{transform:scale(.97)}.trbtn[aria-expanded=true]{background:var(--p700);color:#fff}.trbtn[aria-expanded=true]::before{background:#fff;color:var(--p700)}
 .trbox{margin:8px 0 4px;padding:12px 14px;background:var(--tint2);border:1px solid #cfe0e4;border-right:4px solid var(--gold);border-radius:14px;font-size:15px;line-height:1.9;color:#12353f;white-space:pre-wrap;text-align:right;animation:rise .25s var(--ease) backwards}
 .trbox[hidden]{display:none}
+
+@media screen{.handout .ph-url{display:none}.handout .ph-lnks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.handout .ph-lnks .btn{flex:1 1 140px;text-align:center;padding:9px 12px;font-size:13px}.handout .ph-vid{display:block}}
