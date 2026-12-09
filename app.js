@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='74';
+  const V='75';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1233,7 +1233,7 @@ const FORMS=[
  {c:"ACT-16-01", v:"FRM-ACT-16-01", ar:"سجل لقاءات التطبيب عن بُعد", std:"ACT.16", pg:70, keep:"السجل الطبي للمريض + سجل برنامج التطبيب عن بُعد", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-16-01-Telemedicine-Encounter-Log.docx", x:"شرح-FRM-ACT-16-01.docx"},
  {c:"ICD-18-01", v:"FRM-ICD-18-01", ar:"نموذج الأوامر الشفهية والتليفونية", std:"ICD.18", pg:96, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-18-01-Verbal-Order.docx", x:"شرح-FRM-ICD-18-01.docx"},
  {c:"ICD-19-01", v:"FRM-ICD-19-01", ar:"نموذج إبلاغ النتائج الحرجة", std:"ICD.19", pg:97, keep:"السجل الطبي + سجل النتائج الحرجة", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-19-01-Critical-Result.docx", x:"شرح-FRM-ICD-19-01.docx"},
- {c:"MMS-10-01", ar:"نموذج مراجعة الأدوية (المطابقة عند الانتقال)", std:"MMS.10", pg:205, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-MMS-10-01-Medication-Reconciliation.docx", x:"شرح-FRM-MMS-10-01.docx"},
+ {c:"MMS-10-01", v:"FRM-MMS-10-01", ar:"نموذج مراجعة الأدوية (المطابقة عند الانتقال)", std:"MMS.10", pg:205, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-MMS-10-01-Medication-Reconciliation.docx", x:"شرح-FRM-MMS-10-01.docx"},
  {c:"PCC-01-01", v:"FRM-PCC-01-01", ar:"سجل المعوقات الثقافية وإجراءات إزالتها", std:"PCC.01", pg:37, keep:"لجنة الثقافة المحيطة بالمريض / إدارة الجودة", ret:"3 سنوات من تاريخ الاجتماع، أو دورة اعتماد كاملة أيهما أطول، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-01-01-Patient-Centered-Obstacles-Log.docx", x:"شرح-FRM-PCC-01-01.docx"},
  {c:"PCC-02-01", v:"FRM-PCC-02-01", ar:"إقرار استلام وشرح حقوق ومسؤوليات المريض", std:"PCC.02", pg:38, keep:"السجل الطبي للمريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى (لا تقل عن 3 سنوات)", f:"GAHAR-FRM-PCC-02-01-Rights-Acknowledgement.docx", x:"شرح-FRM-PCC-02-01.docx"},
  {c:"PCC-04-01", v:"FRM-PCC-04-01", ar:"نموذج موافقة المريض على الدخول", std:"PCC.04", pg:40, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-04-01-Admission-Consent.docx", x:"شرح-FRM-PCC-04-01.docx"},
