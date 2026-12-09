@@ -96,6 +96,12 @@
      "title": "ثقافة محورية المريض (PCC)",
      "n": 20,
      "file": "quiz/units/pcc.json"
+    },
+    {
+     "code": "SIP",
+     "title": "الإجراءات الجراحية والتداخلية (SIP)",
+     "n": 20,
+     "file": "quiz/units/sip.json"
     }
    ]
   }
