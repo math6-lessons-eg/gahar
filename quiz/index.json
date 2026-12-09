@@ -41,6 +41,18 @@
      "title": "الرعاية الإكلينيكية والتشخيصية (ICD)",
      "n": 20,
      "file": "quiz/hospital/ICD.json"
+    },
+    {
+     "code": "H-CSS",
+     "title": "الخدمات التخصصية والحرجة (CSS)",
+     "n": 20,
+     "file": "quiz/hospital/CSS.json"
+    },
+    {
+     "code": "H-DAS",
+     "title": "خدمات التشخيص والمساندة (DAS)",
+     "n": 20,
+     "file": "quiz/hospital/DAS.json"
     }
    ]
   },
