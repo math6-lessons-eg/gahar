@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='38';
+  const V='39';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -526,12 +526,12 @@ function chapIcon(code){ if(IMGICONS[code]) return `<img class="icimg" src="${IM
 const GROUPS=[
   {t:'جسر — أهداف السلامة العامة', chs:['GSR']},
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
+  {t:'التعليم والبحث', chs:['ATH']},
   {t:'إدارة المخاطر', chs:['RSK','IRS']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
   {t:'القوى العاملة والمجتمع والمعلومات', chs:['WFM','CAI','IMT']},
-  {t:'التعليم والبحث', chs:['ATH']},
   {t:'مراجع', chs:['REF']}
 ];
 
