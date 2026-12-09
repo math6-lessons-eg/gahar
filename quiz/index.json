@@ -48,6 +48,12 @@
      "title": "إدارة المعلومات والتكنولوجيا (IMT)",
      "n": 20,
      "file": "quiz/units/imt.json"
+    },
+    {
+     "code": "QPI",
+     "title": "تحسين الجودة (QPI)",
+     "n": 20,
+     "file": "quiz/units/qpi.json"
     }
    ]
   }
