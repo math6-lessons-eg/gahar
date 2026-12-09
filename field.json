@@ -510,6 +510,36 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP754-PCC16.mp4",
    "v": "3863947",
    "thumb": "thumbs/ep754.webp"
+  },
+  {
+   "n": 52,
+   "code": "ACT.01",
+   "t": "منح الوصول لخدمات المستشفى",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "3:24",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP755-ACT01.mp4",
+   "v": "4905072",
+   "thumb": "thumbs/ep755.webp"
+  },
+  {
+   "n": 53,
+   "code": "ACT.02",
+   "t": "التسجيل ومسارات تدفق المرضى",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "2:32",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP756-ACT02.mp4",
+   "v": "3856317",
+   "thumb": "thumbs/ep756.webp"
+  },
+  {
+   "n": 54,
+   "code": "ACT.04",
+   "t": "دخول المرضى للمستشفى",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "2:38",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP757-ACT04.mp4",
+   "v": "3884584",
+   "thumb": "thumbs/ep757.webp"
   }
  ]
 }
