@@ -2119,6 +2119,14 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     clearTimeout(tt); tt=setTimeout(function(){ tip.style.display='none'; }, 6500);
   }
   b.addEventListener('click', function(){
+    /* 1) أي طبقة مفتوحة تتقفل الأول */
+    var t=document.querySelector('.exittip');
+    if(t && t.style.display!=='none'){ t.style.display='none'; return; }
+    var q=document.getElementById('q'); if(q && q.value){ q.value=''; q.blur(); }
+    /* 2) مش في البداية → ارجع لشاشة البداية */
+    var h=location.hash||'';
+    if(h && h!=='#/' && h!=='#'){ location.hash='#/'; try{ window.scrollTo(0,0); }catch(e){} return; }
+    /* 3) إحنا في البداية → جرّب تقفل التطبيق */
     try{ window.close(); }catch(e){}
     setTimeout(function(){
       if(document.hidden || window.closed) return;
@@ -2128,11 +2136,9 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
         showTip('<b>لإغلاق التطبيق:</b> اسحب لفوق من آخر الشاشة أو اضغط زرار الهوم، أو اقفله من التطبيقات المفتوحة.');
         return;
       }
-      var steps=1+depth;
-      if(depth>0 && history.length>steps){ history.go(-steps); return; }
       if(history.length>1){ history.back(); return; }
-      showTip('<b>مفيش صفحة قبل التطبيق:</b> اقفل التاب من المتصفح (زرار ×) أو اسحب الصفحة لتحت.');
-    }, 350);
+      showTip('<b>إنت في شاشة البداية:</b> اقفل التاب من المتصفح (زرار ×) أو اسحب الصفحة لتحت.');
+    }, 250);
   });
 })();
 
