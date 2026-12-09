@@ -8,7 +8,9 @@
     [/المخاطر/,['RSK','EFS','RSK','IPC']],
     [/الكويز/,['QPI','GSR','QPI','GSR']]
   ];
+  function pg(){ var h=location.hash.replace(/^#\/?/,''); document.body.classList.toggle('inner', !!h); }
   function deco(){
+    pg();
     document.querySelectorAll('.stiles .stile').forEach(function(card){
       var t=card.querySelector('.ticon'); if(!t||t.dataset.mini) return;
       var title=(card.querySelector('b')||{}).textContent||'';

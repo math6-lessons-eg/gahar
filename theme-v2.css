@@ -63,11 +63,9 @@ h3.sec{color:var(--p800);font-weight:800}
 
 /* ---------- الهيرو ---------- */
 .hero{background:linear-gradient(180deg,#fff,#fbfdfd);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-xl);box-shadow:var(--sh1);padding:18px;margin:10px 0 18px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(227,167,47,.18),transparent 70%);pointer-events:none}
 .hero h1{color:var(--p900);font-size:22px;font-weight:800;line-height:1.45;letter-spacing:-.2px}
 .hero p{color:var(--muted);font-size:14px}
 .hstart{padding:8px 4px 4px;background:none;border:0;box-shadow:none;margin:8px 0 14px;overflow:visible}
-.hstart::after{display:none}
 .hstart h1{font-size:26px;letter-spacing:-.4px;margin:0 0 2px}
 .hstart h1::before{content:"GAHAR 2025";display:block;width:fit-content;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--goldink);background:var(--goldtint);border:1px solid #f2dc9d;border-radius:99px;padding:2px 11px;margin-bottom:8px;line-height:1.7}
 .hstart h1{display:block}
@@ -367,3 +365,12 @@ footer .fine{opacity:.8}
 
 /* ---------- طباعة: بدون تغيير ---------- */
 @media print{.top{background:none;box-shadow:none;border-radius:0}#app{animation:none}}
+
+/* هيدر مدمج في الصفحات الداخلية */
+body.inner .top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:38px;border-radius:0 0 26px 26px}
+body.inner .mark{width:50px;height:50px;border-radius:15px;padding:4px}
+body.inner .bt b{font-size:18px}
+body.inner .bt small:not(.mt){display:none}
+body.inner .top::before{width:200px;height:200px;top:-110px}
+body.inner .searchbar{margin-top:-24px}
+body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
