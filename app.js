@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='77';
+  const V='78';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -526,7 +526,7 @@ RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e
 const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
-const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg',IRS:'icons/irs.svg'};
+const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg',OVR:'icons/ovr.svg'};
 function chapIcon(code){ if(IMGICONS[code]) return `<img class="icimg" src="${IMGICONS[code]}" alt="" aria-hidden="true">`; const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const GROUPS=[
@@ -534,7 +534,7 @@ const GROUPS=[
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
   {t:'التعليم والبحث', chs:['ATH']},
   {t:'الملاحق', chs:['APP']},
-  {t:'إدارة المخاطر', chs:['RSK','IRS']},
+  {t:'إدارة المخاطر', chs:['RSK','OVR']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
   {t:'السلامة ومكافحة العدوى', chs:['EFS','IPC']},
@@ -1578,6 +1578,7 @@ function route(){
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
   const [a,b,c]=h.split('/');
+  if(a==='c'&&b==='IRS'){ location.replace('#/c/OVR'); return; }
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
