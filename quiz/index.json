@@ -24,6 +24,12 @@
      "title": "مكافحة ومنع انتشار العدوى (IPC)",
      "n": 20,
      "file": "quiz/units/ipc.json"
+    },
+    {
+     "code": "OGM",
+     "title": "الحوكمة والإدارة (OGM)",
+     "n": 20,
+     "file": "quiz/units/ogm.json"
     }
    ]
   }
