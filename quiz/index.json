@@ -77,6 +77,12 @@
      "title": "مكافحة ومنع انتشار العدوى (IPC)",
      "n": 20,
      "file": "quiz/hospital/IPC.json"
+    },
+    {
+     "code": "H-OGM",
+     "title": "الحوكمة والإدارة (OGM)",
+     "n": 20,
+     "file": "quiz/hospital/OGM.json"
     }
    ]
   },
