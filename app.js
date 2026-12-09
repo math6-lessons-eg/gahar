@@ -713,7 +713,7 @@ function home(){
       if(cw.length && c.n) bits.push(nAr(cw.length,'حلقة','حلقات'));
       return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(cw.length?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(cw.length&&c.n)?' · '+nAr(cw.length,'حلقة','حلقات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${nAr(cw.length,'حلقة','حلقات')}</span>`:''}</a>`;
     }).join('');
-    return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
+    return `<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
   return `<section class="hero">
       <h1>جهار في جيبك</h1>
@@ -731,7 +731,8 @@ function home(){
     ${hospVidBlock()}
     <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
-    <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>`;
+    <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>
+    ${athNote()}`;
 }
 
 function chapter(code){
@@ -748,7 +749,6 @@ function chapter(code){
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(!c.n)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>
-    ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
     ${(()=>{const cv=vidOK(c.vid||code); if(!cv) return '';
@@ -757,7 +757,8 @@ function chapter(code){
         <div class="vid"><video controls playsinline preload="metadata" poster="${esc(cv.thumb||thumbEp(cv.ep))}" src="${esc(src)}"></video></div>
         <div class="chvid"><b>${esc(cv.title||c.ar)}</b><span>${[cv.ep?'حلقة '+arNum(cv.ep):'',cv.dur||''].filter(Boolean).join(' · ')}</span></div>`;})()}
     <div class="list">${rows||(vidOK(c.vid||code)?'':'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>')}</div>
-    ${formsOf(code)}`;
+    ${formsOf(code)}
+    ${code==='ATH'?athNote():''}`;
 }
 
 const PSEC=['الغرض','النطاق','التعريفات','المسؤوليات','بنود السياسة','ما يتحقق منه مقيم جهار','إجراءات التنفيذ','التوثيق والسجلات','مؤشرات المتابعة','المراجع','سجل المراجعات','ما تقدمه المستشفى للهيئة ومتى','من يستخدمه ومتى','تعليمات الاستخدام','النموذج','التوثيق والحفظ','المعيار بيطلب','شكله في الشيفت','المراجع بيسأل على إيه','الأخطاء الشائعة'];
