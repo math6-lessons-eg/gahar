@@ -1340,7 +1340,7 @@ function fillIP(){
     b.innerHTML=sorted.map(v=>{
       const src=v.url?(v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'')):'';
       const meta=[(v.n&&v.total)?`حلقة ${arNum(v.n)} من ${arNum(v.total)}`:'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?arDate(v.date):''].filter(Boolean).join(' \u00b7 ');
-      return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
+      return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" poster="${esc(v.thumb||'')}" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
   }).catch(()=>{ b.innerHTML='<div class="empty">مش قادر أجيب الفيديوهات دلوقتي.</div>'; });
   fillField();
 }
@@ -1381,7 +1381,7 @@ function fillField(){
     f.innerHTML=list.map(v=>{
       const src=v.url?(v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'')):'';
       const meta=[v.place?esc(v.place):'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?arDate(v.date):''].filter(Boolean).join(' \u00b7 ');
-      return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
+      return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" poster="${esc(v.thumb||'')}" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
   }).catch(()=>{ f.innerHTML='<div class="empty">مش قادر أجيب المشاريع دلوقتي.</div>'; });
 }
 let GUIDE=null;
