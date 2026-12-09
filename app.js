@@ -1818,11 +1818,24 @@ function quizMsg(q){ return 'كويز '+q.t+'\nاللينك: '+q.url+'\nالكو
 function quizCopy(i){
   const q=QUIZES[i]; if(!q||!q.url) return;
   const msg=quizMsg(q);
-  const btn=document.getElementById('qjc'+i), fb=document.getElementById('qjf'+i);
-  const done=function(){ if(!btn) return; if(!btn.dataset.o) btn.dataset.o=btn.textContent; btn.textContent='اتنسخ ✓'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=btn.dataset.o; btn.classList.remove('ok'); },1600); };
-  const fallback=function(){ if(fb){ fb.value=msg; fb.hidden=false; fb.focus(); fb.select(); } };
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg).then(done).catch(fallback); }
-  else { try{ const ta=document.createElement('textarea'); ta.value=msg; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,msg.length); const ok=document.execCommand('copy'); document.body.removeChild(ta); if(ok){ done(); return; } }catch(e){} fallback(); }
+  const btn=document.getElementById('qjc'+i), box=document.getElementById('qjf'+i);
+  let settled=false;
+  function done(){ if(settled) return; settled=true; if(!btn) return; if(!btn.dataset.o) btn.dataset.o=btn.textContent; btn.textContent='اتنسخ \u2713'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=btn.dataset.o; btn.classList.remove('ok'); },1600); }
+  function showBox(){ if(settled) return; settled=true; if(!box) return; box.value=msg; box.hidden=false; box.focus(); box.select(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    setTimeout(showBox,1200);
+    navigator.clipboard.writeText(msg).then(done).catch(showBox);
+    return;
+  }
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=msg; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,msg.length);
+    const good=document.execCommand('copy');
+    document.body.removeChild(ta);
+    if(good){ done(); return; }
+  }catch(e){}
+  showBox();
 }
 function quizPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 الكويز</div>
