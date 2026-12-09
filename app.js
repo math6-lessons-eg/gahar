@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='50';
+  const V='51';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -849,7 +849,7 @@ function standard(key){
         <a class="btn" href="#/pol/${s.code}">اقرأ ${s.frm?'النموذج':'السياسة'} — النص كامل جوه التطبيق</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
-      ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a><span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span></div>`:''})()}
+      ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${(fm.v&&VIDS[fm.v])?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
       <div class="actions">
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
@@ -1229,7 +1229,7 @@ const FORMS=[
  {c:"ICD-18-01", ar:"نموذج الأوامر الشفهية والتليفونية", std:"ICD.18", pg:96, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-18-01-Verbal-Order.docx", x:"شرح-FRM-ICD-18-01.docx"},
  {c:"ICD-19-01", ar:"نموذج إبلاغ النتائج الحرجة", std:"ICD.19", pg:97, keep:"السجل الطبي + سجل النتائج الحرجة", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-19-01-Critical-Result.docx", x:"شرح-FRM-ICD-19-01.docx"},
  {c:"MMS-10-01", ar:"نموذج مراجعة الأدوية (المطابقة عند الانتقال)", std:"MMS.10", pg:205, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-MMS-10-01-Medication-Reconciliation.docx", x:"شرح-FRM-MMS-10-01.docx"},
- {c:"PCC-01-01", ar:"سجل المعوقات الثقافية وإجراءات إزالتها", std:"PCC.01", pg:37, keep:"لجنة الثقافة المحيطة بالمريض / إدارة الجودة", ret:"3 سنوات من تاريخ الاجتماع، أو دورة اعتماد كاملة أيهما أطول، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-01-01-Patient-Centered-Obstacles-Log.docx", x:"شرح-FRM-PCC-01-01.docx"},
+ {c:"PCC-01-01", v:"FRM-PCC-01-01", ar:"سجل المعوقات الثقافية وإجراءات إزالتها", std:"PCC.01", pg:37, keep:"لجنة الثقافة المحيطة بالمريض / إدارة الجودة", ret:"3 سنوات من تاريخ الاجتماع، أو دورة اعتماد كاملة أيهما أطول، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-01-01-Patient-Centered-Obstacles-Log.docx", x:"شرح-FRM-PCC-01-01.docx"},
  {c:"PCC-02-01", ar:"إقرار استلام وشرح حقوق ومسؤوليات المريض", std:"PCC.02", pg:38, keep:"السجل الطبي للمريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى (لا تقل عن 3 سنوات)", f:"GAHAR-FRM-PCC-02-01-Rights-Acknowledgement.docx", x:"شرح-FRM-PCC-02-01.docx"},
  {c:"PCC-04-01", ar:"نموذج موافقة المريض على الدخول", std:"PCC.04", pg:40, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-04-01-Admission-Consent.docx", x:"شرح-FRM-PCC-04-01.docx"},
  {c:"PCC-08-01", ar:"نموذج الموافقة المستنيرة على إجراء", std:"PCC.08", pg:43, keep:"السجل الطبي + ملف الإجراء", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-08-01-Informed-Consent.docx", x:"شرح-FRM-PCC-08-01.docx"},
@@ -1258,7 +1258,7 @@ function formsPage(){
       <b class="fttl">${ltr(f.ar)}</b>
       <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
       <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
-      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a><span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span></div>
+      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a>${(f.v&&VIDS[f.v])?`<a class="btn" href="#/f/${esc(f.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>
     </div>`).join('')}
     </div>
     <div class="note">النماذج استرشادية، ولكل مستشفى الحق في اختيار نموذج خاص به بما لا يخالف المعايير. أي تعديل على نموذج يُصدر بإصدار جديد ويُسحب القديم من التداول.</div>`;
@@ -1271,12 +1271,16 @@ function previewPage(code,kind){
   const docx=isX?f.x:f.f;
   const html='forms/preview/'+encodeURIComponent(docx.replace(/\.docx$/i,'.html'));
   const ttl=(isX?'شرح ':'')+f.ar;
+  const fv=(!isX&&f.v&&VIDS[f.v])?VIDS[f.v]:null;
+  const fvsrc=fv?(fv.url+(fv.v?((fv.url.indexOf('?')>-1?'&':'?')+'v='+fv.v):'')):'';
+  const fvblk=fv?`<div class="pvvid"><video controls playsinline preload="metadata" poster="${esc(fv.thumb||'')}" src="${esc(fvsrc)}"></video><div class="pvvidmeta">فيديو الشرح${fv.dur?' · '+esc(fv.dur):''}</div></div>`:'';
   return `<div class="pvwrap">
     <div class="pvbar">
       <button onclick="if(history.length>1)history.back();else location.hash='#/frm'">\u2039 رجوع</button>
       <span class="pvttl">${f.c?ltr(f.c)+' · ':''}${ltr(ttl)}</span>
       <a class="dl" href="forms/${encodeURIComponent(docx)}" download>تحميل Word</a>
     </div>
+    ${fvblk}
     <iframe class="pvframe" src="${html}" title="${esc(ttl)}"></iframe>
   </div>`;
 }
