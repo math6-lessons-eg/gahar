@@ -762,7 +762,7 @@ function chapter(code){
       return `<h2 class="sec">فيديو الشرح</h2>
         <div class="vid"><video controls playsinline preload="metadata" poster="${esc(cv.thumb||thumbEp(cv.ep))}" src="${esc(src)}"></video></div>
         <div class="chvid"><b>${esc(cv.title||c.ar)}</b><span>${[cv.ep?'حلقة '+arNum(cv.ep):'',cv.dur||''].filter(Boolean).join(' · ')}</span></div>`;})()}
-    <div class="list">${rows||'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>'}</div>
+    <div class="list">${rows||(vidOK(c.vid||code)?'':'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>')}</div>
     ${formsOf(code)}`;
 }
 
