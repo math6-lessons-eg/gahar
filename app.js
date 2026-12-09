@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='80';
+  const V='81';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -632,7 +632,7 @@ function bookCard(key){
 
 function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
-  const vids=vidTotal();
+  const epsN=vidEps().length;
   const units=UNITS.length;
   const uchs=unitChapters().length;
   const hk=epKeys(), uk=unitKeysOf(), hst=hospStdStat(hk);
@@ -651,12 +651,11 @@ function start(){
     </div>`;
   };
   return `<section class="hero hstart">
-      <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
       <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة','سياسات')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes).length,'فصل','فصول')} · ${nAr(vids,'فيديو','فيديوهات')}`,`<span class="tc">شاهدت ${hst.seen} من ${hst.total}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(DATA.chapters.filter(c=>c.code!=='REF'&&!c.codes&&!SERCH[c.code]).length,'فصل','فصول')} · ${nAr(epsN,'حلقة فيديو','حلقة فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
@@ -690,7 +689,7 @@ function hospVidBlock(){
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
     return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(d)}</span></a>`;
   }).join('');
-  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(vidTotal(),'فيديو','فيديوهات')} في ${eps.length} ملف</span></summary><div class="vlist">${rows}</div></details>`;
+  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(eps.length,'حلقة','حلقات')} تغطي ${nAr(DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&VIDS[s.code]).length,'معيار','معايير')}</span></summary><div class="vlist">${rows}</div></details>`;
 }
 function unitVidBlock(){
   if(!UNITS.length) return '';
@@ -700,7 +699,7 @@ function unitVidBlock(){
 
 function home(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
-  const vids=vidTotal();
+  const vids=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&VIDS[s.code]).length;
   const units=UNITS.length;
   const missN=VIDS_READY?DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&!VIDS[s.code]).length:'—';
   const used=new Set();
@@ -710,18 +709,15 @@ function home(){
   if(rest.length) groups.push({t:'فصول أخرى',chs:rest});
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
-      const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code));
+      const c=CH[code], cw=epKeys(code);
       const pn=c.codes?'سياسة':(code==='APP'?'ملحق':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار'));
-      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(v?'فيديو الشرح':'قريبًا'))];
-      if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
-      const cw=epKeys(code);
-      if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(v?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(v&&c.n)?' · '+nAr(v,'فيديو','فيديوهات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(cw.length?'فيديو الشرح':'قريبًا'))];
+      if(cw.length && c.n) bits.push(nAr(cw.length,'حلقة','حلقات'));
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(cw.length?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(cw.length&&c.n)?' · '+nAr(cw.length,'حلقة','حلقات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${nAr(cw.length,'حلقة','حلقات')}</span>`:''}</a>`;
     }).join('');
     return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
   return `<section class="hero">
-      <img class="herologo" src="logo-psd.png" alt="إدارة سلامة المرضى بمطروح">
       <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، وفيديوهات الوحدات التدريبية.</p>
     </section>
@@ -742,18 +738,18 @@ function home(){
 
 function chapter(code){
   const c=CH[code]; if(!c) return `<div class="empty">الفصل غير موجود</div>`;
-  const list=c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code);
+  const list=(c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code)).filter(s=>!s.frm);
   const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
     const ptag=SERCH[s.ch]?'حلقة':s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار'))));
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
-      <span class="code">${s.code}${s.frm?' ن':''}</span>
+      <span class="code">${esc(s.lbl||s.code)}</span>
       <span class="tt">${ltr(s.ar)}
         <span class="tags"><span class="tag p">${ptag}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(c.n&&c.n!==ek.length)?` · ${nAr(ek.length,'حلقة','حلقات')} تغطي ${nAr(c.n,'معيار','معايير')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>
     ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
@@ -858,7 +854,7 @@ function standard(key){
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
-      <div class="kicker">${isSer(s)?`حلقة ${arNum(+s.n)} من ${arNum(CH[s.ch]?CH[s.ch].n:s.n)} · ${esc(CH[s.ch]?CH[s.ch].ar:'')}`:`${s.ch==='APP'?'ملحق':'معيار'} ${esc(s.code)}`}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
+      <div class="kicker">${isSer(s)?`حلقة ${arNum(+s.n)} من ${arNum(CH[s.ch]?CH[s.ch].n:s.n)} · ${esc(CH[s.ch]?CH[s.ch].ar:'')}`:`${s.ch==='APP'?esc(s.lbl||'ملحق'):'معيار '+esc(s.code)}`}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${ltr(s.ar)}</h1>
       ${s.dt?`<div class="docname">مستند السياسة: ${esc(s.dt)}</div>`:""}
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
@@ -909,11 +905,12 @@ function nz(s){
 function arDigits(s){ return String(s==null?'':s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-(d.charCodeAt(0)>=0x06F0?0x06F0:0x0660))); }
 function nq(s){ return normS(arDigits(s)).split(' ').map(stem).filter(Boolean); }
 function buildSearch(){
-  if(SX) return SX;
+  const sig=((DATA&&DATA.standards)||[]).length+'/'+UNITS.length+'/'+Object.keys(VIDS).length;
+  if(SX && SX.sig===sig) return SX;
   const docs=[], seen={};
   (DATA.standards||[]).forEach(s=>{
     docs.push({side:'h',code:s.code,title:s.ar,frm:!!s.frm,
-      f:{code:normS(s.code).replace(/ /g,''), ar:nz(s.ar), pn:nz(s.pname||''), sum:nz(s.sum||''), txt:nz(s.text||''), en:nz((STEXT.en||{})[s.code]||''), pg:' '+String(s.page||'')+' '},
+      f:{code:s.lbl?'':normS(s.code).replace(/ /g,''), ar:nz(s.ar), pn:nz(s.pname||''), sum:nz(s.sum||''), txt:nz(s.text||''), en:nz((STEXT.en||{})[s.code]||''), pg:' '+String(s.page||'')+' '},
       raw:{sum:s.sum||'', txt:s.text||'', en:(STEXT.en||{})[s.code]||'', ar:s.ar||''}});
   });
   UNITS.forEach(u=>{
@@ -923,7 +920,7 @@ function buildSearch(){
       f:{code:normS(u.key).replace(/ /g,''), ar:nz(t+' '+ch), pn:'', sum:'', txt:'', en:''},
       raw:{sum:'', txt:'', en:'', ar:t+' — '+ch}});
   });
-  SX={docs:docs};
+  SX={docs:docs,sig:sig};
   return SX;
 }
 const S_FIELDS=[['code',600],['pg',300],['ar',150],['pn',80],['sum',45],['en',40],['txt',18]];
@@ -1039,14 +1036,14 @@ function videosPage(){
     return `<a class="uchap" href="#/v/c/${ch}">
       <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${nAr(list.length,'فيديو','فيديوهات')} · ${nAr(stds.size,'معيار','معايير')}</span></span>
+        <span class="uk">${nAr(list.length,'حلقة','حلقات')} · ${nAr(stds.size,'معيار','معايير')}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   const total=new Set(filled.flatMap(c=>groups[c])).size;
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${nAr(total,'فيديو','فيديوهات')} مقسّمة على ${nAr(filled.length,'فصل','فصول')}. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(total,'حلقة فيديو','حلقة فيديو')} مقسّمة على ${nAr(filled.length,'فصل','فصول')}. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
@@ -1190,7 +1187,7 @@ function coverage(){
     <div class="count"><a href="javascript:location.reload()" class="covlink">حدّثي الصفحة وجرّبي تاني ←</a></div>`;
   const hrows=[]; let ht=0,hv=0;
   DATA.chapters.forEach(c=>{
-    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm&&c.code!=='REF');
+    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm&&c.code!=='REF'&&!SERCH[c.code]);
     if(!stds.length) return;
     const miss=stds.filter(s=>!VIDS[s.code]).map(s=>s.code);
     ht+=stds.length; hv+=stds.length-miss.length;
@@ -1390,6 +1387,10 @@ function ltr(t){
   if(!/[\u0600-\u06FF]/.test(e)) return '<bdi dir="ltr">'+e+'</bdi>';
   return e.replace(/[A-Za-z][A-Za-z0-9\-._\/&+#]*(?: [A-Za-z0-9][A-Za-z0-9\-._\/&+#]*)*[.,:;)]?/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 }
+function bld(t){
+  const e=String(t==null?'':t);
+  return e.split('**').map((x,i)=>i%2?'<b>'+ltr(x)+'</b>':ltr(x)).join('');
+}
 function gtext(s){
   const t=String(s||'').replace(/\*\*(.+?):\*\*/g,'\n«$1»: ').replace(/\*\*/g,'');
   return t.split('\n').map(x=>x.trim()).filter(l=>l&&l!=='\u00b7'&&l!=='\u2022'&&l!=='-').map(l=>l.charAt(0)==='\u00b7'?`<div class="gli">${ltr(l.replace(/^\u00b7\s*/,'\u2022 '))}</div>`:`<div class="gp">${ltr(l)}</div>`).join('');
@@ -1448,7 +1449,7 @@ function fillMrLists(){
   gLoad(()=>{
     const b=document.getElementById('mrlists'); if(!b||!GUIDE) return;
     b.innerHTML=GUIDE.lists.map(l=>`<h2 class="sh">${ltr(l.t)}</h2>
-      <div class="tw"><table class="mrtbl"><thead><tr>${l.h.map(h=>`<th>${ltr(h)}</th>`).join('')}</tr></thead><tbody>${l.rows.map(r=>`<tr>${r.map(c=>`<td>${ltr(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
+      <div class="tw"><table class="mrtbl"><thead><tr>${l.h.map(h=>`<th>${bld(h)}</th>`).join('')}</tr></thead><tbody>${l.rows.map(r=>`<tr>${r.map(c=>`<td>${bld(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
   });
 }
 
@@ -1550,8 +1551,8 @@ const LIBBOOKS=[
 ];
 function libraryPage(showAll){
   const items=LIBBOOKS.map(b=>`<button class="lbi" type="button" data-h="${esc(b.hash)}"><b>${esc(b.label)}</b><span>${esc(b.sub)}</span></button>`).join('');
-  const cards=showAll?`<div class="card"><h2 class="sec">الكتب الأربعة</h2><div class="btiles">${BOOKS.map(b=>bookCard(b.key)).join('')}</div></div>`:'';
-  return `<div class="crumb"><a href="#/">\u2192 رجوع</a></div>
+  const cards=`<div class="card"><h2 class="sec">الكتب الأربعة</h2><div class="btiles">${BOOKS.map(b=>bookCard(b.key)).join('')}</div></div>`;
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 مكتبة معايير GAHAR</div>
     <section class="hero libhero">
       <h1>مكتبة معايير GAHAR</h1>
       <div class="libselwrap">
@@ -1584,6 +1585,7 @@ function route(){
   const h=hash.replace(/^#\/?/,'');
   const [a,b,c]=h.split('/');
   if(a==='c'&&b==='IRS'){ location.replace('#/c/OVR'); return; }
+  if(a==='c'&&b==='REF'){ location.replace('#/lib'); return; }
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
