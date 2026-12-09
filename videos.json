@@ -1975,5 +1975,19 @@
   "title": "أجندة الزيارة: العشرين نشاط وتوقيتاتهم",
   "size": 2738282,
   "v": "2738282"
+ },
+ "APP.03": {
+  "ep": 670,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP670-APP03.mp4",
+  "title": "أول يوم الزيارة: الوصول والتنسيق، المؤتمر الافتتاحي، تهيئة المستشفى، تخطيط الزيارة",
+  "size": 4374596,
+  "v": "4374596"
+ },
+ "APP.04": {
+  "ep": 671,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP671-APP04.mp4",
+  "title": "جلسة مراجعة المستندات والعشرة مستندات المطلوبة",
+  "size": 2848043,
+  "v": "2848043"
  }
 }
