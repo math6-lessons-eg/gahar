@@ -1385,7 +1385,7 @@
    "n": 139,
    "code": "EFS.14",
    "t": "الاستدامة البيئية",
-   "place": "محور الكفاءة · كل المستشفى",
+   "place": "محور السلامة · كل المستشفى",
    "dur": "2:21",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP855-EFS14.mp4",
    "v": "3317911",
@@ -1440,6 +1440,26 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP860-IPC05.mp4",
    "v": "3277577",
    "thumb": "thumbs/ep860.webp"
+  },
+  {
+   "n": 145,
+   "code": "OGM.01",
+   "t": "هيكل مجلس الإدارة ومسؤولياته",
+   "place": "محور الفاعلية · كل المستشفى",
+   "dur": "3:52",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP861-OGM01.mp4",
+   "v": "5442923",
+   "thumb": "thumbs/ep861.webp"
+  },
+  {
+   "n": 146,
+   "code": "OGM.02",
+   "t": "رسالة المستشفى واعتمادها وإعلانها",
+   "place": "محور الفاعلية · كل المستشفى",
+   "dur": "1:18",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP862-OGM02.mp4",
+   "v": "2077376",
+   "thumb": "thumbs/ep862.webp"
   }
  ]
 }
