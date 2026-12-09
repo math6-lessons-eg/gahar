@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='42';
+  const V='43';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -368,6 +368,10 @@ function stat(){
 
 
 const ICONS={
+APP:`<rect x="9" y="7" width="24" height="32" rx="3" fill="#ffffff" stroke="#0e5566" stroke-width="2.8"/>
+<path d="M17 7h8a2 2 0 0 1 2 2v2H15V9a2 2 0 0 1 2-2z" fill="#17909f" opacity=".25"/>
+<path d="M15 19h11M15 25h11M15 31h7" stroke="#17909f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M33.5 23.5l4 4-9.5 9.5-5 1.5 1.5-5z" fill="#dcae37" stroke="#0e5566" stroke-width="1.6" stroke-linejoin="round"/>`,
 GSR:`<path d="M24 7.5l12.5 4.2v9.1c0 9.3-5.6 16-12.5 19.7-6.9-3.7-12.5-10.4-12.5-19.7v-9.1z" fill="none" stroke="#0e5566" stroke-width="3" stroke-linejoin="round"/><path d="M18 24.3l4.2 4.2 8-8.6" fill="none" stroke="#0e5566" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
 IP:`<circle cx="24" cy="24" r="15" fill="none" stroke="#0e5566" stroke-width="3" stroke-dasharray="24 6"/>
 <path d="M24 9a15 15 0 0 1 12.6 6.9" fill="none" stroke="#17909f" stroke-width="3.2"/>
@@ -527,6 +531,7 @@ const GROUPS=[
   {t:'جسر — أهداف السلامة العامة', chs:['GSR']},
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
   {t:'التعليم والبحث', chs:['ATH']},
+  {t:'الملاحق', chs:['APP']},
   {t:'إدارة المخاطر', chs:['RSK','IRS']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
@@ -687,7 +692,7 @@ function home(){
   const blocks=groups.map(g=>{
     const cards=g.chs.map(code=>{
       const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code));
-      const pn=c.codes?'سياسة':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار');
+      const pn=c.codes?'سياسة':(code==='APP'?'ملحق':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار'));
       const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):'قريبًا')];
       if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
       const cw=epKeys(code);
@@ -721,14 +726,15 @@ function chapter(code){
   const list=c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code);
   const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
+    const ptag=s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار'))));
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${ltr(s.ar)}
-        <span class="tags"><span class="tag p">${s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار')))}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
+        <span class="tags"><span class="tag p">${ptag}</span>${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n?((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير')):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n?(code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
@@ -828,7 +834,7 @@ function standard(key){
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
-      <div class="kicker">معيار ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
+      <div class="kicker">${s.ch==='APP'?'ملحق':'معيار'} ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${ltr(s.ar)}</h1>
       ${s.dt?`<div class="docname">مستند السياسة: ${esc(s.dt)}</div>`:""}
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
@@ -845,7 +851,7 @@ function standard(key){
       ${video}
       ${policyBody(ps)}
       ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
-      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">لا يوجد مستند استرشادي لهذا المعيار.</div>`}
+      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.</div>`}
       ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
     </section>`;
 }

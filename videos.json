@@ -1961,5 +1961,19 @@
   "title": "الرموز والاختصارات الموحدة",
   "size": 3560042,
   "v": "3560042"
+ },
+ "APP.01": {
+  "ep": 668,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP668-APP01.mp4",
+  "title": "أنشطة الزيارة والجاهزية: المقدمة ونصايح الجاهزية",
+  "size": 2110218,
+  "v": "2110218"
+ },
+ "APP.02": {
+  "ep": 669,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP669-APP02.mp4",
+  "title": "أجندة الزيارة: العشرين نشاط وتوقيتاتهم",
+  "size": 2738282,
+  "v": "2738282"
  }
 }
