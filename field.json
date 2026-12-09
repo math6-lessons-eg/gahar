@@ -750,6 +750,16 @@
       "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP776-ICD08.mp4",
       "v": "4970635",
       "thumb": "thumbs/ep776.webp"
+    },
+    {
+      "n": 76,
+      "code": "ICD.09",
+      "t": "فحص الألم وتقييمه وعلاجه",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "3:00",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP777-ICD09.mp4",
+      "v": "4344900",
+      "thumb": "thumbs/ep777.webp"
     }
   ]
 }
