@@ -90,6 +90,12 @@
      "title": "إدارة الأدوية وسلامتها (MMS)",
      "n": 20,
      "file": "quiz/units/mms.json"
+    },
+    {
+     "code": "PCC",
+     "title": "ثقافة محورية المريض (PCC)",
+     "n": 20,
+     "file": "quiz/units/pcc.json"
     }
    ]
   }
