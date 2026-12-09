@@ -34,3 +34,9 @@ nav.tabs svg,.ich svg,.icimg{stroke-width:1.6}
 .exbtn{color:#1b2a33;border:1px solid #e0d9c8;background:#fff}
 .sw input{border-radius:8px;background:#fff;box-shadow:none;border:1px solid #e8e2d5}
 .mag{color:#a99a7d}
+
+/* أيقونات فرعية جوه الأيقونة الكبيرة */
+.stile .ticon.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px;background:#faf7f0;border:1px solid #e8e2d5;border-radius:8px}
+.stile .ticon.multi.n4{grid-template-columns:repeat(2,1fr)}
+.stile .ticon.multi .mi{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #ece6d8;border-radius:4px;aspect-ratio:1}
+.stile .ticon.multi .mi svg,.stile .ticon.multi .mi .icimg{width:18px;height:18px;stroke-width:1.7;border-radius:3px}
