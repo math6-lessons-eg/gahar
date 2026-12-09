@@ -1308,6 +1308,13 @@ function allFormsBlock(){
 }
 
 let IPV=null;
+function morePage(){
+  const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21v-4.6a8 8 0 0 1 16 0V21" fill="none" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/><rect x="11" y="21" width="26" height="18.5" rx="5" fill="none" stroke="#2f5f9e" stroke-width="3.2"/><circle cx="24" cy="29" r="2.6" fill="#2f5f9e"/><path d="M24 31.4v4.2" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/></svg>';
+  return `<div class="crumb"><a href="#/">البداية</a> \u2039 المزيد</div>
+    <section class="hero"><h1>المزيد</h1><p>صفحات وإعدادات مش جزء من التصفح اليومي.</p></section>
+    <div class="booksec"><a class="bookcard" href="stats.html" target="_blank" rel="noopener noreferrer"><span class="ich">${lock}</span><span class="bx"><b>إحصائيات التطبيق</b><span>صفحة خاصة بكلمة سر · تفتح في تاب جديد</span></span><span class="uch">\u2039</span></a></div>
+    <p class="note2">صفحة الإحصائيات محمية بكلمة سر، مش مفهرسة في جوجل، ومش بتظهر في أي قائمة تانية في التطبيق.</p>`;
+}
 function ipPage(){
   return `<div class="crumb"><a href="#/">البداية</a> \u2039 مشاريع التحسين</div>
     <section class="hero"><h1><span class="hich">${chapIcon('IP')}</span>مشاريع التحسين</h1>
@@ -1583,6 +1590,7 @@ function route(){
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='ip') html=ipPage();
+  else if(a==='more') html=morePage();
   else if(a==='rm') html=rmPage();
   else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
@@ -1606,7 +1614,7 @@ function route(){
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();
   else if(a==='mr') fillMrLists();
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip'||a==='rm') ? a : 'std')))));
+  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip'||a==='rm') ? a : (a==='more' ? 'more' : 'std'))))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
@@ -1701,7 +1709,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
 
 /* ===== 2026-12-09: عدّاد زيارات وأقسام (بدون كوكيز ولا بيانات شخصية) ===== */
 (function(){
-  var NS='gahar-dina-2027', QK='gq', GK='gg';
+  var NS='gahar-dina-2028', QK='gq', GK='gg';
   var GOV={'القاهرة':'cairo','الجيزة':'giza','الإسكندرية':'alex','الاسكندرية':'alex','الدقهلية':'dakahlia','الشرقية':'sharqia','المنوفية':'monufia','القليوبية':'qalyubia','البحيرة':'beheira','الغربية':'gharbia','بورسعيد':'portsaid','دمياط':'damietta','الإسماعيلية':'ismailia','السويس':'suez','كفر الشيخ':'kafrelsheikh','الفيوم':'fayoum','بني سويف':'benisuef','المنيا':'minya','أسيوط':'assiut','اسيوط':'assiut','سوهاج':'sohag','قنا':'qena','الأقصر':'luxor','أسوان':'aswan','البحر الأحمر':'redsea','الوادي الجديد':'newvalley','مطروح':'matrouh','شمال سيناء':'northsinai','جنوب سيناء':'southsinai'};
   function send(k){
     if(!k) return;
@@ -1734,7 +1742,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     if(a==='b'&&p[1]) return 'b-'+p[1];
     if(a==='f') return 'form';
     if(a==='p'||a==='u'&&p[1]==='s') return 'std';
-    var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'mr','ip':'ip','rm':'rm','s2':'series','quiz':'quiz'};
+    var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'mr','ip':'ip','rm':'rm','s2':'series','quiz':'quiz','more':'more'};
     return m[a]||'home';
   }
   function device(){ return (window.matchMedia&&matchMedia('(max-width:820px)').matches)?'d-m':'d-d'; }
