@@ -676,16 +676,6 @@ function start(){
       <a class="sercard" href="#/c/S2B"><span class="sercard-i">${chapIcon('S2B')}</span><span class="sercard-t"><b>مؤشرات الأداء</b><span>${nAr((CH.S2B||{}).n||8,'حلقة','حلقات')} · من تحديد المؤشر لحد استدامة التحسين</span></span><span class="sercard-g">\u2039</span></a>
     </section>
     <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><a class="bookcard" href="#/lib"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>مكتبة معايير GAHAR</b><span>٤ كتب · دليل المعايير ودليل الاعتماد المبدئي</span></span><span class="uch">\u2039</span></a></div>
-    <div class="pgcard">
-      <b>تقدمك</b>
-      <span id="pgstat">محفوظ على هذا الجهاز · ${watchCount()} علامة «شوهد»</span>
-      <div class="pgbtns">
-        <button class="vbtn" onclick="exportProgress()">تصدير التقدم</button>
-        <button class="vbtn alt" onclick="document.getElementById('pgfile').click()">استيراد التقدم</button>
-        <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
-      </div>
-      <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
-    </div>
     ${isStandalone()?'':'<div class="instlink"><button class="vbtn alt" onclick="paintInstall()">تثبيت التطبيق على الموبايل</button><span>يفتح من الأيقونة، ويشتغل من غير نت</span></div>'}`;
 }
 
@@ -1592,7 +1582,18 @@ function morePage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المزيد</div>
     <section class="hero"><h1>المزيد</h1><p>صفحات وإعدادات مش جزء من التصفح اليومي.</p></section>
     <div class="booksec"><a class="bookcard" href="stats.html" target="_blank" rel="noopener noreferrer"><span class="ich">${lock}</span><span class="bx"><b>إحصائيات التطبيق</b><span>صفحة خاصة بكلمة سر · تفتح في تاب جديد</span></span><span class="uch">\u2039</span></a></div>
-    <p class="note2">صفحة الإحصائيات محمية بكلمة سر، مش مفهرسة في جوجل، ومش بتظهر في أي قائمة تانية في التطبيق.</p>`;
+    <p class="note2">صفحة الإحصائيات محمية بكلمة سر، مش مفهرسة في جوجل، ومش بتظهر في أي قائمة تانية في التطبيق.</p>
+    <h2 class="sec">تقدمك</h2>
+    <div class="pgcard">
+      <b>تقدمك</b>
+      <span id="pgstat">محفوظ على هذا الجهاز · ${watchCount()} علامة «شوهد»</span>
+      <div class="pgbtns">
+        <button class="vbtn" onclick="exportProgress()">تصدير التقدم</button>
+        <button class="vbtn alt" onclick="document.getElementById('pgfile').click()">استيراد التقدم</button>
+        <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
+      </div>
+      <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
+    </div>`;
 }
 function ipPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 مشاريع التحسين</div>
