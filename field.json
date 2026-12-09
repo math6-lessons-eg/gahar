@@ -1672,7 +1672,7 @@
    "thumb": "thumbs/ep885.webp"
   },
   {
-   "n": 168,
+   "n": 170,
    "code": "OGM.12",
    "t": "نظام فواتير المرضى",
    "place": "محور الكفاءة · كل المستشفى",
@@ -1682,7 +1682,7 @@
    "thumb": "thumbs/ep872.webp"
   },
   {
-   "n": 169,
+   "n": 171,
    "code": "OGM.13",
    "t": "الخدمات المتعاقد عليها",
    "place": "محور الفاعلية · كل المستشفى",
@@ -1690,6 +1690,26 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP873-OGM13.mp4",
    "v": "2314648",
    "thumb": "thumbs/ep873.webp"
+  },
+  {
+   "n": 168,
+   "code": "WFM.01",
+   "t": "توافق شؤون العاملين مع القوانين واللوائح",
+   "place": "محور الكفاءة · كل المستشفى",
+   "dur": "1:43",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP886-WFM01.mp4",
+   "v": "2623928",
+   "thumb": "thumbs/ep886.webp"
+  },
+  {
+   "n": 169,
+   "code": "WFM.02",
+   "t": "خطة القوى العاملة",
+   "place": "محور الكفاءة · كل المستشفى",
+   "dur": "2:26",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP887-WFM02.mp4",
+   "v": "3467746",
+   "thumb": "thumbs/ep887.webp"
   }
  ]
 }
