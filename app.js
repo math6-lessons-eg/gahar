@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='54';
+  const V='55';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -672,7 +672,8 @@ function start(){
         <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
       </div>
       <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
-    </div>`;
+    </div>
+    ${isStandalone()?'':'<div class="instlink"><button class="vbtn alt" onclick="paintInstall()">تثبيت التطبيق على الموبايل</button><span>يفتح من الأيقونة، ويشتغل من غير نت</span></div>'}`;
 }
 
 function hospVidBlock(){
@@ -1236,7 +1237,7 @@ const FORMS=[
  {c:"PCC-01-01", v:"FRM-PCC-01-01", ar:"سجل المعوقات الثقافية وإجراءات إزالتها", std:"PCC.01", pg:37, keep:"لجنة الثقافة المحيطة بالمريض / إدارة الجودة", ret:"3 سنوات من تاريخ الاجتماع، أو دورة اعتماد كاملة أيهما أطول، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-01-01-Patient-Centered-Obstacles-Log.docx", x:"شرح-FRM-PCC-01-01.docx"},
  {c:"PCC-02-01", v:"FRM-PCC-02-01", ar:"إقرار استلام وشرح حقوق ومسؤوليات المريض", std:"PCC.02", pg:38, keep:"السجل الطبي للمريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى (لا تقل عن 3 سنوات)", f:"GAHAR-FRM-PCC-02-01-Rights-Acknowledgement.docx", x:"شرح-FRM-PCC-02-01.docx"},
  {c:"PCC-04-01", v:"FRM-PCC-04-01", ar:"نموذج موافقة المريض على الدخول", std:"PCC.04", pg:40, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-04-01-Admission-Consent.docx", x:"شرح-FRM-PCC-04-01.docx"},
- {c:"PCC-08-01", ar:"نموذج الموافقة المستنيرة على إجراء", std:"PCC.08", pg:43, keep:"السجل الطبي + ملف الإجراء", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-08-01-Informed-Consent.docx", x:"شرح-FRM-PCC-08-01.docx"},
+ {c:"PCC-08-01", v:"FRM-PCC-08-01", ar:"نموذج الموافقة المستنيرة على إجراء", std:"PCC.08", pg:43, keep:"السجل الطبي + ملف الإجراء", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-08-01-Informed-Consent.docx", x:"شرح-FRM-PCC-08-01.docx"},
  {c:"PCC-10-01", ar:"نموذج الرفض الواعي للعلاج أو الإجراء", std:"PCC.10", pg:45, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-PCC-10-01-Informed-Refusal.docx", x:"شرح-FRM-PCC-10-01.docx"},
  {c:"PCC-11-01", ar:"سجل الجولات الأسبوعية على راحة الإقامة وقياس الضوضاء", std:"PCC.11", pg:46, keep:"إدارة الجودة + إدارة الصيانة والخدمات المساندة", ret:"3 سنوات من تاريخ الجولة، حسب سياسة المستشفى", f:"GAHAR-FRM-PCC-11-01-Comfort-Rounds-Noise-Log.docx", x:"شرح-FRM-PCC-11-01.docx"},
  {c:"PCC-13-01", ar:"سجل الوصول إلى السجل الطبي", std:"PCC.13", pg:47, keep:"إدارة المعلومات الطبية", ret:"3 سنوات على الأقل", f:"GAHAR-FRM-PCC-13-01-Medical-Record-Access-Log.docx", x:"شرح-FRM-PCC-13-01.docx"},
@@ -1564,5 +1565,30 @@ function route(){
 }
 boot();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+/* ---------- PWA install ---------- */
+let BIP=null, INSTALLED=false;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); BIP=e; paintInstall(); });
+window.addEventListener('appinstalled',()=>{ INSTALLED=true; hideInstall(); });
+function isStandalone(){ return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+function instSeen(){ try{ return localStorage.getItem('ginst')||''; }catch(e){ return ''; } }
+function setInst(v){ try{ localStorage.setItem('ginst',v); }catch(e){} }
+function hideInstall(){ const el=document.getElementById('instbar'); if(el) el.remove(); }
+function paintInstall(){
+  if(isStandalone()||INSTALLED||instSeen()==='off'){ hideInstall(); return; }
+  const ios=isIOS();
+  if(!BIP && !ios){ hideInstall(); return; }
+  let el=document.getElementById('instbar');
+  if(!el){ el=document.createElement('div'); el.id='instbar'; el.className='instbar'; document.body.appendChild(el); }
+  el.innerHTML='<div class="ib-in"><div class="ib-tx"><b>ثبّتي التطبيق على الموبايل</b>'
+    +'<span>'+(ios?'آيفون: زرار «مشاركة» ← «إضافة إلى الشاشة الرئيسية».<br><em>iPhone: Share → Add to Home Screen</em>':'يفتح من الأيقونة زي أي تطبيق، ويشتغل من غير نت بعد أول مرة.')+'</span></div>'
+    +(BIP?'<button class="ib-btn" onclick="doInstall()">تثبيت التطبيق</button>':'')
+    +'<button class="ib-x" onclick="closeInstall()" aria-label="إغلاق">\u00d7</button></div>';
+  if(instSeen()!=='on') setInst('on');
+}
+function doInstall(){ if(!BIP) return; BIP.prompt(); BIP.userChoice.then(()=>{ BIP=null; hideInstall(); }); }
+function closeInstall(){ setInst('off'); hideInstall(); }
+setTimeout(paintInstall,1500);
+
 refreshDL().then(()=>{ if(DLSET.size) route(); });
 try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ buildSearch(); }catch(e){} }); }catch(e){}
