@@ -78,6 +78,12 @@
      "title": "سلامة البيئة والمنشآت (EFS)",
      "n": 20,
      "file": "quiz/units/efs.json"
+    },
+    {
+     "code": "ICD",
+     "title": "تقديم الرعاية المتكاملة (ICD)",
+     "n": 20,
+     "file": "quiz/units/icd.json"
     }
    ]
   }
