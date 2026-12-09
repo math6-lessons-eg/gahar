@@ -403,3 +403,6 @@ body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
 .qzc .ticon svg,.qzc .ticon .icimg{width:52px;height:52px}
 .qzci .qcp{align-self:stretch;text-align:center;width:100%;background:var(--tint2);padding:8px 8px}
 .qzg>.qzci:last-child:nth-child(odd){grid-column:auto}
+.stile .ticon.yt{display:block;padding:8px}
+.stile .ticon.yt .ytm:nth-child(n+2){display:none}
+.stile .ticon.yt .ytm{aspect-ratio:16/9;width:100%}
