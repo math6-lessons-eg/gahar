@@ -1864,6 +1864,26 @@ function quizIndexPage(){
     <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>`;
 }
 var QZFILES={};
+function quizLink(code){ return location.origin+location.pathname+'#/qz/'+String(code||'').toLowerCase(); }
+function copyTextTo(msg,btn){
+  let settled=false;
+  function done(){ if(settled) return; settled=true; if(!btn) return; if(!btn.dataset.o) btn.dataset.o=btn.textContent; btn.textContent='اتنسخ \u2713'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=btn.dataset.o; btn.classList.remove('ok'); },1600); }
+  function fallback(){
+    if(settled) return;
+    try{
+      const ta=document.createElement('textarea'); ta.value=msg; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0,msg.length);
+      const good=document.execCommand('copy'); document.body.removeChild(ta);
+      if(good) done();
+    }catch(e){}
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(done).catch(fallback);
+    setTimeout(fallback,1200);
+  } else fallback();
+}
+function quizCardCopy(btn){ if(!btn) return; copyTextTo(btn.getAttribute('data-msg')||'',btn); }
 function fillQuizIndex(){
   const b=document.getElementById('qzi'); if(!b) return;
   fetch('quiz/index.json?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
@@ -1874,20 +1894,31 @@ function fillQuizIndex(){
       const cards=((sec.chapters)||[]).map(function(c){
         const code=String(c.code||'').toUpperCase();
         QZFILES[code]=c.file||('quiz/'+code.toLowerCase()+'.json');
-        return `<a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
-          <b>${esc(c.title||code)}</b>
-          <span>${arNum(c.n||20)} سؤال · تصحيح فوري وسبب من المعيار</span>
-        </a>`;
+        const link=quizLink(code);
+        const msg='كويز '+(c.title||code)+'\nاللينك: '+link+'\nافتحوه وابدأوا الأسئلة';
+        return `<div class="qzci">
+          <a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
+            <b>${esc(c.title||code)}</b>
+            <span>${arNum(c.n||20)} سؤال · تصحيح فوري وسبب من المعيار</span>
+            <span class="qzcode" dir="ltr">${esc(code)}</span>
+          </a>
+          <button type="button" class="qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">انسخ رسالة للطلبة</button>
+        </div>`;
       }).join('');
       const shared=((j&&j.shared)||[]).map(function(code){
         const key=String(code||'').toUpperCase();
         let qi=-1; QUIZES.forEach(function(q,ix){ if(String(q.k||'').toUpperCase()===key) qi=ix; });
         if(qi<0) return '';
         const qq=QUIZES[qi];
-        return `<a class="qzc qzcx" href="#/qx/${esc(key.toLowerCase())}">
-          <b>${esc(qq.t)}</b>
-          <span>${arNum(qq.n||25)} سؤال · كود جلسة ${esc(qq.code||'')} · مشترك بين القسمين</span>
-        </a>`;
+        const msg=quizMsg(qq);
+        return `<div class="qzci">
+          <a class="qzc qzcx" href="#/qx/${esc(key.toLowerCase())}">
+            <b>${esc(qq.t)}</b>
+            <span>${arNum(qq.n||25)} سؤال · مشترك بين القسمين</span>
+            <span class="qzcode" dir="ltr">كود ${esc(qq.code||'')}</span>
+          </a>
+          <button type="button" class="qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">انسخ رسالة للطلبة</button>
+        </div>`;
       }).join('');
       return `<h2 class="sec">${esc(sec.title||'')}</h2>${sec.note?`<div class="note">${esc(sec.note)}</div>`:''}<div class="qzg">${cards}</div>${shared?`<h3 class="qzs">كويزات مشتركة</h3><div class="qzg">${shared}</div>`:''}`;
     }).join('');

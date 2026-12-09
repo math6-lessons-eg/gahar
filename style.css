@@ -569,3 +569,7 @@ nav.tabs a.on{color:#0f2f57;background:var(--gold)}
 .qzc span{font-size:12.5px;color:#7b8a97}
 .qzs{margin:14px 0 6px;font-size:14px;color:var(--brand);font-weight:800}
 .qzcx{border-color:#cfe3e6;background:#f6fbfb}
+.qzci{display:flex;flex-direction:column;gap:6px}
+.qzcode{font-size:11.5px;font-weight:800;color:var(--brand);background:#eef6f7;border-radius:8px;padding:2px 8px;align-self:flex-start;letter-spacing:.4px}
+.qcp{align-self:flex-start;font:inherit;font-size:12.5px;font-weight:800;color:var(--brand);background:#fff;border:1px solid #cfe3e6;border-radius:10px;padding:6px 12px;cursor:pointer}
+.qcp.ok{background:#e8f6ec;border-color:#9ad3ab;color:#1d6b34}
