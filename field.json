@@ -1400,6 +1400,46 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP856-IPC01.mp4",
    "v": "2846222",
    "thumb": "thumbs/ep856.webp"
+  },
+  {
+   "n": 141,
+   "code": "IPC.02",
+   "t": "برنامج مكافحة العدوى",
+   "place": "محور السلامة · كل المستشفى",
+   "dur": "3:05",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP857-IPC02.mp4",
+   "v": "4363760",
+   "thumb": "thumbs/ep857.webp"
+  },
+  {
+   "n": 142,
+   "code": "IPC.03",
+   "t": "لجنة مكافحة العدوى",
+   "place": "محور السلامة · كل المستشفى",
+   "dur": "2:34",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP858-IPC03.mp4",
+   "v": "3687776",
+   "thumb": "thumbs/ep858.webp"
+  },
+  {
+   "n": 143,
+   "code": "IPC.04",
+   "t": "نظافة الأيدي",
+   "place": "محور السلامة · كل المستشفى",
+   "dur": "3:03",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP859-IPC04.mp4",
+   "v": "4380935",
+   "thumb": "thumbs/ep859.webp"
+  },
+  {
+   "n": 144,
+   "code": "IPC.05",
+   "t": "معدات الوقاية الشخصية",
+   "place": "محور السلامة · كل المستشفى",
+   "dur": "2:14",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP860-IPC05.mp4",
+   "v": "3277577",
+   "thumb": "thumbs/ep860.webp"
   }
  ]
 }
