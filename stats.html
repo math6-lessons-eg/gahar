@@ -68,7 +68,7 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
 
   function dayStr(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   var days=[]; for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); days.push(dayStr(d)); }
-  var KEYS=['v'].concat(days.map(function(x){return 'dd-'+x;}))
+  var KEYS=['visits'].concat(days.map(function(x){return 'dd-'+x;}))
     .concat(SECT.map(function(x){return x[0];}))
     .concat(BOOKS.map(function(x){return x[0];}))
     .concat(DEVS.map(function(x){return x[0];}))
@@ -112,17 +112,18 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
     return '<div class="card"><h2>'+title+'</h2>'+shown.map(function(r){return row(r[0],r[1],max);}).join('')+'</div>';
   }
   function render(v){
-    var total=v['v']||0;
+    var total=v['visits']||0;
     var d7=0,d30=0;
     for(var i=0;i<30;i++){ var n=v['dd-'+days[i]]||0; d30+=n; if(i<7) d7+=n; }
     var out='';
-    if(total<3){
-      out+='<div class="card"><div class="empty">لسه مفيش بيانات كفاية.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.<br><span class="pill">إجمالي اللي اتسجل: '+total+'</span></div></div>';
+    var main=d30||total;
+    if(main<3){
+      out+='<div class="card"><div class="empty">لسه مفيش بيانات كفاية.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.<br><span class="pill">إجمالي اللي اتسجل: '+main+'</span></div></div>';
     }
     out+='<div class="card"><h2>الزيارات</h2><div class="kpis">'
-      +'<div class="kpi"><b>'+total+'</b><span>إجمالي الزيارات</span></div>'
+      +'<div class="kpi"><b>'+d30+'</b><span>زيارات آخر 30 يوم</span></div>'
       +'<div class="kpi"><b>'+d7+'</b><span>آخر 7 أيام</span></div>'
-      +'<div class="kpi"><b>'+d30+'</b><span>آخر 30 يوم</span></div>'
+      +'<div class="kpi"><b>'+total+'</b><span>إجمالي من بداية العدّاد</span></div>'
       +'</div></div>';
     out+=block('أكثر الأقسام فتحًا', SECT.map(function(s){return [s[1],v[s[0]]||0];}));
     out+=block('الكتب', BOOKS.map(function(b){return [b[1],v[b[0]]||0];}));

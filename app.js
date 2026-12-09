@@ -1713,7 +1713,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
   }
   function boot(){
     var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-    flush(); send('v'); send('dd-'+ds); send(device()); geo(); send(keyFor());
+    flush(); send('visits'); send('dd-'+ds); send(device()); geo(); send(keyFor());
     var last=keyFor();
     window.addEventListener('hashchange',function(){
       var k=keyFor(); if(k===last) return; last=k; send(k);
