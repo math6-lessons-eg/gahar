@@ -20,6 +20,19 @@
       t.dataset.mini='1'; t.className=t.className+' multi n'+codes.length;
       t.innerHTML=codes.map(function(c){ return '<span class="mi">'+chapIcon(c)+'</span>'; }).join('');
     });
+    /* صفحة المستشفيات: شبكة فصول واحدة زي صفحة الوحدات (من غير عناوين مجموعات) */
+    var grps=document.querySelectorAll('#app .grp');
+    if(grps.length){
+      var first=grps[0].querySelector('.tgrid');
+      if(first){
+        for(var g=1;g<grps.length;g++){
+          var cards=grps[g].querySelectorAll('.tgrid > .tch');
+          for(var k=0;k<cards.length;k++) first.appendChild(cards[k]);
+        }
+        var par=grps[0].parentNode; par.insertBefore(first,grps[0]); first.classList.add('flatgrid');
+        for(var g2=0;g2<grps.length;g2++) grps[g2].remove();
+      }
+    }
     document.querySelectorAll('.empty').forEach(function(e){
       if(e.dataset.st) return; var x=e.textContent||'';
       e.dataset.st='1';

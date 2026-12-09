@@ -377,3 +377,6 @@ body.inner .bt small:not(.mt){display:none}
 body.inner .top::before{width:200px;height:200px;top:-110px}
 body.inner .searchbar{margin-top:-24px}
 body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
+
+.flatgrid{margin:4px 0 8px}
+@media(min-width:720px){.tgrid>.tch:last-child:nth-child(odd){grid-column:auto}}
