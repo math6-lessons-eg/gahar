@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='78';
+  const V='79';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -757,6 +757,11 @@ function chapter(code){
     ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
+    ${(()=>{const cv=vidOK(c.vid||code); if(!cv) return '';
+      const src=cv.url+(cv.v?(cv.url.indexOf('?')>-1?'&':'?')+'v='+cv.v:'');
+      return `<h2 class="sec">فيديو الشرح</h2>
+        <div class="vid"><video controls playsinline preload="metadata" poster="${esc(cv.thumb||thumbEp(cv.ep))}" src="${esc(src)}"></video></div>
+        <div class="chvid"><b>${esc(cv.title||c.ar)}</b><span>${[cv.ep?'حلقة '+arNum(cv.ep):'',cv.dur||''].filter(Boolean).join(' · ')}</span></div>`;})()}
     <div class="list">${rows||'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>'}</div>
     ${formsOf(code)}`;
 }
