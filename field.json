@@ -730,6 +730,26 @@
       "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP774-ICD06.mp4",
       "v": "5086985",
       "thumb": "thumbs/ep774.webp"
+    },
+    {
+      "n": 74,
+      "code": "ICD.07",
+      "t": "التقييم التمريضي الأولي وإعادة التقييم",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "3:31",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP775-ICD07.mp4",
+      "v": "5012472",
+      "thumb": "thumbs/ep775.webp"
+    },
+    {
+      "n": 75,
+      "code": "ICD.08",
+      "t": "فحص احتياجات المريض للتقييم الإضافي",
+      "place": "كل المستشفى · كل العاملين",
+      "dur": "3:22",
+      "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP776-ICD08.mp4",
+      "v": "4970635",
+      "thumb": "thumbs/ep776.webp"
     }
   ]
 }
