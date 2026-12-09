@@ -32,7 +32,6 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
 .lock input{width:100%;padding:12px 14px;border:1.6px solid #d7e2f2;border-radius:14px;font:inherit;text-align:center;background:#fff}
 .lock button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(160deg,#f0c040,#e8b32a);color:#22303f;font:inherit;font-weight:800}
 .err{color:#b4232a;font-size:12.5px;margin-top:8px;min-height:16px}
-.mini{margin-top:10px;padding:9px 14px;border:1.6px solid #d7e2f2;border-radius:12px;background:#fff;color:#123a6b;font:inherit;font-size:12.5px;font-weight:700}
 .note{font-size:12px;color:var(--muted);line-height:1.9}
 .empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13.5px;line-height:2}
 .pill{display:inline-block;background:#fdf3da;color:#8a6a08;border-radius:999px;padding:3px 10px;font-size:11.5px;margin-inline-start:6px}
@@ -98,7 +97,7 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
       })).then(function(){
         done=Math.min(total,done+chunk.length);
         var el=document.getElementById('pc'); if(el) el.textContent=Math.round(done/total*100);
-        setTimeout(batch,3600);
+        setTimeout(batch,3200);
       });
     }
     batch();
@@ -127,46 +126,38 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
     var s7=sumKeys(days.slice(0,7).map(function(x){return 'dd-'+x;}));
     var s30=sumKeys(days.slice(0,30).map(function(x){return 'dd-'+x;}));
     var total=(('visits' in vals)?vals['visits']:null);
-    var main = (s7.miss===0)? s7.t : total;
+    var main = (s30.miss===0)? s30.t : (s7.miss===0? s7.t : total);
     if(main!==null && main<3){
       out+='<div class="card"><div class="empty">مفيش بيانات كافية لسه.<br>الصفحة بتعرض أرقام حقيقية بس — أول ما التطبيق يتفتح من ناس، الأرقام هتبان هنا.</div></div>';
     }
     out+='<div class="card"><h2>الزيارات</h2><div class="kpis">'
-      + kpi(moreDays && s30.miss===0 ? s30.t : '—','زيارات آخر 30 يوم', !moreDays)
+      + kpi(s30.miss===0?s30.t:'…','زيارات آخر 30 يوم', s30.miss>0)
       + kpi(s7.miss===0?s7.t:'…','آخر 7 أيام', s7.miss>0)
       + kpi(total===null?'…':total,'إجمالي من بداية العدّاد', total===null)
-      +'</div>'+(!moreDays?'<div style="margin-top:10px"><button class="mini" id="more-days" type="button">احسب آخر 30 يوم</button></div>':'')+'</div>';
+      +'</div>'+(s30.miss>0?'<div class="note">بيتحسب… ('+s30.miss+' يوم لسه)</div>':'')+'</div>';
     out+=block('أكثر الأقسام فتحًا', SECT.map(function(s){return [s[1],s[0]];}));
     out+=block('الكتب', BOOKS.map(function(b){return [b[1],b[0]];}));
     out+=block('الأجهزة', DEVS.map(function(d){return [d[1],d[0]];}));
     var geo=GOVS.map(function(g){return [GOVAR[g]||g,'g-'+g];});
     [['eg','مصر (غير محدد)'],['sa','السعودية'],['ae','الإمارات'],['kw','الكويت'],['qa','قطر'],['other','غير معروف']].forEach(function(c){ geo.push([c[1],'g-'+c[0]]); });
-    if(moreGeo){ out+=block('المحافظات / البلد', geo); }
-    else { out+='<div class="card"><h2>المحافظات / البلد</h2><div class="empty">لسه ما اتقرتش.</div><button class="mini" id="more-geo" type="button">اعرض المحافظات والبلد</button></div>'; }
+    out+=block('المحافظات / البلد', geo);
     var nf=Object.keys(fails).length;
     if(nf) out+='<div class="card note">'+nf+' عدّاد مش قادر أقراه دلوقتي (الخدمة المجانية بتحدّد عدد الطلبات). أعد تحميل الصفحة بعد شوية وهيكمل.</div>';
     out+='<div class="card note">عدّادات مجمّعة على خدمة عدّ مجانية بدون حساب: مفيش كوكيز، مفيش معرّف للزائر، ومفيش تخزين لعنوان IP عندنا. المحافظة بتتحدد مرة واحدة في الجلسة من خدمة جغرافية مجانية. لو النت قاطع، الحدث بيتخزن على الجهاز وبيتبعت أول ما يرجع.</div>';
     document.getElementById('body').innerHTML=out;
-    var bd=document.getElementById('more-days'); if(bd) bd.addEventListener('click',function(){ loadMore('days'); });
-    var bg=document.getElementById('more-geo'); if(bg) bg.addEventListener('click',function(){ loadMore('geo'); });
     document.getElementById('prog').hidden=true;
     document.getElementById('body').hidden=false;
   }
 
-  var moreDays=false, moreGeo=false;
   function start(){
     document.getElementById('lock').hidden=true;
     document.getElementById('out').hidden=false;
     document.getElementById('prog').hidden=false;
     document.getElementById('body').hidden=true;
-    run(P1,function(){ render(); });
-  }
-  function loadMore(which){
-    var keys = which==='days' ? days.slice(7).map(function(x){return 'dd-'+x;})
-                              : GOVS.map(function(g){return 'g-'+g;}).concat(['g-eg','g-sa','g-ae','g-kw','g-qa','g-other']);
-    var btn=document.getElementById(which==='days'?'more-days':'more-geo');
-    if(btn){ btn.disabled=true; btn.textContent='بحسب…'; }
-    run(keys,function(){ if(which==='days'){moreDays=true;} else {moreGeo=true;} render(); });
+    run(P1,function(){
+      render();
+      run(P2,function(){ render(); });
+    });
   }
 
   document.getElementById('go').addEventListener('click',function(){
