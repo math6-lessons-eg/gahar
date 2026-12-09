@@ -42,6 +42,12 @@
      "title": "إدارة الموارد البشرية (WFM)",
      "n": 20,
      "file": "quiz/units/wfm.json"
+    },
+    {
+     "code": "IMT",
+     "title": "إدارة المعلومات والتكنولوجيا (IMT)",
+     "n": 20,
+     "file": "quiz/units/imt.json"
     }
    ]
   }
