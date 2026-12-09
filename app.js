@@ -54,10 +54,10 @@ function importProgress(input){
 }
 
 function unitKeysOf(ch){ const c={},out=[]; UNITS.filter(u=>!ch||u.ch===ch).forEach(u=>{ const i=c[u.key]||0; c[u.key]=i+1; out.push('u'+u.key+':'+i); }); return out; }
-function epKeys(ch){ return vidEps().filter(x=>!ch||epChapter(x)===ch).map(x=>'e'+(x.ep||x.codes[0])); }
+function epKeys(ch){ if(SERCH[ch]) return DATA.standards.filter(s=>s.ch===ch&&VIDS[s.code]).map(s=>'e'+s.code); return vidEps().filter(x=>!ch||epChapter(x)===ch).map(x=>'e'+(x.ep||x.codes[0])); }
 function hospStdStat(fallback){
   let total=0, seen=0;
-  DATA.standards.filter(s=>!s.frm&&s.ch!=='REF').forEach(s=>{
+  DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]).forEach(s=>{
     const v=VIDS[s.code]; if(!v) return; total++;
     const ps=vparts(v);
     const keys=(ps.length>1)?ps.map((pt,i)=>'e'+(pt.ep||0)+'#'+(pt.part||i+1)):[(ps[0].ep?'e'+ps[0].ep:s.code)];
@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='46';
+  const V='47';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -520,6 +520,8 @@ RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e
 <path d="M24 16 v9" stroke="#dcae37" stroke-width="3.4" stroke-linecap="round"/>
 <circle cx="24" cy="31" r="2.2" fill="#dcae37"/>`,
 
+  S2A:`<path d="M24 9 l5.5 9.5 h-3.6 l4.6 8.5 h-13 l4.6 -8.5 h-3.6 z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 34 h20 M17 39 h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`,
+  S2B:`<circle cx="24" cy="17" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 40 a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 29 v9" stroke="#dcae37" stroke-width="3" stroke-linecap="round"/>`,
 };
 const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
@@ -532,6 +534,8 @@ const GROUPS=[
   {t:'الحكم والقيادة', chs:['APC','OGM','QPI']},
   {t:'التعليم والبحث', chs:['ATH']},
   {t:'الملاحق', chs:['APP']},
+  {t:'سلسلة إزاي تعدّي المعيار', chs:['S2A']},
+  {t:'سلسلة مؤشرات الأداء', chs:['S2B']},
   {t:'إدارة المخاطر', chs:['RSK','IRS']},
   {t:'رعاية المريض', chs:['PCC','ACT','ICD','CSS','SAS']},
   {t:'الخدمات المساندة والأدوية', chs:['DAS','MMS']},
@@ -540,7 +544,10 @@ const GROUPS=[
   {t:'مراجع', chs:['REF']}
 ];
 
-function vidCount(ch){ let n=0; for(const c in VIDS) if(c.slice(0,3)===ch) n++; return n; }
+const SERCH={S2A:1,S2B:1};
+function isSer(s){ return !!(s&&SERCH[s.ch]); }
+function vidTotal(){ return Object.keys(VIDS).filter(c=>{const s=BY[c]; return !isSer(s);}).length; }
+function vidCount(ch){ let n=0; for(const c in VIDS){ const s=BY[c]; if(s?s.ch===ch:c.slice(0,3)===ch) n++; } return n; }
 function secVidCount(c){ return (c.codes||[]).filter(k=>VIDS[k]).length; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
@@ -620,7 +627,7 @@ function bookCard(key){
 
 function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
-  const vids=Object.keys(VIDS).length;
+  const vids=vidTotal();
   const units=UNITS.length;
   const uchs=unitChapters().length;
   const hk=epKeys(), uk=unitKeysOf(), hst=hospStdStat(hk);
@@ -671,7 +678,7 @@ function hospVidBlock(){
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
     return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(d)}</span></a>`;
   }).join('');
-  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(Object.keys(VIDS).length,'فيديو','فيديوهات')} في ${eps.length} ملف</span></summary><div class="vlist">${rows}</div></details>`;
+  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(vidTotal(),'فيديو','فيديوهات')} في ${eps.length} ملف</span></summary><div class="vlist">${rows}</div></details>`;
 }
 function unitVidBlock(){
   if(!UNITS.length) return '';
@@ -681,9 +688,9 @@ function unitVidBlock(){
 
 function home(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
-  const vids=Object.keys(VIDS).length;
+  const vids=vidTotal();
   const units=UNITS.length;
-  const missN=VIDS_READY?DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!VIDS[s.code]).length:'—';
+  const missN=VIDS_READY?DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&!VIDS[s.code]).length:'—';
   const used=new Set();
   const groups=GROUPS.map(g=>({t:g.t,chs:g.chs.filter(c=>CH[c]&&!CH[c].hide)})).filter(g=>g.chs.length);
   groups.forEach(g=>g.chs.forEach(c=>used.add(c)));
@@ -726,7 +733,7 @@ function chapter(code){
   const list=c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code);
   const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
-    const ptag=s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار'))));
+    const ptag=SERCH[s.ch]?'حلقة':s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':'معيار'))));
     return `<a class="row" href="#/s/${s.code}${s.frm?'-frm':''}">
       <span class="code">${s.code}${s.frm?' ن':''}</span>
       <span class="tt">${ltr(s.ar)}
@@ -734,7 +741,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':'فصل'} ${code} — ${c.n?(code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
@@ -834,7 +841,7 @@ function standard(key){
   const i=sibs.findIndex(x=>x.code===s.code && !!x.frm===!!s.frm);
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 ${s.code}</div>
     <section class="detail">
-      <div class="kicker">${s.ch==='APP'?'ملحق':'معيار'} ${esc(s.code)}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
+      <div class="kicker">${isSer(s)?`حلقة ${arNum(+s.n)} من ${arNum(CH[s.ch]?CH[s.ch].n:s.n)} · ${esc(CH[s.ch]?CH[s.ch].ar:'')}`:`${s.ch==='APP'?'ملحق':'معيار'} ${esc(s.code)}`}${bk?' · صفحة '+bk.shown+' في الدليل':''}</div>
       <h1>${ltr(s.ar)}</h1>
       ${s.dt?`<div class="docname">مستند السياسة: ${esc(s.dt)}</div>`:""}
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
@@ -847,10 +854,11 @@ function standard(key){
         <button class="btn alt sbtn" onclick="shareStd(this,'s/${esc(s.code)}${s.frm?'-frm':''}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
-      ${v&&v.ep&&vps.length===1?`<img class="vthumb" src="${thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
+      ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
+      ${isSer(s)?'<div class="credit">إعداد وتقديم: دينا عادل</div>':''}
       ${policyBody(ps)}
-      ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
+      ${isSer(s)?`<div class="note">سلسلة تدريبية مستقلة — حلقات على وحدات الرعاية الأولية، مش جزء من كتاب المستشفيات وملهاش أكواد حلقاته.</div>`:s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
       ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.</div>`}
       ${pagerNav(sibs,i,x=>`#/s/${x.code}${x.frm?'-frm':''}`)}
     </section>`;
@@ -983,6 +991,7 @@ function renderSearch(q){
 function vidEps(){
   const byEp={};
   Object.entries(VIDS).forEach(([code,v])=>{
+    if(isSer(BY[code])) return;
     const ps=vparts(v);
     ps.forEach((pt,i)=>{
       const e=pt.ep||0;

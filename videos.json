@@ -2031,5 +2031,181 @@
   "title": "جلسات نهاية الزيارة الأربعة",
   "size": 4148326,
   "v": "4148326"
+ },
+ "S2-EP01": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP01.mp4",
+  "title": "مكافحة العدوى",
+  "size": 7939058,
+  "v": "7939058",
+  "dur": "6:14",
+  "thumb": "thumbs/s2-ep01.webp"
+ },
+ "S2-EP02": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP02.mp4",
+  "title": "الإدارة والحوكمة",
+  "size": 8202710,
+  "v": "8202710",
+  "dur": "6:24",
+  "thumb": "thumbs/s2-ep02.webp"
+ },
+ "S2-EP03": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP03.mp4",
+  "title": "التقييم والمشاركة المجتمعية",
+  "size": 8767042,
+  "v": "8767042",
+  "dur": "6:51",
+  "thumb": "thumbs/s2-ep03.webp"
+ },
+ "S2-EP04": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP04.mp4",
+  "title": "القوى العاملة",
+  "size": 8149846,
+  "v": "8149846",
+  "dur": "6:21",
+  "thumb": "thumbs/s2-ep04.webp"
+ },
+ "S2-EP05": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP05.mp4",
+  "title": "إدارة المعلومات",
+  "size": 8594881,
+  "v": "8594881",
+  "dur": "6:46",
+  "thumb": "thumbs/s2-ep05.webp"
+ },
+ "S2-EP06": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP06.mp4",
+  "title": "تحسين الجودة والأداء",
+  "size": 8714360,
+  "v": "8714360",
+  "dur": "6:52",
+  "thumb": "thumbs/s2-ep06.webp"
+ },
+ "S2-EP07": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP07.mp4",
+  "title": "الوصول إلى الرعاية واستمراريتها وانتقالها",
+  "size": 7801591,
+  "v": "7801591",
+  "dur": "6:08",
+  "thumb": "thumbs/s2-ep07.webp"
+ },
+ "S2-EP08": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP08.mp4",
+  "title": "متطلبات وشروط الاعتماد",
+  "size": 5453968,
+  "v": "5453968",
+  "dur": "4:16",
+  "thumb": "thumbs/s2-ep08.webp"
+ },
+ "S2-EP09": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP09.mp4",
+  "title": "الخدمات التشخيصية والمساعدة",
+  "size": 8174834,
+  "v": "8174834",
+  "dur": "6:28",
+  "thumb": "thumbs/s2-ep09.webp"
+ },
+ "S2-EP10": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP10.mp4",
+  "title": "الإجراءات الجراحية والتداخلية",
+  "size": 5864167,
+  "v": "5864167",
+  "dur": "4:36",
+  "thumb": "thumbs/s2-ep10.webp"
+ },
+ "S2-EP11": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP11.mp4",
+  "title": "إدارة وسلامة الدواء",
+  "size": 7112145,
+  "v": "7112145",
+  "dur": "5:34",
+  "thumb": "thumbs/s2-ep11.webp"
+ },
+ "S2-EP12": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP12.mp4",
+  "title": "سلامة البيئة والمنشآت",
+  "size": 7492236,
+  "v": "7492236",
+  "dur": "5:55",
+  "thumb": "thumbs/s2-ep12.webp"
+ },
+ "S2-EP13": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP13.mp4",
+  "title": "تقديم الرعاية المتكاملة",
+  "size": 7352885,
+  "v": "7352885",
+  "dur": "5:49",
+  "thumb": "thumbs/s2-ep13.webp"
+ },
+ "S2-EP14": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-EP14.mp4",
+  "title": "ثقافة الرعاية المتمركزة حول المريض",
+  "size": 5563188,
+  "v": "5563188",
+  "dur": "4:24",
+  "thumb": "thumbs/s2-ep14.webp"
+ },
+ "S2-K01": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K01.mp4",
+  "title": "مؤشرات الأداء",
+  "size": 5001177,
+  "v": "5001177",
+  "dur": "3:54",
+  "thumb": "thumbs/s2-k01.webp"
+ },
+ "S2-K02": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K02.mp4",
+  "title": "تحديد مقاييس الأداء",
+  "size": 5616787,
+  "v": "5616787",
+  "dur": "4:26",
+  "thumb": "thumbs/s2-k02.webp"
+ },
+ "S2-K03": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K03.mp4",
+  "title": "جمع البيانات وتحليلها",
+  "size": 5089846,
+  "v": "5089846",
+  "dur": "4:00",
+  "thumb": "thumbs/s2-k03.webp"
+ },
+ "S2-K04": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K04.mp4",
+  "title": "التحقق من صحة البيانات",
+  "size": 4682932,
+  "v": "4682932",
+  "dur": "3:42",
+  "thumb": "thumbs/s2-k04.webp"
+ },
+ "S2-K05": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K05.mp4",
+  "title": "إدارة المخاطر",
+  "size": 5207362,
+  "v": "5207362",
+  "dur": "4:07",
+  "thumb": "thumbs/s2-k05.webp"
+ },
+ "S2-K06": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K06.mp4",
+  "title": "الإبلاغ عن الحوادث",
+  "size": 5167579,
+  "v": "5167579",
+  "dur": "4:04",
+  "thumb": "thumbs/s2-k06.webp"
+ },
+ "S2-K07": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K07.mp4",
+  "title": "الأحداث الجسيمة",
+  "size": 5896773,
+  "v": "5896773",
+  "dur": "4:36",
+  "thumb": "thumbs/s2-k07.webp"
+ },
+ "S2-K08": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-S2-K08.mp4",
+  "title": "استدامة التحسين",
+  "size": 4515668,
+  "v": "4515668",
+  "dur": "3:30",
+  "thumb": "thumbs/s2-k08.webp"
  }
 }
