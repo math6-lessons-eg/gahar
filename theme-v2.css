@@ -421,3 +421,4 @@ body.pv #app{animation:none!important}
 .trbox[hidden]{display:none}
 
 @media screen{.handout .ph-url{display:none}.handout .ph-lnks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.handout .ph-lnks .btn{flex:1 1 140px;text-align:center;padding:9px 12px;font-size:13px}.handout .ph-vid{display:block}}
+@media print{#instbar,.instbar,.updbar,#updbar,.tabbar,.bnav,.trbar,.toast{display:none!important}}
