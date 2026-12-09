@@ -1,0 +1,28 @@
+/* اتجاه ج — «تحريري»: ورقة دافية، فواصل رفيعة بدل الكروت، عناوين أكبر، ذهبي تحت العنوان */
+:root{--brand:#1b2a33;--brand2:#1b2a33;--gold:#b8892b;--bg:#fbfaf6;--card:#fbfaf6;--line:#e8e2d5;--muted:#6d6355;--ink:#1b2a33}
+body{font-size:17px;line-height:1.9;background:#fbfaf6}
+header.top{background:#fbfaf6;color:#1b2a33;border-bottom:1px solid var(--line);padding:14px 16px}
+header.top .mark{width:46px;height:46px}
+.bt b{font-size:18px;font-weight:800}
+.bt small{color:#6d6355}
+.searchbar{background:#fbfaf6;padding:0 16px 8px}
+.sw input{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:none;font-size:15.5px}
+main{padding:12px 16px 64px}
+.hero{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0 16px;margin:0 0 6px}
+.hero h1{font-size:23px;font-weight:800;line-height:1.45;letter-spacing:-.2px}
+.hero h1:after{content:"";display:block;width:46px;height:3px;background:var(--gold);margin-top:9px;border-radius:2px}
+.hero p{font-size:14px;line-height:1.85;color:#6d6355}
+.uchap,.row,.fcard,.bookcard,.ipcard{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.uchap{padding:13px 2px}
+.row{padding:13px 2px}
+.row .code{background:transparent;color:#8a6d10;border:1px solid #e8e2d5;border-radius:4px;font-variant-numeric:tabular-nums}
+.tag{background:transparent;border:1px solid #e8e2d5;border-radius:4px;color:#6d6355;font-weight:600}
+.btn{border-radius:6px;background:#1b2a33;font-size:15.5px;padding:13px}
+.btn.alt{background:transparent;border:1px solid #d9d2c2;color:#1b2a33}
+.stat,.stats .stat{background:#fff;border:1px solid var(--line);border-radius:6px}
+nav.tabs{background:#fbfaf6;border-top:1px solid var(--line);box-shadow:none;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs a{color:#6d6355;font-size:10.5px;border-radius:0;border-bottom:2px solid transparent}
+nav.tabs a.on{color:#1b2a33;background:transparent;border-bottom-color:var(--gold)}
+nav.tabs svg,.ich svg,.icimg{stroke-width:1.6}
+.crumb{color:#6d6355;font-size:12.5px}
+.uthumb img,.rthumb{border-radius:4px;filter:saturate(.92)}
