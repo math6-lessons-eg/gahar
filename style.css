@@ -414,3 +414,5 @@ body.mrw .mrdl .mrcard{flex:1 1 320px}
 .qzh{margin:6px 0 4px;font-size:19px;line-height:1.5}
 
 .credit{margin:.55rem 0 1rem;padding:.6rem .85rem;border-radius:.65rem;background:rgba(220,174,55,.14);border:1px solid #dcae37;font-weight:700;text-align:center}
+
+html.s2route .sitecredit{display:none !important}

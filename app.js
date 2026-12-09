@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='48';
+  const V='49';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1517,6 +1517,7 @@ function route(){
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
   const [a,b,c]=h.split('/');
+  try{ const serRoute=(a==='c'&&SERCH[b])||(a==='s'&&!!isSer(BY[b])); document.documentElement.classList.toggle('s2route',!!serRoute); }catch(e){}
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
