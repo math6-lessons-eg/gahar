@@ -29,3 +29,8 @@ nav.tabs svg,.ich svg,.icimg{stroke-width:1.75}
 nav.tabs svg{width:20px;height:20px}
 .crumb{font-size:12.5px;color:#6b7f88}
 .uthumb img,.rthumb{border-radius:6px}
+.mtr{display:none!important}
+.btn{color:#fff}
+.btn.alt{color:var(--brand);background:#fff}
+.btn.off,.btn.soon{color:#8a9aa3;background:#eef2f3}
+.hero a,.hero .btn.alt{color:var(--brand)}
