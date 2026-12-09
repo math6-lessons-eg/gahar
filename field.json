@@ -380,6 +380,36 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP739-PCC01.mp4",
    "v": "4979162",
    "thumb": "thumbs/ep739.webp"
+  },
+  {
+   "n": 39,
+   "code": "PCC.04",
+   "t": "إقرار الدخول",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "2:49",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP742-PCC04.mp4",
+   "v": "4121948",
+   "thumb": "thumbs/ep742.webp"
+  },
+  {
+   "n": 40,
+   "code": "PCC.05",
+   "t": "التواصل مع الفريق",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "2:35",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP743-PCC05.mp4",
+   "v": "3872213",
+   "thumb": "thumbs/ep743.webp"
+  },
+  {
+   "n": 41,
+   "code": "PCC.06",
+   "t": "مواد التثقيف الصحي",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "2:30",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP744-PCC06.mp4",
+   "v": "3766712",
+   "thumb": "thumbs/ep744.webp"
   }
  ]
 }
