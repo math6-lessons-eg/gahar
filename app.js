@@ -712,11 +712,11 @@ function home(){
     const cards=g.chs.map(code=>{
       const c=CH[code], v=(c.codes?secVidCount(c):vidCount(code));
       const pn=c.codes?'سياسة':(code==='APP'?'ملحق':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':'معيار'));
-      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):'قريبًا')];
+      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(v?'فيديو الشرح':'قريبًا'))];
       if(v) bits.push(nAr(v,'فيديو','فيديوهات'));
       const cw=epKeys(code);
       if(cw.length && watchedIn(cw)) bits.push(`شوهد ${watchedIn(cw)} من ${cw.length}`);
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):'قريبًا')}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':'معايير'):(v?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${v?' · '+nAr(v,'فيديو','فيديوهات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${cw.length}</span>`:''}</a>`;
     }).join('');
     return `<div class="grp">${g.t==='التعليم والبحث'?athNote():''}<h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
@@ -753,7 +753,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):'قريبًا'}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${epKeys(code).length?` · شوهد ${watchedIn(epKeys(code))} من ${nAr(epKeys(code).length,'فيديو','فيديوهات')}`:''}</p></section>
     ${code==='ATH'?athNote():''}
     ${code==='RSK'?rmBanner():''}
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
