@@ -30,6 +30,12 @@
      "title": "الحوكمة والإدارة (OGM)",
      "n": 20,
      "file": "quiz/units/ogm.json"
+    },
+    {
+     "code": "CAI",
+     "title": "التقييم والمشاركة المجتمعية (CAI)",
+     "n": 20,
+     "file": "quiz/units/cai.json"
     }
    ]
   }
