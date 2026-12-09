@@ -578,10 +578,15 @@ function remember(a,h){ const side=(a==='u')?'u':'h'; try{ const o=lastRoutes();
 
 const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
- {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'}
+ {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'},
+ {key:'ph',file:'prov-hospitals.pdf',ready:true,entry:1,title:'دليل الاعتماد المبدئي — المستشفيات',sub:'معايير الاعتماد المبدئي للمستشفيات 2025 · النسخة العربية الرسمية'},
+ {key:'pu',file:'prov-phc.pdf',ready:true,entry:3,title:'دليل الاعتماد المبدئي — الرعاية الأولية',sub:'معايير الاعتماد المبدئي لوحدات الرعاية الأولية 2025 · النسخة العربية الرسمية'}
 ];
 const BOOK_OFF=(PAGES.OFF||{h:2,u:1});
-function printedPage(side,pdf){ const off=(side==='u')?BOOK_OFF.u:BOOK_OFF.h; return Math.max(1,(+pdf||1)-off); }
+function printedPage(side,pdf){
+  const off=(side==='ph'||side==='pu')?0:((side==='u')?BOOK_OFF.u:BOOK_OFF.h);
+  return Math.max(1,(+pdf||1)-off);
+}
 function bookFor(s){
   const h=(PAGES.H||{})[s.code];
   if(h) return {side:'h',page:h,shown:printedPage('h',h)};
@@ -616,10 +621,12 @@ function bookPage(side,page){
 function bookCard(key){
   const b=BOOKS.find(x=>x.key===key);
   if(!b) return '';
-  const icon=key==='u'?chapIcon('WFM'):chapIcon('REF');
+  const iconMap={h:'REF',u:'WFM',ph:'OGM',pu:'WFM'};
+  const icon=chapIcon(iconMap[key]||'REF');
   const inner=`<span class="ich">${icon}</span><span class="bx"><b>${esc(b.title)}</b><span>${esc(b.sub)}</span></span>${b.ready?'<span class="uch">\u2039</span>':''}`;
+  const href=(b.entry?'#/b/'+b.key+'/'+b.entry:b.file);
   return b.ready
-    ? `<a class="bookcard" href="${esc(b.file)}" target="_blank" rel="noopener">${inner}</a>`
+    ? `<a class="bookcard" href="${esc(href)}"${b.entry?'':' target="_blank" rel="noopener"'}>${inner}</a>`
     : `<div class="bookcard off">${inner}</div>`;
 }
 
@@ -662,7 +669,7 @@ function start(){
       <a class="sercard" href="#/c/S2A"><span class="sercard-i">${chapIcon('S2A')}</span><span class="sercard-t"><b>إزاي تعدّي المعيار</b><span>${nAr((CH.S2A||{}).n||14,'حلقة','حلقات')} · من مكافحة العدوى لحد ثقافة الرعاية المتمركزة حول المريض</span></span><span class="sercard-g">\u2039</span></a>
       <a class="sercard" href="#/c/S2B"><span class="sercard-i">${chapIcon('S2B')}</span><span class="sercard-t"><b>مؤشرات الأداء</b><span>${nAr((CH.S2B||{}).n||8,'حلقة','حلقات')} · من تحديد المؤشر لحد استدامة التحسين</span></span><span class="sercard-g">\u2039</span></a>
     </section>
-    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}</div></div>
+    <div class="booksec"><h2 class="sec">الكتب الكاملة</h2><div class="btiles">${bookCard('h')}${bookCard('u')}${bookCard('ph')}${bookCard('pu')}</div></div>
     <div class="pgcard">
       <b>تقدمك</b>
       <span id="pgstat">محفوظ على هذا الجهاز · ${watchCount()} علامة «شوهد»</span>
