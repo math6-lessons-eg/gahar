@@ -1158,7 +1158,7 @@
    "place": "كل المستشفى · كل العاملين",
    "dur": "2:02",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP817-DAS24.mp4",
-   "v": "2938793",
+   "v": "2939813",
    "thumb": "thumbs/ep817.webp"
   },
   {
@@ -1200,6 +1200,16 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP821-DAS28.mp4",
    "v": "4883808",
    "thumb": "thumbs/ep821.webp"
+  },
+  {
+   "n": 121,
+   "code": "DAS.29",
+   "t": "اختيار وتفتيش الدم المورد",
+   "place": "كل المستشفى · كل العاملين",
+   "dur": "3:56",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP822-DAS29.mp4",
+   "v": "5508225",
+   "thumb": "thumbs/ep822.webp"
   }
  ]
 }
