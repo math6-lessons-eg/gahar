@@ -69,7 +69,7 @@ h3.sec{color:var(--p800);font-weight:800}
 .hstart{padding:8px 4px 4px;background:none;border:0;box-shadow:none;margin:8px 0 14px;overflow:visible}
 .hstart::after{display:none}
 .hstart h1{font-size:26px;letter-spacing:-.4px;margin:0 0 2px}
-.hstart h1::before{content:"GAHAR 2025";display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--goldink);background:var(--goldtint);border:1px solid #f2dc9d;border-radius:99px;padding:2px 11px;margin-bottom:8px;line-height:1.7}
+.hstart h1::before{content:"GAHAR 2025";display:block;width:fit-content;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--goldink);background:var(--goldtint);border:1px solid #f2dc9d;border-radius:99px;padding:2px 11px;margin-bottom:8px;line-height:1.7}
 .hstart h1{display:block}
 .hstart p{font-size:14.5px;color:var(--muted)}
 .hstart .herologo{display:none}
