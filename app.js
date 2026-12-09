@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='41';
+  const V='42';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -785,13 +785,31 @@ function pagerNav(list,i,hrefFn){
   </div>`;
 }
 
+function policyPage(code){
+  const s=BY[code]; if(!s) return `<div class="empty">الصفحة غير موجودة</div>`;
+  const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
+  const body=policyBody(ps);
+  if(!body) return `<div class="empty">مفيش نص سياسة متاح للمعيار ده.</div>`;
+  const bk=bookFor(ps);
+  const ttl=ps.dt||s.dt||ps.ar;
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 <a href="#/c/${s.ch}">${s.ch}</a> \u2039 <a href="#/s/${code}${s.frm?'-frm':''}">${esc(s.code)}</a> \u2039 السياسة</div>
+    <section class="detail">
+      <div class="kicker">سياسة استرشادية \u00b7 معيار ${esc(ps.code)}${bk?' \u00b7 صفحة '+bk.shown+' في الدليل':''}</div>
+      <h1>${ltr(ttl)}</h1>
+      <div class="note">النص كامل هنا جوه التطبيق \u2014 من غير تحميل، ومن غير أي إيميل أو تسجيل دخول.</div>
+      ${body}
+      <div class="actions">
+        <button class="btn alt sbtn" onclick="printStd('${esc(code)}')">طباعة</button>
+        <a class="btn alt" href="#/s/${code}${s.frm?'-frm':''}">ارجع لصفحة المعيار</a>
+      </div>
+    </section>`;
+}
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
   const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
   const v=vidOK(s.code), vsoon=vidSoon(s.code);
   const bk=bookFor(s);
-  const drive=ps.pid?`https://drive.google.com/file/d/${ps.pid}/view`:'';
-  const dl=ps.pid?`https://drive.google.com/uc?export=download&id=${ps.pid}`:'';
+  const hasPol=!!(policyBody(ps));
   const vps=v?vparts(v):[];
   const pp=(PAGES&&PAGES.PP)?(PAGES.PP[s.code]||{}):{};
   const vkey=pt=>'e'+(pt.ep||s.code)+(pt.part?('p'+pt.part):'');
@@ -814,9 +832,8 @@ function standard(key){
       <h1>${ltr(s.ar)}</h1>
       ${s.dt?`<div class="docname">مستند السياسة: ${esc(s.dt)}</div>`:""}
       <div class="chips"><span class="chip">${esc(s.ch)}</span>${s.gsr?'<span class="chip">جسر</span>':''}${s.frm?'<span class="chip">نموذج مرافق</span>':''}${s.req?'<span class="chip">مستند مطلوب</span>':''}${v?'<span class="chip">فيديو</span>':''}</div>
-      ${drive?`<div class="actions">
-        <a class="btn" href="${drive}" target="_blank" rel="noopener">افتح ${s.frm?'النموذج':'السياسة'}</a>
-        <a class="btn alt" href="${dl}" target="_blank" rel="noopener">نزّل Word</a>
+      ${hasPol?`<div class="actions">
+        <a class="btn" href="#/pol/${s.code}">اقرأ ${s.frm?'النموذج':'السياسة'} — النص كامل جوه التطبيق</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
       ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a><span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span></div>`:''})()}
@@ -1488,6 +1505,7 @@ function route(){
   let html;
   if(a==='c'&&b) html=chapter(b);
   else if(a==='s'&&b) html=standard(b);
+  else if(a==='pol'&&b) html=policyPage(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
   else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
   else if(a==='b'&&b&&c) html=bookPage(b,c);
