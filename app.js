@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='70';
+  const V='71';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1229,7 +1229,7 @@ const FORMS=[
  {c:"ACT-12-02", v:"FRM-ACT-12-02", ar:"نموذج تقييم ملاءمة النقل الداخلي", std:"ACT.12", pg:66, keep:"السجل الطبي للمريض + سجل القسم", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-12-02-Transport-Appropriateness-Assessment.docx", x:"شرح-FRM-ACT-12-02.docx"},
  {c:"ACT-13-01", v:"FRM-ACT-13-01", ar:"سجل قبول وخروج المرضى في وحدات الرعاية الحرجة والمتخصصة", std:"ACT.13", pg:67, keep:"السجل الطبي للمريض + سجل الوحدة", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-13-01-Critical-Care-Admission-Discharge.docx", x:"شرح-FRM-ACT-13-01.docx"},
  {c:"ACT-14-01", v:"FRM-ACT-14-01", ar:"نموذج التحويل والإحالة بين المستشفيات", std:"ACT.14", pg:68, keep:"السجل الطبي للمريض + نسخة تُسلَّم للجهة المستقبِلة مع المريض", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-14-01-Inter-Hospital-Transfer.docx", x:"شرح-FRM-ACT-14-01.docx"},
- {c:"ACT-15-01", ar:"نموذج ملخص الخروج", std:"ACT.15", pg:69, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-15-01-Discharge-Summary.docx", x:"شرح-FRM-ACT-15-01.docx"},
+ {c:"ACT-15-01", v:"FRM-ACT-15-01", ar:"نموذج ملخص الخروج", std:"ACT.15", pg:69, keep:"السجل الطبي + نسخة للمريض", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ACT-15-01-Discharge-Summary.docx", x:"شرح-FRM-ACT-15-01.docx"},
  {c:"ACT-16-01", ar:"سجل لقاءات التطبيب عن بُعد", std:"ACT.16", pg:70, keep:"السجل الطبي للمريض + سجل برنامج التطبيب عن بُعد", ret:"مدة حفظ الملف الطبي وفق سياسة المستشفى", f:"GAHAR-FRM-ACT-16-01-Telemedicine-Encounter-Log.docx", x:"شرح-FRM-ACT-16-01.docx"},
  {c:"ICD-18-01", ar:"نموذج الأوامر الشفهية والتليفونية", std:"ICD.18", pg:96, keep:"السجل الطبي", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-18-01-Verbal-Order.docx", x:"شرح-FRM-ICD-18-01.docx"},
  {c:"ICD-19-01", ar:"نموذج إبلاغ النتائج الحرجة", std:"ICD.19", pg:97, keep:"السجل الطبي + سجل النتائج الحرجة", ret:"مدة حفظ الملف الطبي", f:"GAHAR-FRM-ICD-19-01-Critical-Result.docx", x:"شرح-FRM-ICD-19-01.docx"},
