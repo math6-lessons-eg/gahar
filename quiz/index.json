@@ -65,6 +65,18 @@
      "title": "إدارة الأدوية (MMS)",
      "n": 20,
      "file": "quiz/hospital/MMS.json"
+    },
+    {
+     "code": "H-EFS",
+     "title": "سلامة البيئة والمنشآت (EFS)",
+     "n": 20,
+     "file": "quiz/hospital/EFS.json"
+    },
+    {
+     "code": "H-IPC",
+     "title": "مكافحة ومنع انتشار العدوى (IPC)",
+     "n": 20,
+     "file": "quiz/hospital/IPC.json"
     }
    ]
   },
