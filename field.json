@@ -1505,7 +1505,7 @@
    "n": 151,
    "code": "OGM.07",
    "t": "تطوير الخطط التشغيلية اللي بتحقق أهداف الخطة الاستراتيجية",
-   "place": "محور الفاعلية · كل المستشفى",
+   "place": "محور الكفاءة · كل المستشفى",
    "dur": "2:13",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP867-OGM07.mp4",
    "v": "3239915",
@@ -1535,7 +1535,7 @@
    "n": 154,
    "code": "OGM.10",
    "t": "سلسلة التوريد",
-   "place": "محور الفاعلية · كل المستشفى",
+   "place": "محور الكفاءة · كل المستشفى",
    "dur": "2:21",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP870-OGM10.mp4",
    "v": "3342495",
@@ -1545,7 +1545,7 @@
    "n": 155,
    "code": "OGM.11",
    "t": "تخزين ومخزون",
-   "place": "محور الفاعلية · كل المستشفى",
+   "place": "محور الكفاءة · كل المستشفى",
    "dur": "2:37",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP871-OGM11.mp4",
    "v": "3763233",
@@ -1580,6 +1580,26 @@
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP876-OGM16.mp4",
    "v": "2069000",
    "thumb": "thumbs/ep876.webp"
+  },
+  {
+   "n": 159,
+   "code": "OGM.17",
+   "t": "برنامج صحة العاملين",
+   "place": "محور السلامة · كل المستشفى",
+   "dur": "3:47",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP877-OGM17.mp4",
+   "v": "5501572",
+   "thumb": "thumbs/ep877.webp"
+  },
+  {
+   "n": 160,
+   "code": "CAI.01",
+   "t": "المشاركة المجتمعية",
+   "place": "محور محورية المريض · كل المستشفى",
+   "dur": "2:09",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP878-CAI01.mp4",
+   "v": "3151023",
+   "thumb": "thumbs/ep878.webp"
   }
  ]
 }
