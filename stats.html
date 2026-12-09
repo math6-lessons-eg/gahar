@@ -97,12 +97,14 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
       return r.json().then(function(j){ if(j&&j.error) return 0; return +((j&&j.value)||0)||0; });
     });
   }
-  function get(k){
-    return once(k).catch(function(e){
-      var wait=(e&&e.rl)?2200:800;
-      return sleep(wait).then(function(){ return once(k); });
-    }).catch(function(){ return null; });
+  function attempt(k,n){
+    return once(k).then(function(v){ return v; },function(e){
+      if(n>=2) return null;
+      var wait=(e&&e.rl)?3000:900;
+      return sleep(wait).then(function(){ return attempt(k,n+1); });
+    });
   }
+  function get(k){ return attempt(k,0); }
 
   // paced: one request every gap ms keeps us well under the service limit (~16 requests / 10s)
   function pace(keys,gap,onProgress){
@@ -120,10 +122,10 @@ h2{font-size:15px;margin:0 0 12px;color:var(--brand2)}
     return step();
   }
   function load(keys,onProgress){
-    return pace(keys,750,onProgress).then(function(){
+    return pace(keys,1000,onProgress).then(function(){
       var miss=keys.filter(function(k){ return fails[k] && !(k in vals); });
       if(!miss.length) return null;
-      return sleep(2600).then(function(){
+      return sleep(3200).then(function(){
         miss.forEach(function(k){ delete fails[k]; });
         return pace(miss,1100,onProgress);
       });
