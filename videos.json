@@ -2399,5 +2399,13 @@
   "v": "3560324",
   "dur": "2:40",
   "thumb": "thumbs/frm-mms-10-01.webp"
+ },
+ "FRM-QPI-10-01": {
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-FRM-QPI-10-01.mp4",
+  "title": "شرح نموذج QPI-10-01",
+  "size": 3192656,
+  "v": "3192656",
+  "dur": "2:24",
+  "thumb": "thumbs/frm-qpi-10-01.webp"
  }
 }
