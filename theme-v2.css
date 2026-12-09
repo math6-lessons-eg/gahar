@@ -410,3 +410,5 @@ body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
 .stilewrap .cfresh{display:none!important}
 body.pv #app{animation:none!important}
 .updbar{position:sticky!important;top:0;inset-inline:auto!important}
+@media screen and (max-width:720px){.ph-body{column-count:1;font-size:14px;line-height:1.85}.ph-t{font-size:19px}.ph-brand{font-size:13px}.ph-sub,.ph-ch{font-size:12px}.ph-code{font-size:13px}}
+@media screen and (min-width:721px) and (max-width:1000px){.ph-body{column-count:2;font-size:13px;line-height:1.8}}
