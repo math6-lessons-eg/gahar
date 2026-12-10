@@ -1935,7 +1935,7 @@ function fillQuizIndex(){
         return `<div class="qzci">
           <a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
             <b>${esc(c.title||code)}</b>
-            <span>${arNum(c.n||20)} سؤال · تصحيح فوري وسبب من المعيار</span>
+            <span>${arNum(c.n||20)} سؤال · ${esc(c.sub||'تصحيح فوري وسبب من المعيار')}</span>
             <span class="qzcode" dir="ltr">${esc(code)}</span>
           </a>
           <button type="button" class="qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">انسخ رسالة للطلبة</button>
@@ -2002,9 +2002,13 @@ function fillQuizRun(code){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
     let nm=''; try{ nm=localStorage.getItem('gqname')||''; }catch(e){}
-    QZ={title:j.title||('كويز '+code),code:key,intro:j.intro||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm};
+    QZ={title:j.title||('كويز '+code),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm};
     quizRender();
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
+}
+function qzRef(q,credit){
+  if(q&&q.std) return 'المعيار '+q.std+' · صفحة '+String(q.page||'');
+  return String(credit||'');
 }
 function quizRender(){
   const b=document.getElementById('qzr'); if(!b||!QZ) return;
@@ -2015,7 +2019,7 @@ function quizRender(){
     if(done){ if(j===q.a) cls+=' ok'; else if(j===pick) cls+=' no'; else cls+=' dim'; }
     return `<button type="button" class="${cls}" onclick="quizPick(${j})"${done?' disabled':''}>${esc(o)}</button>`;
   }).join('');
-  const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">المعيار ${esc(q.std)} · صفحة ${esc(String(q.page||''))}</span></div>`:'';
+  const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">${esc(qzRef(q,QZ.credit))}</span></div>`:'';
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
   const namebox=k===0?`<div class="qzcard"><div class="qzstd">اسمك (اختياري)</div><div class="qzq" style="font-size:15px">لو كتبت اسمك، بيتسجل مع إجاباتك في شيت خاص بإدارة تدريب السلامة المرضى، عشان يتابعوا مستوى التدريب. مفيش حد تاني بيشوفه، ولو سبته فاضي نتيجتك مش بتتسجل.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)"></div>`:'';
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
@@ -2025,7 +2029,7 @@ function quizRender(){
     ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
     <div class="qzcard">
-      <div class="qzstd">${esc(q.std)} · ${esc(String(q.page?'صفحة '+q.page:''))}</div>
+      <div class="qzstd">${esc(qzRef(q,QZ.credit))}</div>
       <div class="qzq">${esc(q.q)}</div>
       <div class="qzopts">${opts}</div>
       ${fb}
@@ -2045,7 +2049,7 @@ function quizResult(){
   const n=QZ.qs.length, right=QZ.qs.filter((q,i)=>QZ.pick[i]===q.a).length;
   const pct=Math.round((right/n)*100);
   const wrong=QZ.qs.map((q,i)=>({q:q,i:i})).filter(x=>QZ.pick[x.i]!==x.q.a);
-  const list=wrong.length?wrong.map(x=>`<div class="qzwrong"><div class="qzwq">${esc(x.q.q)}</div><div class="qzwa">الإجابة الصح: ${esc(x.q.opts[x.q.a])}</div><div class="qzwhy">${esc(x.q.why)}</div><div class="qzref">المعيار ${esc(x.q.std)} · صفحة ${esc(String(x.q.page||''))}</div></div>`).join(''):'<div class="qzallgood">كل الإجابات صح.</div>';
+  const list=wrong.length?wrong.map(x=>`<div class="qzwrong"><div class="qzwq">${esc(x.q.q)}</div><div class="qzwa">الإجابة الصح: ${esc(x.q.opts[x.q.a])}</div><div class="qzwhy">${esc(x.q.why)}</div><div class="qzref">${esc(qzRef(x.q,QZ.credit))}</div></div>`).join(''):'<div class="qzallgood">كل الإجابات صح.</div>';
   b.innerHTML=`<div class="qzres">
       <div class="qzscore">${arNum(right)} من ${arNum(n)}</div>
       <div class="qzscorel">${arNum(pct)}٪ صح</div>
