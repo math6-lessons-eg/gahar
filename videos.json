@@ -1642,11 +1642,14 @@
   "v": "2199900"
  },
  "QPI.01": {
-  "ep": 915,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP915-QPI01.mp4",
+  "ep": 1076,
+  "n": 357,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1076-QPI01.mp4",
+  "thumb": "thumbs/ep1076.webp",
   "title": "لجنة تحسين الأداء وسلامة المريض وإدارة المخاطر",
-  "size": 4379183,
-  "v": "4379183"
+  "size": 4006172,
+  "dur": "2:46",
+  "v": "4006172"
  },
  "QPI.02": {
   "ep": 916,
