@@ -627,11 +627,14 @@
   "v": "3304659"
  },
  "WFM.11": {
-  "ep": 896,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP896-WFM11.mp4",
+  "ep": 1057,
+  "n": 338,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1057-WFM11.mp4",
+  "thumb": "thumbs/ep1057.webp",
   "title": "تعيين أعضاء الطاقم الطبي",
-  "size": 2352971,
-  "v": "2352971"
+  "size": 2227279,
+  "dur": "1:29",
+  "v": "2227279"
  },
  "WFM.15": {
   "ep": 900,
