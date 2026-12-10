@@ -1997,31 +1997,43 @@
  },
  "PCC.13": {
   "ep": 751,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP751-PCC13.mp4",
+  "n": 403,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1122-PCC13.mp4",
+  "thumb": "thumbs/ep751.webp",
   "title": "كرامة المريض وخصوصيته وسرية معلوماته",
-  "size": 3358286,
-  "v": "3358286"
+  "size": 2265580,
+  "dur": "1:31",
+  "v": "2265580"
  },
  "PCC.14": {
   "ep": 752,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP752-PCC14.mp4",
+  "n": 404,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1123-PCC14.mp4",
+  "thumb": "thumbs/ep752.webp",
   "title": "مسؤولية المستشفى عن أغراض المريض",
-  "size": 3952803,
-  "v": "3952803"
+  "size": 2933289,
+  "dur": "1:59",
+  "v": "2933289"
  },
  "PCC.15": {
   "ep": 753,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP753-PCC15.mp4",
+  "n": 405,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1124-PCC15.mp4",
+  "thumb": "thumbs/ep753.webp",
   "title": "آراء المرضى وأسرهم",
-  "size": 4078147,
-  "v": "4078147"
+  "size": 3714533,
+  "dur": "2:35",
+  "v": "3714533"
  },
  "PCC.16": {
   "ep": 754,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP754-PCC16.mp4",
+  "n": 406,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1125-PCC16.mp4",
+  "thumb": "thumbs/ep754.webp",
   "title": "شكاوى واقتراحات المرضى والأسرة",
-  "size": 3863947,
-  "v": "3863947"
+  "size": 2928959,
+  "dur": "2:01",
+  "v": "2928959"
  },
  "ACT.01": {
   "ep": 755,
