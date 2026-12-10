@@ -904,11 +904,14 @@
   "v": "2783581"
  },
  "IMT.03": {
-  "ep": 905,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP905-IMT03.mp4",
+  "ep": 1066,
+  "n": 347,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1066-IMT03.mp4",
+  "thumb": "thumbs/ep1066.webp",
   "title": "نظام ضبط المستندات",
-  "size": 3797866,
-  "v": "3797866"
+  "size": 3815728,
+  "dur": "2:32",
+  "v": "3815728"
  },
  "WFM.12": {
   "ep": 1058,
