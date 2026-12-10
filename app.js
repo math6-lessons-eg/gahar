@@ -286,6 +286,26 @@ function unitStats(){
   return {stds:keys.size, vids:UNITS.length, chs:unitChapters().length};
 }
 
+const UFORMS=[
+ {k:'gsr-01',t:'سجل المتابعة اليومية — GSR.01',codes:'GSR.01 · GSR.02 · GSR.03 · GSR.04 · GSR.07 · GSR.08 · GSR.17',n:'٧ مؤشرات'},
+ {k:'gsr-06',t:'سجل المتابعة اليومية — GSR.06',codes:'GSR.06',n:'مؤشر'},
+ {k:'gsr-09',t:'سجل المتابعة اليومية — GSR.09',codes:'GSR.09 · GSR.10 · GSR.11',n:'٣ مؤشرات'},
+ {k:'gsr-14',t:'سجل المتابعة اليومية — GSR.14',codes:'GSR.14 · GSR.15 · GSR.17',n:'٣ مؤشرات'},
+ {k:'gsr-16',t:'سجل المتابعة اليومية — GSR.16',codes:'GSR.16 · GSR.19 · GSR.20',n:'٣ مؤشرات'},
+ {k:'gsr-18',t:'سجل المتابعة اليومية — GSR.18',codes:'GSR.18 · GSR.19',n:'مؤشران'},
+ {k:'orientation',t:'نموذج التهيئة (عام / للقسم / وظيفي)',codes:'بدون أكواد',n:'نموذج'}
+];
+function unitFormsBlock(){
+  const cards=UFORMS.map(f=>`<div class="fcard">
+      <div class="fhead"><span class="fcode">${esc(f.k==='orientation'?'تهيئة':f.codes.split(' · ')[0])}</span><span class="fpg">${esc(f.n)}</span></div>
+      <b class="fttl">${esc(f.t)}</b>
+      <div class="fmeta">${esc(f.codes)}</div>
+      <div class="fbtns"><a class="btn" href="forms/units/${esc(f.k)}.pdf" target="_blank" rel="noopener">افتح PDF</a>${fLink('units/'+f.k+'.docx','تحميل Word','btn alt')}</div>
+    </div>`).join('');
+  return `<h2 class="sec">نماذج وسجلات الوحدات</h2>
+    <div class="note">٧ نماذج جاهزة للاستخدام المباشر: نسخة PDF للقراءة على الموبايل، ونسخة Word للتعديل والطباعة. الملفات منزوع منها أسماء الأماكن والأشخاص والترويسة، فتقدر تملأها بيانات وحدتك.</div>
+    <div class="flist">${cards}</div>`;
+}
 function unitsPage(){
   const chs=unitChapters();
   const cards=chs.map(ch=>{
@@ -303,6 +323,7 @@ function unitsPage(){
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
+    ${unitFormsBlock()}
     ${bookCard('u')}
     ${unitVidBlock()}`;
 }
