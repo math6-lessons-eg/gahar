@@ -262,7 +262,10 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
   /* ---------- جدول اللي دخلوا الكويز ---------- */
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function fmtWhen(iso){
-    var d=new Date(iso); if(!d||isNaN(d.getTime())) return String(iso||'');
+    var s=String(iso||'');
+    // الوقت اللي جاي من الشيت بيتخزن UTC من غير لاحقة — نضيف Z عشان يتحول لتوقيت القارئ
+    if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) s+='Z';
+    var d=new Date(s); if(!d||isNaN(d.getTime())) return String(iso||'');
     var h=d.getHours(), ap=h<12?'ص':'م', hh=h%12; if(hh===0) hh=12;
     return d.getDate()+' '+MONTHS[d.getMonth()]+' · '+hh+':'+pad(d.getMinutes())+' '+ap;
   }
