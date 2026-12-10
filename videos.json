@@ -1689,11 +1689,14 @@
   "v": "3443528"
  },
  "QPI.06": {
-  "ep": 920,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP920-QPI06.mp4",
+  "ep": 1081,
+  "n": 362,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1081-QPI06.mp4",
+  "thumb": "thumbs/ep1081.webp",
   "title": "مقاييس الأداء السريرية",
-  "size": 3842573,
-  "v": "3842573"
+  "size": 3494331,
+  "dur": "2:25",
+  "v": "3494331"
  },
  "QPI.07": {
   "ep": 921,
