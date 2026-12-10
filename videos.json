@@ -547,11 +547,14 @@
   "v": "3277577"
  },
  "OGM.04": {
-  "ep": 864,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP864-OGM04.mp4",
+  "ep": 1025,
+  "n": 305,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1025-OGM04.mp4",
+  "thumb": "thumbs/ep1025.webp",
   "title": "مدير المستشفى",
-  "size": 4003894,
-  "v": "4003894"
+  "size": 2730477,
+  "dur": "1:45",
+  "v": "2730477"
  },
  "OGM.08": {
   "ep": 868,
@@ -770,11 +773,14 @@
   "v": "4309634"
  },
  "OGM.05": {
-  "ep": 865,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP865-OGM05.mp4",
+  "ep": 1026,
+  "n": 306,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1026-OGM05.mp4",
+  "thumb": "thumbs/ep1026.webp",
   "title": "لجان المستشفى",
-  "size": 2684215,
-  "v": "2684215"
+  "size": 2402291,
+  "dur": "1:34",
+  "v": "2402291"
  },
  "ACT.13": {
   "ep": 765,
