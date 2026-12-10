@@ -484,3 +484,37 @@ h2.sec:has(+ .note + #lbr)::before{content:"";width:38px;height:38px;border-radi
 .btn:disabled:active,.btn[disabled]:active{transform:none;box-shadow:none;background:#eef2f3}
 .btn:disabled::before,.btn[disabled]::before{content:"";display:inline-block;width:15px;height:15px;margin-inline-end:7px;vertical-align:-2px;opacity:.85;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b9ea6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10.5' width='16' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7a4 4 0 0 1 8 0v3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+/* ===== المحاضرات (2026-12-10) ===== */
+/* ألوان الكروت بقت صريحة بالكلاس بدل nth-child، عشان ترتيب الكروت يتغيّر من غير ما ألوانها تتغيّر */
+.stilewrap.sw-h .ticon{background:linear-gradient(145deg,#dff2f4,#c8e8ec)}
+.stilewrap.sw-u .ticon{background:linear-gradient(145deg,#fdf1d3,#f9e3ab)}
+.stilewrap.sw-mr .ticon{background:linear-gradient(145deg,#e3ecfb,#cddcf5)}
+.stilewrap.sw-ip .ticon{background:linear-gradient(145deg,#e1f5ea,#c9ebd9)}
+.stilewrap.sw-rm .ticon{background:linear-gradient(145deg,#fde9e2,#f9d3c7)}
+.stilewrap.sw-quiz .ticon{background:linear-gradient(145deg,#ece8fb,#dcd5f6)}
+.stilewrap.sw-lec .ticon{background:linear-gradient(145deg,#e6f0f4,#cfe6ea)}
+
+/* الكارت الكبير: بعرض الشبكة كله، وأيقونة كبيرة والنص جنبها */
+.stilewrap.wide{grid-column:1/-1}
+.stile.wide{flex-direction:row;align-items:center;text-align:start;gap:14px;padding:14px 16px 14px 14px}
+.stile.wide .ticon{width:104px;height:104px;flex:0 0 104px;aspect-ratio:1;border-radius:24px}
+.stile.wide .ticon>svg,.stile.wide .ticon>.icimg{width:66px;height:66px;max-height:66px}
+.stile.wide .lbx{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1;min-width:0}
+.stile.wide .lbx b{font-size:19px;margin-top:0;padding-inline:0}
+.stile.wide .lbx .tn{font-size:12.5px;padding-inline:0}
+.stile.wide .lbx .tc{align-self:flex-start;margin-top:3px}
+@media(min-width:720px){.stile.wide .ticon{width:120px;height:120px;flex-basis:120px}.stile.wide .ticon>svg,.stile.wide .ticon>.icimg{width:76px;height:76px}}
+
+/* صفحة المحاضرات */
+.lecgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 10px}
+.stilewrap.sw-lec-h .ticon{background:linear-gradient(145deg,#dff2f4,#c8e8ec)}
+.stilewrap.sw-lec-u .ticon{background:linear-gradient(145deg,#fdf1d3,#f9e3ab)}
+.lecrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(225,234,237,.9);border-radius:var(--r-lg);box-shadow:var(--sh1);padding:13px 14px;margin:10px 0}
+.lecrow:active{transform:scale(.99)}
+.lecn{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--tint2);color:var(--p700);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.lecb{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.lecb b{font-size:15px;color:var(--p900);line-height:1.5}
+.lecd{font-size:12.5px;color:var(--muted);line-height:1.6}
+.lecm{font-size:11.5px;font-weight:700;color:var(--p700);background:var(--tint2);border:1px solid #d5eaed;border-radius:9px;padding:2px 8px;align-self:flex-start}
+.lecg{color:var(--p500);font-size:22px}
+.lecrow.soon{opacity:.65}
