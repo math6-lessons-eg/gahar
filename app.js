@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='150';
+  const V='151';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -571,7 +571,7 @@ const GROUPS=[
   {t:'مراجع', chs:['REF']}
 ];
 
-const SERCH={S2A:1,S2B:1};
+const SERCH={S2A:1,S2B:1,INT:1};
 function isSer(s){ return !!(s&&SERCH[s.ch]); }
 function vidTotal(){ return Object.keys(VIDS).filter(c=>{const s=BY[c]; return !isSer(s);}).length; }
 function vidCount(ch){ let n=0; for(const c in VIDS){ const s=BY[c]; if(s?s.ch===ch:c.slice(0,3)===ch) n++; } return n; }
@@ -587,7 +587,7 @@ function lastRoutes(){ try{ return JSON.parse(localStorage.getItem('glast')||'{}
 function placeLabel(hash){
   const p=String(hash||'').replace(/^#\//,'').split('/');
   if(p[0]==='c'&&p[1]) return 'فصل '+p[1]+(CH[p[1]]?' — '+CH[p[1]].ar:'');
-  if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
+  if(p[0]==='s'&&p[1]) return (p[1].indexOf('INT.')===0?'حلقة ':'معيار ')+p[1].replace('-frm','');
   if(p[0]==='lec') return p[1]?('محاضرات '+(p[1]==='u'?'الوحدات':'المستشفيات')):'المحاضرات';
   if(p[0]==='map') return 'خريطة الكتاب';
   if(p[0]==='v') return 'مكتبة الفيديوهات';
@@ -934,7 +934,7 @@ function standard(key){
       ${isSer(s)?'<div class="credit">إعداد وتقديم: دينا عادل</div>':''}
       ${policyBody(ps)}
       ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
-      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">${isSer(s)?'سلسلة تدريبية مستقلة — حلقات على وحدات الرعاية الأولية، مش جزء من كتاب المستشفيات وملهاش أكواد حلقاته.':'ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.'}</div>`}
+      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">${s.ch==='INT'?'الجزء الافتتاحي — حلقة من مقدمة الدليل، بتتفرج قبل الفصول.':(isSer(s)?'سلسلة تدريبية مستقلة — حلقات على وحدات الرعاية الأولية، مش جزء من كتاب المستشفيات وملهاش أكواد حلقاته.':'ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.')}</div>`}
       ${pagerNav(sibs,i,x=>{const st=BY[x.code];return (st&&st.ch==='APP')?('#/m/'+st.n):('#/s/'+x.code+(x.frm?'-frm':''));})}
     </section>`;
 }
@@ -1125,21 +1125,23 @@ function videosPage(){
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
   const empty=all.filter(c=>!groups[c] && !(CH[c]&&CH[c].codes) && !SERCH[c] && c!=='REF' && !vidOK((CH[c]&&CH[c].vid)||c));
-  const cards=filled.map(ch=>{
+  const _order=(groups['INT']?['INT']:[]).concat(filled.filter(c=>c!=='INT'));
+  const cards=_order.map(ch=>{
     const list=groups[ch];
     const stds=new Set();
     list.forEach(x=>x.codes.forEach(c=>{ const st=BY[c]; if(st&&st.ch===ch) stds.add(c); }));
     return `<a class="uchap" href="#/v/c/${ch}">
       <span class="uthumb">${thumbEp(list[0].ep,list[0].part)?`<img src="${thumbEp(list[0].ep,list[0].part)}" alt="" loading="lazy" width="108" height="66">`:''}</span>
       <span class="ut"><b><span class="ich sm">${chapIcon(ch)}</span>${esc(ch)} — ${esc(CH[ch]?CH[ch].ar:'')}</b>
-        <span class="uk">${ch==='APP'?nAr(list.length,'ملحق','ملاحق'):((list.every(x=>!x.ep)?nAr(list.length,'فيديو','فيديو'):nAr(list.length,'حلقة','حلقات'))+' · '+nAr(stds.size,ch==='GSR'?'بند':'معيار',ch==='GSR'?'بنود':'معايير'))}</span></span>
+        <span class="uk">${ch==='APP'?nAr(list.length,'ملحق','ملاحق'):(ch==='INT'?nAr(list.length,'حلقة','حلقات')+' · بتتفرج قبل الفصول':((list.every(x=>!x.ep)?nAr(list.length,'فيديو','فيديو'):nAr(list.length,'حلقة','حلقات'))+' · '+nAr(stds.size,ch==='GSR'?'بند':'معيار',ch==='GSR'?'بنود':'معايير')))}</span></span>
       <span class="uch">\u2039</span></a>`;
   }).join('');
   const total=new Set(filled.flatMap(c=>groups[c])).size;
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${nAr(eps.length,'فيديو','فيديو')} — منها ${nAr(eps.filter(x=>x.ep).length,'حلقة','حلقة')} مرقّمة، مرتبة على ${nAr(filled.length,'قسم','أقسام')} فيها فيديوهات (منها ${nAr(chapCount(),'فصل','فصل')} من الكتاب + ${nAr(filled.length-chapCount(),'قسم إضافي','أقسام إضافية')}). اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(eps.length,'فيديو','فيديو')} — منها ${nAr(eps.filter(x=>x.ep).length,'حلقة','حلقة')} مرقّمة، مرتبة على ${nAr(filled.length,'قسم','أقسام')} فيها فيديوهات — منهم ${nAr(chapCount(),'فصل','فصل')} من الكتاب، والباقي الجزء الافتتاحي وأقسام إضافية. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+    ${groups['INT']?`<h2 class="sec">الجزء الافتتاحي — ${nAr(groups['INT'].length,'حلقة','حلقات')} من ص٦ لص١٦، بتتفرج قبل الفصول</h2>`:''}
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){

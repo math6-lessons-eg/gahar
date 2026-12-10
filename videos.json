@@ -2729,5 +2729,95 @@
   "size": 3463480,
   "dur": "2:24",
   "v": "3463480"
+ },
+ "INT.01": {
+  "ep": 1098,
+  "n": 379,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1098-INT01.mp4",
+  "thumb": "thumbs/ep1098.webp",
+  "title": "نطاق التطبيق",
+  "size": 1499486,
+  "dur": "0:56",
+  "v": "1499486"
+ },
+ "INT.02": {
+  "ep": 1099,
+  "n": 380,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1099-INT02.mp4",
+  "thumb": "thumbs/ep1099.webp",
+  "title": "الغرض من المعايير",
+  "size": 1478022,
+  "dur": "0:55",
+  "v": "1478022"
+ },
+ "INT.03": {
+  "ep": 1100,
+  "n": 381,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1100-INT03.mp4",
+  "thumb": "thumbs/ep1100.webp",
+  "title": "قراءة الكتاب وتفسيره",
+  "size": 2713902,
+  "dur": "1:54",
+  "v": "2713902"
+ },
+ "INT.04": {
+  "ep": 1101,
+  "n": 382,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1101-INT04.mp4",
+  "thumb": "thumbs/ep1101.webp",
+  "title": "اللغة والمصطلحات",
+  "size": 2595094,
+  "dur": "1:48",
+  "v": "2595094"
+ },
+ "INT.05": {
+  "ep": 1102,
+  "n": 383,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1102-INT05.mp4",
+  "thumb": "thumbs/ep1102.webp",
+  "title": "نظرة عامة على الاعتماد",
+  "size": 4016355,
+  "dur": "2:44",
+  "v": "4016355"
+ },
+ "INT.06": {
+  "ep": 1103,
+  "n": 384,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1103-INT06.mp4",
+  "thumb": "thumbs/ep1103.webp",
+  "title": "التقديم للزيارة",
+  "size": 1971148,
+  "dur": "1:16",
+  "v": "1971148"
+ },
+ "INT.07": {
+  "ep": 1104,
+  "n": 385,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1104-INT07.mp4",
+  "thumb": "thumbs/ep1104.webp",
+  "title": "فترة المراجعة السابقة",
+  "size": 1184804,
+  "dur": "0:49",
+  "v": "1184804"
+ },
+ "INT.08": {
+  "ep": 1105,
+  "n": 386,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1105-INT08.mp4",
+  "thumb": "thumbs/ep1105.webp",
+  "title": "حساب الدرجات",
+  "size": 1726739,
+  "dur": "1:11",
+  "v": "1726739"
+ },
+ "INT.09": {
+  "ep": 1106,
+  "n": 387,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1106-INT09.mp4",
+  "thumb": "thumbs/ep1106.webp",
+  "title": "قواعد قرار الاعتماد",
+  "size": 2652218,
+  "dur": "1:47",
+  "v": "2652218"
  }
 }
