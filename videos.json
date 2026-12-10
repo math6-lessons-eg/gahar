@@ -287,11 +287,12 @@
   "dur": "3:00"
  },
  "IPC.20": {
-  "ep": 591,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP591-IPC20.mp4",
+  "ep": 1020,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1020-IPC20.mp4",
   "title": "خدمات أكل آمنة",
-  "size": 3100302,
-  "v": "3100302"
+  "size": 5291220,
+  "v": "5291220",
+  "dur": "3:42"
  },
  "MMS.01": {
   "ep": 989,
