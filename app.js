@@ -1599,6 +1599,8 @@ const FORMS=[
  {c:"OVR-08-01", v:"FRM-OVR-08-01", ar:"محضر اجتماع لجنة تحليل الأسباب الجذرية (RCA)", std:"", pg:20, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-08-01-RCA-Committee-Minutes.docx", x:"شرح-FRM-OVR-08-01.docx", ovr:1},
  {c:"OVR-09-01", v:"FRM-OVR-09-01", ar:"نموذج إسترشادي للخطة التصحيحية داخل المؤسسة", std:"", pg:21, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-09-01-Corrective-Action-Plan.docx", x:"شرح-FRM-OVR-09-01.docx", ovr:1},
  {c:"OVR-10-01", v:"FRM-OVR-10-01", ar:"نموذج إسترشادي للخطة التصحيحية خاص بالإدارات المعنية", std:"", pg:21, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-10-01-Department-Corrective-Action-Plan.docx", x:"شرح-FRM-OVR-10-01.docx", ovr:1},
+ {c:"OVR-11-01", v:"FRM-OVR-11-01", ar:"التقرير الشهري للإبلاغ عن الأحداث العارضة", std:"", pg:22, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-11-01-Monthly-Occurrence-Report.docx", x:"شرح-FRM-OVR-11-01.docx", ovr:1},
+ {c:"OVR-12-01", v:"FRM-OVR-12-01", ar:"نموذج الإستجابة لتقرير الإبلاغ عن حدث", std:"", pg:23, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-12-01-OVR-Response-Letter.docx", x:"شرح-FRM-OVR-12-01.docx", ovr:1},
 ];
 
 function fLink(n,t,cls){ return `<a class="${cls||'btn'}" href="forms/${encodeURIComponent(n)}" download>${t}</a>`; }
