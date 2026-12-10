@@ -869,11 +869,14 @@
   "v": "2561385"
  },
  "OGM.09": {
-  "ep": 869,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP869-OGM09.mp4",
+  "ep": 1030,
+  "n": 311,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1030-OGM09.mp4",
+  "thumb": "thumbs/ep1030.webp",
   "title": "تعيين موظف مؤهل للإشراف على كل قسم وخدمة",
-  "size": 3645959,
-  "v": "3645959"
+  "size": 2751937,
+  "dur": "1:42",
+  "v": "2751937"
  },
  "ICD.02": {
   "ep": 770,
