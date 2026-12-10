@@ -4,7 +4,7 @@
    "آخر مكان" في الرئيسية (remember / hospRoute في app.js) بيقرا من الخريطة دي بس. */
 window.ROUTE_SECTION = {
   '': null, h: null,
-  c: 'h', s: 'h', m: 'h', pol: 'h', v: 'h', cov: 'h', p: 'h', lib: 'h', b: 'h',
+  c: 'h', s: 'h', m: 'h', pol: 'h', v: 'h', cov: 'h', p: 'h', lib: 'h', b: 'h', map: 'h',
   u: 'u',
   frm: null, f: null, mr: null, ip: null, rm: null, more: null,
   lec: null,

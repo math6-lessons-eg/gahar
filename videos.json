@@ -1847,9 +1847,9 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1096-ATH09.mp4",
   "thumb": "thumbs/ep1096.webp",
   "title": "حماية حقوق المريض أثناء أنشطة البحث",
-  "size": 4429915,
+  "size": 4428627,
   "dur": "3:06",
-  "v": "4429915"
+  "v": "4428627"
  },
  "APC.02": {
   "ep": 737,
@@ -2719,5 +2719,15 @@
   "v": "6676907",
   "dur": "4:44",
   "thumb": "thumbs/ep703.webp"
+ },
+ "MAP": {
+  "ep": 1097,
+  "n": 378,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1097-MAP.mp4",
+  "thumb": "thumbs/ep1097.webp",
+  "title": "خريطة الكتاب",
+  "size": 3399125,
+  "dur": "2:22",
+  "v": "3399125"
  }
 }

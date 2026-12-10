@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='143';
+  const V='144';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -590,6 +590,7 @@ function placeLabel(hash){
   if(p[0]==='c'&&p[1]) return 'فصل '+p[1]+(CH[p[1]]?' — '+CH[p[1]].ar:'');
   if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
   if(p[0]==='lec') return p[1]?('محاضرات '+(p[1]==='u'?'الوحدات':'المستشفيات')):'المحاضرات';
+  if(p[0]==='map') return 'خريطة الكتاب';
   if(p[0]==='v') return 'مكتبة الفيديوهات';
   if(p[0]==='cov') return 'خريطة التغطية';
   if(p[0]==='frm') return 'مكتبة النماذج';
@@ -720,7 +721,7 @@ function start(){
 
 function hospVidBlock(){
   if(!VIDS_READY||!Object.keys(VIDS).length) return '';
-  const eps=vidEps();
+  const eps=vidEps().filter(x=>x.codes[0]!=='MAP');
   const rows=eps.map(x=>{
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
     return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(d)}</span></a>`;
@@ -766,6 +767,7 @@ function home(){
     </div>
     ${quizEntryCard()}
     ${bookCard('h')}
+    <div class="booksec"><h2 class="sec">مدخل السلسلة</h2><a class="bookcard" href="#/map"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>خريطة الكتاب</b><span>دليل جهار كله في دقيقتين · ٤ أقسام · ١٨ فصل · ٢٨١ معيار</span></span><span class="uch">\u2039</span></a></div>
     <h2 class="sec">الفصول — ${nAr(chapCount(),'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
     ${hospVidBlock()}
@@ -773,6 +775,17 @@ function home(){
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
     <div class="count"><a href="https://www.youtube.com/@sarahadel918/videos" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">كل فيديوهات القناة ←</a></div>
     ${athNote()}`;
+}
+
+function mapPage(){
+  const v=VIDS['MAP']||{};
+  if(!v.url) return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 خريطة الكتاب</div><div class="empty">الفيديو مش متاح لحد الآن.</div>`;
+  const src=v.url+(v.v?(v.url.indexOf('?')>-1?'&':'?')+'v='+v.v:'');
+  return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 خريطة الكتاب</div>
+    <section class="hero"><h1>خريطة الكتاب</h1><p>دليل جهار كله في دقيقتين \u00b7 \u0664 أقسام \u00b7 \u0661\u0668 فصل \u00b7 \u0662\u0668\u0661 معيار</p></section>
+    <div class="vid"><video controls playsinline preload="metadata" poster="${esc(v.thumb||thumbEp(v.ep))}" src="${esc(src)}"></video></div>
+    <div class="chvid"><b>${esc(v.title||'خريطة الكتاب')}</b><span>${[v.ep?'حلقة '+arNum(v.ep):'',v.dur||''].filter(Boolean).join(' \u00b7 ')}</span></div>
+    <div class="count"><a href="#/h" style="color:var(--brand);font-weight:700">الفصول \u2190</a></div>`;
 }
 
 function chapter(code){
@@ -2641,6 +2654,7 @@ function route(){
   else if(a==='mr') html=mrPage();
   else if(a==='f'&&b){ html=previewPage(b,c); setTimeout(function(){ try{ offlineVideoInit(); }catch(e){} },0); }
   else if(a==='p'&&b) html=handoutPage(b);
+  else if(a==='map') html=mapPage();
   else if(a==='h') html=home();
   else if(a==='quiz'){ location.replace('#/qz'); return; }
   else if(a==='qx'&&b) html=quizExtPage(b);
