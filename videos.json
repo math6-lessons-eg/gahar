@@ -1133,11 +1133,14 @@
   "v": "3553882"
  },
  "IMT.01": {
-  "ep": 903,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP903-IMT01.mp4",
+  "ep": 1064,
+  "n": 345,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1064-IMT01.mp4",
+  "thumb": "thumbs/ep1064.webp",
   "title": "عمليات إدارة المعلومات حسب القوانين",
-  "size": 2816978,
-  "v": "2816978"
+  "size": 2734680,
+  "dur": "1:43",
+  "v": "2734680"
  },
  "IMT.05": {
   "ep": 907,
