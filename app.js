@@ -1665,6 +1665,16 @@ function allFormsBlock(){
 }
 
 let IPV=null;
+var APPMETA=null;
+function fillMeta(){
+  fetch('data/app-meta.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j||!j.updated) return; APPMETA=j;
+    var f=document.getElementById('appmeta');
+    if(f) f.textContent=String(j.content||'')+' · آخر تحديث: '+arDate(j.updated);
+    var m=document.getElementById('moremeta');
+    if(m) m.innerHTML='<b>'+esc(j.content||'')+'</b><span>آخر تحديث للمحتوى: '+esc(arDate(j.updated))+'</span>'+(j.note?'<span class="pgnote">'+esc(j.note)+'</span>':'');
+  }).catch(function(){});
+}
 function morePage(){
   const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21v-4.6a8 8 0 0 1 16 0V21" fill="none" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/><rect x="11" y="21" width="26" height="18.5" rx="5" fill="none" stroke="#2f5f9e" stroke-width="3.2"/><circle cx="24" cy="29" r="2.6" fill="#2f5f9e"/><path d="M24 31.4v4.2" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/></svg>';
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المزيد</div>
@@ -1679,7 +1689,9 @@ function morePage(){
         <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
       </div>
       <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
-    </div>`;
+    </div>
+    <h2 class="sec">المحتوى</h2>
+    <div class="pgcard" id="moremeta"><b>معايير جهار GAHAR 2025</b><span>بجيب تاريخ آخر تحديث…</span></div>`;
 }
 function ipPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 مشاريع التحسين</div>
@@ -2303,7 +2315,7 @@ function lbPaint(code){
   }
   const rows=lbAttempts(code);
   if(!rows.length){
-    box.innerHTML='<div class="note">مفيش محاولات مسجّلة بالاسم للكويز ده. اللي بيتسجل بالاسم دلوقتي كويزات فصول المستشفى؛ كويزات Wayground مالهاش أسماء.</div>';
+    box.innerHTML='<div class="note">مفيش محاولات للكويز ده في الجدول اللي عندي. الجدول نسخة مشفّرة بتتحدث يدويًا، فممكن يكون فيه محاولات أحدث في الشيت. ولو الكويز من الوحدات أو التدريب المهني أو Wayground، فهو مش بيسجّل أسماء أصلاً.</div>';
     return;
   }
   const head=`<div class="note">${arNum(rows.length)} محاولة مسجّلة · مرتبة من الأعلى درجة للأقل · الأوقات بتوقيت القاهرة · آخر تحديث للجدول: ${esc(lbWhen(LB_STAMP))} — الأسماء والدرجات self-reported.</div>`;
@@ -2346,7 +2358,8 @@ function lbUnlock(){
 function leaderboardPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 لوحة النتائج</div>
     <h2 class="sec">لوحة نتائج الكويزات</h2>
-    <div class="note">متوسط الدرجات وعدد المحاولات لكل فصل. اضغطي «التفاصيل» على أي كويز تشوفي المحاولات بالاسم والدرجة والتاريخ — التفاصيل محمية بكلمة سر صفحة الإحصائيات.</div>
+    <div class="note">هنا متوسط الدرجات وعدد المحاولات لكل فصل — دي الحاجة اللي تنفع تتعرض للناس. الأرقام التفصيلية (كل محاولة باسمها ودرجتها) في «إحصائيات التطبيق»، وهي محمية وبتفتح لإدارة التدريب بس.</div>
+    <div class="actions"><a class="btn alt" href="stats.html" target="_blank" rel="noopener noreferrer">إحصائيات التطبيق — الأرقام التفصيلية</a></div>
     <div id="lbr"><div class="empty">بجيب النتايج…</div></div>
     <div id="wqsec" hidden></div>`;
 }
@@ -2695,4 +2708,11 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
   if(document.readyState==='complete') setTimeout(boot,1200);
   else window.addEventListener('load',function(){ setTimeout(boot,1200); });
   window.addEventListener('online',flush);
+})();
+
+/* محتوى/تاريخ آخر تحديث في الفوتر وصفحة المزيد */
+(function(){
+  function go(){ try{ fillMeta(); }catch(e){} }
+  if(document.readyState==='complete'||document.readyState==='interactive') setTimeout(go,700);
+  else window.addEventListener('DOMContentLoaded',function(){ setTimeout(go,700); });
 })();
