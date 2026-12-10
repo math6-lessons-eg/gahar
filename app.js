@@ -2278,10 +2278,41 @@ function quizResult(){
     ${axBlock}
     <h2 class="sec">اللي غلطت فيه</h2>
     ${list}
-    <div class="actions"><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
+    <div class="actions"><button type="button" class="btn alt" onclick="quizCert()">شهادة النتيجة (PDF)</button><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
     <div class="actions" style="display:flex;flex-direction:row;gap:9px"><a class="btn alt" href="#/qz" style="flex:1">كويزات تانية</a><a class="btn" href="#/lb" style="flex:1">لوحة النتائج</a></div>`;
   quizRecord(right,n);
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function quizCertHtml(){
+  if(!QZ) return '';
+  const n=QZ.qs.length, right=QZ.qs.filter(function(q,i){ return QZ.pick[i]===q.a; }).length;
+  const pct=n?Math.round(right/n*100):0;
+  const nm=(QZ.name||'').trim()||'—';
+  const ttl=QZ.title||('كويز '+QZ.code);
+  const d=new Date(); const h=d.getHours();
+  const when=arNum(d.getDate())+' '+WQ_MON[d.getMonth()]+' '+arNum(d.getFullYear())+' — '+arNum(h%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+' '+(h<12?'ص':'م');
+  return '<div style="font-family:Cairo,Tahoma,Arial,sans-serif;direction:rtl;text-align:center;border:3px double #0f5c6b;border-radius:14px;padding:26px 22px;max-width:760px;margin:0 auto;color:#12232b">'
+    +'<div style="font-size:13px;color:#0f5c6b;font-weight:700">جهار في جيبك · إدارة سلامة المرضى — مطروح</div>'
+    +'<h1 style="font-size:26px;margin:14px 0 4px;color:#0d3b45">شهادة إتمام كويز</h1>'
+    +'<div style="font-size:12px;color:#5d6d85;margin-bottom:18px">معايير جهار GAHAR 2025</div>'
+    +'<div style="font-size:14px;margin:10px 0 4px">تشهد هذه الشهادة أن</div>'
+    +'<div style="font-size:22px;font-weight:700;color:#0f5c6b;margin:6px 0 14px">'+esc(nm)+'</div>'
+    +'<div style="font-size:14px;margin:6px 0">أتمّ/أتمّت كويز</div>'
+    +'<div style="font-size:17px;font-weight:700;margin:4px 0 14px">'+esc(ttl)+'</div>'
+    +'<div style="display:inline-block;border:1px solid #cfe0e5;border-radius:12px;padding:10px 18px;font-size:15px;background:#f7fbfb">النتيجة: '+arNum(right)+' من '+arNum(n)+' · '+arNum(pct)+'٪</div>'
+    +'<div style="font-size:12px;color:#5d6d85;margin-top:16px">'+when+' — بتوقيت القاهرة</div>'
+    +'<div style="font-size:11px;color:#7c9199;margin-top:14px">شهادة تدريب داخلية استرشادية، ومش اعتماد رسمي من جهار.</div>'
+    +'<div style="font-size:12px;color:#0f5c6b;margin-top:18px;border-top:1px solid #e3e8ea;padding-top:10px">صدقة جارية عن والدى ووالدتى رحمهما الله</div>'
+    +'</div>';
+}
+function quizCert(){
+  const html=quizCertHtml(); if(!html) return;
+  let root=document.getElementById('printroot');
+  if(!root){ root=document.createElement('div'); root.id='printroot'; document.body.appendChild(root); }
+  root.innerHTML=html;
+  document.body.classList.add('printing');
+  try{ window.print(); }catch(e){}
+  setTimeout(function(){ document.body.classList.remove('printing'); },800);
 }
 function quizRestart(){ if(!QZ) return; QZ.i=0; QZ.pick=QZ.pick.map(()=>null); quizRender(); }
 let SCORES=null;
