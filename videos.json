@@ -1802,11 +1802,14 @@
   "v": "3821916"
  },
  "ATH.05": {
-  "ep": 931,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP931-ATH05.mp4",
+  "ep": 1092,
+  "n": 373,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1092-ATH05.mp4",
+  "thumb": "thumbs/ep1092.webp",
   "title": "سلامة المريض أثناء التعليم الإكلينيكي",
-  "size": 3539069,
-  "v": "3539069"
+  "size": 3244397,
+  "dur": "2:15",
+  "v": "3244397"
  },
  "ATH.06": {
   "ep": 932,
