@@ -1845,7 +1845,8 @@ const QUIZES=[
  {id:'6b1855b5ae335954dc348411',k:'OVR',t:'كويز الإبلاغ عن الأحداث العارضة (OVR)',n:25,by:'دينا عبد الخالق محمد على',code:'59874475',url:'https://wayground.com/join?gc=59874475',note:'مفتوح لحد ما يتقفل'},
  {id:'6b18f89bb17331612461d883',k:'EQR',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عبد الخالق محمد على',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'مفتوح لحد ما يتقفل'}
 ];
-function quizMsg(q){ return 'كويز '+q.t+'\nاللينك: '+q.url+'\nالكود: '+q.code+'\nاكتبوا اسمكم واضغطوا Start'; }
+function quizTitle(q){ return String((q&&q.t)||'').replace(/^\u0643\u0648\u064a\u0632\s+/,''); }
+function quizMsg(q){ return 'كويز '+quizTitle(q)+'\nاللينك: '+q.url+'\nالكود: '+q.code+'\nاكتبوا اسمكم واضغطوا Start'; }
 function quizCopy(i){
   const q=QUIZES[i]; if(!q||!q.url) return;
   const msg=quizMsg(q);
@@ -1891,29 +1892,33 @@ function quizIndexPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الكويز</div>
     <section class="hero"><h1>الكويز</h1>
       <p>قسمين: كويز المستشفى وكويز الوحدات. أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال. والكويزات المشتركة بينهم موجودة في القسمين.</p></section>
-    <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>`;
+    <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>
+    <textarea class="qjfb" id="qzbox" readonly hidden rows="4"></textarea>`;
 }
 var QZFILES={};
 function quizLink(code){ return location.origin+location.pathname+'#/qz/'+String(code||'').toLowerCase(); }
-function copyTextTo(msg,btn){
+function copyTextTo(msg,btn,boxId){
   let settled=false;
-  function done(){ if(settled) return; settled=true; if(!btn) return; if(!btn.dataset.o) btn.dataset.o=btn.textContent; btn.textContent='اتنسخ \u2713'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=btn.dataset.o; btn.classList.remove('ok'); },1600); }
+  function done(){ if(settled) return; settled=true; if(!btn) return; if(!btn.dataset.o) btn.dataset.o=btn.textContent; btn.textContent='\u0627\u062a\u0646\u0633\u062e \u2713'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent=btn.dataset.o; btn.classList.remove('ok'); },1600); }
+  function reveal(){ var b=boxId&&document.getElementById(boxId); if(!b) return; b.value=msg; b.hidden=false; try{ b.focus(); b.select(); b.setSelectionRange(0,msg.length); }catch(e){} }
   function fallback(){
     if(settled) return;
     try{
       const ta=document.createElement('textarea'); ta.value=msg; ta.setAttribute('readonly','');
-      ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0,msg.length);
+      ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.width='1px'; ta.style.height='1px';
+      ta.style.opacity='0'; ta.style.zIndex='-1';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,msg.length);
       const good=document.execCommand('copy'); document.body.removeChild(ta);
-      if(good) done();
+      if(good){ done(); return; }
     }catch(e){}
+    reveal();
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(msg).then(done).catch(fallback);
-    setTimeout(fallback,1200);
+    setTimeout(function(){ if(!settled) reveal(); },1200);
   } else fallback();
 }
-function quizCardCopy(btn){ if(!btn) return; copyTextTo(btn.getAttribute('data-msg')||'',btn); }
+function quizCardCopy(btn){ if(!btn) return; copyTextTo(btn.getAttribute('data-msg')||'',btn,'qzbox'); }
 function fillQuizIndex(){
   const b=document.getElementById('qzi'); if(!b) return;
   fetch('quiz/index.json?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
@@ -2014,6 +2019,8 @@ function quizRender(){
   const namebox=k===0?`<div class="qzcard"><div class="qzstd">اسمك (اختياري)</div><div class="qzq" style="font-size:15px">لو كتبت اسمك، بيتسجل مع إجاباتك في شيت خاص بإدارة تدريب السلامة المرضى، عشان يتابعوا مستوى التدريب. مفيش حد تاني بيشوفه، ولو سبته فاضي نتيجتك مش بتتسجل.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)"></div>`:'';
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
+    <div class="actions"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">انسخ رسالة الكويز ده للطلبة</button></div>
+    <textarea class="qjfb" id="qzcopybox" readonly hidden rows="4"></textarea>
     ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
     <div class="qzcard">
@@ -2024,6 +2031,11 @@ function quizRender(){
     </div>
     ${next}`;
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function quizCopyThis(btn){
+  if(!QZ) return;
+  var msg='\u0643\u0648\u064a\u0632 '+(QZ.title||QZ.code)+'\n\u0627\u0644\u0644\u064a\u0646\u0643: '+quizLink(QZ.code)+'\n\u0627\u0641\u062a\u062d\u0648\u0647 \u0648\u0627\u0628\u062f\u0623\u0648\u0627 \u0627\u0644\u0623\u0633\u0626\u0644\u0629';
+  copyTextTo(msg,btn,'qzcopybox');
 }
 function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; quizRender(); }
 function quizNext(){ if(!QZ) return; if(QZ.i<QZ.qs.length-1){ QZ.i++; quizRender(); } else quizResult(); }
