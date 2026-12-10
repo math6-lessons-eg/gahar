@@ -653,11 +653,14 @@
   "v": "3687776"
  },
  "OGM.02": {
-  "ep": 862,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP862-OGM02.mp4",
+  "ep": 1023,
+  "n": 303,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1023-OGM02.mp4",
+  "thumb": "thumbs/ep1023.webp",
   "title": "رسالة المستشفى واعتمادها وإعلانها",
-  "size": 2077376,
-  "v": "2077376"
+  "size": 1804948,
+  "dur": "1:10",
+  "v": "1804948"
  },
  "OGM.06": {
   "ep": 866,
@@ -936,11 +939,14 @@
   "v": "4380935"
  },
  "OGM.03": {
-  "ep": 863,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP863-OGM03.mp4",
+  "ep": 1024,
+  "n": 304,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1024-OGM03.mp4",
+  "thumb": "thumbs/ep1024.webp",
   "title": "التواصل الفعّال مع مجلس الإدارة",
-  "size": 2253763,
-  "v": "2253763"
+  "size": 2261697,
+  "dur": "1:27",
+  "v": "2261697"
  },
  "EFS.14": {
   "ep": 855,
