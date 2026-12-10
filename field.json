@@ -54,17 +54,17 @@
   {
    "n": 6,
    "code": "GSR.03",
-   "t": "تبليغ النتائج الحرجة في وقتها",
+   "t": "النتائج الحرجة",
    "place": "المعمل وقسم داخلي · مستشفى إكس",
-   "dur": "3:23",
-   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4",
-   "v": "5131547",
-   "thumb": "thumbs/ep709.webp"
+   "dur": "2:37",
+   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP948-GSR03.mp4",
+   "v": "3770127",
+   "thumb": "thumbs/ep948.webp"
   },
   {
    "n": 7,
    "code": "GSR.04",
-   "t": "تسليم المريض بين الورديات",
+   "t": "تواصل تسليم الرعاية",
    "place": "قسم داخلي · مستشفى إكس",
    "dur": "4:15",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP710-ACT08.mp4",
@@ -74,7 +74,7 @@
   {
    "n": 8,
    "code": "GSR.05",
-   "t": "خطر السقوط وخطة الوقاية",
+   "t": "تقييم خطر السقوط ومنعه",
    "place": "قسم داخلي · مستشفى إكس",
    "dur": "4:58",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP711-ICD10.mp4",
@@ -84,7 +84,7 @@
   {
    "n": 9,
    "code": "GSR.06",
-   "t": "منع قرح الضغط",
+   "t": "منع قرح الفراش",
    "place": "قسم داخلي · مستشفى إكس",
    "dur": "4:34",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP712-ICD11.mp4",
@@ -94,7 +94,7 @@
   {
    "n": 10,
    "code": "GSR.07",
-   "t": "منع الجلطات الوريدية",
+   "t": "الوقاية من الجلطات الوريدية",
    "place": "قسم داخلي · مستشفى إكس",
    "dur": "4:58",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP713-ICD12.mp4",
@@ -104,7 +104,7 @@
   {
    "n": 11,
    "code": "GSR.08",
-   "t": "إدارة الإنذارات الحرجة",
+   "t": "الإنذارات الحرجة",
    "place": "قسم داخلي · وحدة مراقبة",
    "dur": "4:45",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP714-CSS02.mp4",
@@ -114,7 +114,7 @@
   {
    "n": 12,
    "code": "GSR.09",
-   "t": "منع التوصيل الغلط للقساطر",
+   "t": "توصيلات الكانيولا والأنابيب",
    "place": "قسم داخلي · وحدة مراقبة",
    "dur": "4:57",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP715-CSS03.mp4",
@@ -124,7 +124,7 @@
   {
    "n": 13,
    "code": "GSR.10",
-   "t": "اكتشاف تدهور الحالة والاستجابة",
+   "t": "الاعتراف بالتدهور السريري والاستجابة له",
    "place": "قسم داخلي · مستشفى إكس",
    "dur": "4:40",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP716-ICD22.mp4",
@@ -134,7 +134,7 @@
   {
    "n": 14,
    "code": "GSR.11",
-   "t": "الاستجابة للتوقف القلبي الرئوي",
+   "t": "الاستجابة لتوقف القلب والتنفس",
    "place": "مستشفى إكس · كل الأقسام",
    "dur": "4:56",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP717-CSS05.mp4",
@@ -154,7 +154,7 @@
   {
    "n": 16,
    "code": "GSR.13",
-   "t": "برنامج سلامة المعمل",
+   "t": "برنامج سلامة المختبر",
    "place": "المعمل · مستشفى إكس",
    "dur": "4:43",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP719-DAS23.mp4",
@@ -164,7 +164,7 @@
   {
    "n": 17,
    "code": "GSR.14",
-   "t": "تعليم موضع العملية",
+   "t": "تعليم موضع الجراحة",
    "place": "قسم الجراحة · مستشفى إكس",
    "dur": "4:32",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP720-SAS05.mp4",
@@ -174,7 +174,7 @@
   {
    "n": 18,
    "code": "GSR.15",
-   "t": "قائمة التحقق قبل العملية",
+   "t": "قايمة التحقق قبل العملية",
    "place": "قسم الجراحة · مستشفى إكس",
    "dur": "4:45",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP721-SAS06.mp4",
@@ -184,7 +184,7 @@
   {
    "n": 19,
    "code": "GSR.16",
-   "t": "التأكيد الجراحي الآمن",
+   "t": "التايم أوت والساين أوت",
    "place": "قسم الجراحة · مستشفى إكس",
    "dur": "4:51",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP722-SAS07.mp4",
@@ -204,7 +204,7 @@
   {
    "n": 21,
    "code": "GSR.18",
-   "t": "مطابقة الأدوية",
+   "t": "المطابقة الدوائية",
    "place": "قسم الباطنة · مستشفى إكس",
    "dur": "4:52",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP724-MMS10.mp4",
@@ -214,7 +214,7 @@
   {
    "n": 22,
    "code": "GSR.19",
-   "t": "تخزين ولابل الأدوية",
+   "t": "تخزين الأدوية ووضع الملصقات",
    "place": "الصيدلية وباطنة · مستشفى إكس",
    "dur": "4:55",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP725-MMS04.mp4",
@@ -224,7 +224,7 @@
   {
    "n": 23,
    "code": "GSR.20",
-   "t": "الأدوية عالية الخطورة",
+   "t": "الأدوية عالية الخطورة والإلكتروليتات المركزة",
    "place": "باطنة والصيدلية · مستشفى إكس",
    "dur": "4:59",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP726-MMS06.mp4",
@@ -234,7 +234,7 @@
   {
    "n": 24,
    "code": "GSR.21",
-   "t": "الأدوية المتشابهة",
+   "t": "الأدوية المتشابهة في الشكل والنطق",
    "place": "باطنة والصيدلية · مستشفى إكس",
    "dur": "4:53",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP727-MMS07.mp4",
@@ -244,7 +244,7 @@
   {
    "n": 25,
    "code": "GSR.22",
-   "t": "نظافة اليدين",
+   "t": "نظافة الأيدي",
    "place": "قسم الباطنة · مستشفى إكس",
    "dur": "4:58",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP728-IPC04.mp4",
@@ -254,7 +254,7 @@
   {
    "n": 26,
    "code": "GSR.23",
-   "t": "أمان الحريق والدخان",
+   "t": "خطة سلامة الحريق والدخان",
    "place": "العناية والمطبخ · مستشفى إكس",
    "dur": "5:27",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP729-EFS03.mp4",
@@ -264,7 +264,7 @@
   {
    "n": 27,
    "code": "GSR.24",
-   "t": "تدريبات الحريق",
+   "t": "تمارين الحريق",
    "place": "باطنة والعناية · مستشفى إكس",
    "dur": "5:29",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP730-EFS04.mp4",
@@ -274,7 +274,7 @@
   {
    "n": 28,
    "code": "GSR.25",
-   "t": "المواد الخطرة والنفايات",
+   "t": "خطة إدارة المواد الخطرة والنفايات",
    "place": "المعمل والعمليات · مستشفى إكس",
    "dur": "5:27",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP731-EFS06.mp4",
@@ -284,7 +284,7 @@
   {
    "n": 29,
    "code": "GSR.26",
-   "t": "خطة بيئة العمل الآمنة",
+   "t": "خطة السلامة والأمن",
    "place": "العمليات والمطبخ · مستشفى إكس",
    "dur": "5:22",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP732-EFS07.mp4",
@@ -294,7 +294,7 @@
   {
    "n": 30,
    "code": "GSR.27",
-   "t": "خطة الأجهزة الطبية",
+   "t": "خطة المعدات الطبية",
    "place": "العناية والعمليات · مستشفى إكس",
    "dur": "5:22",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP733-EFS10.mp4",
@@ -314,7 +314,7 @@
   {
    "n": 32,
    "code": "GSR.29",
-   "t": "الرموز والاختصارات",
+   "t": "الرموز والاختصارات الموحدة",
    "place": "باطنة والعناية · مستشفى إكس",
    "dur": "5:28",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP735-IMT04.mp4",

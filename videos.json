@@ -1730,7 +1730,8 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP946-GSR01.mp4",
   "title": "تحديد هوية المريض",
   "size": 3871628,
-  "v": "3871628"
+  "v": "3871628",
+  "dur": "2:42"
  },
  "ACT.04": {
   "ep": 757,
@@ -1779,14 +1780,16 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP947-GSR02.mp4",
   "title": "الأوامر الشفهية والهاتفية",
   "size": 3364420,
-  "v": "3364420"
+  "v": "3364420",
+  "dur": "2:20"
  },
  "GSR.03": {
-  "ep": 709,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4",
+  "ep": 948,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP948-GSR03.mp4",
   "title": "النتائج الحرجة",
-  "size": 5131547,
-  "v": "5131547"
+  "size": 3770127,
+  "v": "3770127",
+  "dur": "2:37"
  },
  "GSR.07": {
   "ep": 713,
