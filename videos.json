@@ -1592,11 +1592,14 @@
   "v": "3005850"
  },
  "IMT.08": {
-  "ep": 910,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP910-IMT08.mp4",
+  "ep": 1071,
+  "n": 352,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1071-IMT08.mp4",
+  "thumb": "thumbs/ep1071.webp",
   "title": "إدارة الملف الطبي",
-  "size": 3421181,
-  "v": "3421181"
+  "size": 3371773,
+  "dur": "2:16",
+  "v": "3371773"
  },
  "IMT.09": {
   "ep": 911,
