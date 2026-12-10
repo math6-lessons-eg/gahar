@@ -828,11 +828,14 @@
   "v": "2750454"
  },
  "OGM.17": {
-  "ep": 877,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP877-OGM17.mp4",
+  "ep": 1038,
+  "n": 319,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1038-OGM17.mp4",
+  "thumb": "thumbs/ep1038.webp",
   "title": "برنامج صحة العاملين",
-  "size": 5501572,
-  "v": "5501572"
+  "size": 4654178,
+  "dur": "3:13",
+  "v": "4654178"
  },
  "WFM.04": {
   "ep": 889,
