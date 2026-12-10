@@ -902,11 +902,14 @@
   "v": "3797866"
  },
  "WFM.12": {
-  "ep": 897,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP897-WFM12.mp4",
+  "ep": 1058,
+  "n": 339,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1058-WFM12.mp4",
+  "thumb": "thumbs/ep1058.webp",
   "title": "الامتيازات الإكلينيكية",
-  "size": 5489725,
-  "v": "5489725"
+  "size": 4362064,
+  "dur": "2:57",
+  "v": "4362064"
  },
  "WFM.16": {
   "ep": 901,
