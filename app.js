@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='146';
+  const V='147';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -744,16 +744,17 @@ function home(){
   groups.forEach(g=>g.chs.forEach(c=>used.add(c)));
   const rest=DATA.chapters.map(c=>c.code).filter(c=>!used.has(c)&&!(CH[c]&&CH[c].hide)&&!SERCH[c]);
   if(rest.length) groups.push({t:'فصول أخرى',chs:rest});
-  const blocks=groups.map(g=>{
-    const cards=g.chs.map(code=>{
+  const gcards=g=>g.chs.map(code=>{
       const c=CH[code], cw=epKeys(code);
       const pn=c.codes?'سياسة':(code==='APP'?'ملحق':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':(code==='GSR'?'بند سلامة':'معيار')));
       const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':(pn==='بند سلامة'?'بنود سلامة':'معايير')):(cw.length?'فيديو الشرح':'قريبًا'))];
       if(cw.length && c.n) bits.push(nAr(cw.length,'حلقة','حلقات'));
       return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':(pn==='بند سلامة'?'بنود سلامة':'معايير')):(cw.length?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(cw.length&&c.n)?' · '+nAr(cw.length,'حلقة','حلقات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${nAr(cw.length,'حلقة','حلقات')}</span>`:''}</a>`;
-    }).join('');
-    return `<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${cards}</div></div>`;
   }).join('');
+  const mainGroups=groups.filter(g=>g.t!=='أقسام إضافية');
+  const extraGroups=groups.filter(g=>g.t==='أقسام إضافية');
+  const blocks=mainGroups.map(g=>`<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${gcards(g)}</div></div>`).join('');
+  const extrasBlock=extraGroups.length?`<h2 class="sec">أقسام إضافية</h2><div class="tgrid">${extraGroups.map(g=>gcards(g)).join('')}</div>`:'';
   return `<section class="hero">
       <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، وفيديوهات الوحدات التدريبية.</p>
@@ -769,8 +770,9 @@ function home(){
     ${quizEntryCard()}
     ${bookCard('h')}
     <div class="booksec"><h2 class="sec">مدخل السلسلة</h2><a class="bookcard" href="#/map"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>خريطة الكتاب</b><span>دليل جهار كله في دقيقتين · ٤ أقسام · ١٦ فصل · ٢٥٢ معيار</span></span><span class="uch">\u2039</span></a></div>
-    <h2 class="sec">الفصول — ${nAr(chapCount(),'فصل','فصول')} في ${nAr(groups.filter(g=>g.t!=='أقسام إضافية').length,'مجموعة','مجموعات')}</h2>
+    <h2 class="sec">الفصول — ${nAr(chapCount(),'فصل','فصول')} في ${nAr(mainGroups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
+    ${extrasBlock}
     ${hospVidBlock()}
     <h2 class="sec">من قناة يوتيوب</h2>
     <div class="strip">${CHANNEL.map(id=>`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="yt"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>فيديو</span></a>`).join('')}</div>
