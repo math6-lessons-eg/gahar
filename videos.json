@@ -1702,11 +1702,14 @@
   "v": "3494735"
  },
  "QPI.07": {
-  "ep": 921,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP921-QPI07.mp4",
+  "ep": 1082,
+  "n": 363,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1082-QPI07.mp4",
+  "thumb": "thumbs/ep1082.webp",
   "title": "مقاييس الأداء الإدارية",
-  "size": 3949844,
-  "v": "3949844"
+  "size": 3360464,
+  "dur": "2:16",
+  "v": "3360464"
  },
  "QPI.08": {
   "ep": 922,
