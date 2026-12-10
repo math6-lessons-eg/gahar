@@ -2230,7 +2230,18 @@ function fillQuizRun(code){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
     let nm=''; try{ localStorage.removeItem('gqname'); }catch(e){}
-    QZ={title:(QZTITLES[key]||j.title||('كويز '+code)),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm,ok:false,editing:false,axes:(j&&j.axes)||[],diag:!!(j&&j.diagnostic)};
+    QZ={title:(QZTITLES[key]||j.title||('كويز '+code)),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm,ok:false,editing:false,axes:(j&&j.axes)||[],diag:!!(j&&j.diagnostic),retry:false};
+    const p=qzSavedProg();
+    const fu=p?p.pick.findIndex(function(x){ return x===null; }):-1;
+    if(p && fu>0){
+      b.innerHTML='<h2 class="sec qzh">'+esc(QZ.title)+'</h2>'
+        +'<div class="qzcard"><div class="qzstd">فيه محاولة مكمّلة</div>'
+        +'<div class="qzq" style="font-size:15px">وقفتِ عند سؤال '+arNum(fu+1)+' من '+arNum(qs.length)+' في الكويز ده.</div>'
+        +'<div class="actions"><button type="button" class="btn" onclick="qzResume()">كمّلي من سؤال '+arNum(fu+1)+'</button>'
+        +'<button type="button" class="btn alt" onclick="qzFresh()">ابدأي من الأول</button></div></div>';
+      return;
+    }
+    if(p && fu<=0) qzClearProg();
     quizRender();
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
 }
@@ -2274,8 +2285,47 @@ function quizCopyThis(btn){
   var msg='\u0643\u0648\u064a\u0632 '+String(QZ.title||QZ.code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n\u0627\u0644\u0644\u064a\u0646\u0643: '+quizLink(QZ.code)+'\n\u0627\u0641\u062a\u062d\u0648\u0647 \u0648\u0627\u0628\u062f\u0623\u0648\u0627 \u0627\u0644\u0623\u0633\u0626\u0644\u0629';
   copyTextTo(msg,btn,'qzcopybox');
 }
-function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; quizRender(); }
-function quizNext(){ if(!QZ) return; if(QZ.i<QZ.qs.length-1){ QZ.i++; quizRender(); } else quizResult(); }
+function qzProgKey(){ return 'gzprog:'+String((QZ&&QZ.code)||'').toLowerCase(); }
+function qzSaveProg(){
+  if(!QZ) return;
+  try{
+    const answered=QZ.pick.filter(function(x){ return x!==null; }).length;
+    if(!answered){ localStorage.removeItem(qzProgKey()); return; }
+    localStorage.setItem(qzProgKey(), JSON.stringify({i:QZ.i,pick:QZ.pick,name:QZ.name||'',title:QZ.title,ts:Date.now()}));
+  }catch(e){}
+}
+function qzClearProg(){ try{ localStorage.removeItem(qzProgKey()); }catch(e){} }
+function qzSavedProg(){
+  if(!QZ) return null;
+  try{
+    const raw=localStorage.getItem(qzProgKey()); if(!raw) return null;
+    const p=JSON.parse(raw);
+    if(!p||!Array.isArray(p.pick)||p.pick.length!==QZ.qs.length) return null;
+    return p;
+  }catch(e){ return null; }
+}
+function qzResume(){
+  const p=qzSavedProg(); if(!p||!QZ) return;
+  QZ.pick=p.pick.slice();
+  const fu=QZ.pick.findIndex(function(x){ return x===null; });
+  QZ.i=fu<0?0:fu;
+  QZ.name=p.name||''; QZ.ok=String(QZ.name).trim().length>0;
+  quizRender();
+}
+function qzFresh(){
+  qzClearProg(); if(!QZ) return;
+  QZ.i=0; QZ.pick=QZ.pick.map(function(){ return null; }); QZ.ok=false; quizRender();
+}
+function qzRetryWrong(){
+  if(!QZ) return;
+  const wrong=QZ.qs.filter(function(q,i){ return QZ.pick[i]!==q.a; });
+  if(!wrong.length) return;
+  QZ.qs=wrong; QZ.pick=wrong.map(function(){ return null; }); QZ.i=0;
+  QZ.retry=true; QZ.ok=String(QZ.name||'').trim().length>0;
+  quizRender();
+}
+function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; qzSaveProg(); quizRender(); }
+function quizNext(){ if(!QZ) return; if(QZ.i<QZ.qs.length-1){ QZ.i++; qzSaveProg(); quizRender(); } else quizResult(); }
 function qzAxisStats(){
   if(!QZ||!QZ.axes||!QZ.axes.length) return [];
   return QZ.axes.map(function(a){
@@ -2304,9 +2354,12 @@ function quizResult(){
     ${axBlock}
     <h2 class="sec">اللي غلطت فيه</h2>
     ${list}
+    ${wrong.length?`<div class="actions"><button type="button" class="btn" onclick="qzRetryWrong()">أعد الأسئلة الغلط بس (${arNum(wrong.length)})</button></div>`:''}
     <div class="actions"><button type="button" class="btn alt" onclick="quizCert()">شهادة النتيجة (PDF)</button><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
     <div class="actions" style="display:flex;flex-direction:row;gap:9px"><a class="btn alt" href="#/qz" style="flex:1">كويزات تانية</a><a class="btn" href="#/lb" style="flex:1">لوحة النتائج</a></div>`;
-  quizRecord(right,n);
+  qzClearProg();
+  if(QZ.retry){ const el=document.getElementById('qzsave'); if(el) el.textContent='جولة تدريب على الأسئلة الغلط بس — النتيجة دي مش بتتسجل في لوحة النتائج.'; }
+  else quizRecord(right,n);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function quizCertHtml(){
