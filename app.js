@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='153';
+  const V='154';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -792,6 +792,7 @@ function mapPage(){
     <div class="vid"><video controls playsinline preload="metadata" poster="${esc(v.thumb||thumbEp(v.ep))}" src="${esc(src)}"></video></div>
     <div class="chvid"><b>${esc(v.title||'خريطة الكتاب')}</b><span>${[v.ep?'حلقة '+arNum(v.ep):'',v.dur||''].filter(Boolean).join(' \u00b7 ')}</span></div>
     <div class="psec"><div class="ptxt">حلقة ختام السلسلة — خريطة دليل جهار كله: ٤ أقسام، ١٦ فصل، ٢٥٢ معيار (منهم ٢٩ معيار عليهم بنود سلامة GSR)، وأهم ١٠ معايير تبدأ بيها في مستشفاك (ص 23-375).</div></div>
+    <div class="psec"><div class="ptxt">توزيع المعايير على الأقسام: القسم الأول ٣ معايير (فصل واحد) · القسم التاني ١٣٩ معيار (٧ فصول) · القسم التالت ١٠١ معيار (٧ فصول) · القسم الرابع ٩ معايير (فصل واحد).</div></div>
     <div class="count"><a href="#/h" style="color:var(--brand);font-weight:700">الفصول \u2190</a></div>`;
 }
 
