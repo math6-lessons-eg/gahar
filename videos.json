@@ -2037,24 +2037,33 @@
  },
  "ACT.01": {
   "ep": 755,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP755-ACT01.mp4",
+  "n": 407,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1126-ACT01.mp4",
+  "thumb": "thumbs/ep755.webp",
   "title": "منح المرضى إمكانية الوصول",
-  "size": 4905072,
-  "v": "4905072"
+  "size": 5058640,
+  "dur": "3:34",
+  "v": "5058640"
  },
  "ACT.02": {
   "ep": 756,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP756-ACT02.mp4",
+  "n": 408,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1127-ACT02.mp4",
+  "thumb": "thumbs/ep756.webp",
   "title": "عملية تسجيل المرضى ومسار حركتهم",
-  "size": 3856317,
-  "v": "3856317"
+  "size": 3211475,
+  "dur": "2:07",
+  "v": "3211475"
  },
  "ACT.03": {
   "ep": 707,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP707-ACT03.mp4",
+  "n": 409,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1128-ACT03.mp4",
+  "thumb": "thumbs/ep707.webp",
   "title": "تحديد هوية المريض",
-  "size": 5569801,
-  "v": "5569801"
+  "size": 3296637,
+  "dur": "2:13",
+  "v": "3296637"
  },
  "GSR.01": {
   "ep": 946,
@@ -2066,10 +2075,13 @@
  },
  "ACT.04": {
   "ep": 757,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP757-ACT04.mp4",
+  "n": 410,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1129-ACT04.mp4",
+  "thumb": "thumbs/ep757.webp",
   "title": "عملية دخول المرضى للمستشفى",
-  "size": 3884584,
-  "v": "3884584"
+  "size": 2958030,
+  "dur": "2:03",
+  "v": "2958030"
  },
  "ACT.05": {
   "ep": 758,
