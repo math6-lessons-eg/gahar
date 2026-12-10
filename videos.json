@@ -1098,11 +1098,14 @@
   "v": "2890193"
  },
  "WFM.10": {
-  "ep": 895,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP895-WFM10.mp4",
+  "ep": 1056,
+  "n": 337,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1056-WFM10.mp4",
+  "thumb": "thumbs/ep1056.webp",
   "title": "هيكل الطاقم الطبي",
-  "size": 4388373,
-  "v": "4388373"
+  "size": 4083881,
+  "dur": "2:50",
+  "v": "4083881"
  },
  "WFM.14": {
   "ep": 899,
