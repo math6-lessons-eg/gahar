@@ -1960,11 +1960,28 @@ function fillQuizIndex(){
     }).join('');
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب كويزات المعايير دلوقتي.</div>'; });
 }
+function qzStoredName(){ try{ return String(localStorage.getItem('gqname')||''); }catch(e){ return ''; } }
+function qzNameValid(v){ return String(v||'').trim().length>0; }
+function qxName(v){
+  const nm=String(v||'').slice(0,30);
+  try{ localStorage.setItem('gqname',nm); }catch(e){}
+  const ok=qzNameValid(nm);
+  const eb=document.getElementById('qxnameerr'); if(eb) eb.hidden=ok;
+  const bt=document.getElementById('qxopen'); if(bt) bt.disabled=!ok;
+}
+function qxOpen(){ if(!qzNameValid(qzStoredName())) return; route(); }
 function quizExtPage(code){
   const key=String(code||'').toUpperCase();
   let i=-1; QUIZES.forEach(function(q,ix){ if(String(q.k||'').toUpperCase()===key) i=ix; });
   if(i<0) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a></div><div class="empty">الكويز ده مش موجود.</div>`;
   const q=QUIZES[i], emb='https://wayground.com/embed/quiz/'+q.id;
+  const nm=qzStoredName();
+  if(!qzNameValid(nm)){
+    return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
+    <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
+    <div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب قبل ما الكويز يفتح — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qxname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(nm)}" oninput="qxName(this.value)"><div class="note" id="qxnameerr">اكتب اسمك الأول عشان نفتح الكويز</div></div>
+    <div class="actions"><button type="button" class="btn" id="qxopen" onclick="qxOpen()"${qzNameValid(nm)?'':' disabled'}>افتح الكويز</button></div>`;
+  }
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
     <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
     <div class="qjoin">
