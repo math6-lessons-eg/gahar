@@ -9,7 +9,7 @@ const norm=s=>String(s||'').toLowerCase()
 const UNIT_CH={SER:'حلقات تعريفية',QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض',SIP:'الإجراءات الجراحية والتداخلية'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let VIDS_READY=false, VIDS_FAIL=false;
-let DATA=null, VIDS={}, FVIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
+let DATA=null, VIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
 const VCACHE='gv-videos';
 let WATCH={}, DLSET=new Set();
 try{ WATCH=JSON.parse(localStorage.getItem('gw')||'{}')||{}; }catch(e){ WATCH={}; }
@@ -104,7 +104,6 @@ async function boot(){
   try{ UT=await (await fetch('unit-titles.json?v='+V+'&t='+T)).json(); }catch(e){ UT={order:[],topics:{}}; }
   try{ STEXT=await (await fetch('search-text.json?v='+V+'&t='+T)).json(); }catch(e){ STEXT={en:{}}; }
   try{ VIDS=await (await fetch('videos.json?v='+V+'&t='+T)).json(); }catch(e){ VIDS={}; }
-  try{ FVIDS=await (await fetch('form-videos.json?v='+V+'&t='+T)).json()||{}; }catch(e){ FVIDS={}; }
   const VJSON=new Set(Object.keys(VIDS));
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
@@ -543,6 +542,12 @@ RSK:`<path d="M24 6 L40 12 v11 c0 9-7 15-16 19 -9-4-16-10-16-19 V12 Z" fill="#0e
 <circle cx="24" cy="31" r="2.2" fill="#dcae37"/>`,
 
   S2A:`<path d="M24 9 l5.5 9.5 h-3.6 l4.6 8.5 h-13 l4.6 -8.5 h-3.6 z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 34 h20 M17 39 h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`,
+  LEC:`<rect x="4.5" y="8" width="39" height="24" rx="4.5" fill="#0e5566"/>
+<rect x="8.5" y="11.5" width="31" height="17" rx="2.2" fill="#ffffff"/>
+<path d="M12 16.5h13M12 21h8" stroke="#17909f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M28 15.8l5 3.1-5 3.1z" fill="#dcae37"/>
+<path d="M24 32v5.5" stroke="#0e5566" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M14.5 40.5h19" stroke="#17909f" stroke-width="3.4" stroke-linecap="round"/>`,
   S2B:`<circle cx="24" cy="17" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 40 a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 29 v9" stroke="#dcae37" stroke-width="3" stroke-linecap="round"/>`,
 };
 const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
@@ -569,7 +574,6 @@ function isSer(s){ return !!(s&&SERCH[s.ch]); }
 function vidTotal(){ return Object.keys(VIDS).filter(c=>{const s=BY[c]; return !isSer(s);}).length; }
 function vidCount(ch){ let n=0; for(const c in VIDS){ const s=BY[c]; if(s?s.ch===ch:c.slice(0,3)===ch) n++; } return n; }
 function secVidCount(c){ return (c.codes||[]).filter(k=>VIDS[k]).length; }
-function formVid(code){ return (code&&(FVIDS[code]||VIDS[code]))||null; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
 function vparts(v){ return (v&&Array.isArray(v.parts)&&v.parts.length)?v.parts:[v]; }
@@ -581,6 +585,7 @@ function placeLabel(hash){
   const p=String(hash||'').replace(/^#\//,'').split('/');
   if(p[0]==='c'&&p[1]) return 'فصل '+p[1]+(CH[p[1]]?' — '+CH[p[1]].ar:'');
   if(p[0]==='s'&&p[1]) return 'معيار '+p[1].replace('-frm','');
+  if(p[0]==='lec') return p[1]?('محاضرات '+(p[1]==='u'?'الوحدات':'المستشفيات')):'المحاضرات';
   if(p[0]==='v') return 'مكتبة الفيديوهات';
   if(p[0]==='cov') return 'خريطة التغطية';
   if(p[0]==='frm') return 'مكتبة النماذج';
@@ -671,7 +676,7 @@ function start(){
   const last=lastRoutes();
   const card=(key,root,icon,title,stats,extra)=>{
     const back=(last[key]&&last[key]!==root&&(key!=='h'||hospRoute(last[key])))?last[key]:null;
-    return `<div class="stilewrap">
+    return `<div class="stilewrap sw-${key}">
       <a class="stile" href="${esc(back||root)}">
         <span class="ticon">${icon}</span>
         <b>${title}</b>
@@ -689,6 +694,7 @@ function start(){
     <div class="stiles">
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(chapCount(),'فصل','فصول')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
+      ${lecCard()}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
       ${card('rm','#/rm',chapIcon('RSK'),'إدارة المخاطر — النسخة المعدلة','١٢ حلقة تدريبية','<span class="tc">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span>')}
@@ -887,7 +893,7 @@ function standard(key){
         <a class="btn" href="#/pol/${s.code}">اقرأ ${s.frm?'النموذج':'السياسة'} — النص كامل جوه التطبيق</a>
       </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
-      ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${formVid(fm.v)?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
+      ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${(fm.v&&VIDS[fm.v])?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
       <div class="actions">
         <button class="btn alt sbtn" onclick="shareStd(this,'${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}')">انسخي اللينك</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
@@ -1592,7 +1598,7 @@ function formsPage(){
       <b class="fttl">${ltr(f.ar)}</b>
       <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
       <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
-      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a>${formVid(f.v)?`<a class="btn" href="#/f/${esc(f.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>
+      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a>${(f.v&&VIDS[f.v])?`<a class="btn" href="#/f/${esc(f.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>
     </div>`).join('')}
     </div>
     <div class="note">النماذج استرشادية، ولكل مستشفى الحق في اختيار نموذج خاص به بما لا يخالف المعايير. أي تعديل على نموذج يُصدر بإصدار جديد ويُسحب القديم من التداول.</div>`;
@@ -1605,7 +1611,7 @@ function previewPage(code,kind){
   const docx=isX?f.x:f.f;
   const html='forms/preview/'+encodeURIComponent(docx.replace(/\.docx$/i,'.html'));
   const ttl=(isX?'شرح ':'')+f.ar;
-  const fv=isX?null:formVid(f.v);
+  const fv=(!isX&&f.v&&VIDS[f.v])?VIDS[f.v]:null;
   const fvsrc=fv?(fv.url+(fv.v?((fv.url.indexOf('?')>-1?'&':'?')+'v='+fv.v):'')):'';
   const fvblk=fv?`<div class="pvvid"><video controls playsinline preload="metadata" poster="${esc(fv.thumb||'')}" src="${esc(fvsrc)}"></video><div class="pvvidmeta">فيديو الشرح${fv.dur?' · '+esc(fv.dur):''}</div></div>`:'';
   return `<div class="pvwrap">
@@ -1711,6 +1717,68 @@ function fillField(){
       const meta=[v.place?esc(v.place):'',v.dur?`فيديو ${esc(v.dur)}`:'',v.date?arDate(v.date):''].filter(Boolean).join(' \u00b7 ');
       return `<div class="ipcard"><div class="ipplay">${v.yt?`<iframe src="https://www.youtube.com/embed/${esc(v.yt)}" title="${esc(v.t)}" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="metadata" poster="${esc(v.thumb||'')}" src="${esc(src)}"></video>`}</div><h3>${v.code?`<span class="vcode">${esc(v.code)}</span> `:''}${ltr(v.t)}</h3>${v.d?`<div class="gp">${ltr(v.d)}</div>`:''}${meta?`<div class="ipdate">${meta}</div>`:''}</div>`;}).join('');
   }).catch(()=>{ f.innerHTML='<div class="empty">مش قادر أجيب المشاريع دلوقتي.</div>'; });
+}
+/* ---------- المحاضرات (٢٠٢٦-١٢-١٠) ---------- */
+const LEC_SIDES=[
+  {k:'h',t:'المستشفيات',ic:'OGM',s:'محاضرات معايير المستشفيات'},
+  {k:'u',t:'وحدات الرعاية الأولية',ic:'WFM',s:'محاضرات وحدات الرعاية الأولية'}
+];
+let LECD=null, LECP=null;
+function lecData(){
+  if(!LECP) LECP=fetch('lectures.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{ LECD=(j&&j.sections)||{}; return LECD; }).catch(()=>{ LECD={}; return LECD; });
+  return LECP;
+}
+function lecItems(side){ const s=LECD&&LECD[side]; return (s&&Array.isArray(s.items))?s.items:[]; }
+function lecCard(){
+  return `<div class="stilewrap sw-lec wide"><a class="stile wide" href="#/lec">
+    <span class="ticon">${chapIcon('LEC')}</span>
+    <span class="lbx"><b>المحاضرات</b><span class="tn">محاضرات المستشفيات ومحاضرات الوحدات — كل قسم بأيقونته</span><span class="tc">قسم جديد</span></span>
+  </a></div>`;
+}
+function lecturesPage(){
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المحاضرات</div>
+    <section class="hero"><h1><span class="hich">${chapIcon('LEC')}</span>المحاضرات</h1>
+      <p>المحاضرات التدريبية مقسّمة زي المعايير: المستشفيات ووحدات الرعاية الأولية. اختاري القسم اللي عايزة تفتحي محاضراته.</p></section>
+    <div class="lecgrid">
+      ${LEC_SIDES.map(x=>`<div class="stilewrap sw-lec-${x.k}"><a class="stile" href="#/lec/${x.k}"><span class="ticon">${chapIcon(x.ic)}</span><b>${esc(x.t)}</b><span class="tn" id="lecn-${x.k}">بجيب المحاضرات…</span></a></div>`).join('')}
+    </div>
+    <div class="note">كل محاضرة بعنوانها وتاريخها، وبتفتح بضغطة واحدة — من غير تحميل ولا تسجيل دخول.</div>`;
+}
+function lecturesSide(side){
+  const x=LEC_SIDES.find(y=>y.k===side)||LEC_SIDES[0];
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/lec">المحاضرات</a> \u2039 ${esc(x.t)}</div>
+    <section class="hero"><h1><span class="hich">${chapIcon(x.ic)}</span>محاضرات ${esc(x.t)}</h1>
+      <p>${esc(x.s)} — بترتيب الأحدث الأول.</p></section>
+    <div id="leclist"><div class="empty">بجيب المحاضرات…</div></div>`;
+}
+function lecKind(k){ return ({pdf:'ملف PDF',slides:'عرض تقديمي',video:'فيديو',link:'لينك'})[k]||''; }
+function lecEmpty(side){
+  const x=LEC_SIDES.find(y=>y.k===side)||LEC_SIDES[0];
+  return `<div class="ipsoon"><b>لسه مفيش محاضرات هنا</b><span>أول ما محاضرات ${esc(x.t)} تترفع، هتظهر في المكان ده بعنوانها وتاريخها — والمكان جاهز من دلوقتي.</span></div>`;
+}
+function lecRowHtml(v,i){
+  const kind=lecKind(v.kind);
+  const meta=[kind,v.date?arDate(v.date):'',v.dur?('فيديو '+v.dur):''].filter(Boolean).join(' \u00b7 ');
+  const href=v.yt?('https://www.youtube.com/watch?v='+esc(v.yt)):(v.url?esc(v.url):(v.file?esc(v.file):''));
+  const inner=`<span class="lecn">${arNum(i+1)}</span><span class="lecb"><b>${ltr(v.t)}</b>${v.d?`<span class="lecd">${ltr(v.d)}</span>`:''}${meta?`<span class="lecm">${meta}</span>`:''}</span><span class="lecg">\u2039</span>`;
+  return href?`<a class="lecrow" href="${href}"${/^https?:/i.test(href)?' target="_blank" rel="noopener"':''}>${inner}</a>`:`<div class="lecrow soon">${inner}</div>`;
+}
+function fillLec(side){
+  lecData().then(()=>{
+    if(side){
+      const b=document.getElementById('leclist'); if(!b) return;
+      const items=lecItems(side);
+      if(!items.length){ b.innerHTML=lecEmpty(side); return; }
+      const sorted=items.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||((x.n||999)-(y.n||999)));
+      b.innerHTML=sorted.map(lecRowHtml).join('');
+      return;
+    }
+    LEC_SIDES.forEach(x=>{
+      const el=document.getElementById('lecn-'+x.k); if(!el) return;
+      const n=lecItems(x.k).length;
+      el.textContent=n?nAr(n,'محاضرة','محاضرات'):'لسه مفيش محاضرات — جاهزة للرفع';
+    });
+  });
 }
 let GUIDE=null;
 function ltr(t){
@@ -2254,6 +2322,7 @@ function route(){
   else if(a==='ip') html=ipPage();
   else if(a==='more') html=morePage();
   else if(a==='rm') html=rmPage();
+  else if(a==='lec') html=(b==='h'||b==='u')?lecturesSide(b):lecturesPage();
   else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
   else if(a==='mr'&&b==='p') html=guideIndex();
@@ -2279,11 +2348,12 @@ function route(){
   if(a==='frm'&&b) loadSub(b);
   if(a==='ip') fillIP();
   if(a==='rm') fillRM();
+  if(a==='lec') fillLec((b==='h'||b==='u')?b:'');
   if(a==='mr'&&!b) mrVideoInit();
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();
   else if(a==='mr') fillMrLists();
-  const cur = a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip'||a==='rm') ? a : (a==='more' ? 'more' : 'std'))))));
+  const cur = a==='lec' ? 'lec' : a==='v' ? 'vid' : (a==='u' ? 'unit' : (a==='' ? 'home' : (a==='cov' ? 'cov' : ((a==='frm'||a==='f') ? 'frm' : ((a==='mr'||a==='ip'||a==='rm') ? a : (a==='more' ? 'more' : 'std'))))));
   document.querySelectorAll('nav.tabs a').forEach(el=>el.classList.toggle('on', el.getAttribute('data-k')===cur));
   const q=$('#q'); if(q&&q.value) q.value='';
   if(hash!==lastHash){ window.scrollTo({top:0}); lastHash=hash; }
