@@ -446,10 +446,13 @@
  },
  "ICD.01": {
   "ep": 769,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP769-ICD01.mp4",
+  "n": 411,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1130-ICD01.mp4",
+  "thumb": "thumbs/ep769.webp",
   "title": "تقديم رعاية موحدة لكل المرضى",
-  "size": 5000526,
-  "v": "5000526"
+  "size": 4305544,
+  "dur": "3:01",
+  "v": "4305544"
  },
  "CSS.03": {
   "ep": 715,
@@ -669,10 +672,13 @@
  },
  "ICD.04": {
   "ep": 772,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP772-ICD04.mp4",
+  "n": 414,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1133-ICD04.mp4",
+  "thumb": "thumbs/ep772.webp",
   "title": "الخطوط الإرشادية لرعاية الطوارئ",
-  "size": 3956569,
-  "v": "3956569"
+  "size": 2744873,
+  "dur": "1:52",
+  "v": "2744873"
  },
  "ICD.16": {
   "ep": 976,
@@ -959,10 +965,13 @@
  },
  "ICD.02": {
   "ep": 770,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP770-ICD02.mp4",
+  "n": 412,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1131-ICD02.mp4",
+  "thumb": "thumbs/ep770.webp",
   "title": "خدمات الإسعاف قبل الوصول للمستشفى",
-  "size": 4127003,
-  "v": "4127003"
+  "size": 2382348,
+  "dur": "1:38",
+  "v": "2382348"
  },
  "CSS.08": {
   "ep": 788,
@@ -1241,10 +1250,13 @@
  },
  "ICD.03": {
   "ep": 771,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP771-ICD03.mp4",
+  "n": 413,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1132-ICD03.mp4",
+  "thumb": "thumbs/ep771.webp",
   "title": "خدمات الطوارئ حسب القانون واللوائح",
-  "size": 4657635,
-  "v": "4657635"
+  "size": 3329560,
+  "dur": "2:17",
+  "v": "3329560"
  },
  "ICD.05": {
   "ep": 773,
