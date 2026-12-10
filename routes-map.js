@@ -7,5 +7,6 @@ window.ROUTE_SECTION = {
   c: 'h', s: 'h', m: 'h', pol: 'h', v: 'h', cov: 'h', p: 'h', lib: 'h', b: 'h',
   u: 'u',
   frm: null, f: null, mr: null, ip: null, rm: null, more: null,
+  lec: null,
   qz: null, qx: null, quiz: null, lb: null
 };
