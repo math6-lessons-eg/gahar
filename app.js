@@ -1981,12 +1981,15 @@ function quizRunPage(code){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">الكويز</a></div>
     <div id="qzr"><div class="empty">بجيب الأسئلة…</div></div>`;
 }
+var QZTITLES={};
 function quizFile(key){
   if(QZFILES[key]) return Promise.resolve(QZFILES[key]);
   return fetch('quiz/index.json?v=2&t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
     ((j&&j.sections)||[]).forEach(function(sec){
       ((sec.chapters)||[]).forEach(function(c){
-        QZFILES[String(c.code||'').toUpperCase()]=c.file||('quiz/'+String(c.code||'').toLowerCase()+'.json');
+        var _k=String(c.code||'').toUpperCase();
+        QZFILES[_k]=c.file||('quiz/'+String(c.code||'').toLowerCase()+'.json');
+        if(c.title) QZTITLES[_k]=String(c.title);
       });
     });
     return QZFILES[key]||('quiz/units/'+key.toLowerCase()+'.json');
@@ -2001,7 +2004,7 @@ function fillQuizRun(code){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
     let nm=''; try{ nm=localStorage.getItem('gqname')||''; }catch(e){}
-    QZ={title:j.title||('كويز '+code),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm};
+    QZ={title:(QZTITLES[key]||j.title||('كويز '+code)),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm};
     quizRender();
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
 }
