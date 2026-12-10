@@ -1612,25 +1612,34 @@
   "v": "2657945"
  },
  "IMT.10": {
-  "ep": 912,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP912-IMT10.mp4",
+  "ep": 1073,
+  "n": 354,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1073-IMT10.mp4",
+  "thumb": "thumbs/ep1073.webp",
   "title": "تقييم واختبار أنظمة تكنولوجيا المعلومات الصحية",
-  "size": 3153210,
-  "v": "3153210"
+  "size": 2336490,
+  "dur": "1:35",
+  "v": "2336490"
  },
  "IMT.11": {
-  "ep": 913,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP913-IMT11.mp4",
+  "ep": 1074,
+  "n": 355,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1074-IMT11.mp4",
+  "thumb": "thumbs/ep1074.webp",
   "title": "التوقف المخطط وغير المخطط لأنظمة البيانات",
-  "size": 3331004,
-  "v": "3331004"
+  "size": 2908959,
+  "dur": "2:03",
+  "v": "2908959"
  },
  "IMT.12": {
-  "ep": 914,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP914-IMT12.mp4",
+  "ep": 1075,
+  "n": 356,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1075-IMT12.mp4",
+  "thumb": "thumbs/ep1075.webp",
   "title": "عملية النسخ الاحتياطي للبيانات",
-  "size": 2854181,
-  "v": "2854181"
+  "size": 2199900,
+  "dur": "1:26",
+  "v": "2199900"
  },
  "QPI.01": {
   "ep": 915,
