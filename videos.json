@@ -1712,11 +1712,14 @@
   "v": "3360464"
  },
  "QPI.08": {
-  "ep": 922,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP922-QPI08.mp4",
+  "ep": 1083,
+  "n": 364,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1083-QPI08.mp4",
+  "thumb": "thumbs/ep1083.webp",
   "title": "تجميع وتحليل والتحقق من البيانات",
-  "size": 4538650,
-  "v": "4538650"
+  "size": 4385008,
+  "dur": "3:03",
+  "v": "4385008"
  },
  "QPI.09": {
   "ep": 923,
