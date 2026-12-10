@@ -2270,7 +2270,7 @@ function quizRecord(right,n){
       });
   }).catch(function(){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اتصال.'; });
 }
-var LB_ROWS=null, LB_STAMP='', LB_BUSY=false, LB_OPEN=[];
+var LB_ROWS=null, LB_STAMP='', LB_BUSY=false, LB_OPEN=[], LB_VIEW='';
 function lbB64u(s){ const b=atob(String(s||'')), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
 function lbWhen(iso){
   var s=String(iso||''); if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) s+='Z';
@@ -2288,6 +2288,11 @@ function lbPaint(code){
   const box=document.getElementById('lbd-'+code); if(!box) return;
   if(!LB_OPEN.includes(code)){ box.innerHTML=''; box.hidden=true; return; }
   box.hidden=false;
+  if(LB_VIEW){
+    box.innerHTML=`<div class="note">التفاصيل بالأسماء والدرجات بتفتح في صفحة محمية بتسجيل دخول جوجل (حساب إدارة التدريب بس) — مفيش ملف بيانات بينزل هنا.</div>
+      <div class="actions"><a class="btn" href="${esc(LB_VIEW)}" target="_blank" rel="noopener">افتحي تفاصيل المحاولات</a></div>`;
+    return;
+  }
   if(!LB_ROWS){
     box.innerHTML=`<div class="note" id="lbmsg">التفاصيل دي فيها أسماء ودرجات، فمحتاجة كلمة السر — نفس كلمة سر صفحة الإحصائيات.</div>
       <div class="actions" style="display:flex;flex-direction:row;gap:9px">
@@ -2348,6 +2353,11 @@ function leaderboardPage(){
 function fillLeaderboard(){
   fillWayground();
   const b=document.getElementById('lbr'); if(!b) return;
+  fetch('data/attempts-view.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; })
+    .then(function(j){ LB_VIEW=(j&&j.url)||''; }).catch(function(){ LB_VIEW=''; })
+    .then(function(){ lbLoadSummaries(b); });
+}
+function lbLoadSummaries(b){
   scoresEndpoint().then(function(url){
     if(!url){ b.innerHTML='<div class="empty">لوحة النتائج لسه مش متوصلة بالخدمة. أول ما تتوصل هتظهر هنا.</div>'; return; }
     return fetch(url+(url.indexOf('?')>-1?'&':'?')+'t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
@@ -2590,7 +2600,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
   });
 })();
 
-/* ===== 2026-12-09: عدّاد زيارات وأقسام (بدون كوكيز ولا بيانات شخصية) ===== */
+/* ===== 2026-12-09: عدّاد زيارات وأقسام (مفيش كوكيز ولا معرّف للزائر) ===== */
 (function(){
   var NS='gahar-dina-2028', QK='gq', GK='gg';
   var GOV={'القاهرة':'cairo','الجيزة':'giza','الإسكندرية':'alex','الاسكندرية':'alex','الدقهلية':'dakahlia','الشرقية':'sharqia','المنوفية':'monufia','القليوبية':'qalyubia','البحيرة':'beheira','الغربية':'gharbia','بورسعيد':'portsaid','دمياط':'damietta','الإسماعيلية':'ismailia','السويس':'suez','كفر الشيخ':'kafrelsheikh','الفيوم':'fayoum','بني سويف':'benisuef','المنيا':'minya','أسيوط':'assiut','اسيوط':'assiut','سوهاج':'sohag','قنا':'qena','الأقصر':'luxor','أسوان':'aswan','البحر الأحمر':'redsea','الوادي الجديد':'newvalley','مطروح':'matrouh','شمال سيناء':'northsinai','جنوب سيناء':'southsinai'};
@@ -2635,16 +2645,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     if(g){ send(g); return; }
     var bg=''; try{ bg=localStorage.getItem('gloc')||''; }catch(e){}
     if(bg){ try{ sessionStorage.setItem(GK,'g-'+bg); }catch(e){} send('g-'+bg); return; }
-    try{
-      fetch('https://ipwho.is/?fields=country_code,region',{cache:'no-store',referrerPolicy:'no-referrer'})
-        .then(function(r){return r.json();})
-        .then(function(d){
-          var reg=(d&&d.region)||'', cc=(d&&d.country_code)||'';
-          var k=GOV[reg.trim()]?('g-'+GOV[reg.trim()]):(cc?('g-'+cc.toLowerCase()):'g-other');
-          try{ sessionStorage.setItem(GK,k); }catch(e){}
-          send(k);
-        }).catch(function(){ send('g-other'); });
-    }catch(e){ send('g-other'); }
+    /* مفيش أي استعلام جغرافي تلقائي: المحافظة بتتسجل بس لما المستخدم يوافق على الموقع من الكارت. */
   }
   var GOVEN={'cairo':'cairo','giza':'giza','alexandria':'alex','alex':'alex','dakahlia':'dakahlia','daqahlia':'dakahlia','sharqia':'sharqia','sharkia':'sharqia','monufia':'monufia','menoufia':'monufia','qalyubia':'qalyubia','kalyoubia':'qalyubia','beheira':'beheira','behira':'beheira','gharbia':'gharbia','gharbiya':'gharbia','port said':'portsaid','portsaid':'portsaid','damietta':'damietta','ismailia':'ismailia','suez':'suez','kafr el sheikh':'kafrelsheikh','kafr el-sheikh':'kafrelsheikh','kafrelsheikh':'kafrelsheikh','fayoum':'fayoum','faiyum':'fayoum','beni suef':'benisuef','benisuef':'benisuef','minya':'minya','menia':'minya','assiut':'assiut','asyut':'assiut','sohag':'sohag','suhag':'sohag','qena':'qena','kena':'qena','luxor':'luxor','aswan':'aswan','red sea':'redsea','new valley':'newvalley','matrouh':'matrouh','marsa matrouh':'matrouh','north sinai':'northsinai','south sinai':'southsinai'};
   function nrm(t){
