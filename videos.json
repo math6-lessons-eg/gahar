@@ -666,11 +666,14 @@
   "v": "1804948"
  },
  "OGM.06": {
-  "ep": 866,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP866-OGM06.mp4",
+  "ep": 1027,
+  "n": 308,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1027-OGM06.mp4",
+  "thumb": "thumbs/ep1027.webp",
   "title": "تطوير الخطة الاستراتيجية تحت إشراف مجلس الإدارة",
-  "size": 2825217,
-  "v": "2825217"
+  "size": 2222488,
+  "dur": "1:25",
+  "v": "2222488"
  },
  "OGM.10": {
   "ep": 870,
