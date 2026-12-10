@@ -1114,11 +1114,14 @@
   "v": "4083881"
  },
  "WFM.14": {
-  "ep": 899,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP899-WFM14.mp4",
+  "ep": 1060,
+  "n": 341,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1060-WFM14.mp4",
+  "thumb": "thumbs/ep1060.webp",
   "title": "مراجعة الأقران",
-  "size": 3750097,
-  "v": "3750097"
+  "size": 3553882,
+  "dur": "2:24",
+  "v": "3553882"
  },
  "IMT.01": {
   "ep": 903,
@@ -1528,11 +1531,14 @@
   "v": "3875922"
  },
  "WFM.13": {
-  "ep": 898,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP898-WFM13.mp4",
+  "ep": 1059,
+  "n": 340,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1059-WFM13.mp4",
+  "thumb": "thumbs/ep1059.webp",
   "title": "تقييم أداء الطاقم الطبي",
-  "size": 3695000,
-  "v": "3695000"
+  "size": 3520208,
+  "dur": "2:27",
+  "v": "3520208"
  },
  "IMT.04": {
   "ep": 906,
