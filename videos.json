@@ -280,11 +280,12 @@
   "v": "3100302"
  },
  "MMS.01": {
-  "ep": 541,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP541-MMS01.mp4",
+  "ep": 989,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP989-MMS01.mp4",
   "title": "برنامج إدارة الأدوية",
-  "size": 3179532,
-  "v": "3179532"
+  "size": 5129406,
+  "v": "5129406",
+  "dur": "3:25"
  },
  "MMS.03": {
   "ep": 543,
