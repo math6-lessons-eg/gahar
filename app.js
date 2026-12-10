@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='144';
+  const V='145';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -767,7 +767,7 @@ function home(){
     </div>
     ${quizEntryCard()}
     ${bookCard('h')}
-    <div class="booksec"><h2 class="sec">مدخل السلسلة</h2><a class="bookcard" href="#/map"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>خريطة الكتاب</b><span>دليل جهار كله في دقيقتين · ٤ أقسام · ١٨ فصل · ٢٨١ معيار</span></span><span class="uch">\u2039</span></a></div>
+    <div class="booksec"><h2 class="sec">مدخل السلسلة</h2><a class="bookcard" href="#/map"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>خريطة الكتاب</b><span>دليل جهار كله في دقيقتين · ٤ أقسام · ١٦ فصل · ٢٥٢ معيار</span></span><span class="uch">\u2039</span></a></div>
     <h2 class="sec">الفصول — ${nAr(chapCount(),'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
     ${hospVidBlock()}
