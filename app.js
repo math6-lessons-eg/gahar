@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='147';
+  const V='148';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -747,9 +747,9 @@ function home(){
   const gcards=g=>g.chs.map(code=>{
       const c=CH[code], cw=epKeys(code);
       const pn=c.codes?'سياسة':(code==='APP'?'ملحق':(DATA.standards.some(s=>s.ch===code && !s.frm && (s.pid||s.text||s.sum))?'سياسة':(code==='GSR'?'بند سلامة':'معيار')));
-      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':(pn==='بند سلامة'?'بنود سلامة':'معايير')):(cw.length?'فيديو الشرح':'قريبًا'))];
+      const bits=[(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':(pn==='بند سلامة'?'بنود سلامة':(pn==='ملحق'?'ملاحق':'معايير'))):(cw.length?'فيديو الشرح':'قريبًا'))];
       if(cw.length && c.n) bits.push(nAr(cw.length,'حلقة','حلقات'));
-      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':(pn==='بند سلامة'?'بنود سلامة':'معايير')):(cw.length?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(cw.length&&c.n)?' · '+nAr(cw.length,'حلقة','حلقات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${nAr(cw.length,'حلقة','حلقات')}</span>`:''}</a>`;
+      return `<a class="tch" href="#/c/${code}"><span class="ticon">${chapIcon(code)}</span><b>${esc(c.ar)}</b><span class="tn">${(c.n?nAr(c.n,pn,pn==='سياسة'?'سياسات':(pn==='بند سلامة'?'بنود سلامة':(pn==='ملحق'?'ملاحق':'معايير'))):(cw.length?'فيديو الشرح':'قريبًا'))}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(cw.length&&c.n)?' · '+nAr(cw.length,'حلقة','حلقات'):''}</span>${cw.length&&watchedIn(cw)?`<span class="tc">شوهد ${watchedIn(cw)} من ${nAr(cw.length,'حلقة','حلقات')}</span>`:''}</a>`;
   }).join('');
   const mainGroups=groups.filter(g=>g.t!=='أقسام إضافية');
   const extraGroups=groups.filter(g=>g.t==='أقسام إضافية');
