@@ -2341,6 +2341,8 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
   function geo(){
     var g=''; try{ g=sessionStorage.getItem(GK)||''; }catch(e){}
     if(g){ send(g); return; }
+    var bg=''; try{ bg=localStorage.getItem('gloc')||''; }catch(e){}
+    if(bg){ try{ sessionStorage.setItem(GK,'g-'+bg); }catch(e){} send('g-'+bg); return; }
     try{
       fetch('https://ipwho.is/?fields=country_code,region',{cache:'no-store',referrerPolicy:'no-referrer'})
         .then(function(r){return r.json();})
@@ -2352,6 +2354,43 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
         }).catch(function(){ send('g-other'); });
     }catch(e){ send('g-other'); }
   }
+  var GOVEN={'cairo':'cairo','giza':'giza','alexandria':'alex','alex':'alex','dakahlia':'dakahlia','daqahlia':'dakahlia','sharqia':'sharqia','sharkia':'sharqia','monufia':'monufia','menoufia':'monufia','qalyubia':'qalyubia','kalyoubia':'qalyubia','beheira':'beheira','behira':'beheira','gharbia':'gharbia','gharbiya':'gharbia','port said':'portsaid','portsaid':'portsaid','damietta':'damietta','ismailia':'ismailia','suez':'suez','kafr el sheikh':'kafrelsheikh','kafr el-sheikh':'kafrelsheikh','kafrelsheikh':'kafrelsheikh','fayoum':'fayoum','faiyum':'fayoum','beni suef':'benisuef','benisuef':'benisuef','minya':'minya','menia':'minya','assiut':'assiut','asyut':'assiut','sohag':'sohag','suhag':'sohag','qena':'qena','kena':'qena','luxor':'luxor','aswan':'aswan','red sea':'redsea','new valley':'newvalley','matrouh':'matrouh','marsa matrouh':'matrouh','north sinai':'northsinai','south sinai':'southsinai'};
+  function nrm(t){
+    return String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064A')
+      .replace(/^\s*\u0645\u062D\u0627\u0641\u0638[\u0647\u0629]?\s*/,'').replace(/\s+/g,' ').trim().toLowerCase();
+  }
+  var GVN={}; for(var _gk in GOV){ GVN[nrm(_gk)]=GOV[_gk]; }
+  function resolveGov(name){
+    var n=String(name||'').trim(); if(!n) return '';
+    if(GOV[n]) return GOV[n];
+    var nn=nrm(n); if(GVN[nn]) return GVN[nn];
+    if(GOVEN[nn]) return GOVEN[nn];
+    return '';
+  }
+  /* طلب إذن الموقع من المتصفح: بيترجع {ok:true, gov} أو {ok:false, reason}.
+     مابيتنادى تلقائياً — الواجهة (الكارت) هي اللي بتناديه. مابيتخزنش إحداثيات، المحافظة بس. */
+  function askGeo(){
+    return new Promise(function(res){
+      if(!navigator.geolocation){ res({ok:false,reason:'unsupported'}); return; }
+      navigator.geolocation.getCurrentPosition(function(p){
+        var la=p.coords.latitude, lo=p.coords.longitude;
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage=ar',{cache:'no-store',referrerPolicy:'no-referrer'})
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            var sub=(d&&d.principalSubdivision)||'', cc=(d&&d.countryCode)||'';
+            var g=resolveGov(sub);
+            if(!g){ res({ok:false,reason:'nomatch',key:cc?('g-'+cc.toLowerCase()):'g-other'}); return; }
+            try{ localStorage.setItem('gloc',g); sessionStorage.setItem(GK,'g-'+g); }catch(e){}
+            send('g-'+g); res({ok:true,gov:g});
+          })
+          .catch(function(){ res({ok:false,reason:'net'}); });
+      },function(err){ res({ok:false,reason:'denied',code:(err&&err.code)||0}); },
+      {enableHighAccuracy:false,timeout:8000,maximumAge:600000});
+    });
+  }
+  window.__gaharGeoAsk=askGeo;
+  window.__gaharResolveGov=resolveGov;
+
   function boot(){
     var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
     flush(); send('visits'); send('dd-'+ds); send(device()); geo(); send(keyFor());
