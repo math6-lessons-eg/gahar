@@ -1969,38 +1969,29 @@ function fillQuizIndex(){
     }).join('');
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب كويزات المعايير دلوقتي.</div>'; });
 }
-function qzStoredName(){ try{ return String(localStorage.getItem('gqname')||''); }catch(e){ return ''; } }
+function qzStoredName(){ try{ localStorage.removeItem('gqname'); }catch(e){} return ''; }
+var QXVAL='';
 function qzNameValid(v){ return String(v||'').trim().length>0; }
 function qxName(v){
   const nm=String(v||'').slice(0,30);
-  try{ localStorage.setItem('gqname',nm); }catch(e){}
+  QXVAL=nm;
   const ok=qzNameValid(nm);
   const eb=document.getElementById('qxnameerr'); if(eb) eb.hidden=ok;
   const bt=document.getElementById('qxopen'); if(bt) bt.disabled=!ok;
 }
 var QXCONF={};
-function qxOpen(code){ const key=String(code||'').toUpperCase(); if(!qzNameValid(qzStoredName())) return; QXCONF[key]=true; route(); }
-function qxChange(code){
-  const key=String(code||'').toUpperCase();
-  QXCONF[key]=false;
-  try{ localStorage.setItem('gqname',''); }catch(e){}
-  route();
-}
+function qxOpen(code){ const key=String(code||'').toUpperCase(); if(!qzNameValid(QXVAL)) return; QXCONF[key]=true; route(); }
 function quizExtPage(code){
   const key=String(code||'').toUpperCase();
   let i=-1; QUIZES.forEach(function(q,ix){ if(String(q.k||'').toUpperCase()===key) i=ix; });
   if(i<0) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a></div><div class="empty">الكويز ده مش موجود.</div>`;
   const q=QUIZES[i], emb='https://wayground.com/embed/quiz/'+q.id;
-  const nm=qzStoredName(), okNm=qzNameValid(nm), lc=key.toLowerCase();
-  if(!okNm||!QXCONF[key]){
+  const lc=key.toLowerCase();
+  if(!QXCONF[key]){
     const head=`<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
     <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>`;
-    if(okNm&&!QXCONF[key]){
-      return head+`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">هتبدأ باسم: <b>${esc(nm)}</b> — النتيجة بتتسجل بالاسم ده في شيت إدارة سلامة المرضى.</div></div>
-    <div class="actions"><button type="button" class="btn" onclick="qxOpen('${lc}')">أيوه، افتح الكويز</button><button type="button" class="btn alt" onclick="qxChange('${lc}')">غيّر الاسم</button></div>`;
-    }
-    return head+`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب قبل ما الكويز يفتح — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qxname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(nm)}" oninput="qxName(this.value)"><div class="note" id="qxnameerr">اكتب اسمك الأول عشان نفتح الكويز</div></div>
-    <div class="actions"><button type="button" class="btn" id="qxopen" onclick="qxOpen('${lc}')"${okNm?'':' disabled'}>افتح الكويز</button></div>`;
+    return head+`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب قبل ما الكويز يفتح — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qxname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="" oninput="qxName(this.value)"><div class="note" id="qxnameerr">اكتب اسمك الأول عشان نفتح الكويز</div></div>
+    <div class="actions"><button type="button" class="btn" id="qxopen" onclick="qxOpen('${lc}')" disabled>افتح الكويز</button></div>`;
   }
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
     <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>
@@ -2042,7 +2033,7 @@ function fillQuizRun(code){
   }).then(function(j){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
-    let nm=''; try{ nm=localStorage.getItem('gqname')||''; }catch(e){}
+    let nm=''; try{ localStorage.removeItem('gqname'); }catch(e){}
     QZ={title:(QZTITLES[key]||j.title||('كويز '+code)),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm,ok:false,editing:false,axes:(j&&j.axes)||[],diag:!!(j&&j.diagnostic)};
     quizRender();
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
@@ -2064,14 +2055,8 @@ function quizRender(){
   const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">${esc(qzRef(q,QZ.credit))}</span></div>`:'';
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
   let namebox='';
-  if(k===0){
-    if(QZ.ok){
-      namebox=`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">هتبدأ باسم: <b>${esc(QZ.name)}</b> — النتيجة بتتسجل بالاسم ده في شيت إدارة سلامة المرضى.</div></div>`;
-    } else if(nmOk&&!QZ.editing){
-      namebox=`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">هتبدأ باسم: <b>${esc(QZ.name)}</b></div><div class="actions"><button type="button" class="btn" onclick="quizNameOk()">أيوه</button><button type="button" class="btn alt" onclick="quizChangeName()">غيّر الاسم</button></div></div>`;
-    } else {
-      namebox=`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.editing?'':(QZ.name||''))}" oninput="quizName(this.value)">${nmOk?'':'<div class="note" id="qznameerr">اكتب اسمك الأول عشان نتابع نتيجتك</div>'}</div>`;
-    }
+  if(k===0&&!QZ.ok){
+    namebox=`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)">${nmOk?'':'<div class="note" id="qznameerr">اكتب اسمك الأول عشان نتابع نتيجتك</div>'}</div>`;
   }
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
@@ -2139,8 +2124,6 @@ function scoresEndpoint(){
 function quizName(v){
   if(!QZ) return;
   QZ.name=String(v||'').slice(0,30);
-  QZ.editing=true;
-  try{ localStorage.setItem('gqname',QZ.name); }catch(e){}
   const ok=QZ.name.trim().length>0;
   QZ.ok=ok;
   const eb=document.getElementById('qznameerr'); if(eb) eb.hidden=ok;
@@ -2149,13 +2132,7 @@ function quizName(v){
     for(let i=0;i<btns.length;i++){ btns[i].disabled=!ok; }
   }
 }
-function quizNameOk(){ if(!QZ) return; QZ.ok=true; QZ.editing=false; quizRender(); }
-function quizChangeName(){
-  if(!QZ) return;
-  QZ.ok=false; QZ.editing=true; QZ.name='';
-  quizRender();
-  const i=document.getElementById('qzname'); if(i) i.focus();
-}
+
 function quizRecord(right,n){
   const name=String((QZ&&QZ.name)||'').trim();
   const el=document.getElementById('qzsave');
@@ -2233,6 +2210,7 @@ function libInit(){
   }
 }
 function route(){
+  try{ localStorage.removeItem('gqname'); }catch(e){}
   const hash=location.hash;
   const h=hash.replace(/^#\/?/,'');
   const [a,b,c]=h.split('/');
