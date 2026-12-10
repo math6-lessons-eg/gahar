@@ -1762,11 +1762,14 @@
   "v": "3850315"
  },
  "ATH.01": {
-  "ep": 927,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP927-ATH01.mp4",
+  "ep": 1088,
+  "n": 369,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1088-ATH01.mp4",
+  "thumb": "thumbs/ep1088.webp",
   "title": "رسالة المستشفى بتدعم التعليم الطبي",
-  "size": 3279462,
-  "v": "3279462"
+  "size": 3334152,
+  "dur": "2:18",
+  "v": "3334152"
  },
  "ATH.02": {
   "ep": 928,
