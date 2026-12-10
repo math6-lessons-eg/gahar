@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='149';
+  const V='150';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -629,7 +629,7 @@ function bookFor(s){
   return null;
 }
 function reqCount(code){ return DATA.standards.filter(s=>s.ch===code&&s.req).length; }
-const ATH_NOTE='تنويه: معايير فصل ATH بتنطبق على المستشفيات الأكاديمية والتعليمية، وده نص الدليل ص٣٦٤. والدليل بيذكر الفصل في المقدمة ص٥ بوصفه «when applicable»، ولو المستشفى مش تعليمي فالمعيار اللي خارج نطاق المنشأة بيتسجّل «Not applicable» وبيتشال من البسط والمقام في حساب الدرجة (دليل التقييم ص١٥).';
+const ATH_NOTE='تنويه: معايير فصل ATH تنطبق على المستشفيات الأكاديمية والتعليمية، وده نص الدليل ص٣٦٤. والدليل بيذكر الفصل في المقدمة ص٥ بوصفه «when applicable»، ولو المستشفى مش تعليمي فالمعيار اللي خارج نطاق المنشأة بيتسجّل «Not applicable» وبيتشال من البسط والمقام في حساب الدرجة (دليل التقييم ص١٥).';
 function athNote(){ return `<div class="note ath-note">${esc(ATH_NOTE)}</div>`; }
 function pageTag(code){ const b=bookFor({code:code}); return b?`<span class="tag pg">\u0635 ${b.shown}</span>`:''; }
 function bookPage(side,page){
