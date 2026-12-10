@@ -2270,10 +2270,78 @@ function quizRecord(right,n){
       });
   }).catch(function(){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اتصال.'; });
 }
+var LB_ROWS=null, LB_STAMP='', LB_BUSY=false, LB_OPEN=[];
+function lbB64u(s){ const b=atob(String(s||'')), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+function lbWhen(iso){
+  var s=String(iso||''); if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) s+='Z';
+  const d=new Date(s); if(!s||isNaN(d.getTime())) return '';
+  let h=d.getHours(); const ap=h<12?'ص':'م'; h=h%12||12;
+  return arNum(d.getDate()+' '+WQ_MON[d.getMonth()]+' · '+h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap);
+}
+function lbNorm(c){ return String(c||'').toUpperCase().replace(/^H-/,'').trim(); }
+function lbAttempts(code){
+  const k=lbNorm(code);
+  return (LB_ROWS||[]).filter(function(r){ return lbNorm(r.code)===k; })
+    .sort(function(a,b){ const pa=(a.total>0?a.score/a.total:0), pb=(b.total>0?b.score/b.total:0); if(pb!==pa) return pb-pa; if((b.score||0)!==(a.score||0)) return (b.score||0)-(a.score||0); return String(b.ts||'').localeCompare(String(a.ts||'')); });
+}
+function lbPaint(code){
+  const box=document.getElementById('lbd-'+code); if(!box) return;
+  if(!LB_OPEN.includes(code)){ box.innerHTML=''; box.hidden=true; return; }
+  box.hidden=false;
+  if(!LB_ROWS){
+    box.innerHTML=`<div class="note" id="lbmsg">التفاصيل دي فيها أسماء ودرجات، فمحتاجة كلمة السر — نفس كلمة سر صفحة الإحصائيات.</div>
+      <div class="actions" style="display:flex;flex-direction:row;gap:9px">
+        <input class="libq" id="lbpw" type="password" autocomplete="current-password" placeholder="كلمة السر" style="flex:1">
+        <button type="button" class="btn" style="flex:0 0 auto" onclick="lbUnlock()">افتح</button>
+      </div>`;
+    return;
+  }
+  const rows=lbAttempts(code);
+  if(!rows.length){
+    box.innerHTML='<div class="note">مفيش محاولات مسجّلة بالاسم للكويز ده. اللي بيتسجل بالاسم دلوقتي كويزات فصول المستشفى؛ كويزات Wayground مالهاش أسماء.</div>';
+    return;
+  }
+  const head=`<div class="note">${arNum(rows.length)} محاولة مسجّلة · مرتبة من الأعلى درجة للأقل · الأوقات بتوقيت القاهرة · آخر تحديث للجدول: ${esc(lbWhen(LB_STAMP))} — الأسماء والدرجات self-reported.</div>`;
+  box.innerHTML=head+rows.map(function(r){
+    const pct=(r.total>0)?Math.round(r.score/r.total*100):0;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,0,0,.08)">
+      <span style="font-weight:700">${esc(r.name)}</span>
+      <span style="opacity:.75;font-size:13px">${esc(lbWhen(r.ts))}</span>
+      <span class="vcode">${arNum(r.score)}/${arNum(r.total)} · ${arNum(pct)}٪</span></div>`;
+  }).join('');
+}
+function lbToggle(code){
+  const i=LB_OPEN.indexOf(code);
+  if(i>-1) LB_OPEN.splice(i,1); else LB_OPEN.push(code);
+  lbPaint(code);
+}
+function lbUnlock(){
+  const inp=document.getElementById('lbpw'); const pw=inp?inp.value.trim():'';
+  const msg=document.getElementById('lbmsg');
+  if(!pw){ if(msg) msg.textContent='اكتبي كلمة السر الأول.'; return; }
+  if(LB_BUSY) return; LB_BUSY=true;
+  if(msg) msg.textContent='بفتح الجدول…';
+  const enc=new TextEncoder();
+  fetch('data/quiz-attempts.enc.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer'})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(j){
+      return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(base){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:lbB64u(j.salt),iterations:j.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      }).then(function(key){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:lbB64u(j.iv)},key,lbB64u(j.ct));
+      }).then(function(buf){
+        const d=JSON.parse(new TextDecoder().decode(buf));
+        LB_ROWS=(d&&d.rows)||[]; LB_STAMP=(j&&j.updated)||(d&&d.updated)||'';
+      });
+    })
+    .then(function(){ LB_BUSY=false; LB_OPEN.slice().forEach(lbPaint); })
+    .catch(function(){ LB_BUSY=false; LB_ROWS=null; const m=document.getElementById('lbmsg'); if(m) m.textContent='كلمة السر مش مظبوطة أو الجدول مش متاح دلوقتي.'; });
+}
+
 function leaderboardPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 لوحة النتائج</div>
     <h2 class="sec">لوحة نتائج الكويزات</h2>
-    <div class="note">متوسط الدرجات وعدد المحاولات لكل فصل. الأسماء والدرجات التفصيلية عند إدارة التدريب بس.</div>
+    <div class="note">متوسط الدرجات وعدد المحاولات لكل فصل. اضغطي «التفاصيل» على أي كويز تشوفي المحاولات بالاسم والدرجة والتاريخ — التفاصيل محمية بكلمة سر صفحة الإحصائيات.</div>
     <div id="lbr"><div class="empty">بجيب النتايج…</div></div>
     <div id="wqsec" hidden></div>`;
 }
@@ -2287,7 +2355,9 @@ function fillLeaderboard(){
       if(!list.length){ b.innerHTML='<div class="empty">مفيش نتايج مسجلة لسه.</div>'; return; }
       b.innerHTML=list.map(function(c){
         return `<div class="ipcard"><h3><span class="vcode">${esc(c.code)}</span> ${esc(c.title||'')}</h3>
-          <div class="ipdate">متوسط الدرجة ${esc(String(c.avg))} من ${arNum(c.n)} · ${arNum(c.count)} محاولة</div></div>`;
+          <div class="ipdate">متوسط الدرجة ${esc(String(c.avg))} من ${arNum(c.n)} · ${arNum(c.count)} محاولة</div>
+          <div class="actions"><button type="button" class="btn alt sbtn" onclick="lbToggle('${esc(c.code)}')">التفاصيل</button></div>
+          <div id="lbd-${esc(c.code)}" hidden></div></div>`;
       }).join('');
     });
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب النتايج دلوقتي.</div>'; });
@@ -2308,6 +2378,7 @@ function fillWayground(){
     const when=wqWhen(j&&j.updated);
     box.innerHTML='<h2 class="sec">كويزات Wayground</h2>'+
       (when?'<div class="note">آخر تحديث: '+esc(when)+'</div>':'')+
+      '<div class="note">كويزات Wayground مالهاش تفاصيل بالأسماء — Wayground بيرجّع أعداد ومتوسطات بس، فالمتاح هنا عدد المشاركين وعدد الأسئلة ومتوسط الدقة، ومفيش أسماء ولا درجات فردية.</div>'+
       list.map(function(q){
         const bits=[];
         if(typeof q.participants==='number') bits.push(arNum(q.participants)+' مشارك');
