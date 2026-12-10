@@ -567,11 +567,14 @@
   "v": "3572938"
  },
  "OGM.12": {
-  "ep": 872,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP872-OGM12.mp4",
+  "ep": 1033,
+  "n": 314,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1033-OGM12.mp4",
+  "thumb": "thumbs/ep1033.webp",
   "title": "نظام فواتير المرضى",
-  "size": 2899831,
-  "v": "2899831"
+  "size": 2776047,
+  "dur": "1:48",
+  "v": "2776047"
  },
  "OGM.16": {
   "ep": 876,
@@ -809,11 +812,14 @@
   "v": "4071903"
  },
  "OGM.13": {
-  "ep": 873,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP873-OGM13.mp4",
+  "ep": 1034,
+  "n": 315,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1034-OGM13.mp4",
+  "thumb": "thumbs/ep1034.webp",
   "title": "الخدمات المتعاقد عليها",
-  "size": 2314648,
-  "v": "2314648"
+  "size": 2750454,
+  "dur": "1:47",
+  "v": "2750454"
  },
  "OGM.17": {
   "ep": 877,
