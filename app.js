@@ -1025,10 +1025,37 @@ function epChapters(x){
   return out;
 }
 function epChapter(x){ const a=epChapters(x); return a.length?a[0]:null; }
+function natCmpCode(a,b){
+  const ax=String(a||'').split(/(\d+)/), bx=String(b||'').split(/(\d+)/);
+  const n=Math.max(ax.length,bx.length);
+  for(let i=0;i<n;i++){
+    const A=ax[i]===undefined?'':ax[i], B=bx[i]===undefined?'':bx[i];
+    if(A===B) continue;
+    const na=/^\d+$/.test(A), nb=/^\d+$/.test(B);
+    if(na&&nb){ const d=(+A)-(+B); if(d) return d; continue; }
+    if(na!==nb) return na?-1:1;
+    return A<B?-1:1;
+  }
+  return 0;
+}
+function epSortCode(x,ch){
+  const cs=(x.codes||[]).filter(c=>{ const st=BY[c]; return st&&st.ch===ch; });
+  return cs.slice().sort(natCmpCode)[0]||'';
+}
+function sortChapterEps(ch,list){
+  return list.slice().sort((a,b)=>{
+    const pa=epSortCode(a,ch), pb=epSortCode(b,ch);
+    if(pa&&!pb) return -1;
+    if(!pa&&pb) return 1;
+    if(pa&&pb){ const d=natCmpCode(pa,pb); if(d) return d; }
+    return (a.ep||0)-(b.ep||0);
+  });
+}
 function videosPage(){
   const eps=vidEps();
   const groups={};
   eps.forEach(x=>{ epChapters(x).forEach(ch=>{ if(ch){ (groups[ch]=groups[ch]||[]).push(x); } }); });
+  Object.keys(groups).forEach(ch=>{ groups[ch]=sortChapterEps(ch,groups[ch]); });
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
   const empty=all.filter(c=>!groups[c] && !(CH[c]&&CH[c].codes) && !SERCH[c] && c!=='REF' && !vidOK((CH[c]&&CH[c].vid)||c));
@@ -1050,7 +1077,7 @@ function videosPage(){
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
 function videoChapter(ch){
-  const list=vidEps().filter(x=>epChapters(x).indexOf(ch)>=0);
+  const list=sortChapterEps(ch,vidEps().filter(x=>epChapters(x).indexOf(ch)>=0));
   if(!list.length) return `<div class="empty">مفيش فيديوهات في الفصل ده.</div>`;
   const rows=list.map(x=>{
     const codes=x.codes.slice().sort();
