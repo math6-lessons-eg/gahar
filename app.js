@@ -321,6 +321,7 @@ function unitsPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
       <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختاري الفصل تشوفي معاييره وفيديوهاته.</p></section>
+    ${quizEntryCard()}
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
@@ -670,6 +671,9 @@ function chapCount(){
   return used.size;
 }
 
+function quizEntryCard(){
+  return `<div class="booksec"><a class="bookcard" href="#/qz"><span class="ich">${chapIcon('QPI')}</span><span class="bx"><b>الكويزات</b><span>كويزات المستشفى والوحدات والتدريب · لكل كويز زرار فتح وزرار نسخ لينك</span></span><span class="uch">\u2039</span></a></div>`;
+}
 function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
   const epsN=vidEps().length;
@@ -694,6 +698,7 @@ function start(){
       <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
     </section>
+    ${quizEntryCard()}
     <div class="stiles">
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(chapCount(),'فصل','فصول')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
@@ -759,6 +764,7 @@ function home(){
       <a class="tile" href="#/u"><b>${units}</b><span>فيديو وحدة</span></a>
       <a class="tile" href="#/cov"><b>${missN}</b><span>معيار بدون فيديو</span></a>
     </div>
+    ${quizEntryCard()}
     ${bookCard('h')}
     <h2 class="sec">الفصول — ${nAr(chapCount(),'فصل','فصول')} في ${nAr(groups.length,'مجموعة','مجموعات')}</h2>
     ${blocks}
@@ -2024,7 +2030,7 @@ const QUIZES=[
  {id:'6b18f89bb17331612461d883',k:'EQR',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عادل',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'مفتوح لحد ما يتقفل'}
 ];
 function quizTitle(q){ return String((q&&q.t)||'').replace(/^\u0643\u0648\u064a\u0632\s+/,''); }
-function quizMsg(q){ return 'كويز '+quizTitle(q)+'\nاللينك: '+q.url+'\nالكود: '+q.code+'\nاكتبوا اسمكم واضغطوا Start'; }
+function quizMsg(q){ return 'كويز '+quizTitle(q)+'\n'+q.url; }
 function quizCopy(i){
   const q=QUIZES[i]; if(!q||!q.url) return;
   const msg=quizMsg(q);
@@ -2120,14 +2126,15 @@ function fillQuizIndex(){
         const pfx=qzCardPrefix(sec.chapters,ix,trn);
         QZFILES[code]=c.file||('quiz/'+code.toLowerCase()+'.json');
         const link=quizLink(code);
-        const msg='كويز '+(c.title||code)+'\nاللينك: '+link+'\nافتحوه وابدأوا الأسئلة';
+        const msg='كويز '+(c.title||code)+'\n'+link;
+        const lc=esc(code.toLowerCase());
         return `<div class="qzci">
-          <a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
+          <a class="qzc" href="#/qz/${lc}">
             <b>${pfx}${esc(c.title||code)}</b>
             <span>${arNum(c.n||20)} سؤال · ${esc(c.sub||'تصحيح فوري وسبب من المعيار')}</span>
             <span class="qzcode" dir="ltr">${esc(code)}</span>
           </a>
-          <button type="button" class="qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">انسخ رسالة للطلبة</button>
+          <div class="qzacts"><a class="btn qzgo" href="#/qz/${lc}">فتح</a><button type="button" class="btn alt qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">نسخ</button></div>
         </div>`;
       }).join('');
       const shared=String(sec.code||'')==='train'?'':((j&&j.shared)||[]).map(function(code){
@@ -2136,13 +2143,14 @@ function fillQuizIndex(){
         if(qi<0) return '';
         const qq=QUIZES[qi];
         const msg=quizMsg(qq);
+        const lc=esc(key.toLowerCase());
         return `<div class="qzci">
-          <a class="qzc qzcx" href="#/qx/${esc(key.toLowerCase())}">
+          <a class="qzc qzcx" href="#/qx/${lc}">
             <b>${esc(qq.t)}</b>
             <span>${arNum(qq.n||25)} سؤال · مشترك بين القسمين</span>
             <span class="qzcode" dir="ltr">كود ${esc(qq.code||'')}</span>
           </a>
-          <button type="button" class="qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">انسخ رسالة للطلبة</button>
+          <div class="qzacts"><a class="btn qzgo" href="#/qx/${lc}">فتح</a><button type="button" class="btn alt qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">نسخ</button></div>
         </div>`;
       }).join('');
       return `<h2 class="sec">${esc(sec.title||'')}</h2>${sec.note?`<div class="note">${esc(sec.note)}</div>`:''}<div class="qzg">${cards}</div>${shared?`<h3 class="qzs">كويزات مشتركة</h3><div class="qzg">${shared}</div>`:''}`;
@@ -2170,7 +2178,7 @@ function quizExtPage(code){
   if(!QXCONF[key]){
     const head=`<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
     <h2 class="sec qzh">${esc(q.t)} · ${nAr(q.n,'سؤال','سؤال')}</h2>`;
-    return head+`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب قبل ما الكويز يفتح — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qxname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="" oninput="qxName(this.value)"><div class="note" id="qxnameerr">اكتب اسمك الأول عشان نفتح الكويز</div></div>
+    return head+`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">اكتب اسمك — بيتسجل مع نتيجتك في شيت إدارة سلامة المرضى، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qxname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="" oninput="qxName(this.value)"><div class="note" id="qxnameerr">اكتب اسمك الأول عشان نفتح الكويز</div></div>
     <div class="actions"><button type="button" class="btn" id="qxopen" onclick="qxOpen('${lc}')" disabled>افتح الكويز</button></div>`;
   }
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 ${esc(q.t)}</div>
@@ -2203,7 +2211,8 @@ function fillChapterQuiz(){
     if(!isUnit && has['H-'+code]){ key='h-'+code.toLowerCase(); ttl=has['H-'+code]; }
     else if(has[code]){ key=code.toLowerCase(); ttl=has[code]; }
     if(!key) return;
-    box.innerHTML='<div class="actions"><a class="btn" href="#/qz/'+esc(key)+'">كويز الفصل ده</a></div>'
+    const qm='كويز '+(ttl||key)+'\n'+quizLink(key);
+    box.innerHTML='<div class="actions"><a class="btn" href="#/qz/'+esc(key)+'">افتح الكويز</a><button type="button" class="btn alt" data-msg="'+esc(qm)+'" onclick="quizCardCopy(this)">نسخ اللينك</button></div>'
       +'<div class="count">'+esc(ttl)+' — أسئلة من نص معايير جهار بتصحيح فوري.</div>';
   }).catch(function(){});
 }
@@ -2263,11 +2272,11 @@ function quizRender(){
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
   let namebox='';
   if(k===0&&!QZ.ok){
-    namebox=`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)">${nmOk?'':'<div class="note" id="qznameerr">اكتب اسمك الأول عشان نتابع نتيجتك</div>'}</div>`;
+    namebox=`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">اكتب اسمك — بيتسجل مع نتيجتك في شيت إدارة سلامة المرضى، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)">${nmOk?'':'<div class="note" id="qznameerr">اكتب اسمك الأول عشان نتابع نتيجتك</div>'}</div>`;
   }
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
-    <div class="actions"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">انسخ رسالة الكويز ده للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شاركي الكويز على واتساب</button></div>
+    <div class="actions"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">نسخ اللينك للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شاركي الكويز على واتساب</button></div>
     <textarea class="qjfb" id="qzcopybox" readonly hidden rows="4"></textarea>
     ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
@@ -2282,7 +2291,7 @@ function quizRender(){
 }
 function quizCopyThis(btn){
   if(!QZ) return;
-  var msg='\u0643\u0648\u064a\u0632 '+String(QZ.title||QZ.code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n\u0627\u0644\u0644\u064a\u0646\u0643: '+quizLink(QZ.code)+'\n\u0627\u0641\u062a\u062d\u0648\u0647 \u0648\u0627\u0628\u062f\u0623\u0648\u0627 \u0627\u0644\u0623\u0633\u0626\u0644\u0629';
+  var msg='\u0643\u0648\u064a\u0632 '+String(QZ.title||QZ.code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n'+quizLink(QZ.code);
   copyTextTo(msg,btn,'qzcopybox');
 }
 function qzProgKey(){ return 'gzprog:'+String((QZ&&QZ.code)||'').toLowerCase(); }

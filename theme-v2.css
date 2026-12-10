@@ -405,6 +405,9 @@ body.inner .exbtn{top:calc(11px + env(safe-area-inset-top))}
 .qzc .ticon{width:68px;height:68px;border-radius:20px;background:linear-gradient(145deg,var(--tint),#d3ecef);display:flex;align-items:center;justify-content:center;margin-bottom:2px}
 .qzc .ticon svg,.qzc .ticon .icimg{width:52px;height:52px}
 .qzci .qcp{align-self:stretch;text-align:center;width:100%;background:var(--tint2);padding:8px 8px}
+.qzacts{display:flex;gap:8px;margin-top:auto}
+.qzacts .btn,.qzacts a.qzgo{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 6px;font-size:13.5px;border-radius:12px;line-height:1.2}
+.qzacts .qcp{width:auto;align-self:auto;background:var(--tint2);padding:9px 6px;font-size:13.5px;border-radius:12px}
 .qzg>.qzci:last-child:nth-child(odd){grid-column:auto}
 .stile .ticon.yt{display:block;padding:8px}
 .stile .ticon.yt .ytm:nth-child(n+2){display:none}
