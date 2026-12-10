@@ -2030,7 +2030,7 @@ const QUIZES=[
  {id:'6b18f89bb17331612461d883',k:'EQR',t:'متطلبات الجودة الأساسية (EQR) — بنك أسئلة',n:25,by:'دينا عادل',code:'55396011',url:'https://wayground.com/join?gc=55396011',note:'مفتوح لحد ما يتقفل'}
 ];
 function quizTitle(q){ return String((q&&q.t)||'').replace(/^\u0643\u0648\u064a\u0632\s+/,''); }
-function quizMsg(q){ return 'كويز '+quizTitle(q)+'\n'+q.url; }
+function quizMsg(q){ return String(quizTitle(q)).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n'+q.url; }
 function quizCopy(i){
   const q=QUIZES[i]; if(!q||!q.url) return;
   const msg=quizMsg(q);
@@ -2126,7 +2126,7 @@ function fillQuizIndex(){
         const pfx=qzCardPrefix(sec.chapters,ix,trn);
         QZFILES[code]=c.file||('quiz/'+code.toLowerCase()+'.json');
         const link=quizLink(code);
-        const msg='كويز '+(c.title||code)+'\n'+link;
+        const msg=String(c.title||code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n'+link;
         const lc=esc(code.toLowerCase());
         return `<div class="qzci">
           <a class="qzc" href="#/qz/${lc}">
@@ -2211,7 +2211,7 @@ function fillChapterQuiz(){
     if(!isUnit && has['H-'+code]){ key='h-'+code.toLowerCase(); ttl=has['H-'+code]; }
     else if(has[code]){ key=code.toLowerCase(); ttl=has[code]; }
     if(!key) return;
-    const qm='كويز '+(ttl||key)+'\n'+quizLink(key);
+    const qm=String(ttl||key).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n'+quizLink(key);
     box.innerHTML='<div class="actions"><a class="btn" href="#/qz/'+esc(key)+'">افتح الكويز</a><button type="button" class="btn alt" data-msg="'+esc(qm)+'" onclick="quizCardCopy(this)">نسخ اللينك</button></div>'
       +'<div class="count">'+esc(ttl)+' — أسئلة من نص معايير جهار بتصحيح فوري.</div>';
   }).catch(function(){});
@@ -2291,7 +2291,7 @@ function quizRender(){
 }
 function quizCopyThis(btn){
   if(!QZ) return;
-  var msg='\u0643\u0648\u064a\u0632 '+String(QZ.title||QZ.code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n'+quizLink(QZ.code);
+  var msg=String(QZ.title||QZ.code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n'+quizLink(QZ.code);
   copyTextTo(msg,btn,'qzcopybox');
 }
 function qzProgKey(){ return 'gzprog:'+String((QZ&&QZ.code)||'').toLowerCase(); }
