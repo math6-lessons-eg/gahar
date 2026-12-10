@@ -356,7 +356,7 @@ footer .fine{opacity:.8}
   /* الرئيسية: كارتين بس في أول صف — عمودين بدل تلاتة عشان ميبقاش فيه خانة فاضية */
   .stiles{grid-template-columns:repeat(2,1fr)}
   .stiles .stile .ticon{aspect-ratio:1.9}
-  .stiles .stile .ticon.multi .mi{aspect-ratio:1.9}
+  .stiles .stile .ticon.multi.n4 .mi{aspect-ratio:1.9}
   .hstart h1{font-size:30px}
   nav.tabs{max-width:620px}
 }
