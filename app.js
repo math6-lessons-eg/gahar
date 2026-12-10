@@ -1909,12 +1909,12 @@ function copyTextTo(msg,btn,boxId){
       ta.style.opacity='0'; ta.style.zIndex='-1';
       document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,msg.length);
       const good=document.execCommand('copy'); document.body.removeChild(ta);
-      if(good){ done(); return; }
+      if(good){ done(); reveal(); return; }
     }catch(e){}
     reveal();
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(msg).then(done).catch(fallback);
+    navigator.clipboard.writeText(msg).then(function(){ done(); reveal(); }).catch(fallback);
     setTimeout(function(){ if(!settled) reveal(); },1200);
   } else fallback();
 }
