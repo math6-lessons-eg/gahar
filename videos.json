@@ -1682,11 +1682,14 @@
   "v": "2627080"
  },
  "QPI.05": {
-  "ep": 919,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP919-QPI05.mp4",
+  "ep": 1080,
+  "n": 361,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1080-QPI05.mp4",
+  "thumb": "thumbs/ep1080.webp",
   "title": "اختيار ومتابعة مقاييس الأداء",
-  "size": 3443528,
-  "v": "3443528"
+  "size": 3277526,
+  "dur": "2:12",
+  "v": "3277526"
  },
  "QPI.06": {
   "ep": 1081,
@@ -1694,9 +1697,9 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1081-QPI06.mp4",
   "thumb": "thumbs/ep1081.webp",
   "title": "مقاييس الأداء السريرية",
-  "size": 3494331,
+  "size": 3494735,
   "dur": "2:25",
-  "v": "3494331"
+  "v": "3494735"
  },
  "QPI.07": {
   "ep": 921,
