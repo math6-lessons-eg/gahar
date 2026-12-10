@@ -783,6 +783,7 @@ function chapter(code){
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل')} ${code} — ${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,'معيار','معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(!c.n)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>
     ${code==='RSK'?rmBanner():''}
+    <div id="qzch" data-ch="${esc(code)}"></div>
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
     ${(()=>{const cv=vidOK(c.vid||code); if(!cv) return '';
       const src=cv.url+(cv.v?(cv.url.indexOf('?')>-1?'&':'?')+'v='+cv.v:'');
@@ -2181,6 +2182,21 @@ function quizRunPage(code){
     <div id="qzr"><div class="empty">بجيب الأسئلة…</div></div>`;
 }
 var QZTITLES={};
+function fillChapterQuiz(){
+  const box=document.getElementById('qzch'); if(!box) return;
+  const code=String(box.getAttribute('data-ch')||'').toUpperCase(); if(!code) return;
+  fetch('quiz/index.json?v=2&t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j) return;
+    const has={};
+    ((j.sections)||[]).forEach(function(sec){ ((sec.chapters)||[]).forEach(function(c){ has[String(c.code||'').toUpperCase()]=String(c.title||''); }); });
+    let key='', ttl='';
+    if(has['H-'+code]){ key='h-'+code.toLowerCase(); ttl=has['H-'+code]; }
+    else if(has[code]){ key=code.toLowerCase(); ttl=has[code]; }
+    if(!key) return;
+    box.innerHTML='<div class="actions"><a class="btn" href="#/qz/'+esc(key)+'">كويز الفصل ده</a></div>'
+      +'<div class="count">'+esc(ttl)+' — أسئلة من نص معايير جهار بتصحيح فوري.</div>';
+  }).catch(function(){});
+}
 function quizFile(key){
   if(QZFILES[key]) return Promise.resolve(QZFILES[key]);
   return fetch('quiz/index.json?v=2&t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
@@ -2532,7 +2548,7 @@ function route(){
   if(a==='c'&&b==='IRS'){ location.replace('#/c/OVR'); return; }
   if(a==='c'&&b==='REF'){ location.replace('#/lib'); return; }
   let html;
-  if(a==='c'&&b) html=chapter(b);
+  if(a==='c'&&b){ html=chapter(b); setTimeout(function(){ try{ fillChapterQuiz(); }catch(e){} },0); }
   else if(a==='s'&&b) html=standard(b);
   else if(a==='m'&&b){ const ap=DATA.standards.find(x=>x.ch==='APP'&&String(x.n)===String(b)); html=ap?standard(ap.code):`<div class="empty">الملحق غير موجود</div>`; }
   else if(a==='pol'&&b) html=policyPage(b);
