@@ -387,7 +387,7 @@
  "EFS.06": {
   "ep": 731,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP731-EFS06.mp4",
-  "title": "المواد الخطرة والمخلفات",
+  "title": "خطة إدارة المواد الخطرة والنفايات",
   "size": 7986508,
   "v": "7986508"
  },
@@ -1953,11 +1953,12 @@
   "dur": "3:01"
  },
  "GSR.25": {
-  "ep": 731,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP731-EFS06.mp4",
+  "ep": 970,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP970-GSR25.mp4",
   "title": "خطة إدارة المواد الخطرة والنفايات",
-  "size": 7986508,
-  "v": "7986508"
+  "size": 6587603,
+  "v": "6587603",
+  "dur": "4:36"
  },
  "GSR.26": {
   "ep": 732,
