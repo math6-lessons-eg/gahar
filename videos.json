@@ -1063,11 +1063,14 @@
   "v": "2400286"
  },
  "WFM.02": {
-  "ep": 887,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP887-WFM02.mp4",
+  "ep": 1048,
+  "n": 329,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1048-WFM02.mp4",
+  "thumb": "thumbs/ep1048.webp",
   "title": "خطة القوى العاملة",
-  "size": 3612758,
-  "v": "3612758"
+  "size": 3016201,
+  "dur": "2:03",
+  "v": "3016201"
  },
  "WFM.06": {
   "ep": 891,
