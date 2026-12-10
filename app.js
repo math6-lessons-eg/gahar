@@ -2321,7 +2321,7 @@ function qzRetryWrong(){
   const wrong=QZ.qs.filter(function(q,i){ return QZ.pick[i]!==q.a; });
   if(!wrong.length) return;
   QZ.qs=wrong; QZ.pick=wrong.map(function(){ return null; }); QZ.i=0;
-  QZ.retry=true; QZ.ok=String(QZ.name||'').trim().length>0;
+  QZ.retry=true; QZ.saved=false; QZ.ok=String(QZ.name||'').trim().length>0;
   quizRender();
 }
 function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; qzSaveProg(); quizRender(); }
@@ -2359,7 +2359,7 @@ function quizResult(){
     <div class="actions" style="display:flex;flex-direction:row;gap:9px"><a class="btn alt" href="#/qz" style="flex:1">كويزات تانية</a><a class="btn" href="#/lb" style="flex:1">لوحة النتائج</a></div>`;
   qzClearProg();
   if(QZ.retry){ const el=document.getElementById('qzsave'); if(el) el.textContent='جولة تدريب على الأسئلة الغلط بس — النتيجة دي مش بتتسجل في لوحة النتائج.'; }
-  else quizRecord(right,n);
+  else if(!QZ.saved){ QZ.saved=true; quizRecord(right,n); }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function quizCertHtml(){
@@ -2393,7 +2393,7 @@ function quizCert(){
   try{ window.print(); }catch(e){}
   setTimeout(function(){ document.body.classList.remove('printing'); },800);
 }
-function quizRestart(){ if(!QZ) return; QZ.i=0; QZ.pick=QZ.pick.map(()=>null); quizRender(); }
+function quizRestart(){ if(!QZ) return; QZ.i=0; QZ.pick=QZ.pick.map(()=>null); QZ.retry=false; QZ.saved=false; qzClearProg(); quizRender(); }
 let SCORES=null;
 function scoresEndpoint(){
   if(SCORES!==null) return Promise.resolve(SCORES);
