@@ -1772,11 +1772,14 @@
   "v": "3334152"
  },
  "ATH.02": {
-  "ep": 928,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP928-ATH02.mp4",
+  "ep": 1089,
+  "n": 370,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1089-ATH02.mp4",
+  "thumb": "thumbs/ep1089.webp",
   "title": "حوكمة التعليم الطبي",
-  "size": 4129786,
-  "v": "4129786"
+  "size": 3809791,
+  "dur": "2:33",
+  "v": "3809791"
  },
  "ATH.03": {
   "ep": 929,
