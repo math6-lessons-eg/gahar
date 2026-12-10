@@ -1812,11 +1812,14 @@
   "v": "3244397"
  },
  "ATH.06": {
-  "ep": 932,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP932-ATH06.mp4",
+  "ep": 1093,
+  "n": 374,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1093-ATH06.mp4",
+  "thumb": "thumbs/ep1093.webp",
   "title": "تهيئة أطباء الامتياز والمقيمين ونطاق العمل",
-  "size": 3795924,
-  "v": "3795924"
+  "size": 3462311,
+  "dur": "2:29",
+  "v": "3462311"
  },
  "ATH.07": {
   "ep": 933,
