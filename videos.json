@@ -597,11 +597,14 @@
   "v": "2934289"
  },
  "CAI.07": {
-  "ep": 884,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP884-CAI07.mp4",
+  "ep": 1045,
+  "n": 326,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1045-CAI07.mp4",
+  "thumb": "thumbs/ep1045.webp",
   "title": "الإعلان عن المستشفى وخدماتها حسب القوانين واللوائح",
-  "size": 3227921,
-  "v": "3227921"
+  "size": 3243739,
+  "dur": "2:09",
+  "v": "3243739"
  },
  "WFM.03": {
   "ep": 888,
