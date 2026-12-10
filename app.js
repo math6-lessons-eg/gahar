@@ -347,6 +347,7 @@ function unitChapter(ch){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
       <p>${ch==='SER'?nAr(UNITS.filter(u=>u.ch===ch).length,'فيديو','فيديوهات'):`${nAr(g.stds.length,'معيار','معايير')} · ${nAr(UNITS.filter(u=>u.ch===ch).length,'فيديو','فيديوهات')}`} · دينا عادل مسؤول التدريب بإدارة سلامة المرضى</p></section>
+    <div id="qzch" data-ch="${esc(ch)}" data-unit="1"></div>
     <div class="list">${introRows}${rows}</div>`;
 }
 
@@ -2190,7 +2191,8 @@ function fillChapterQuiz(){
     const has={};
     ((j.sections)||[]).forEach(function(sec){ ((sec.chapters)||[]).forEach(function(c){ has[String(c.code||'').toUpperCase()]=String(c.title||''); }); });
     let key='', ttl='';
-    if(has['H-'+code]){ key='h-'+code.toLowerCase(); ttl=has['H-'+code]; }
+    const isUnit=box.getAttribute('data-unit')==='1';
+    if(!isUnit && has['H-'+code]){ key='h-'+code.toLowerCase(); ttl=has['H-'+code]; }
     else if(has[code]){ key=code.toLowerCase(); ttl=has[code]; }
     if(!key) return;
     box.innerHTML='<div class="actions"><a class="btn" href="#/qz/'+esc(key)+'">كويز الفصل ده</a></div>'
@@ -2553,7 +2555,7 @@ function route(){
   else if(a==='m'&&b){ const ap=DATA.standards.find(x=>x.ch==='APP'&&String(x.n)===String(b)); html=ap?standard(ap.code):`<div class="empty">الملحق غير موجود</div>`; }
   else if(a==='pol'&&b) html=policyPage(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
-  else if(a==='u') html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()));
+  else if(a==='u'){ html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage())); if(b==='c'&&c) setTimeout(function(){ try{ fillChapterQuiz(); }catch(e){} },0); }
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='lib') html=libraryPage(b==='all');
   else if(a==='cov') html=coverage();
