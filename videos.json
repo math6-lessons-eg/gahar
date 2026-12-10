@@ -1722,11 +1722,14 @@
   "v": "4385008"
  },
  "QPI.09": {
-  "ep": 923,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP923-QPI09.mp4",
-  "title": "برنامج إدارة المخاطر",
-  "size": 3461191,
-  "v": "3461191"
+  "ep": 1084,
+  "n": 365,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1084-QPI09.mp4",
+  "thumb": "thumbs/ep1084.webp",
+  "title": "إدارة المخاطر",
+  "size": 3375427,
+  "dur": "2:19",
+  "v": "3375427"
  },
  "QPI.10": {
   "ep": 924,
