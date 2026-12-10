@@ -1149,11 +1149,14 @@
   "v": "2734680"
  },
  "IMT.05": {
-  "ep": 907,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP907-IMT05.mp4",
+  "ep": 1068,
+  "n": 349,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1068-IMT05.mp4",
+  "thumb": "thumbs/ep1068.webp",
   "title": "سرية وأمن البيانات والمعلومات",
-  "size": 4400805,
-  "v": "4400805"
+  "size": 4194020,
+  "dur": "2:53",
+  "v": "4194020"
  },
  "ICD.18": {
   "ep": 708,
@@ -1559,11 +1562,14 @@
   "v": "3520208"
  },
  "IMT.04": {
-  "ep": 906,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP906-IMT04.mp4",
+  "ep": 1067,
+  "n": 348,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1067-IMT04.mp4",
+  "thumb": "thumbs/ep1067.webp",
   "title": "الرموز والاختصارات الموحدة",
-  "size": 2579202,
-  "v": "2579202"
+  "size": 2826448,
+  "dur": "1:54",
+  "v": "2826448"
  },
  "IMT.06": {
   "ep": 908,
