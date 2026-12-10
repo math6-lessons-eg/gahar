@@ -637,11 +637,14 @@
   "v": "2227279"
  },
  "WFM.15": {
-  "ep": 900,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP900-WFM15.mp4",
+  "ep": 1061,
+  "n": 342,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1061-WFM15.mp4",
+  "thumb": "thumbs/ep1061.webp",
   "title": "قوانين مزاولة مهنة التمريض",
-  "size": 3800916,
-  "v": "3800916"
+  "size": 3547631,
+  "dur": "2:26",
+  "v": "3547631"
  },
  "IMT.02": {
   "ep": 904,
@@ -912,11 +915,14 @@
   "v": "4362064"
  },
  "WFM.16": {
-  "ep": 901,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP901-WFM16.mp4",
+  "ep": 1062,
+  "n": 343,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1062-WFM16.mp4",
+  "thumb": "thumbs/ep1062.webp",
   "title": "قوانين مزاولة المهن الصحية الأخرى",
-  "size": 2728410,
-  "v": "2728410"
+  "size": 2276270,
+  "dur": "1:28",
+  "v": "2276270"
  },
  "CAI.04": {
   "ep": 1042,
