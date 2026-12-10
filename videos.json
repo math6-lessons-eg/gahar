@@ -1752,11 +1752,14 @@
   "v": "5884576"
  },
  "QPI.12": {
-  "ep": 926,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP926-QPI12.mp4",
+  "ep": 1087,
+  "n": 368,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1087-QPI12.mp4",
+  "thumb": "thumbs/ep1087.webp",
   "title": "تحسين مستدام",
-  "size": 3665612,
-  "v": "3665612"
+  "size": 3850315,
+  "dur": "2:36",
+  "v": "3850315"
  },
  "ATH.01": {
   "ep": 927,
