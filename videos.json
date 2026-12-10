@@ -1782,11 +1782,14 @@
   "v": "3809791"
  },
  "ATH.03": {
-  "ep": 929,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP929-ATH03.mp4",
+  "ep": 1090,
+  "n": 371,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1090-ATH03.mp4",
+  "thumb": "thumbs/ep1090.webp",
   "title": "تطوير المنهج",
-  "size": 3261848,
-  "v": "3261848"
+  "size": 2778383,
+  "dur": "1:55",
+  "v": "2778383"
  },
  "ATH.04": {
   "ep": 930,
