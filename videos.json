@@ -394,7 +394,7 @@
  "EFS.07": {
   "ep": 732,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP732-EFS07.mp4",
-  "title": "بيئة عمل آمنة",
+  "title": "خطة السلامة والأمن",
   "size": 7794354,
   "v": "7794354"
  },
@@ -1961,11 +1961,12 @@
   "dur": "4:36"
  },
  "GSR.26": {
-  "ep": 732,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP732-EFS07.mp4",
+  "ep": 971,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP971-GSR26.mp4",
   "title": "خطة السلامة والأمن",
-  "size": 7794354,
-  "v": "7794354"
+  "size": 5079264,
+  "v": "5079264",
+  "dur": "3:33"
  },
  "GSR.27": {
   "ep": 733,
