@@ -751,6 +751,7 @@ function home(){
       <h1>جهار في جيبك</h1>
       <p>معايير جهار GAHAR 2025: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، وفيديوهات الوحدات التدريبية.</p>
     </section>
+    <div class="stiles">${lecCard()}</div>
     <div class="tiles">
       <div class="tile"><b>${pols}</b><span>سياسة استرشادية</span></div>
       <a class="tile" href="#/v"><b>${vids}</b><span>معيار بفيديو</span></a>
