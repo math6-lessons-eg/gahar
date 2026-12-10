@@ -96,3 +96,123 @@
   window.addEventListener('hashchange',function(){ setTimeout(deco,40); });
   deco(); setTimeout(deco,200); setTimeout(deco,900);
 })();
+
+/* ===== كارت إذن الموقع (المحافظة) =====
+   بيستخدم window.__gaharGeoAsk() اللي في app.js (مابيتنادىش لوحده، لازم كليك).
+   مابيخزّنش حاجة غير الرفض/الإذن في localStorage: gloc بتتكتب من app.js، وgahar-geoask عندنا. */
+(function(){
+  var SK='gahar-geoask', WAIT=30*24*60*60*1000;
+  var card=null, tst=null, tstT=0, busy=false, done=false, permDenied=false;
+
+  function rd(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function wr(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function homeRoute(){
+    var h=(location.hash||'').replace(/^#\/?/,'');
+    return h===''||h==='home';
+  }
+  function snoozed(){
+    var s=rd(SK); if(!s) return false;
+    try{ var o=JSON.parse(s), at=o&&Number(o.at); return !!(at&&(Date.now()-at)<WAIT); }
+    catch(e){ return false; }
+  }
+  function eligible(){
+    if(done||permDenied) return false;
+    if(rd('gloc')) return false;
+    if(snoozed()) return false;
+    if(document.body&&document.body.classList.contains('pv')) return false;
+    return true;
+  }
+
+  function toast(t){
+    if(!tst){
+      tst=document.createElement('div');
+      tst.id='geotoast'; tst.className='geotoast noprint'; tst.hidden=true;
+      tst.setAttribute('role','status'); tst.setAttribute('aria-live','polite');
+      document.body.appendChild(tst);
+    }
+    tst.textContent=t; tst.hidden=false;
+    /* لو بار تثبيت التطبيق ظاهر تحت، نطلع الرسالة فوقه بدل ما نركب عليه */
+    try{
+      tst.style.bottom='';
+      var ib=document.getElementById('instbar');
+      if(ib){ var r=ib.getBoundingClientRect(); if(r.height>0&&r.top>0){ tst.style.bottom=(window.innerHeight-r.top+10)+'px'; } }
+    }catch(e){}
+    clearTimeout(tstT);
+    tstT=setTimeout(function(){ if(tst) tst.hidden=true; },7000);
+  }
+  function msg(r){
+    if(r==='denied') return 'معلش، من غير إذن الموقع مش هنعرف المحافظة. تقدر تسمح بيه من إعدادات المتصفح وقت ما تحب.';
+    if(r==='unsupported') return 'المتصفح ده مش بيدعم تحديد الموقع.';
+    if(r==='nomatch') return 'موقعك مش واضح، فمش هنقدر نحدد المحافظة.';
+    return 'مش قادرين نحدد المحافظة دلوقتي. جرّب تاني بعدين.';
+  }
+  function hide(){ if(card) card.hidden=true; }
+  function sync(){
+    if(!card) return;
+    card.hidden = !(homeRoute()&&eligible());
+  }
+
+  function build(){
+    if(card) return;
+    var host=document.getElementById('app');
+    if(!host||!host.parentNode) return;
+    card=document.createElement('div');
+    card.id='geocard'; card.className='noprint'; card.hidden=true;
+    card.setAttribute('role','region');
+    card.setAttribute('aria-label','طلب إذن الموقع لمعرفة المحافظة');
+    card.innerHTML=
+      '<span class="geoic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>'+
+      '<div class="geotx"><b>عايزين نعرف محافظتك</b>'+
+      '<p>عشان نحسّن المحتوى اللي يناسب كل محافظة. بنطلب إذن الموقع مرة واحدة، وبنحفظ اسم المحافظة بس، من غير أي إحداثيات.</p></div>'+
+      '<div class="geoacts"><button type="button" class="btn geoyes">موافقة</button>'+
+      '<button type="button" class="btn alt geono">مش دلوقتي</button></div>';
+    host.parentNode.insertBefore(card,host);
+    card.querySelector('.geoyes').addEventListener('click',ask);
+    card.querySelector('.geono').addEventListener('click',later);
+  }
+
+  function ask(){
+    if(busy||!card) return;
+    busy=true;
+    var y=card.querySelector('.geoyes'), n=card.querySelector('.geono'), old=y.textContent, settled=false;
+    y.textContent='بنجيب المحافظة…'; y.disabled=true; n.disabled=true; card.classList.add('busy');
+    var guard=setTimeout(function(){ finish({ok:false,reason:'timeout'}); },14000);
+    function finish(r){
+      if(settled) return; settled=true; busy=false; done=true;
+      clearTimeout(guard);
+      y.disabled=false; n.disabled=false; y.textContent=old;
+      if(card) card.classList.remove('busy');
+      if(r&&r.ok){ hide(); toast('تم، عرفنا محافظتك. شكرًا.'); return; }
+      var rs=(r&&r.reason)||'';
+      if(rs==='denied'||rs==='unsupported'||rs==='nomatch'){
+        wr(SK,JSON.stringify({at:Date.now(),d:new Date().toISOString().slice(0,10),r:rs}));
+      }
+      hide(); toast(msg(rs));
+    }
+    try{
+      var p=(typeof window.__gaharGeoAsk==='function')?window.__gaharGeoAsk():null;
+      if(p&&typeof p.then==='function') p.then(finish,function(){ finish({ok:false,reason:'net'}); });
+      else finish({ok:false,reason:'nohook'});
+    }catch(e){ finish({ok:false,reason:'err'}); }
+  }
+
+  function later(){
+    done=true;
+    wr(SK,JSON.stringify({at:Date.now(),d:new Date().toISOString().slice(0,10)}));
+    hide();
+  }
+
+  function init(){
+    build(); sync();
+    window.addEventListener('hashchange',function(){ setTimeout(sync,60); });
+    if(navigator.permissions&&navigator.permissions.query){
+      try{
+        navigator.permissions.query({name:'geolocation'}).then(function(p){
+          if(p&&p.state==='denied'){ permDenied=true; sync(); }
+        })['catch'](function(){});
+      }catch(e){}
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
