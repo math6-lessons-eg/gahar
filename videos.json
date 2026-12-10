@@ -682,11 +682,11 @@
  },
  "ICD.16": {
   "ep": 976,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP976-ICD16.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1145-ICD16.mp4",
   "title": "تبني الأدلة الإكلينيكية وتكييفها",
-  "size": 5904422,
-  "v": "5904422",
-  "dur": "4:04"
+  "size": 3988044,
+  "v": "3988044",
+  "dur": "2:44"
  },
  "IPC.03": {
   "ep": 858,
@@ -1333,24 +1333,27 @@
  },
  "ICD.13": {
   "ep": 778,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP778-ICD13.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1142-ICD13.mp4",
   "title": "تقييم الاحتياجات الغذائية وإدارتها",
-  "size": 4578746,
-  "v": "4578746"
+  "size": 3249430,
+  "v": "3249430",
+  "dur": "2:11"
  },
  "ICD.14": {
   "ep": 779,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP779-ICD14.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1143-ICD14.mp4",
   "title": "رعاية الفئات الخاصة",
-  "size": 4012099,
-  "v": "4012099"
+  "size": 2859538,
+  "v": "2859538",
+  "dur": "1:59"
  },
  "ICD.15": {
   "ep": 780,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP780-ICD15.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1144-ICD15.mp4",
   "title": "خطة رعاية فردية",
-  "size": 4528079,
-  "v": "4528079"
+  "size": 3821615,
+  "v": "3821615",
+  "dur": "2:36"
  },
  "ICD.17": {
   "ep": 781,
