@@ -1742,11 +1742,14 @@
   "v": "3836116"
  },
  "QPI.11": {
-  "ep": 925,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP925-QPI11.mp4",
+  "ep": 1086,
+  "n": 367,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1086-QPI11.mp4",
+  "thumb": "thumbs/ep1086.webp",
   "title": "الأحداث الجسيمة",
-  "size": 5615658,
-  "v": "5615658"
+  "size": 5884576,
+  "dur": "4:06",
+  "v": "5884576"
  },
  "QPI.12": {
   "ep": 926,
