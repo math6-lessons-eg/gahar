@@ -1822,25 +1822,34 @@
   "v": "3462311"
  },
  "ATH.07": {
-  "ep": 933,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP933-ATH07.mp4",
+  "ep": 1094,
+  "n": 375,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1094-ATH07.mp4",
+  "thumb": "thumbs/ep1094.webp",
   "title": "المشاركة في برامج التعليم المهني بعد التخرج",
-  "size": 4299983,
-  "v": "4299983"
+  "size": 3873764,
+  "dur": "2:44",
+  "v": "3873764"
  },
  "ATH.08": {
-  "ep": 934,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP934-ATH08.mp4",
+  "ep": 1095,
+  "n": 376,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1095-ATH08.mp4",
+  "thumb": "thumbs/ep1095.webp",
   "title": "الإطار الأخلاقي لأنشطة البحث",
-  "size": 4851139,
-  "v": "4851139"
+  "size": 4328261,
+  "dur": "2:59",
+  "v": "4328261"
  },
  "ATH.09": {
-  "ep": 935,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP935-ATH09.mp4",
+  "ep": 1096,
+  "n": 377,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1096-ATH09.mp4",
+  "thumb": "thumbs/ep1096.webp",
   "title": "حماية حقوق المريض أثناء أنشطة البحث",
-  "size": 4742616,
-  "v": "4742616"
+  "size": 4429915,
+  "dur": "3:06",
+  "v": "4429915"
  },
  "APC.02": {
   "ep": 737,
