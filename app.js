@@ -1919,6 +1919,14 @@ function copyTextTo(msg,btn,boxId){
   } else fallback();
 }
 function quizCardCopy(btn){ if(!btn) return; copyTextTo(btn.getAttribute('data-msg')||'',btn,'qzbox'); }
+function qzCardPrefix(chapters,ix,trn){
+  const c=(chapters&&chapters[ix])||{};
+  if(c.diag) return 'تشخيصي · ';
+  if(!trn) return '';
+  let n=0;
+  for(let i=0;i<=ix;i++){ if(!(chapters[i]&&chapters[i].diag)) n++; }
+  return arNum(n)+'. ';
+}
 function fillQuizIndex(){
   const b=document.getElementById('qzi'); if(!b) return;
   fetch('quiz/index.json?v=2&t='+Date.now()).then(r=>r.json()).then(j=>{
@@ -1929,12 +1937,13 @@ function fillQuizIndex(){
       const trn=String(sec.code||'')==='train';
       const cards=((sec.chapters)||[]).map(function(c,ix){
         const code=String(c.code||'').toUpperCase();
+        const pfx=qzCardPrefix(sec.chapters,ix,trn);
         QZFILES[code]=c.file||('quiz/'+code.toLowerCase()+'.json');
         const link=quizLink(code);
         const msg='كويز '+(c.title||code)+'\nاللينك: '+link+'\nافتحوه وابدأوا الأسئلة';
         return `<div class="qzci">
           <a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
-            <b>${trn?arNum(ix+1)+'. ':''}${esc(c.title||code)}</b>
+            <b>${pfx}${esc(c.title||code)}</b>
             <span>${arNum(c.n||20)} سؤال · ${esc(c.sub||'تصحيح فوري وسبب من المعيار')}</span>
             <span class="qzcode" dir="ltr">${esc(code)}</span>
           </a>
@@ -2019,7 +2028,7 @@ function quizFile(key){
       ((sec.chapters)||[]).forEach(function(c,ix){
         var _k=String(c.code||'').toUpperCase();
         QZFILES[_k]=c.file||('quiz/'+String(c.code||'').toLowerCase()+'.json');
-        if(c.title) QZTITLES[_k]=(trn?arNum(ix+1)+'. ':'')+String(c.title);
+        if(c.title) QZTITLES[_k]=qzCardPrefix(sec.chapters,ix,trn)+String(c.title);
       });
     });
     return QZFILES[key]||('quiz/units/'+key.toLowerCase()+'.json');
@@ -2034,7 +2043,7 @@ function fillQuizRun(code){
     const qs=(j&&j.questions)||[];
     if(!qs.length){ b.innerHTML='<div class="empty">مفيش أسئلة في الكويز ده لسه.</div>'; return; }
     let nm=''; try{ nm=localStorage.getItem('gqname')||''; }catch(e){}
-    QZ={title:(QZTITLES[key]||j.title||('كويز '+code)),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm,ok:false,editing:false};
+    QZ={title:(QZTITLES[key]||j.title||('كويز '+code)),code:key,intro:j.intro||'',credit:j.credit||'',qs:qs,i:0,pick:new Array(qs.length).fill(null),name:nm,ok:false,editing:false,axes:(j&&j.axes)||[],diag:!!(j&&j.diagnostic)};
     quizRender();
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب أسئلة الكويز دلوقتي.</div>'; });
 }
@@ -2086,11 +2095,24 @@ function quizCopyThis(btn){
 }
 function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; quizRender(); }
 function quizNext(){ if(!QZ) return; if(QZ.i<QZ.qs.length-1){ QZ.i++; quizRender(); } else quizResult(); }
+function qzAxisStats(){
+  if(!QZ||!QZ.axes||!QZ.axes.length) return [];
+  return QZ.axes.map(function(a){
+    let tot=0,ok=0;
+    QZ.qs.forEach(function(q,i){ if(String(q.axis||'')===String(a.id)){ tot++; if(QZ.pick[i]===q.a) ok++; } });
+    return {id:a.id,label:a.label||a.id,right:ok,total:tot,pct:tot?Math.round(ok/tot*100):0};
+  }).filter(function(x){ return x.total>0; });
+}
 function quizResult(){
   const b=document.getElementById('qzr'); if(!b||!QZ) return;
   const n=QZ.qs.length, right=QZ.qs.filter((q,i)=>QZ.pick[i]===q.a).length;
   const pct=Math.round((right/n)*100);
   const wrong=QZ.qs.map((q,i)=>({q:q,i:i})).filter(x=>QZ.pick[x.i]!==x.q.a);
+  const axs=qzAxisStats();
+  const axBlock=axs.length?`<h2 class="sec">نتيجتك في كل محور</h2>${axs.map(function(a){
+    const weak=a.pct<50;
+    return `<div class="qzcard"><div class="qzstd">${esc(a.label)}</div><div class="qzscorebar"><i style="width:${a.pct}%"></i></div><div class="qzq" style="font-size:15px">${arNum(a.right)} من ${arNum(a.total)} · ${arNum(a.pct)}٪${weak?' — محتاج تدريب':''}</div></div>`;
+  }).join('')}`:'';
   const list=wrong.length?wrong.map(x=>`<div class="qzwrong"><div class="qzwq">${esc(x.q.q)}</div><div class="qzwa">الإجابة الصح: ${esc(x.q.opts[x.q.a])}</div><div class="qzwhy">${esc(x.q.why)}</div><div class="qzref">${esc(qzRef(x.q,QZ.credit))}</div></div>`).join(''):'<div class="qzallgood">كل الإجابات صح.</div>';
   b.innerHTML=`<div class="qzres">
       <div class="qzscore">${arNum(right)} من ${arNum(n)}</div>
@@ -2098,6 +2120,7 @@ function quizResult(){
       <div class="qzscorebar"><i style="width:${pct}%"></i></div>
     </div>
     <div class="note" id="qzsave"></div>
+    ${axBlock}
     <h2 class="sec">اللي غلطت فيه</h2>
     ${list}
     <div class="actions"><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
@@ -2140,7 +2163,7 @@ function quizRecord(right,n){
   scoresEndpoint().then(function(url){
     if(!url){ if(el) el.textContent='النتيجة ماتسجلتش — لوحة النتائج لسه مش متوصلة.'; return; }
     return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({name:name,code:String(QZ.code||'').toUpperCase(),answers:(QZ.pick||[]).slice()}),redirect:'follow'})
+      body:JSON.stringify({name:name,code:String(QZ.code||'').toUpperCase(),answers:(QZ.pick||[]).slice(),axes:qzAxisStats()}),redirect:'follow'})
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(!el) return;
