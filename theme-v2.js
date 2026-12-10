@@ -214,7 +214,9 @@
     var start=location.hash||'';
     build(); showFirst();
     window.addEventListener('hashchange',function(){
-      if((location.hash||'')!==start) hide();
+      /* لو أول صفحة كانت مستثناة (طباعة/عرض)، بنعرضه في أول صفحة تصفح بعدها */
+      if((location.hash||'')!==start&&seen()) hide();
+      if(!seen()) setTimeout(showFirst,80);
     });
     if(navigator.permissions&&navigator.permissions.query){
       try{
