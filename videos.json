@@ -577,11 +577,14 @@
   "v": "2776047"
  },
  "OGM.16": {
-  "ep": 876,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP876-OGM16.mp4",
+  "ep": 1037,
+  "n": 318,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1037-OGM16.mp4",
+  "thumb": "thumbs/ep1037.webp",
   "title": "أماكن راحة العاملين",
-  "size": 2069000,
-  "v": "2069000"
+  "size": 2126786,
+  "dur": "1:18",
+  "v": "2126786"
  },
  "CAI.03": {
   "ep": 880,
