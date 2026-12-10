@@ -864,11 +864,14 @@
   "v": "4363760"
  },
  "CAI.08": {
-  "ep": 885,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP885-CAI08.mp4",
+  "ep": 1046,
+  "n": 327,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1046-CAI08.mp4",
+  "thumb": "thumbs/ep1046.webp",
   "title": "دعم نشر الاعتماد ومشاركة الخبرة",
-  "size": 3121794,
-  "v": "3121794"
+  "size": 2783581,
+  "dur": "1:50",
+  "v": "2783581"
  },
  "IMT.03": {
   "ep": 905,
