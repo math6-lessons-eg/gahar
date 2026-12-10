@@ -779,11 +779,14 @@
   "dur": "2:51"
  },
  "WFM.09": {
-  "ep": 894,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP894-WFM09.mp4",
+  "ep": 1055,
+  "n": 336,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1055-WFM09.mp4",
+  "thumb": "thumbs/ep1055.webp",
   "title": "تقييم أداء العاملين والكفاءة",
-  "size": 3426647,
-  "v": "3426647"
+  "size": 3414670,
+  "dur": "2:17",
+  "v": "3414670"
  },
  "WFM.17": {
   "ep": 902,
