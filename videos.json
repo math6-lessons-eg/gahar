@@ -1732,11 +1732,14 @@
   "v": "3375427"
  },
  "QPI.10": {
-  "ep": 924,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP924-QPI10.mp4",
-  "title": "نظام الإبلاغ عن الحوادث",
-  "size": 3812878,
-  "v": "3812878"
+  "ep": 1085,
+  "n": 366,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1085-QPI10.mp4",
+  "thumb": "thumbs/ep1085.webp",
+  "title": "الإبلاغ عن الحوادث",
+  "size": 3836116,
+  "dur": "2:36",
+  "v": "3836116"
  },
  "QPI.11": {
   "ep": 925,
