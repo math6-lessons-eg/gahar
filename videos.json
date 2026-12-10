@@ -1506,11 +1506,14 @@
   "dur": "2:44"
  },
  "WFM.08": {
-  "ep": 893,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP893-WFM08.mp4",
+  "ep": 1054,
+  "n": 335,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1054-WFM08.mp4",
+  "thumb": "thumbs/ep1054.webp",
   "title": "التعليم والتدريب المستمر",
-  "size": 3893251,
-  "v": "3893251"
+  "size": 3875922,
+  "dur": "2:32",
+  "v": "3875922"
  },
  "WFM.13": {
   "ep": 898,
