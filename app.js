@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='148';
+  const V='149';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -725,7 +725,9 @@ function hospVidBlock(){
     const c=x.codes[0], s=BY[c], t=s?s.ar:c, d=(VIDS[c]||{}).dur||'';
     return `<a class="vrow" href="#/s/${esc(c)}${(s&&s.frm)?'-frm':''}"><span class="vcode">${esc(c)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(d)}</span></a>`;
   }).join('');
-  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(eps.length,'فيديو','فيديو')} تغطي ${nAr(DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&EXTRA_CH.indexOf(s.ch)<0&&VIDS[s.code]).length,'معيار','معايير')}</span></summary><div class="vlist">${rows}</div></details>`;
+  const _stdN=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]&&EXTRA_CH.indexOf(s.ch)<0&&VIDS[s.code]).length;
+  const _extN=DATA.standards.filter(s=>!s.frm&&(s.ch==='GSR'||s.ch==='APP')&&VIDS[s.code]).length;
+  return `<details class="vblock"><summary>فيديوهات المستشفيات <span class="vn">${nAr(eps.length,'فيديو','فيديو')} — ${nAr(_stdN,'معيار','معايير')} + ${nAr(_extN,'بند سلامة وملحق','بند سلامة وملحق')} + باقي السلاسل</span></summary><div class="vlist">${rows}</div></details>`;
 }
 function unitVidBlock(){
   if(!UNITS.length) return '';
