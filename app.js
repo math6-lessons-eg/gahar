@@ -2229,7 +2229,7 @@ function quizResult(){
     <h2 class="sec">اللي غلطت فيه</h2>
     ${list}
     <div class="actions"><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
-    <div class="actions" style="display:flex;gap:9px"><a class="btn alt" href="#/qz" style="flex:1">كويزات تانية</a><a class="btn" href="#/lb" style="flex:1">لوحة النتائج</a></div>`;
+    <div class="actions" style="display:flex;flex-direction:row;gap:9px"><a class="btn alt" href="#/qz" style="flex:1">كويزات تانية</a><a class="btn" href="#/lb" style="flex:1">لوحة النتائج</a></div>`;
   quizRecord(right,n);
   window.scrollTo({top:0,behavior:'smooth'});
 }
