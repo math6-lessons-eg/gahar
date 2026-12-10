@@ -987,11 +987,14 @@
   "v": "2359992"
  },
  "OGM.11": {
-  "ep": 871,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP871-OGM11.mp4",
+  "ep": 1032,
+  "n": 313,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1032-OGM11.mp4",
+  "thumb": "thumbs/ep1032.webp",
   "title": "تحديد عمليات إدارة التخزين والمخزون والجرد",
-  "size": 3763233,
-  "v": "3763233"
+  "size": 3268540,
+  "dur": "2:06",
+  "v": "3268540"
  },
  "CAI.02": {
   "ep": 879,
