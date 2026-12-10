@@ -96,6 +96,27 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
   border:1.4px solid var(--line);border-radius:99px;cursor:pointer}
 .lockbar button:active{background:var(--tint2)}
 
+/* ---------- جدول اللي دخلوا الكويز ---------- */
+.qzf{display:flex;align-items:center;gap:9px;margin:14px 0 6px;font-size:12.5px;color:var(--muted)}
+.qzf select{flex:1;min-width:0;padding:9px 12px;font:inherit;font-size:13px;color:var(--ink);background:#fff;
+  border:1.5px solid #d3e3e7;border-radius:13px;min-height:44px}
+.qzf select:focus{outline:3px solid rgba(23,144,159,.3);outline-offset:1px;border-color:var(--p400)}
+.qzr{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px dashed var(--line)}
+.qzr:last-of-type{border-bottom:0}
+.qzrn{flex:1 1 auto;min-width:0;font-weight:700;font-size:14px;color:var(--p900);overflow-wrap:anywhere;line-height:1.55}
+.qzrm{flex:0 0 auto;text-align:start;line-height:1.55;max-width:46%}
+.qzrq{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qzrd{display:block;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qzrs{flex:0 0 auto;min-width:56px;text-align:center;font-weight:800;font-size:12.5px;color:#fff;padding:5px 7px;border-radius:10px;
+  background:linear-gradient(150deg,var(--p600),var(--p800));font-variant-numeric:tabular-nums}
+.qzrs.low{background:linear-gradient(150deg,var(--gold),#c98f18)}
+
+@media (max-width:520px){
+  .qzk{grid-template-columns:repeat(3,1fr);gap:8px}
+  .qzk .kpi{padding:11px 9px;border-radius:15px}
+  .qzk .kpi b{font-size:21px}
+  .qzk .kpi span{font-size:10.5px;line-height:1.5}
+}
 @media (max-width:420px){
   .wrap{padding:14px 12px 40px}
   .card{padding:14px;border-radius:22px}
@@ -136,7 +157,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
 (function(){
   'use strict';
   var NS='gahar-dina-2028';
-  var HASH='516fb66ba0fb752eaea47c58f10b79fb1e74caf9af54a12b3d3d4cfbd3fa70d2'; // sha256('matrouh2025')
+  var HASH='516fb66ba0fb752eaea47c58f10b79fb1e74caf9af54a12b3d3d4cfbd3fa70d2';
   var SECT=[['home','الرئيسية / شاشة البداية'],['hosp','المستشفيات'],['phc','وحدات الرعاية الأولية'],['videos','مكتبة الفيديوهات'],['units','الوحدات'],['forms','مكتبة النماذج'],['form','صفحة نموذج'],['std','صفحة معيار/سياسة'],['mr','الملف الطبي'],['ip','مشاريع التحسين'],['rm','إدارة المخاطر'],['series','سلاسل تدريبية مستقلة'],['quiz','الكويز'],['more','المزيد'],['lib','مكتبة الكتب']];
   var BOOKS=[['b-h','دليل معايير جهار — المستشفيات'],['b-u','دليل معايير جهار — وحدات الرعاية الأولية'],['b-ph','دليل الاعتماد المبدئي — المستشفيات'],['b-pu','دليل الاعتماد المبدئي — الرعاية الأولية']];
   var DEVS=[['d-m','موبايل'],['d-d','لابتوب / ديسكتوب']];
@@ -156,6 +177,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
   var MORE_GEO=GOVS.map(function(g){return 'g-'+g;}).concat(COUNTRIES.map(function(c){return 'g-'+c[0];}));
 
   var vals={}, fails={}, loading=false, daysLoaded=false;
+  var PW='', QZ=null, QZERR=false, QZF='all';
   function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 
   // abacus: 200 = {value:n} · 404 = key not created yet (means zero) · 429 = too many requests
@@ -237,6 +259,76 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
     return '<div class="kpi"><b'+(missing?' class="miss"':'')+'>'+big+'</b><span>'+esc(small)+'</span></div>';
   }
 
+  /* ---------- جدول اللي دخلوا الكويز ---------- */
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function fmtWhen(iso){
+    var d=new Date(iso); if(!d||isNaN(d.getTime())) return String(iso||'');
+    var h=d.getHours(), ap=h<12?'ص':'م', hh=h%12; if(hh===0) hh=12;
+    return d.getDate()+' '+MONTHS[d.getMonth()]+' · '+hh+':'+pad(d.getMinutes())+' '+ap;
+  }
+  function b64u(s){
+    var b=atob(String(s||'')), u=new Uint8Array(b.length);
+    for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+    return u;
+  }
+  function loadQuiz(){
+    return fetch('data/quiz-attempts.enc.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer'}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      var raw=new TextEncoder().encode(PW);
+      return crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']).then(function(base){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u(j.salt),iterations:j.iter,hash:'SHA-256'},base,
+          {name:'AES-GCM',length:256},false,['decrypt']);
+      }).then(function(key){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(j.iv)},key,b64u(j.ct));
+      }).then(function(buf){
+        var d=JSON.parse(new TextDecoder().decode(buf));
+        QZ={rows:(d&&d.rows)||[],updated:(d&&d.updated)||''};
+        QZ.stamp=(j&&j.updated)||QZ.updated||'';
+      });
+    }).catch(function(){ QZERR=true; });
+  }
+  function quizCard(){
+    var html='<div class="card"><h2>مين دخل الكويز</h2>';
+    if(!QZ && !QZERR) return html+'<div class="empty">بجيب جدول الدخول…</div></div>';
+    if(!QZ) return html+'<div class="empty">مش قادر أقرا جدول الدخول دلوقتي. اضغط تحديث بعد شوية.</div></div>';
+    var rows=QZ.rows||[];
+    var codes=[], byCode={};
+    rows.forEach(function(r){
+      var k=String(r.code||'');
+      if(!byCode[k]){ byCode[k]={code:k,title:String(r.title||k),n:0}; codes.push(byCode[k]); }
+      byCode[k].n++;
+    });
+    codes.sort(function(a,b){ return b.n-a.n; });
+    var names={}; rows.forEach(function(r){ names[String(r.name||'')]=1; });
+    html+='<div class="kpis qzk">'
+      + kpi(String(rows.length),'دخول مسجل',false)
+      + kpi(String(Object.keys(names).length),'اسم مختلف',false)
+      + kpi(String(codes.length),'كويز اتلعب',false)
+      + '</div>';
+    if(!rows.length) return html+'<div class="empty">مفيش أي حد دخل أي كويز لسه.</div>'
+      + '<div class="note">آخر تحديث للجدول: '+esc(fmtWhen(QZ.stamp))+'</div></div>';
+    html+='<div class="qzf"><label for="qzf">الكويز</label><select id="qzf">'
+      + '<option value="all"'+(QZF==='all'?' selected':'')+'>كل الكويزات ('+rows.length+')</option>'
+      + codes.map(function(c){
+          return '<option value="'+esc(c.code)+'"'+(QZF===c.code?' selected':'')+'>'+esc(c.title)+' ('+c.n+')</option>';
+        }).join('')
+      + '</select></div>';
+    var list=rows.filter(function(r){ return QZF==='all'||String(r.code)===QZF; });
+    var shown=list.slice(0,100);
+    html+=shown.map(function(r){
+      var pct=(r.total>0)?Math.round(r.score/r.total*100):0;
+      return '<div class="qzr"><span class="qzrn">'+esc(r.name)+'</span>'
+        + '<span class="qzrm"><span class="qzrq">'+esc(r.title||r.code)+'</span>'
+        + '<span class="qzrd">'+esc(fmtWhen(r.ts))+'</span></span>'
+        + '<span class="qzrs'+(pct<70?' low':'')+'">'+r.score+'/'+r.total+'</span></div>';
+    }).join('');
+    if(list.length>shown.length) html+='<div class="note">بيبان هنا آخر '+shown.length+' دخول من '+list.length+'.</div>';
+    html+='<div class="note">آخر تحديث للجدول: '+esc(fmtWhen(QZ.stamp))+' — بيتحدّث على فترات، مش لحظة بلحظة.</div>';
+    return html+'</div>';
+  }
+
   function render(){
     var body=document.getElementById('body');
     if(!body) return;
@@ -266,6 +358,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
       out+=block('أكثر الأقسام فتحًا', SECT.map(function(s){return [s[1],s[0]];}));
       out+=block('الكتب', BOOKS.map(function(b){return [b[1],b[0]];}));
       out+=block('الأجهزة', DEVS.map(function(d){return [d[1],d[0]];}));
+      out+=quizCard();
 
       var geo=GOVS.map(function(g){ return [GOVAR[g]||g,'g-'+g]; });
       COUNTRIES.forEach(function(c){ geo.push([c[1],'g-'+c[0]]); });
@@ -315,7 +408,15 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
       var pg=document.getElementById('prog'); if(pg) pg.hidden=true;
       render();
     });
+    loadQuiz().then(function(){ render(); });
   }
+
+  document.getElementById('body').addEventListener('change',function(ev){
+    var s=ev.target;
+    if(!s||s.id!=='qzf') return;
+    QZF=s.value||'all';
+    render();
+  });
 
   document.getElementById('body').addEventListener('click',function(ev){
     var b=ev.target.closest?ev.target.closest('[data-more]'):null;
@@ -340,6 +441,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
       var hex=Array.prototype.map.call(new Uint8Array(h),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
       if(hex!==HASH){ err.textContent='كلمة السر غلط.'; return; }
       err.textContent='';
+      PW=pw;
       start();
     });
   });
