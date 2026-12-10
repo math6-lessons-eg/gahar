@@ -1260,31 +1260,43 @@
  },
  "ICD.05": {
   "ep": 773,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP773-ICD05.mp4",
+  "n": 415,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1134-ICD05.mp4",
+  "thumb": "thumbs/ep773.webp",
   "title": "سياسة وإجراء رعاية العيادات الخارجية",
-  "size": 4760470,
-  "v": "4760470"
+  "size": 3481789,
+  "dur": "2:27",
+  "v": "3481789"
  },
  "ICD.06": {
   "ep": 774,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP774-ICD06.mp4",
+  "n": 416,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1135-ICD06.mp4",
+  "thumb": "thumbs/ep774.webp",
   "title": "التقييم الطبي الأولي وإعادة التقييم",
-  "size": 5086985,
-  "v": "5086985"
+  "size": 3947539,
+  "dur": "2:46",
+  "v": "3947539"
  },
  "ICD.07": {
   "ep": 775,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP775-ICD07.mp4",
+  "n": 417,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1136-ICD07.mp4",
+  "thumb": "thumbs/ep775.webp",
   "title": "التقييم التمريضي الأولي وإعادة التقييم",
-  "size": 5012472,
-  "v": "5012472"
+  "size": 3504871,
+  "dur": "2:26",
+  "v": "3504871"
  },
  "ICD.08": {
   "ep": 776,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP776-ICD08.mp4",
+  "n": 418,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1137-ICD08.mp4",
+  "thumb": "thumbs/ep776.webp",
   "title": "فحص احتياجات المريض للتقييم الإضافي",
-  "size": 4970635,
-  "v": "4970635"
+  "size": 4583655,
+  "dur": "3:14",
+  "v": "4583655"
  },
  "ICD.09": {
   "ep": 777,
