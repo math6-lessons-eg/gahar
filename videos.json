@@ -1015,11 +1015,14 @@
   "v": "3268540"
  },
  "CAI.02": {
-  "ep": 879,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP879-CAI02.mp4",
+  "ep": 1040,
+  "n": 321,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1040-CAI02.mp4",
+  "thumb": "thumbs/ep1040.webp",
   "title": "شركاء المجتمع وقنوات التواصل",
-  "size": 2767879,
-  "v": "2767879"
+  "size": 2630902,
+  "dur": "1:45",
+  "v": "2630902"
  },
  "OGM.15": {
   "ep": 1036,
