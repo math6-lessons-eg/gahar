@@ -305,12 +305,12 @@ h3.sec{margin:20px 0 8px;font-size:16px;color:#0f5c6b}
 /* form preview */
 body.pv header.top,body.pv .searchbar,body.pv footer,body.pv nav.tabs{display:none!important}
 body.pv main#app{padding:0;margin:0;max-width:none}
-.pvwrap{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:60}
+.pvwrap{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:60;overflow-y:auto;overscroll-behavior:contain}
 .pvbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0f5c6b;color:#fff;flex:0 0 auto}
 .pvbar .pvttl{flex:1;font-size:13px;line-height:1.4;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvbar a,.pvbar button{background:rgba(255,255,255,.18);border:0;color:#fff;font:inherit;font-size:13px;padding:7px 11px;border-radius:10px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .pvbar a.dl{background:#fff;color:#0f5c6b;font-weight:700}
-.pvframe{flex:1 1 auto;width:100%;border:0;background:#fff}
+.pvframe{flex:1 1 auto;width:100%;border:0;background:#fff;min-height:200px}
 
 /* medical file */
 .mrdl{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
@@ -417,7 +417,7 @@ body.mrw .mrdl .mrcard{flex:1 1 320px}
 .credit{margin:.55rem 0 1rem;padding:.6rem .85rem;border-radius:.65rem;background:rgba(220,174,55,.14);border:1px solid #dcae37;font-weight:700;text-align:center}
 
 .pvvid{flex:0 0 auto;background:#0b1f26}
-.pvvid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.pvvid video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:min(58vh,600px);object-fit:contain}
 .pvvidmeta{font-size:12px;color:#cfe0e5;padding:4px 10px;text-align:center}
 
 .s2sec{margin:24px 0 0;padding:12px 12px 4px;border:1px solid #e3e8ea;border-radius:18px;background:#fbfcfd}
