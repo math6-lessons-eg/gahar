@@ -1957,31 +1957,43 @@
  },
  "PCC.09": {
   "ep": 747,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP747-PCC09.mp4",
+  "n": 399,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1118-PCC09.mp4",
+  "thumb": "thumbs/ep747.webp",
   "title": "صلاحية الموافقة المستنيرة",
-  "size": 3511107,
-  "v": "3511107"
+  "size": 2624737,
+  "dur": "1:44",
+  "v": "2624737"
  },
  "PCC.10": {
   "ep": 748,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP748-PCC10.mp4",
+  "n": 400,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1119-PCC10.mp4",
+  "thumb": "thumbs/ep748.webp",
   "title": "الرفض على علم",
-  "size": 3830180,
-  "v": "3830180"
+  "size": 2778311,
+  "dur": "1:50",
+  "v": "2778311"
  },
  "PCC.11": {
   "ep": 749,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP749-PCC11.mp4",
+  "n": 401,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1120-PCC11.mp4",
+  "thumb": "thumbs/ep749.webp",
   "title": "إقامة مريحة",
-  "size": 3496416,
-  "v": "3496416"
+  "size": 2950570,
+  "dur": "2:03",
+  "v": "2950570"
  },
  "PCC.12": {
   "ep": 750,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP750-PCC12.mp4",
+  "n": 402,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1121-PCC12.mp4",
+  "thumb": "thumbs/ep750.webp",
   "title": "احتياجات المريض النفسية والدينية والروحية",
-  "size": 3451340,
-  "v": "3451340"
+  "size": 2780285,
+  "dur": "1:50",
+  "v": "2780285"
  },
  "PCC.13": {
   "ep": 751,
