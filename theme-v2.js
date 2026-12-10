@@ -106,10 +106,9 @@
 
   function rd(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function wr(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
-  function homeRoute(){
-    var h=(location.hash||'').replace(/^#\/?/,'');
-    return h===''||h==='home';
-  }
+  var SEEN='gahar-geoask-seen';
+  function seen(){ try{ return sessionStorage.getItem(SEEN)==='1'; }catch(e){ return false; } }
+  function markSeen(){ try{ sessionStorage.setItem(SEEN,'1'); }catch(e){} }
   function snoozed(){
     var s=rd(SK); if(!s) return false;
     try{ var o=JSON.parse(s), at=o&&Number(o.at); return !!(at&&(Date.now()-at)<WAIT); }
@@ -117,6 +116,7 @@
   }
   function eligible(){
     if(done||permDenied) return false;
+    if(seen()) return false;
     if(rd('gloc')) return false;
     if(snoozed()) return false;
     if(document.body&&document.body.classList.contains('pv')) return false;
@@ -147,9 +147,11 @@
     return 'مش قادرين نحدد المحافظة دلوقتي. جرّب تاني بعدين.';
   }
   function hide(){ if(card) card.hidden=true; }
-  function sync(){
-    if(!card) return;
-    card.hidden = !(homeRoute()&&eligible());
+  /* بيظهر في أول صفحة يفتحها الزائر في الجلسة، أيًا كانت، وبعدها مايتكررش */
+  function showFirst(){
+    if(!card||!eligible()) return;
+    card.hidden=false;
+    setTimeout(markSeen,1200);
   }
 
   function build(){
@@ -203,12 +205,15 @@
   }
 
   function init(){
-    build(); sync();
-    window.addEventListener('hashchange',function(){ setTimeout(sync,60); });
+    var start=location.hash||'';
+    build(); showFirst();
+    window.addEventListener('hashchange',function(){
+      if((location.hash||'')!==start) hide();
+    });
     if(navigator.permissions&&navigator.permissions.query){
       try{
         navigator.permissions.query({name:'geolocation'}).then(function(p){
-          if(p&&p.state==='denied'){ permDenied=true; sync(); }
+          if(p&&p.state==='denied'){ permDenied=true; hide(); }
         })['catch'](function(){});
       }catch(e){}
     }
