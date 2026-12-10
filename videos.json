@@ -1572,11 +1572,14 @@
   "v": "2826448"
  },
  "IMT.06": {
-  "ep": 908,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP908-IMT06.mp4",
+  "ep": 1069,
+  "n": 350,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1069-IMT06.mp4",
+  "thumb": "thumbs/ep1069.webp",
   "title": "حماية الملف الطبي والمعلومات من الفقدان والعبث",
-  "size": 3345289,
-  "v": "3345289"
+  "size": 3234001,
+  "dur": "2:11",
+  "v": "3234001"
  },
  "IMT.07": {
   "ep": 909,
