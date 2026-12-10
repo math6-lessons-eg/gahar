@@ -751,11 +751,14 @@
   "v": "2358805"
  },
  "WFM.05": {
-  "ep": 890,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP890-WFM05.mp4",
+  "ep": 1051,
+  "n": 332,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1051-WFM05.mp4",
+  "thumb": "thumbs/ep1051.webp",
   "title": "تجميع وتقييم والتحقق من مؤهلات العاملين",
-  "size": 3269103,
-  "v": "3269103"
+  "size": 3472038,
+  "dur": "2:21",
+  "v": "3472038"
  },
  "SAS.07": {
   "ep": 722,
