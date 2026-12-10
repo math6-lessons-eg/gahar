@@ -2009,7 +2009,9 @@ function quizPage(){
 function quizIndexPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الكويز</div>
     <section class="hero"><h1>الكويز</h1>
-      <p>قسمين: كويز المستشفى وكويز الوحدات. أسئلة من نص معايير جهار نفسها، فصل بفصل — تصحيح فوري، وسبب الإجابة من المعيار بعد كل سؤال. والكويزات المشتركة بينهم موجودة في القسمين.</p></section>
+      <div style="margin:8px 0 4px"><a class="btn" href="#/lb" style="display:inline-flex;width:auto;padding:6px 16px;font-size:13.5px">لوحة النتائج</a></div>
+      <p>تلات أقسام: كويز المستشفى، وكويز الوحدات، وكويزات التدريب المهني — أسئلة جوه التطبيق من نص معايير جهار، فصل فصل، بتصحيح فوري وسبب من المعيار بعد كل سؤال. والكويزات المشتركة موجودة في الأقسام التلاتة.</p>
+      <p style="font-size:12.5px;opacity:.8;margin:6px 0 0">نتايج كل الكويزات في لوحة النتائج.</p></section>
     <div id="qzi"><div class="empty">بجيب الكويزات…</div></div>
     <textarea class="qjfb" id="qzbox" readonly hidden rows="4"></textarea>`;
 }
@@ -2227,7 +2229,7 @@ function quizResult(){
     <h2 class="sec">اللي غلطت فيه</h2>
     ${list}
     <div class="actions"><button type="button" class="btn" onclick="quizRestart()">أعد الكويز</button></div>
-    <div class="actions"><a class="btn alt" href="#/qz">كويزات تانية</a></div>`;
+    <div class="actions" style="display:flex;gap:9px"><a class="btn alt" href="#/qz" style="flex:1">كويزات تانية</a><a class="btn" href="#/lb" style="flex:1">لوحة النتائج</a></div>`;
   quizRecord(right,n);
   window.scrollTo({top:0,behavior:'smooth'});
 }
