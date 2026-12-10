@@ -1652,25 +1652,34 @@
   "v": "4006172"
  },
  "QPI.02": {
-  "ep": 916,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP916-QPI02.mp4",
+  "ep": 1077,
+  "n": 358,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1077-QPI02.mp4",
+  "thumb": "thumbs/ep1077.webp",
   "title": "خطة تحسين الجودة وسلامة المريض",
-  "size": 3841264,
-  "v": "3841264"
+  "size": 3428242,
+  "dur": "2:21",
+  "v": "3428242"
  },
  "QPI.03": {
-  "ep": 917,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP917-QPI03.mp4",
+  "ep": 1078,
+  "n": 359,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1078-QPI03.mp4",
+  "thumb": "thumbs/ep1078.webp",
   "title": "فريق الجودة المؤهل والدعم المطلوب",
-  "size": 3125983,
-  "v": "3125983"
+  "size": 2663118,
+  "dur": "1:46",
+  "v": "2663118"
  },
  "QPI.04": {
-  "ep": 918,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP918-QPI04.mp4",
+  "ep": 1079,
+  "n": 360,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1079-QPI04.mp4",
+  "thumb": "thumbs/ep1079.webp",
   "title": "مشاركة العاملين في أنشطة إدارة الجودة",
-  "size": 3161225,
-  "v": "3161225"
+  "size": 2627080,
+  "dur": "1:42",
+  "v": "2627080"
  },
  "QPI.05": {
   "ep": 919,
