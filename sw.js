@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v843';
+const SHELL = 'gshell-v844';
 const VIDS = 'gv-videos';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './theme-v2.css', './routes-map.js', './theme-v2.js', './data.json',
   './pages.json', './unit-titles.json', './search-text.json', './videos.json', './form-videos.json', './units.json', './ip.json', './rm.json', './field.json', './lectures.json', './manifest.webmanifest',
@@ -206,6 +206,31 @@ self.addEventListener('activate', e => {
         .map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', e => {
+  const d = e.data || {};
+  const port = e.ports && e.ports[0];
+  if (d.t === 'cache-video' && d.url) {
+    caches.open(VIDS).then(async c => {
+      const hit = await c.match(d.url, { ignoreSearch: true });
+      if (hit) { port && port.postMessage({ ok: true, cached: true, size: hit.headers.get('content-length') || 0 }); return; }
+      const r = await fetch(d.url, { mode: 'no-cors', credentials: 'omit' });
+      await c.put(d.url, r.clone());
+      port && port.postMessage({ ok: true, cached: false, size: r.headers.get('content-length') || 0 });
+    }).catch(err => { port && port.postMessage({ ok: false, error: String(err) }); });
+    return;
+  }
+  if (d.t === 'uncache-video' && d.url) {
+    caches.open(VIDS).then(c => c.delete(d.url)).then(() => { port && port.postMessage({ ok: true }); })
+      .catch(err => { port && port.postMessage({ ok: false, error: String(err) }); });
+    return;
+  }
+  if (d.t === 'video-cached' && d.url) {
+    caches.open(VIDS).then(c => c.match(d.url, { ignoreSearch: true }))
+      .then(hit => { port && port.postMessage({ ok: true, cached: !!hit }); })
+      .catch(() => { port && port.postMessage({ ok: false }); });
+  }
 });
 
 self.addEventListener('fetch', e => {

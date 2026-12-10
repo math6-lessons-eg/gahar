@@ -1654,33 +1654,42 @@ function previewPage(code,kind){
   </div>`;
 }
 
-/* تنزيل فيديو الشرح للمشاهدة أوفلاين: بيتخزن في كاش الجهاز (gv-videos) والـSW بيقدّمه من هناك. */
+/* تنزيل فيديو الشرح للمشاهدة أوفلاين: الـSW بيجيب الملف ويخزنه في كاش الجهاز (gv-videos)
+   وبعدها بيقدّمه من الكاش — الشغل ده لازم يكون في الـSW لأن fetch من الصفحة لملف على GitHub
+   بيتمنع بسبب CORS، بينما الـSW بيقدر يجيبه no-cors ويخزنه. */
+function swAsk(msg){
+  return new Promise(function(res){
+    try{
+      if(!navigator.serviceWorker || !navigator.serviceWorker.controller){ res({ok:false,error:'no-sw'}); return; }
+      var ch=new MessageChannel();
+      var done=false;
+      ch.port1.onmessage=function(e){ if(done) return; done=true; res(e.data||{}); };
+      navigator.serviceWorker.controller.postMessage(msg,[ch.port2]);
+      setTimeout(function(){ if(!done){ done=true; res({ok:false,error:'timeout'}); } }, 180000);
+    }catch(e){ res({ok:false,error:String(e)}); }
+  });
+}
 async function offlineVideo(btn){
   if(!btn) return;
-  const url=btn.getAttribute('data-url')||'';
-  if(!url) return;
+  const url=btn.getAttribute('data-url')||''; if(!url) return;
   const label='نزّل الفيديو للمشاهدة أوفلاين';
   if(!('caches' in window)){ btn.textContent='المتصفح ده مش بيدعم التنزيل للأوفلاين'; return; }
-  try{
-    const c=await caches.open('gv-videos');
-    const hit=await c.match(url,{ignoreSearch:true});
-    if(hit){ await c.delete(url); btn.textContent=label; btn.classList.remove('ok'); return; }
-    btn.disabled=true; btn.textContent='بينزل… سيبي الصفحة مفتوحة';
-    const r=await fetch(url);
-    if(!r.ok) throw new Error('http '+r.status);
-    await c.put(url, r.clone());
-    btn.disabled=false; btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok');
-  }catch(e){
-    btn.disabled=false; btn.textContent='التنزيل فشل — جرّبي تاني والنت شغال';
+  btn.disabled=true;
+  const st=await swAsk({t:'video-cached',url:url});
+  if(st && st.cached){
+    await swAsk({t:'uncache-video',url:url});
+    btn.disabled=false; btn.textContent=label; btn.classList.remove('ok'); return;
   }
+  btn.textContent='بينزل… سيبي الصفحة مفتوحة';
+  const r=await swAsk({t:'cache-video',url:url});
+  btn.disabled=false;
+  if(r && r.ok){ btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok'); }
+  else btn.textContent='التنزيل فشل — جرّبي تاني والنت شغال';
 }
 async function offlineVideoInit(){
   const btn=document.getElementById('offv'); if(!btn) return;
-  try{
-    const c=await caches.open('gv-videos');
-    const hit=await c.match(btn.getAttribute('data-url')||'',{ignoreSearch:true});
-    if(hit){ btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok'); }
-  }catch(e){}
+  const st=await swAsk({t:'video-cached',url:btn.getAttribute('data-url')||''});
+  if(st && st.cached){ btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok'); }
 }
 
 function formsOf(ch){
