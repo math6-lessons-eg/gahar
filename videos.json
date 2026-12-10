@@ -435,10 +435,14 @@
   "dur": "3:19"
  },
  "APC.01": {
-  "ep": 736,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP736-APC01.mp4",
+  "ep": 1107,
+  "n": 388,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1107-APC01.mp4",
+  "thumb": "thumbs/ep1107.webp",
   "title": "معلومات دقيقة وكاملة لهيئة الاعتماد",
-  "size": 5775562
+  "size": 2806198,
+  "dur": "1:55",
+  "v": "2806198"
  },
  "ICD.01": {
   "ep": 769,
@@ -1852,18 +1856,24 @@
   "v": "4428627"
  },
  "APC.02": {
-  "ep": 737,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP737-APC02.mp4",
+  "ep": 1108,
+  "n": 389,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1108-APC02.mp4",
+  "thumb": "thumbs/ep1108.webp",
   "title": "المعايير المهنية أثناء الزيارة",
-  "size": 4634874,
-  "v": "4634874"
+  "size": 2194270,
+  "dur": "1:27",
+  "v": "2194270"
  },
  "APC.03": {
-  "ep": 738,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP738-APC03.mp4",
+  "ep": 1109,
+  "n": 390,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1109-APC03.mp4",
+  "thumb": "thumbs/ep1109.webp",
   "title": "استمرار الالتزام بالمعايير",
-  "size": 4076433,
-  "v": "4076433"
+  "size": 1817563,
+  "dur": "1:12",
+  "v": "1817563"
  },
  "PCC.01": {
   "ep": 739,
