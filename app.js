@@ -1940,7 +1940,7 @@ function fillQuizIndex(){
           <button type="button" class="qcp" data-msg="${esc(msg)}" onclick="quizCardCopy(this)">انسخ رسالة للطلبة</button>
         </div>`;
       }).join('');
-      const shared=((j&&j.shared)||[]).map(function(code){
+      const shared=String(sec.code||'')==='train'?'':((j&&j.shared)||[]).map(function(code){
         const key=String(code||'').toUpperCase();
         let qi=-1; QUIZES.forEach(function(q,ix){ if(String(q.k||'').toUpperCase()===key) qi=ix; });
         if(qi<0) return '';
