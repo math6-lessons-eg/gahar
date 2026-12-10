@@ -255,18 +255,20 @@
   "dur": "3:42"
  },
  "IPC.16": {
-  "ep": 587,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP587-IPC16.mp4",
+  "ep": 1016,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1016-IPC16.mp4",
   "title": "المغسلة وإدارة المنسوجات الطبية",
-  "size": 3176867,
-  "v": "3176867"
+  "size": 5586600,
+  "v": "5586600",
+  "dur": "3:53"
  },
  "IPC.17": {
-  "ep": 588,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP588-IPC17.mp4",
+  "ep": 1017,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1017-IPC17.mp4",
   "title": "ترصد العدوى المرتبطة بالرعاية",
-  "size": 2787887,
-  "v": "2787887"
+  "size": 4100378,
+  "v": "4100378",
+  "dur": "2:47"
  },
  "IPC.18": {
   "ep": 589,
