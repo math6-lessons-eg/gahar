@@ -1194,10 +1194,13 @@
  },
  "ICD.12": {
   "ep": 713,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP713-ICD12.mp4",
+  "n": 422,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1141-ICD12.mp4",
+  "thumb": "thumbs/ep713.webp",
   "title": "الوقاية من الجلطات الوريدية",
-  "size": 6992617,
-  "v": "6992617"
+  "size": 2749366,
+  "dur": "1:50",
+  "v": "2749366"
  },
  "ICD.22": {
   "ep": 716,
@@ -1300,24 +1303,33 @@
  },
  "ICD.09": {
   "ep": 777,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP777-ICD09.mp4",
+  "n": 419,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1138-ICD09.mp4",
+  "thumb": "thumbs/ep777.webp",
   "title": "فحص الألم وتقييمه وعلاجه",
-  "size": 4344900,
-  "v": "4344900"
+  "size": 2700261,
+  "dur": "1:48",
+  "v": "2700261"
  },
  "ICD.10": {
   "ep": 711,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP711-ICD10.mp4",
+  "n": 420,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1139-ICD10.mp4",
+  "thumb": "thumbs/ep711.webp",
   "title": "تقييم خطر السقوط ومنعه",
-  "size": 6987342,
-  "v": "6987342"
+  "size": 3347069,
+  "dur": "2:17",
+  "v": "3347069"
  },
  "ICD.11": {
   "ep": 712,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP712-ICD11.mp4",
+  "n": 421,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1140-ICD11.mp4",
+  "thumb": "thumbs/ep712.webp",
   "title": "منع قرح الفراش",
-  "size": 6456670,
-  "v": "6456670"
+  "size": 3205028,
+  "dur": "2:06",
+  "v": "3205028"
  },
  "ICD.13": {
   "ep": 778,
