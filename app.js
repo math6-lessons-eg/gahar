@@ -939,7 +939,7 @@ function nz(s){
 function arDigits(s){ return String(s==null?'':s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-(d.charCodeAt(0)>=0x06F0?0x06F0:0x0660))); }
 function nq(s){ return normS(arDigits(s)).split(' ').map(stem).filter(Boolean); }
 function buildSearch(){
-  const sig=((DATA&&DATA.standards)||[]).length+'/'+UNITS.length+'/'+Object.keys(VIDS).length;
+  const sig=((DATA&&DATA.standards)||[]).length+'/'+UNITS.length+'/'+Object.keys(VIDS).length+'/'+FORMS.length;
   if(SX && SX.sig===sig) return SX;
   const docs=[], seen={};
   (DATA.standards||[]).forEach(s=>{
@@ -954,6 +954,12 @@ function buildSearch(){
     docs.push({side:'u',code:u.key,title:t,frm:false,
       f:{code:normS(u.key).replace(/ /g,''), ar:nz(t+' '+ch), pn:'', sum:'', txt:'', en:''},
       raw:{sum:'', txt:'', en:'', ar:t+' — '+ch}});
+  });
+  FORMS.forEach(f=>{
+    if(seen['f'+f.c]) return; seen['f'+f.c]=1;
+    docs.push({side:'f',code:f.c,title:f.ar,frm:false,
+      f:{code:normS(f.c).replace(/ /g,''), ar:nz(f.ar), pn:nz(f.std||'OVR'), sum:nz(f.keep||''), txt:'', en:'', pg:' '+String(f.pg||'')+' '},
+      raw:{sum:'', txt:'', en:'', ar:f.ar}});
   });
   SX={docs:docs,sig:sig};
   return SX;
@@ -1016,23 +1022,23 @@ function renderSearch(q){
   const codeLike=/^[a-z]{2,4}\d{0,2}$/.test(whole);
   idx.docs.forEach(d=>{ const r=scoreDoc(d,terms,whole); if(r.s>0 && (!codeLike||r.c>0)) scored.push({d:d,sc:r.s}); });
   scored.sort((a,b)=>b.sc-a.sc);
-  const hs=[], us=[];
-  scored.forEach(x=>{ (x.d.side==='h'?hs:us).push(x); });
+  const hs=[], us=[], fs=[];
+  scored.forEach(x=>{ (x.d.side==='h'?hs:(x.d.side==='f'?fs:us)).push(x); });
   const CAP=30;
   const row=x=>{
-    const d=x.d, _ap=(d.side==='h'&&BY[d.code]&&BY[d.code].ch==='APP')?('#/m/'+BY[d.code].n):null, href=_ap||(d.side==='h'?('#/s/'+d.code+(d.frm?'-frm':'')):('#/u/'+d.code));
+    const d=x.d, _ap=(d.side==='h'&&BY[d.code]&&BY[d.code].ch==='APP')?('#/m/'+BY[d.code].n):null, href=(d.side==='f')?('#/f/'+d.code):(_ap||(d.side==='h'?('#/s/'+d.code+(d.frm?'-frm':'')):('#/u/'+d.code)));
     const snip=d.side==='h'?snippetFor(d,terms):'';
     return `<a class="row" href="${esc(href)}">
       <span class="code">${esc(d.code)}${d.frm?' ن':''}</span>
       <span class="tt">${ltr(d.title)}
-        <span class="tags"><span class="tag ${d.side==='h'?'h':'u'}">${d.side==='h'?'مستشفيات':'وحدات'}</span>${d.frm?'<span class="tag p">نموذج</span>':''}</span>
+        <span class="tags"><span class="tag ${d.side==='h'?'h':'u'}">${d.side==='h'?'مستشفيات':(d.side==='f'?'نماذج':'وحدات')}</span>${d.frm?'<span class="tag p">نموذج</span>':''}</span>
         ${snip?`<span class="snip">${snip}</span>`:''}
       </span></a>`;
   };
   const sec=(t,list)=>list.length?`<h3 class="sec">${t} (${list.length})</h3><div class="list">${list.slice(0,CAP).map(row).join('')}</div>${list.length>CAP?`<div class="count">أول ${CAP} من ${list.length}</div>`:''}`:'';
-  const total=hs.length+us.length;
-  $('#app').innerHTML=`<div class="count">${total} نتيجة عن «${esc(q)}» — ${hs.length} في المستشفيات · ${us.length} في الوحدات</div>`+
-    (total?(sec('المستشفيات',hs)+sec('وحدات الرعاية الأولية',us))
+  const total=hs.length+us.length+fs.length;
+  $('#app').innerHTML=`<div class="count">${total} نتيجة عن «${esc(q)}» — ${hs.length} في المستشفيات · ${us.length} في الوحدات${fs.length?' · '+fs.length+' في النماذج':''}</div>`+
+    (total?(sec('المستشفيات',hs)+sec('وحدات الرعاية الأولية',us)+sec('مكتبة النماذج',fs))
           :`<div class="empty">مفيش نتائج. جرّب كود المعيار (مثال ACT.08) أو كلمة أقصر.</div>`);
   window.scrollTo({top:0});
 }
@@ -1583,10 +1589,33 @@ const FORMS=[
  {c:"WFM-15-01", v:"FRM-WFM-15-01", ar:"سجل تراخيص التمريض والإشراف على المتدربين", std:"WFM.15", pg:325, keep:"إدارة التمريض", ret:"5 سنوات", f:"GAHAR-FRM-WFM-15-01-Nursing-Licensure-Supervision-Log.docx", x:"شرح-FRM-WFM-15-01.docx"},
  {c:"WFM-16-01", v:"FRM-WFM-16-01", ar:"سجل الممارسين الصحيين الآخرين ونطاق خدماتهم", std:"WFM.16", pg:326, keep:"الموارد البشرية / الشؤون الطبية", ret:"5 سنوات", f:"GAHAR-FRM-WFM-16-01-Other-Practitioners-Scope-License-Log.docx", x:"شرح-FRM-WFM-16-01.docx"},
  {c:"WFM-17-01", v:"FRM-WFM-17-01", ar:"سجل ساعات العمل الآمنة والاحتراق الوظيفي", std:"WFM.17", pg:327, keep:"الموارد البشرية + رؤساء الأقسام", ret:"5 سنوات", f:"GAHAR-FRM-WFM-17-01-Working-Hours-Burnout-Log.docx", x:"شرح-FRM-WFM-17-01.docx"},
+ {c:"OVR-01-01", v:"FRM-OVR-01-01", ar:"نموذج تقرير الإبلاغ عن حدث", std:"", pg:1, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-01-01-Occurrence-Variance-Report.docx", x:"شرح-FRM-OVR-01-01.docx", ovr:1},
+ {c:"OVR-02-01", v:"FRM-OVR-02-01", ar:"نموذج الفئات الرئيسية والفرعية", std:"", pg:3, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-02-01-Categories-Main-Sub.docx", x:"شرح-FRM-OVR-02-01.docx", ovr:1},
+ {c:"OVR-03-01", v:"FRM-OVR-03-01", ar:"تصنيف الأحداث حسب درجة الضرر", std:"", pg:10, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-03-01-Harm-Classification.docx", x:"شرح-FRM-OVR-03-01.docx", ovr:1},
+ {c:"OVR-04-01", v:"FRM-OVR-04-01", ar:"تصنيف الأحداث حسب درجة الخطورة (SAC Score)", std:"", pg:11, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-04-01-SAC-Score.docx", x:"شرح-FRM-OVR-04-01.docx", ovr:1},
+ {c:"OVR-05-01", v:"FRM-OVR-05-01", ar:"العوامل المساهمة في وقوع الأحداث العارضة", std:"", pg:13, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-05-01-Contributing-Factors.docx", x:"شرح-FRM-OVR-05-01.docx", ovr:1},
+ {c:"OVR-06-01", v:"FRM-OVR-06-01", ar:"نموذج التحليل الجذري للأسباب (RCA)", std:"", pg:18, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-06-01-Root-Cause-Analysis.docx", x:"شرح-FRM-OVR-06-01.docx", ovr:1},
+ {c:"OVR-07-01", v:"FRM-OVR-07-01", ar:"نموذج خريطة التدفق", std:"", pg:19, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-07-01-Flow-Chart.docx", x:"شرح-FRM-OVR-07-01.docx", ovr:1},
+ {c:"OVR-08-01", v:"FRM-OVR-08-01", ar:"محضر اجتماع لجنة تحليل الأسباب الجذرية (RCA)", std:"", pg:20, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-08-01-RCA-Committee-Minutes.docx", x:"شرح-FRM-OVR-08-01.docx", ovr:1},
+ {c:"OVR-09-01", v:"FRM-OVR-09-01", ar:"نموذج إسترشادي للخطة التصحيحية داخل المؤسسة", std:"", pg:21, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-09-01-Corrective-Action-Plan.docx", x:"شرح-FRM-OVR-09-01.docx", ovr:1},
+ {c:"OVR-10-01", v:"FRM-OVR-10-01", ar:"نموذج إسترشادي للخطة التصحيحية خاص بالإدارات المعنية", std:"", pg:21, keep:"قسم الجودة", ret:"حسب سياسة المستشفى", f:"GAHAR-FRM-OVR-10-01-Department-Corrective-Action-Plan.docx", x:"شرح-FRM-OVR-10-01.docx", ovr:1},
 ];
 
 function fLink(n,t,cls){ return `<a class="${cls||'btn'}" href="forms/${encodeURIComponent(n)}" download>${t}</a>`; }
+function fCard(f){
+  const meta = f.std
+    ? `المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}`
+    : `ملف OVR FORMS — صفحة ${esc(f.pg)} · جهة الاستخدام: ${esc(f.keep)}`;
+  return `<div class="fcard">
+      <div class="fhead"><span class="fcode">${esc(f.c)}</span><span class="fpg">${f.std?'صفحة '+f.pg:'صفحة '+f.pg+' من الملف'}</span></div>
+      <b class="fttl">${ltr(f.ar)}</b>
+      <div class="fmeta">${meta}</div>
+      <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
+      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a>${formVid(f.v)?`<a class="btn" href="#/f/${esc(f.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>
+    </div>`;
+}
 function formsPage(){
+  const gahar=FORMS.filter(f=>!f.ovr), ovr=FORMS.filter(f=>f.ovr);
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 مكتبة النماذج</div>
     <section class="hero"><h1>مكتبة النماذج</h1><p>${nAr(FORMS.length,'نموذج استرشادي','نماذج استرشادية')}، وكل نموذج معه ملف شرحه. الملفات بصيغة Word قابلة للتعديل، وأرقام الصفحات من تذييل صفحات دليل ٢٠٢٥.</p></section>
     <div class="actions"><a class="btn" href="#/f/index">عرض الفهرس</a>${fLink(FORMS_INDEX,'نزّل فهرس النماذج','btn alt')}</div>
@@ -1595,15 +1624,10 @@ function formsPage(){
       <a href="#/frm/cl"><b>بنود جهار عن الملف الطبي — بالنوع</b><span>77 بند على 76 معيار في 14 قسم</span></a>
       <a href="#/frm/idx"><b>فهرس نماذج الملفين</b><span>105 + 67 صفحة بالأكواد والصفحات</span></a>
     </div>
-    <div class="flist">
-    ${FORMS.map(f=>`<div class="fcard">
-      <div class="fhead"><span class="fcode">${esc(f.c)}</span><span class="fpg">صفحة ${f.pg}</span></div>
-      <b class="fttl">${ltr(f.ar)}</b>
-      <div class="fmeta">المعيار <a href="#/s/${esc(f.std)}">${esc(f.std)}</a> · جهة الحفظ: ${esc(f.keep)} · مدة الحفظ: ${esc(f.ret)}</div>
-      <div class="fbtns"><a class="btn" href="#/f/${esc(f.c)}">عرض</a>${fLink(f.f,'تحميل النموذج','btn alt')}${fLink(f.x,'تحميل الشرح','btn alt')}</div>
-      <div class="fbtns"><a class="btn alt" href="#/f/${esc(f.c)}/x">عرض الشرح</a>${formVid(f.v)?`<a class="btn" href="#/f/${esc(f.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>
-    </div>`).join('')}
-    </div>
+    <div class="flist">${gahar.map(fCard).join('')}</div>
+    ${ovr.length?`<h2 class="sec">OVR — الإبلاغ عن الأحداث العارضة (${nAr(ovr.length,'نموذج','نماذج')})</h2>
+    <div class="note">نماذج ملف OVR FORMS الصادر عن الإدارة العامة للجودة — وزارة الصحة. النص العربي والإنجليزي منقول كما هو، وملف كل نموذج في صفحته.</div>
+    <div class="flist">${ovr.map(fCard).join('')}</div>`:''}
     <div class="note">النماذج استرشادية، ولكل مستشفى الحق في اختيار نموذج خاص به بما لا يخالف المعايير. أي تعديل على نموذج يُصدر بإصدار جديد ويُسحب القديم من التداول.</div>`;
 }
 
