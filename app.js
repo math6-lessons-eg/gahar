@@ -2276,7 +2276,7 @@ function quizRender(){
   }
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
-    <div class="actions"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">نسخ اللينك للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شاركي الكويز على واتساب</button></div>
+    <div class="actions qzrow"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">نسخ اللينك للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شاركي على واتساب</button></div>
     <textarea class="qjfb" id="qzcopybox" readonly hidden rows="4"></textarea>
     ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
