@@ -901,6 +901,7 @@ function standard(key){
       ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${formVid(fm.v)?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
       <div class="actions">
         <button class="btn alt sbtn" onclick="shareStd(this,'${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}')">انسخي اللينك</button>
+        <button class="btn alt sbtn" onclick="shareWa('${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}','${esc(s.ar||s.code)}')">شاركي على واتساب</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
       ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
@@ -1153,6 +1154,13 @@ function showLinkBox(btn,url){
   let box=host.querySelector('.linkbox');
   if(!box){ box=document.createElement('input'); box.className='linkbox'; box.readOnly=true; host.appendChild(box); }
   box.value=url; try{ box.focus(); box.select(); }catch(e){}
+}
+function shareWa(path,title){
+  try{
+    const url=absUrl(path);
+    const txt=(title?title+' — ':'')+'معايير جهار في جيبك\n'+url;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  }catch(e){}
 }
 async function shareStd(btn,path){
   const url=absUrl(path);
@@ -2248,7 +2256,7 @@ function quizRender(){
   }
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
-    <div class="actions"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">انسخ رسالة الكويز ده للطلبة</button></div>
+    <div class="actions"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">انسخ رسالة الكويز ده للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شاركي الكويز على واتساب</button></div>
     <textarea class="qjfb" id="qzcopybox" readonly hidden rows="4"></textarea>
     ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
