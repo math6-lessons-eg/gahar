@@ -790,11 +790,14 @@
   "v": "4246953"
  },
  "OGM.01": {
-  "ep": 861,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP861-OGM01.mp4",
+  "ep": 1022,
+  "n": 307,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1022-OGM01.mp4",
+  "thumb": "thumbs/ep1022.webp",
   "title": "هيكل مجلس الإدارة ومسؤولياته",
-  "size": 5442923,
-  "v": "5442923"
+  "size": 4071903,
+  "dur": "2:47",
+  "v": "4071903"
  },
  "OGM.13": {
   "ep": 873,
