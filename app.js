@@ -2475,7 +2475,7 @@ function route(){
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='ip') html=ipPage();
-  else if(a==='more') html=morePage();
+  else if(a==='more'){ html=morePage(); setTimeout(function(){ try{ fillMeta(); }catch(e){} },0); }
   else if(a==='rm') html=rmPage();
   else if(a==='lec') html=(b==='h'||b==='u')?lecturesSide(b):lecturesPage();
   else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
