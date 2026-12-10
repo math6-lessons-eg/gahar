@@ -1582,11 +1582,14 @@
   "v": "3234001"
  },
  "IMT.07": {
-  "ep": 909,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP909-IMT07.mp4",
+  "ep": 1070,
+  "n": 351,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1070-IMT07.mp4",
+  "thumb": "thumbs/ep1070.webp",
   "title": "مدة الاحتفاظ بالسجلات والبيانات والمعلومات",
-  "size": 3352877,
-  "v": "3352877"
+  "size": 3005850,
+  "dur": "2:04",
+  "v": "3005850"
  },
  "IMT.08": {
   "ep": 910,
