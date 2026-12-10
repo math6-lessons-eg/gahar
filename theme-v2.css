@@ -353,7 +353,9 @@ footer .fine{opacity:.8}
   .top{padding-bottom:50px;border-radius:0 0 36px 36px}
   .top .brand,.searchbar,main,footer{max-width:900px}
   .tgrid{grid-template-columns:repeat(3,1fr)}
-  .stiles{grid-template-columns:repeat(3,1fr)}
+  /* الرئيسية: كارتين بس في أول صف — عمودين بدل تلاتة عشان ميبقاش فيه خانة فاضية */
+  .stiles{grid-template-columns:repeat(2,1fr)}
+  .stiles .stile .ticon{aspect-ratio:1.9}
   .hstart h1{font-size:30px}
   nav.tabs{max-width:620px}
 }
