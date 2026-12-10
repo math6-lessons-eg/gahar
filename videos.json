@@ -725,11 +725,14 @@
   "v": "2704086"
  },
  "CAI.05": {
-  "ep": 882,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP882-CAI05.mp4",
+  "ep": 1043,
+  "n": 324,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1043-CAI05.mp4",
+  "thumb": "thumbs/ep1043.webp",
   "title": "المبادرات الصحية الدولية والإقليمية والوطنية",
-  "size": 3354684,
-  "v": "3354684"
+  "size": 3296419,
+  "dur": "2:07",
+  "v": "3296419"
  },
  "WFM.01": {
   "ep": 886,
