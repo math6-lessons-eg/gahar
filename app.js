@@ -745,7 +745,7 @@ function chapter(code){
     return `<a class="row" href="${s.ch==='APP'?'#/m/'+s.n:'#/s/'+s.code+(s.frm?'-frm':'')}">
       <span class="code">${esc(s.lbl||s.code)}</span>
       <span class="tt">${ltr(s.ar)}
-        <span class="tags"><span class="tag p">${ptag}</span>${s.gsr&&s.parent?`<span class="tag">الأصل ${esc(s.parent)}${(BY[s.parent]||s).page?' · ص'+(BY[s.parent]||s).page:''}</span>`:''}${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
+        <span class="tags"><span class="tag p">${ptag}</span>${s.gsr&&s.parent?`<span class="tag">الأصل ${esc(s.parent)}${(BY[s.parent]||s).page?' · ص'+(BY[s.parent]||s).page:''}</span>`:''}${v?`<span class="tag v">فيديو ${esc(v.dur||'')}</span>`:''}${(v||vs)&&!s.gsr?pageTag(s.code):''}${vs?'<span class="tag soon">الفيديو بيتراجع</span>':''}${v&&isWatched('e'+(v.ep||v.code))?'<span class="tag w">\u2713 شوهد</span>':''}${v&&!v.yt&&isDownloaded(v.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
