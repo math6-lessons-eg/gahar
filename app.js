@@ -2246,9 +2246,11 @@ function leaderboardPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 لوحة النتائج</div>
     <h2 class="sec">لوحة نتائج الكويزات</h2>
     <div class="note">متوسط الدرجات وعدد المحاولات لكل فصل. الأسماء والدرجات التفصيلية عند إدارة التدريب بس.</div>
-    <div id="lbr"><div class="empty">بجيب النتايج…</div></div>`;
+    <div id="lbr"><div class="empty">بجيب النتايج…</div></div>
+    <div id="wqsec" hidden></div>`;
 }
 function fillLeaderboard(){
+  fillWayground();
   const b=document.getElementById('lbr'); if(!b) return;
   scoresEndpoint().then(function(url){
     if(!url){ b.innerHTML='<div class="empty">لوحة النتائج لسه مش متوصلة بالخدمة. أول ما تتوصل هتظهر هنا.</div>'; return; }
@@ -2261,6 +2263,36 @@ function fillLeaderboard(){
       }).join('');
     });
   }).catch(function(){ b.innerHTML='<div class="empty">مش قادر أجيب النتايج دلوقتي.</div>'; });
+}
+
+const WQ_MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function wqWhen(iso){
+  const d=new Date(iso); if(!iso||isNaN(d.getTime())) return '';
+  let h=d.getHours(); const ap=h<12?'ص':'م'; h=h%12||12;
+  const mm=String(d.getMinutes()).padStart(2,'0');
+  return arNum(d.getDate()+' '+WQ_MON[d.getMonth()]+' · '+h+':'+mm+' '+ap);
+}
+function fillWayground(){
+  const box=document.getElementById('wqsec'); if(!box) return;
+  fetch('data/wayground.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    const list=(j&&j.quizzes)||[];
+    if(!list.length) return;
+    const when=wqWhen(j&&j.updated);
+    box.innerHTML='<h2 class="sec">كويزات Wayground</h2>'+
+      (when?'<div class="note">آخر تحديث: '+esc(when)+'</div>':'')+
+      list.map(function(q){
+        const bits=[];
+        if(typeof q.participants==='number') bits.push(arNum(q.participants)+' مشارك');
+        if(typeof q.questions==='number') bits.push(arNum(q.questions)+' سؤال');
+        if(typeof q.avg==='number') bits.push('متوسط دقة '+arNum(q.avg)+'٪');
+        return '<div class="ipcard"><h3>'+esc(q.title||q.k||'')+'</h3>'+
+          (bits.length?'<div class="ipdate">'+esc(bits.join(' · '))+'</div>':'')+
+          '<div class="ipdate">كود الدخول <span class="vcode">'+esc(q.code||'')+'</span></div>'+
+          '<div class="actions"><a class="btn" href="'+esc(q.url||'')+'" target="_blank" rel="noopener">افتح الكويز</a></div></div>';
+      }).join('')+
+      '<div class="count">أرقام Wayground بتتحدث لما نطلبها</div>';
+    box.hidden=false;
+  }).catch(function(){});
 }
 
 const LIBBOOKS=[

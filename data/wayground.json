@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-10T13:08:23+02:00",
+ "quizzes": [
+  {
+   "k": "OVR",
+   "title": "كويز الإبلاغ عن الأحداث العارضة (OVR)",
+   "code": "59874475",
+   "url": "https://wayground.com/join?gc=59874475",
+   "participants": 108,
+   "questions": 25,
+   "avg": 40
+  },
+  {
+   "k": "EQR",
+   "title": "متطلبات الجودة الأساسية (EQR) — بنك أسئلة",
+   "code": "55396011",
+   "url": "https://wayground.com/join?gc=55396011",
+   "participants": 2,
+   "questions": 25,
+   "avg": 46
+  }
+ ]
+}
