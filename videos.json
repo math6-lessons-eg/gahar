@@ -647,11 +647,14 @@
   "v": "3547631"
  },
  "IMT.02": {
-  "ep": 904,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP904-IMT02.mp4",
+  "ep": 1065,
+  "n": 346,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1065-IMT02.mp4",
+  "thumb": "thumbs/ep1065.webp",
   "title": "خطة إدارة المعلومات والترميز الإكلينيكي",
-  "size": 3821693,
-  "v": "3821693"
+  "size": 4157038,
+  "dur": "2:49",
+  "v": "4157038"
  },
  "EFS.13": {
   "ep": 854,
