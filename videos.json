@@ -1602,11 +1602,14 @@
   "v": "3371773"
  },
  "IMT.09": {
-  "ep": 911,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP911-IMT09.mp4",
+  "ep": 1072,
+  "n": 353,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1072-IMT09.mp4",
+  "thumb": "thumbs/ep1072.webp",
   "title": "مراجعة الملف الطبي",
-  "size": 2827201,
-  "v": "2827201"
+  "size": 2657945,
+  "dur": "1:45",
+  "v": "2657945"
  },
  "IMT.10": {
   "ep": 912,
