@@ -1926,14 +1926,15 @@ function fillQuizIndex(){
     if(!secs.length){ b.innerHTML='<div class="empty">مفيش كويزات لسه.</div>'; return; }
     QZFILES={};
     b.innerHTML=secs.map(function(sec){
-      const cards=((sec.chapters)||[]).map(function(c){
+      const trn=String(sec.code||'')==='train';
+      const cards=((sec.chapters)||[]).map(function(c,ix){
         const code=String(c.code||'').toUpperCase();
         QZFILES[code]=c.file||('quiz/'+code.toLowerCase()+'.json');
         const link=quizLink(code);
         const msg='كويز '+(c.title||code)+'\nاللينك: '+link+'\nافتحوه وابدأوا الأسئلة';
         return `<div class="qzci">
           <a class="qzc" href="#/qz/${esc(code.toLowerCase())}">
-            <b>${esc(c.title||code)}</b>
+            <b>${trn?arNum(ix+1)+'. ':''}${esc(c.title||code)}</b>
             <span>${arNum(c.n||20)} سؤال · ${esc(c.sub||'تصحيح فوري وسبب من المعيار')}</span>
             <span class="qzcode" dir="ltr">${esc(code)}</span>
           </a>
@@ -1986,10 +1987,11 @@ function quizFile(key){
   if(QZFILES[key]) return Promise.resolve(QZFILES[key]);
   return fetch('quiz/index.json?v=2&t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
     ((j&&j.sections)||[]).forEach(function(sec){
-      ((sec.chapters)||[]).forEach(function(c){
+      var trn=String(sec.code||'')==='train';
+      ((sec.chapters)||[]).forEach(function(c,ix){
         var _k=String(c.code||'').toUpperCase();
         QZFILES[_k]=c.file||('quiz/'+String(c.code||'').toLowerCase()+'.json');
-        if(c.title) QZTITLES[_k]=String(c.title);
+        if(c.title) QZTITLES[_k]=(trn?arNum(ix+1)+'. ':'')+String(c.title);
       });
     });
     return QZFILES[key]||('quiz/units/'+key.toLowerCase()+'.json');
