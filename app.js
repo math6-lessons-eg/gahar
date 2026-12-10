@@ -97,7 +97,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='151';
+  const V='152';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -557,6 +557,7 @@ const nAr=(n,one,many)=> (n>=3 && n<=10) ? (n+' '+many) : (n+' '+one);
 function thumbEp(ep,part){ return ep?('thumbs/ep'+ep+(part?('-p'+part):'')+'.webp'):''; }
 function thumbUk(key){ return key?('thumbs/u-'+String(key).replace(/\./g,'')+'.webp'):''; }
 const IMGICONS={MR:'icons/mr.svg',RSK:'icons/rsk.svg',OVR:'icons/ovr.svg'};
+if(!ICONS.INT) ICONS.INT=ICONS.S2A||ICONS.LEC||'';
 function chapIcon(code){ if(IMGICONS[code]) return `<img class="icimg" src="${IMGICONS[code]}" alt="" aria-hidden="true">`; const p=ICONS[code]; return p?`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`:''; }
 
 const EXTRA_CH=['GSR','APP','RSK','OVR'];
