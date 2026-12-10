@@ -699,11 +699,14 @@
   "v": "4951639"
  },
  "OGM.14": {
-  "ep": 874,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP874-OGM14.mp4",
+  "ep": 1035,
+  "n": 316,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1035-OGM14.mp4",
+  "thumb": "thumbs/ep1035.webp",
   "title": "بناء ثقافة السلامة والجودة داخل المستشفى",
-  "size": 5129524,
-  "v": "5129524"
+  "size": 4023308,
+  "dur": "2:44",
+  "v": "4023308"
  },
  "CAI.01": {
   "ep": 878,
@@ -1010,11 +1013,14 @@
   "v": "2767879"
  },
  "OGM.15": {
-  "ep": 875,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP875-OGM15.mp4",
+  "ep": 1036,
+  "n": 317,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1036-OGM15.mp4",
+  "thumb": "thumbs/ep1036.webp",
   "title": "إنشاء إطار لضمان الإدارة الأخلاقية",
-  "size": 3195031,
-  "v": "3195031"
+  "size": 2919894,
+  "dur": "1:55",
+  "v": "2919894"
  },
  "CAI.06": {
   "ep": 883,
