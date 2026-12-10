@@ -886,11 +886,14 @@
   "v": "2728410"
  },
  "CAI.04": {
-  "ep": 881,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP881-CAI04.mp4",
+  "ep": 1042,
+  "n": 323,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1042-CAI04.mp4",
+  "thumb": "thumbs/ep1042.webp",
   "title": "أنشطة المشاركة المجتمعية",
-  "size": 2561385,
-  "v": "2561385"
+  "size": 2354205,
+  "dur": "1:37",
+  "v": "2354205"
  },
  "OGM.09": {
   "ep": 1030,
