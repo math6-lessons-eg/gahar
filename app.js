@@ -1643,8 +1643,6 @@ function morePage(){
   const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21v-4.6a8 8 0 0 1 16 0V21" fill="none" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/><rect x="11" y="21" width="26" height="18.5" rx="5" fill="none" stroke="#2f5f9e" stroke-width="3.2"/><circle cx="24" cy="29" r="2.6" fill="#2f5f9e"/><path d="M24 31.4v4.2" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/></svg>';
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المزيد</div>
     <section class="hero"><h1>المزيد</h1><p>صفحات وإعدادات مش جزء من التصفح اليومي.</p></section>
-    <div class="booksec"><a class="bookcard" href="stats.html" target="_blank" rel="noopener noreferrer"><span class="ich">${lock}</span><span class="bx"><b>إحصائيات التطبيق</b><span>صفحة خاصة بكلمة سر · تفتح في تاب جديد</span></span><span class="uch">\u2039</span></a></div>
-    <p class="note2">صفحة الإحصائيات محمية بكلمة سر، مش مفهرسة في جوجل، ومش بتظهر في أي قائمة تانية في التطبيق.</p>
     <h2 class="sec">تقدمك</h2>
     <div class="pgcard">
       <b>تقدمك</b>
