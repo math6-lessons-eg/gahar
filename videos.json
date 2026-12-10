@@ -1917,31 +1917,43 @@
  },
  "PCC.05": {
   "ep": 743,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP743-PCC05.mp4",
+  "n": 395,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1114-PCC05.mp4",
+  "thumb": "thumbs/ep743.webp",
   "title": "التواصل مع الفريق الصحي",
-  "size": 3872213,
-  "v": "3872213"
+  "size": 2854263,
+  "dur": "1:56",
+  "v": "2854263"
  },
  "PCC.06": {
   "ep": 744,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP744-PCC06.mp4",
+  "n": 396,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1115-PCC06.mp4",
+  "thumb": "thumbs/ep744.webp",
   "title": "مواد التثقيف الصحي متاحة",
-  "size": 3766712,
-  "v": "3766712"
+  "size": 2736023,
+  "dur": "1:42",
+  "v": "2736023"
  },
  "PCC.07": {
   "ep": 745,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP745-PCC07.mp4",
+  "n": 397,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1116-PCC07.mp4",
+  "thumb": "thumbs/ep745.webp",
   "title": "تثقيف المرضى وأسرهم",
-  "size": 3428461,
-  "v": "3428461"
+  "size": 2963148,
+  "dur": "2:03",
+  "v": "2963148"
  },
  "PCC.08": {
   "ep": 746,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP746-PCC08.mp4",
+  "n": 398,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1117-PCC08.mp4",
+  "thumb": "thumbs/ep746.webp",
   "title": "الموافقة المستنيرة",
-  "size": 3648466,
-  "v": "3648466"
+  "size": 3006627,
+  "dur": "2:03",
+  "v": "3006627"
  },
  "PCC.09": {
   "ep": 747,
