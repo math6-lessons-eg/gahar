@@ -1877,31 +1877,43 @@
  },
  "PCC.01": {
   "ep": 739,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP739-PCC01.mp4",
+  "n": 391,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1110-PCC01.mp4",
+  "thumb": "thumbs/ep739.webp",
   "title": "ثقافة محورها المريض",
-  "size": 4979162,
-  "v": "4979162"
+  "size": 3417081,
+  "dur": "2:21",
+  "v": "3417081"
  },
  "PCC.02": {
   "ep": 740,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP740-PCC02.mp4",
+  "n": 392,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1111-PCC02.mp4",
+  "thumb": "thumbs/ep740.webp",
   "title": "حقوق المرضى وأسرهم",
-  "size": 4591614,
-  "v": "4591614"
+  "size": 3512879,
+  "dur": "2:29",
+  "v": "3512879"
  },
  "PCC.03": {
   "ep": 741,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP741-PCC03.mp4",
+  "n": 393,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1112-PCC03.mp4",
+  "thumb": "thumbs/ep741.webp",
   "title": "مسؤوليات المرضى وأسرهم",
-  "size": 4136124,
-  "v": "4136124"
+  "size": 3238215,
+  "dur": "2:07",
+  "v": "3238215"
  },
  "PCC.04": {
   "ep": 742,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP742-PCC04.mp4",
+  "n": 394,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1113-PCC04.mp4",
+  "thumb": "thumbs/ep742.webp",
   "title": "موافقة الدخول",
-  "size": 4121948,
-  "v": "4121948"
+  "size": 2565897,
+  "dur": "1:44",
+  "v": "2565897"
  },
  "PCC.05": {
   "ep": 743,
