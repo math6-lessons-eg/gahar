@@ -1642,7 +1642,7 @@ function previewPage(code,kind){
   const ttl=(isX?'شرح ':'')+f.ar;
   const fv=isX?null:formVid(f.v);
   const fvsrc=fv?(fv.url+(fv.v?((fv.url.indexOf('?')>-1?'&':'?')+'v='+fv.v):'')):'';
-  const fvblk=fv?`<div class="pvvid"><video controls playsinline preload="metadata" poster="${esc(fv.thumb||'')}" src="${esc(fvsrc)}"></video><div class="pvvidmeta">فيديو الشرح${fv.dur?' · '+esc(fv.dur):''}</div></div>`:'';
+  const fvblk=fv?`<div class="pvvid"><video controls playsinline preload="metadata" poster="${esc(fv.thumb||'')}" src="${esc(fvsrc)}"></video><div class="pvvidmeta">فيديو الشرح${fv.dur?' · '+esc(fv.dur):''}${fv.size?' · '+arNum(Math.round(fv.size/1048576*10)/10)+' ميجا':''}</div><div class="actions"><button type="button" class="btn alt sbtn" id="offv" data-url="${esc(fv.url)}" onclick="offlineVideo(this)">نزّل الفيديو للمشاهدة أوفلاين</button></div></div>`:'';
   return `<div class="pvwrap">
     <div class="pvbar">
       <button onclick="if(history.length>1)history.back();else location.hash='#/frm'">\u2039 رجوع</button>
@@ -1652,6 +1652,35 @@ function previewPage(code,kind){
     ${fvblk}
     <iframe class="pvframe" src="${html}" title="${esc(ttl)}"></iframe>
   </div>`;
+}
+
+/* تنزيل فيديو الشرح للمشاهدة أوفلاين: بيتخزن في كاش الجهاز (gv-videos) والـSW بيقدّمه من هناك. */
+async function offlineVideo(btn){
+  if(!btn) return;
+  const url=btn.getAttribute('data-url')||'';
+  if(!url) return;
+  const label='نزّل الفيديو للمشاهدة أوفلاين';
+  if(!('caches' in window)){ btn.textContent='المتصفح ده مش بيدعم التنزيل للأوفلاين'; return; }
+  try{
+    const c=await caches.open('gv-videos');
+    const hit=await c.match(url,{ignoreSearch:true});
+    if(hit){ await c.delete(url); btn.textContent=label; btn.classList.remove('ok'); return; }
+    btn.disabled=true; btn.textContent='بينزل… سيبي الصفحة مفتوحة';
+    const r=await fetch(url);
+    if(!r.ok) throw new Error('http '+r.status);
+    await c.put(url, r.clone());
+    btn.disabled=false; btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok');
+  }catch(e){
+    btn.disabled=false; btn.textContent='التنزيل فشل — جرّبي تاني والنت شغال';
+  }
+}
+async function offlineVideoInit(){
+  const btn=document.getElementById('offv'); if(!btn) return;
+  try{
+    const c=await caches.open('gv-videos');
+    const hit=await c.match(btn.getAttribute('data-url')||'',{ignoreSearch:true});
+    if(hit){ btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok'); }
+  }catch(e){}
 }
 
 function formsOf(ch){
@@ -2482,7 +2511,7 @@ function route(){
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
   else if(a==='mr'&&b==='p') html=guideIndex();
   else if(a==='mr') html=mrPage();
-  else if(a==='f'&&b) html=previewPage(b,c);
+  else if(a==='f'&&b){ html=previewPage(b,c); setTimeout(function(){ try{ offlineVideoInit(); }catch(e){} },0); }
   else if(a==='p'&&b) html=handoutPage(b);
   else if(a==='h') html=home();
   else if(a==='quiz'){ location.replace('#/qz'); return; }
