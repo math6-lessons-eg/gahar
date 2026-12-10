@@ -114,9 +114,15 @@
     try{ var o=JSON.parse(s), at=o&&Number(o.at); return !!(at&&(Date.now()-at)<WAIT); }
     catch(e){ return false; }
   }
+  /* #/p ورقة الهاندأوت و#/f عارض الفورم: صفحات طباعة/عرض، مش تصفح، فالكارت مايظهرش فيها */
+  function skipRoute(){
+    var a=(location.hash||'').replace(/^#\/?/,'').split('/')[0]||'';
+    return a==='p'||a==='f';
+  }
   function eligible(){
     if(done||permDenied) return false;
     if(seen()) return false;
+    if(skipRoute()) return false;
     if(rd('gloc')) return false;
     if(snoozed()) return false;
     if(document.body&&document.body.classList.contains('pv')) return false;
