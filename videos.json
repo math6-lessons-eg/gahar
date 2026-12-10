@@ -557,11 +557,14 @@
   "v": "2730477"
  },
  "OGM.08": {
-  "ep": 868,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP868-OGM08.mp4",
+  "ep": 1029,
+  "n": 310,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1029-OGM08.mp4",
+  "thumb": "thumbs/ep1029.webp",
   "title": "تحديد مسؤوليات قيادات المستشفى ومساءلتهم",
-  "size": 4464850,
-  "v": "4464850"
+  "size": 3572938,
+  "dur": "2:26",
+  "v": "3572938"
  },
  "OGM.12": {
   "ep": 872,
@@ -968,11 +971,14 @@
   "v": "3317911"
  },
  "OGM.07": {
-  "ep": 867,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP867-OGM07.mp4",
+  "ep": 1028,
+  "n": 309,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1028-OGM07.mp4",
+  "thumb": "thumbs/ep1028.webp",
   "title": "تطوير الخطط التشغيلية اللي بتحقق أهداف الخطة الاستراتيجية",
-  "size": 3239915,
-  "v": "3239915"
+  "size": 2359992,
+  "dur": "1:32",
+  "v": "2359992"
  },
  "OGM.11": {
   "ep": 871,
