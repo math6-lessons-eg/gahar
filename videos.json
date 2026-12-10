@@ -617,11 +617,14 @@
   "v": "2424503"
  },
  "WFM.07": {
-  "ep": 892,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP892-WFM07.mp4",
+  "ep": 1053,
+  "n": 334,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1053-WFM07.mp4",
+  "thumb": "thumbs/ep1053.webp",
   "title": "برنامج التهيئة",
-  "size": 3931413,
-  "v": "3931413"
+  "size": 3304659,
+  "dur": "2:08",
+  "v": "3304659"
  },
  "WFM.11": {
   "ep": 896,
@@ -1082,11 +1085,14 @@
   "v": "3016201"
  },
  "WFM.06": {
-  "ep": 891,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP891-WFM06.mp4",
+  "ep": 1052,
+  "n": 333,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1052-WFM06.mp4",
+  "thumb": "thumbs/ep1052.webp",
   "title": "ملف العامل",
-  "size": 3683797,
-  "v": "3683797"
+  "size": 2890193,
+  "dur": "2:00",
+  "v": "2890193"
  },
  "WFM.10": {
   "ep": 895,
