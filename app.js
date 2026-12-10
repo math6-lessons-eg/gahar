@@ -2035,6 +2035,7 @@ function quizRender(){
   const b=document.getElementById('qzr'); if(!b||!QZ) return;
   const n=QZ.qs.length, k=QZ.i, q=QZ.qs[k], pick=QZ.pick[k], done=pick!==null;
   const bar=Math.round(((k+(done?1:0))/n)*100);
+  const nmOk=String(QZ.name||'').trim().length>0;
   const opts=q.opts.map((o,j)=>{
     let cls='qzopt';
     if(done){ if(j===q.a) cls+=' ok'; else if(j===pick) cls+=' no'; else cls+=' dim'; }
@@ -2042,7 +2043,6 @@ function quizRender(){
   }).join('');
   const fb=done?`<div class="qzfb ${pick===q.a?'good':'bad'}"><b>${pick===q.a?'إجابة صح':'إجابة غلط'}</b><span>${esc(q.why)}</span><span class="qzref">${esc(qzRef(q,QZ.credit))}</span></div>`:'';
   const next=done?`<div class="actions"><button type="button" class="btn" onclick="quizNext()">${k===n-1?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`:'';
-  const nmOk=String(QZ.name||'').trim().length>0;
   const namebox=k===0?`<div class="qzcard"><div class="qzstd">اسمك</div><div class="qzq" style="font-size:15px">مطلوب — بيتسجل مع إجاباتك في شيت إدارة سلامة المرضى عشان يتابعوا مستواك، ومفيش حد تاني بيشوفه.</div><input class="libq" id="qzname" type="text" maxlength="30" autocomplete="off" placeholder="اكتب اسمك" value="${esc(QZ.name||'')}" oninput="quizName(this.value)">${nmOk?'':'<div class="note" id="qznameerr">اكتب اسمك الأول عشان نتابع نتيجتك</div>'}</div>`:'';
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
