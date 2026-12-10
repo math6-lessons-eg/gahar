@@ -1792,11 +1792,14 @@
   "v": "2778383"
  },
  "ATH.04": {
-  "ep": 930,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP930-ATH04.mp4",
+  "ep": 1091,
+  "n": 372,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1091-ATH04.mp4",
+  "thumb": "thumbs/ep1091.webp",
   "title": "حقوق المريض في التعليم على السرير",
-  "size": 4336850,
-  "v": "4336850"
+  "size": 3821916,
+  "dur": "2:34",
+  "v": "3821916"
  },
  "ATH.05": {
   "ep": 931,
