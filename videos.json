@@ -738,11 +738,14 @@
   "v": "3296419"
  },
  "WFM.01": {
-  "ep": 886,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP886-WFM01.mp4",
+  "ep": 1047,
+  "n": 328,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1047-WFM01.mp4",
+  "thumb": "thumbs/ep1047.webp",
   "title": "توافق شؤون العاملين مع القوانين واللوائح",
-  "size": 2623928,
-  "v": "2623928"
+  "size": 2358805,
+  "dur": "1:34",
+  "v": "2358805"
  },
  "WFM.05": {
   "ep": 890,
