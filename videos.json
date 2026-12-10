@@ -607,11 +607,14 @@
   "v": "3243739"
  },
  "WFM.03": {
-  "ep": 888,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP888-WFM03.mp4",
+  "ep": 1049,
+  "n": 330,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1049-WFM03.mp4",
+  "thumb": "thumbs/ep1049.webp",
   "title": "عملية التوظيف الموحدة",
-  "size": 2676478,
-  "v": "2676478"
+  "size": 2424503,
+  "dur": "1:38",
+  "v": "2424503"
  },
  "WFM.07": {
   "ep": 892,
@@ -853,11 +856,14 @@
   "v": "4654178"
  },
  "WFM.04": {
-  "ep": 889,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP889-WFM04.mp4",
+  "ep": 1050,
+  "n": 331,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1050-WFM04.mp4",
+  "thumb": "thumbs/ep1050.webp",
   "title": "الوصف الوظيفي",
-  "size": 3341613,
-  "v": "3341613"
+  "size": 3366369,
+  "dur": "2:14",
+  "v": "3366369"
  },
  "IPC.02": {
   "ep": 857,
