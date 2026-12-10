@@ -795,11 +795,14 @@
   "v": "3414670"
  },
  "WFM.17": {
-  "ep": 902,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP902-WFM17.mp4",
+  "ep": 1063,
+  "n": 344,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1063-WFM17.mp4",
+  "thumb": "thumbs/ep1063.webp",
   "title": "ساعات العمل الآمنة والاحتراق الوظيفي",
-  "size": 3327774,
-  "v": "3327774"
+  "size": 2777084,
+  "dur": "1:51",
+  "v": "2777084"
  },
  "SAS.19": {
   "ep": 988,
