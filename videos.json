@@ -587,11 +587,14 @@
   "v": "2126786"
  },
  "CAI.03": {
-  "ep": 880,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP880-CAI03.mp4",
+  "ep": 1041,
+  "n": 322,
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1041-CAI03.mp4",
+  "thumb": "thumbs/ep1041.webp",
   "title": "تقييم احتياجات المجتمع",
-  "size": 4031567,
-  "v": "4031567"
+  "size": 2934289,
+  "dur": "2:01",
+  "v": "2934289"
  },
  "CAI.07": {
   "ep": 884,
