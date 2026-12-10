@@ -2034,7 +2034,7 @@ function quizRender(){
 }
 function quizCopyThis(btn){
   if(!QZ) return;
-  var msg='\u0643\u0648\u064a\u0632 '+(QZ.title||QZ.code)+'\n\u0627\u0644\u0644\u064a\u0646\u0643: '+quizLink(QZ.code)+'\n\u0627\u0641\u062a\u062d\u0648\u0647 \u0648\u0627\u0628\u062f\u0623\u0648\u0627 \u0627\u0644\u0623\u0633\u0626\u0644\u0629';
+  var msg='\u0643\u0648\u064a\u0632 '+String(QZ.title||QZ.code).replace(/^\u0643\u0648\u064a\u0632\s+/,'')+'\n\u0627\u0644\u0644\u064a\u0646\u0643: '+quizLink(QZ.code)+'\n\u0627\u0641\u062a\u062d\u0648\u0647 \u0648\u0627\u0628\u062f\u0623\u0648\u0627 \u0627\u0644\u0623\u0633\u0626\u0644\u0629';
   copyTextTo(msg,btn,'qzcopybox');
 }
 function quizPick(j){ if(!QZ) return; const k=QZ.i; if(QZ.pick[k]!==null) return; QZ.pick[k]=j; quizRender(); }
