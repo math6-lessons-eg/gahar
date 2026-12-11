@@ -401,63 +401,67 @@
  },
  "EFS.01": {
   "ep": 1002,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1002-EFS01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1237-EFS01.mp4",
   "title": "امتثال المرافق للقوانين وأكواد البناء",
-  "size": 6342985,
-  "v": "6342985",
-  "dur": "4:23"
+  "size": 4715457,
+  "v": 4715457,
+  "dur": "3:12"
  },
  "EFS.02": {
   "ep": 1003,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1003-EFS02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1238-EFS02.mp4",
   "title": "الإشراف والمراقبة بفريق مؤهل",
-  "size": 5668013,
-  "v": "5668013",
-  "dur": "3:51"
+  "size": 4013697,
+  "v": 4013697,
+  "dur": "2:45"
  },
  "EFS.03": {
   "ep": 729,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP729-EFS03.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1239-EFS03.mp4",
   "title": "خطة الحريق والإخلاء",
-  "size": 8011111,
-  "v": "8011111"
+  "size": 5181760,
+  "v": 5181760,
+  "dur": "3:41"
  },
  "EFS.04": {
   "ep": 730,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP730-EFS04.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1240-EFS04.mp4",
   "title": "تدريبات الحريق",
-  "size": 7976336,
-  "v": "7976336"
+  "size": 2920595,
+  "v": 2920595,
+  "dur": "2:00"
  },
  "EFS.05": {
   "ep": 1004,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1004-EFS05.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1241-EFS05.mp4",
   "title": "بيئة من غير تدخين",
-  "size": 4590125,
-  "v": "4590125",
-  "dur": "3:08"
+  "size": 2965086,
+  "v": 2965086,
+  "dur": "2:04"
  },
  "EFS.06": {
   "ep": 731,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP731-EFS06.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1242-EFS06.mp4",
   "title": "خطة إدارة المواد الخطرة والنفايات",
-  "size": 7986508,
-  "v": "7986508"
+  "size": 5100423,
+  "v": 5100423,
+  "dur": "3:31"
  },
  "EFS.07": {
   "ep": 732,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP732-EFS07.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1243-EFS07.mp4",
   "title": "خطة السلامة والأمن",
-  "size": 7794354,
-  "v": "7794354"
+  "size": 3888006,
+  "v": 3888006,
+  "dur": "2:37"
  },
  "EFS.08": {
   "ep": 1005,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1005-EFS08.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1244-EFS08.mp4",
   "title": "تقييم قبل الإنشاء",
-  "size": 4825965,
-  "v": "4825965",
-  "dur": "3:19"
+  "size": 3235894,
+  "v": 3235894,
+  "dur": "2:06"
  },
  "APC.01": {
   "ep": 1107,
@@ -528,10 +532,11 @@
  },
  "EFS.09": {
   "ep": 850,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP850-EFS09.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1245-EFS09.mp4",
   "title": "خطة أمن المستشفى",
-  "size": 4977877,
-  "v": "4977877"
+  "size": 3966697,
+  "v": 3966697,
+  "dur": "2:46"
  },
  "SAS.02": {
   "ep": 825,
@@ -567,10 +572,11 @@
  },
  "EFS.11": {
   "ep": 852,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP852-EFS11.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1247-EFS11.mp4",
   "title": "خطة المرافق الأساسية",
-  "size": 4506227,
-  "v": "4506227"
+  "size": 4117182,
+  "v": 4117182,
+  "dur": "2:54"
  },
  "IPC.01": {
   "ep": 856,
@@ -698,10 +704,11 @@
  },
  "EFS.13": {
   "ep": 854,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP854-EFS13.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1249-EFS13.mp4",
   "title": "خطة الاستعداد للطوارئ والكوارث",
-  "size": 5018545,
-  "v": "5018545"
+  "size": 5217323,
+  "v": 5217323,
+  "dur": "3:39"
  },
  "ICD.04": {
   "ep": 772,
@@ -862,10 +869,11 @@
  },
  "EFS.12": {
   "ep": 853,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP853-EFS12.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1248-EFS12.mp4",
   "title": "خدمات المياه",
-  "size": 3287679,
-  "v": "3287679"
+  "size": 3236000,
+  "v": 3236000,
+  "dur": "2:13"
  },
  "MMS.07": {
   "ep": 849,
@@ -1075,10 +1083,11 @@
  },
  "EFS.10": {
   "ep": 851,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP851-EFS10.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1246-EFS10.mp4",
   "title": "خطة المعدات الطبية",
-  "size": 4599824,
-  "v": "4599824"
+  "size": 4732909,
+  "v": 4732909,
+  "dur": "3:19"
  },
  "IPC.04": {
   "ep": 859,
@@ -1099,10 +1108,11 @@
  },
  "EFS.14": {
   "ep": 855,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP855-EFS14.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1250-EFS14.mp4",
   "title": "الاستدامة البيئية",
-  "size": 3317911,
-  "v": "3317911"
+  "size": 3478747,
+  "v": 3478747,
+  "dur": "2:28"
  },
  "OGM.07": {
   "ep": 1028,
