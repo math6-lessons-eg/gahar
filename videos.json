@@ -513,10 +513,11 @@
  },
  "DAS.23": {
   "ep": 816,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP816-DAS23.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1188-DAS23.mp4",
   "title": "برنامج سلامة المعمل",
-  "size": 4481515,
-  "v": "4481515"
+  "size": 4060021,
+  "v": "4060021",
+  "dur": "2:50"
  },
  "EFS.09": {
   "ep": 850,
