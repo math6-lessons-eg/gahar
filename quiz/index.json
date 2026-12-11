@@ -89,6 +89,12 @@
      "title": "قوة العمل (WFM)",
      "n": 25,
      "file": "quiz/hospital/WFM.json"
+    },
+    {
+     "code": "H-IMT",
+     "title": "إدارة المعلومات والتقنية (IMT)",
+     "n": 23,
+     "file": "quiz/hospital/IMT.json"
     }
    ]
   },
