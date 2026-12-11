@@ -1487,10 +1487,11 @@
  },
  "DAS.20": {
   "ep": 813,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP813-DAS20.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1185-DAS20.mp4",
   "title": "مرحلة ما بعد الفحص في المعمل",
-  "size": 4672872,
-  "v": "4672872"
+  "size": 2959866,
+  "v": "2959866",
+  "dur": "2:02"
  },
  "SAS.03": {
   "ep": 826,
