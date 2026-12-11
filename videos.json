@@ -345,59 +345,59 @@
  },
  "MMS.05": {
   "ep": 992,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP992-MMS05.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1224-MMS05.mp4",
   "title": "أدوية الطوارئ",
-  "size": 3897576,
-  "v": "3897576",
-  "dur": "2:36"
+  "size": 2663641,
+  "v": "2663641",
+  "dur": "1:47"
  },
  "MMS.08": {
   "ep": 993,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP993-MMS08.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1227-MMS08.mp4",
   "title": "سحب الأدوية",
-  "size": 4390571,
-  "v": "4390571",
-  "dur": "2:55"
+  "size": 3147340,
+  "v": "3147340",
+  "dur": "2:09"
  },
  "MMS.09": {
   "ep": 994,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP994-MMS09.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1228-MMS09.mp4",
   "title": "الأدوية اللي محتاجة معاملة خاصة",
-  "size": 4244037,
-  "v": "4244037",
-  "dur": "2:54"
+  "size": 2675538,
+  "v": "2675538",
+  "dur": "1:47"
  },
  "MMS.12": {
   "ep": 996,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP996-MMS12.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1231-MMS12.mp4",
   "title": "مراجعة الوصف قبل الصرف",
-  "size": 4595028,
-  "v": "4595028",
-  "dur": "3:06"
+  "size": 3745301,
+  "v": "3745301",
+  "dur": "2:32"
  },
  "MMS.13": {
   "ep": 997,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP997-MMS13.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1232-MMS13.mp4",
   "title": "التحضير الآمن للأدوية",
-  "size": 5629093,
-  "v": "5629093",
-  "dur": "3:51"
+  "size": 3922891,
+  "v": "3922891",
+  "dur": "2:48"
  },
  "MMS.14": {
   "ep": 998,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP998-MMS14.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1233-MMS14.mp4",
   "title": "الصرف حسب القانون واللوائح",
-  "size": 4206508,
-  "v": "4206508",
-  "dur": "2:50"
+  "size": 3088568,
+  "v": "3088568",
+  "dur": "2:05"
  },
  "MMS.17": {
   "ep": 1001,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1001-MMS17.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1236-MMS17.mp4",
   "title": "أخطاء الدواء والأحداث الوشيكة",
-  "size": 5302853,
-  "v": "5302853",
-  "dur": "3:39"
+  "size": 4425616,
+  "v": "4425616",
+  "dur": "3:10"
  },
  "EFS.01": {
   "ep": 1002,
@@ -559,10 +559,11 @@
  },
  "MMS.06": {
   "ep": 848,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP848-MMS06.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1225-MMS06.mp4",
   "title": "أدوية الخطورة العالية والإلكتروليتات المركزة",
-  "size": 4791325,
-  "v": "4791325"
+  "size": 3424131,
+  "v": "3424131",
+  "dur": "2:20"
  },
  "EFS.11": {
   "ep": 852,
@@ -868,10 +869,11 @@
  },
  "MMS.07": {
   "ep": 849,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP849-MMS07.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1226-MMS07.mp4",
   "title": "الأدوية المتشابهة شكلًا أو نطقًا",
-  "size": 4309634,
-  "v": "4309634"
+  "size": 3990418,
+  "v": "3990418",
+  "dur": "2:45"
  },
  "OGM.05": {
   "ep": 1026,
@@ -1230,10 +1232,11 @@
  },
  "MMS.10": {
   "ep": 724,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP724-MMS10.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1229-MMS10.mp4",
   "title": "مطابقة الأدوية عند انتقالات الرعاية",
-  "size": 7017571,
-  "v": "7017571"
+  "size": 4365272,
+  "v": "4365272",
+  "dur": "2:57"
  },
  "ICD.12": {
   "ep": 713,
@@ -1617,27 +1620,27 @@
  },
  "MMS.11": {
   "ep": 995,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP995-MMS11.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1230-MMS11.mp4",
   "title": "الطلب والوصف وكتابة الأدوية",
-  "size": 5671344,
-  "v": "5671344",
-  "dur": "3:49"
+  "size": 4372681,
+  "v": "4372681",
+  "dur": "3:02"
  },
  "MMS.15": {
   "ep": 999,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP999-MMS15.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1234-MMS15.mp4",
   "title": "الإعطاء حسب القانون واللوائح",
-  "size": 4735684,
-  "v": "4735684",
-  "dur": "3:14"
+  "size": 3802901,
+  "v": "3802901",
+  "dur": "2:41"
  },
  "MMS.16": {
   "ep": 1000,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1000-MMS16.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1235-MMS16.mp4",
   "title": "متابعة تأثير الدواء",
-  "size": 4476112,
-  "v": "4476112",
-  "dur": "2:57"
+  "size": 3365721,
+  "v": "3365721",
+  "dur": "2:21"
  },
  "IPC.21": {
   "ep": 1021,
