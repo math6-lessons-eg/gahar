@@ -31,7 +31,7 @@ function exportProgress(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
   const st=document.getElementById('pgstat');
-  if(st) st.textContent='اتصدّر ملف التقدم — احتفظي بيه في مكان آمن (واتساب لنفسك أو درايف).';
+  if(st) st.textContent='اتصدّر ملف التقدم — احتفظ بيه في مكان آمن (واتساب لنفسك أو درايف).';
 }
 function importProgress(input){
   const f=input.files&&input.files[0]; if(!f) return;
@@ -90,15 +90,15 @@ function vsrcOf(pt){return pt.url+(pt.v?(pt.url.indexOf("?")>-1?"&":"?")+"v="+pt
 function vrow(wk,url,size){
   const w=isWatched(wk), d=isDownloaded(url);
   return `<div class="vrow">
-    <button class="vbtn${w?' on':''}" onclick="toggleWatch('${wk}')">${w?'\u2713 شوهد':'علّمي كمشاهَد'}</button>
-    ${d?`<button class="vbtn dl" onclick="unDlVideo('${url}')">محفوظ أوفلاين \u2713 · امسحي التحميل</button>`
+    <button class="vbtn${w?' on':''}" onclick="toggleWatch('${wk}')">${w?'\u2713 شوهد':'علّم كمشاهَد'}</button>
+    ${d?`<button class="vbtn dl" onclick="unDlVideo('${url}')">محفوظ أوفلاين \u2713 · امسح التحميل</button>`
        :`<button class="vbtn alt" onclick="dlVideo('${url}')">تحميل للمشاهدة أوفلاين${size?' · '+fmtSize(size):''}</button>`}
   </div>`;
 }
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='236';
+  const V='237';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -321,7 +321,7 @@ function unitsPage(){
   const serRow=ser.length?`<div class="list"><a class="row" href="#/u/c/SER"><img class="rthumb" src="thumbs/u-SER.webp" alt="" loading="lazy"><span class="code">مدخل</span><span class="tt">${esc(unitTitle(ser[0]))}<span class="tags"><span class="tag v">فيديو</span></span></span></a></div>`:'';
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
-      <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختاري الفصل تشوفي معاييره وفيديوهاته.</p></section>
+      <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختار الفصل تشوف معاييره وفيديوهاته.</p></section>
     ${quizEntryCard()}
     ${serRow}
     <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
@@ -363,7 +363,7 @@ function unitPage(key){
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
   const vids=`<img class="vthumb" src="${thumbUk(u.key)}" alt="" width="640" height="360">`+list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
-  const ubtns=`<div class="actions"><button class="btn alt sbtn" onclick="shareStd(this,'u/s/${esc(u.key)}')">انسخي اللينك</button><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة</button></div>`;
+  const ubtns=`<div class="actions"><button class="btn alt sbtn" onclick="shareStd(this,'u/s/${esc(u.key)}')">انسخ اللينك</button><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة</button></div>`;
   const bp=(PAGES.U||{})[u.key];
   const bps=bp?printedPage('u',bp):0;
   const stds=unitStdList(u.ch).stds.map(x=>({key:x.key,label:x.key+' — '+x.title}));
@@ -613,7 +613,7 @@ function hospRoute(h){ return routeSection(h)==='h'; }
 function remember(a,h){ const href='#/'+h; const side=routeSection(href); if(!side) return; try{ const o=lastRoutes(); o[side]=href; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
 const BOOKS=[
- {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحيه واقرئي منه أو روحي لصفحة معينة'},
+ {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحه واقرأ منه أو روح لصفحة معينة'},
  {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'},
  {key:'ph',file:'prov-hospitals.pdf',ready:true,entry:1,title:'دليل الاعتماد المبدئي — المستشفيات',sub:'معايير الاعتماد المبدئي للمستشفيات 2025 · النسخة العربية الرسمية'},
  {key:'pu',file:'prov-phc.pdf',ready:true,entry:5,title:'دليل الاعتماد المبدئي — الرعاية الأولية',sub:'معايير الاعتماد المبدئي لوحدات الرعاية الأولية 2025 · النسخة العربية الرسمية'}
@@ -650,7 +650,7 @@ function bookPage(side,page){
         ${n>1?`<a class="btn alt" href="#/b/${side}/${n-1}">\u2039 الصفحة السابقة</a>`:''}
         <a class="btn alt" href="#/b/${side}/${n+1}">الصفحة التالية \u203a</a>
       </div>
-      <div class="note">صفحة ${sp} من ${esc(b.title)} — رقم الصفحة المطبوع في الدليل. لو الصفحة مش ظاهرة جوه التطبيق، اضغطي «افتح الصفحة في عارض الملفات».</div>
+      <div class="note">صفحة ${sp} من ${esc(b.title)} — رقم الصفحة المطبوع في الدليل. لو الصفحة مش ظاهرة جوه التطبيق، اضغط «افتح الصفحة في عارض الملفات».</div>
     </section>`;
 }
 
@@ -693,12 +693,12 @@ function start(){
         ${extra||''}
         ${back?`<span class="tlast">آخر مكان: ${esc(placeLabel(back))}</span>`:''}
       </a>
-      ${back?`<a class="cfresh" href="${root}">ارجعي للرئيسية</a>`:''}
+      ${back?`<a class="cfresh" href="${root}">ارجع للرئيسية</a>`:''}
     </div>`;
   };
   return `<section class="hero hstart">
       <h1>جهار في جيبك</h1>
-      <p>معايير جهار GAHAR 2025 — اختاري القسم اللي عايزة تبدأي منه</p>
+      <p>معايير جهار GAHAR 2025 — اختار القسم اللي عايز تبدأ منه</p>
     </section>
     ${quizEntryCard()}
     <div class="stiles">
@@ -927,8 +927,8 @@ function standard(key){
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
       ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${formVid(fm.v)?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
       <div class="actions">
-        <button class="btn alt sbtn" onclick="shareStd(this,'${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}')">انسخي اللينك</button>
-        <button class="btn alt sbtn" onclick="shareWa('${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}','${esc(s.ar||s.code)}')">شاركي على واتساب</button>
+        <button class="btn alt sbtn" onclick="shareStd(this,'${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}')">انسخ اللينك</button>
+        <button class="btn alt sbtn" onclick="shareWa('${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}','${esc(s.ar||s.code)}')">شارك على واتساب</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
       ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
@@ -1145,7 +1145,7 @@ function videosPage(){
   const note=empty.length?`<div class="count">فصول لسه ملهاش فيديو (${empty.length}): ${empty.map(c=>esc(c)).join(' · ')} — هتتضاف أول ما تتنزل.</div>`:'';
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
-      <p>${nAr(eps.length,'فيديو','فيديو')} — منها ${nAr(eps.filter(x=>x.ep).length,'حلقة','حلقة')} مرقّمة، مرتبة على ${nAr(filled.length,'قسم','أقسام')} فيها فيديوهات — منهم ${nAr(chapCount(),'فصل','فصل')} من الكتاب، والباقي الجزء الافتتاحي وأقسام إضافية. اختاري الفصل تشوف فيديوهاته بالترتيب.</p></section>
+      <p>${nAr(eps.length,'فيديو','فيديو')} — منها ${nAr(eps.filter(x=>x.ep).length,'حلقة','حلقة')} مرقّمة، مرتبة على ${nAr(filled.length,'قسم','أقسام')} فيها فيديوهات — منهم ${nAr(chapCount(),'فصل','فصل')} من الكتاب، والباقي الجزء الافتتاحي وأقسام إضافية. اختار الفصل تشوف فيديوهاته بالترتيب.</p></section>
     ${groups['INT']?`<h2 class="sec">الجزء الافتتاحي — ${nAr(groups['INT'].length,'حلقة','حلقات')} من ص٦ لص١٦، بتتفرج قبل الفصول</h2>`:''}
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
@@ -1254,7 +1254,7 @@ function handout(key){
     <div class="ph-ch">${esc(chName)}</div>
     <div class="ph-meta">
       <span class="ph-pg">${esc(page)}</span>
-      <span class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<span class="ph-url">${esc(vurl||'')}</span><span class="ph-url">${esc(absUrl(path))}</span><span class="ph-lnks noprint">${vurl?`<a class="btn alt" href="${esc(vurl)}" target="_blank" rel="noopener">افتحي الفيديو</a>`:''}<a class="btn alt" href="${esc(absUrl(path))}">لينك الورقة</a></span></span>
+      <span class="ph-vid">${vurl?'الفيديو:':'مفيش فيديو للمعيار ده'}<span class="ph-url">${esc(vurl||'')}</span><span class="ph-url">${esc(absUrl(path))}</span><span class="ph-lnks noprint">${vurl?`<a class="btn alt" href="${esc(vurl)}" target="_blank" rel="noopener">افتح الفيديو</a>`:''}<a class="btn alt" href="${esc(absUrl(path))}">لينك الورقة</a></span></span>
     </div>
     ${stmt?`<h2 class="ph-h">نص المعيار</h2><div class="ph-stmt" dir="ltr">${esc(stmt)}</div>`:''}
     ${body?`<h2 class="ph-h">السياسة الاسترشادية</h2><div class="ph-body">${body}</div>`:''}
@@ -1269,7 +1269,7 @@ function handoutPage(key){
   return `<div class="handout">${h}
     <div class="ph-actions noprint">
       <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
-      <button class="btn alt sbtn" onclick="shareStd(this,'p/${esc(k)}')">انسخي اللينك</button>
+      <button class="btn alt sbtn" onclick="shareStd(this,'p/${esc(k)}')">انسخ اللينك</button>
       <a class="btn alt" href="${esc(back)}">رجوع للمعيار</a>
     </div></div>`;
 }
@@ -1291,10 +1291,10 @@ window.addEventListener('afterprint',()=>{
 function coverage(){
   if(!VIDS_READY) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1><p>بجيب قائمة الفيديوهات… ثانية واحدة.</p></section>
-    <div class="count">لو فضلت كده، اضغطي <a href="javascript:location.reload()">تحديث</a>.</div>`;
+    <div class="count">لو فضلت كده، اضغط <a href="javascript:location.reload()">تحديث</a>.</div>`;
   if(VIDS_FAIL) return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1><p>مقدرتش أجيب قائمة الفيديوهات دلوقتي، والأرقام هتبقى غلط من غيرها.</p></section>
-    <div class="count"><a href="javascript:location.reload()" class="covlink">حدّثي الصفحة وجرّبي تاني ←</a></div>`;
+    <div class="count"><a href="javascript:location.reload()" class="covlink">حدّث الصفحة وجرّب تاني ←</a></div>`;
   const hrows=[]; let ht=0,hv=0;
   DATA.chapters.forEach(c=>{
     const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm&&!s.dup&&c.code!=='REF'&&!SERCH[c.code]&&EXTRA_CH.indexOf(c.code)<0);
@@ -1325,7 +1325,7 @@ function coverage(){
     </div>`;
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/h">الرئيسية</a> \u2039 خريطة التغطية</div>
     <section class="hero"><h1>خريطة التغطية</h1>
-      <p>المستشفيات: ${hv} من ${ht} معيار معاهم فيديو (${pct(hv,ht)}) · الوحدات: ${uv} من ${ut} (${pct(uv,ut)}). الأكواد اللي تحت كل فصل هي اللي لسه ملهاش فيديو — دوسي عليها تفتح المعيار.</p></section>
+      <p>المستشفيات: ${hv} من ${ht} معيار معاهم فيديو (${pct(hv,ht)}) · الوحدات: ${uv} من ${ut} (${pct(uv,ut)}). الأكواد اللي تحت كل فصل هي اللي لسه ملهاش فيديو — دوس عليها تفتح المعيار.</p></section>
     <h2 class="sec">المستشفيات — ${nAr(ht,'معيار','معايير')}، كلهم معاهم فيديو</h2>
     ${(()=>{const gs=DATA.standards.filter(s=>s.ch==='GSR'&&!s.frm),ap=DATA.standards.filter(s=>s.ch==='APP'&&!s.frm);
       const gv=gs.filter(s=>VIDS[s.code]).length,av=ap.filter(s=>VIDS[s.code]).length;
@@ -1335,7 +1335,7 @@ function coverage(){
     ${UNITS.length?`<h2 class="sec">وحدات الرعاية الأولية — ${nAr(ut,'معيار','معايير')} في ${nAr(urows.length,'فصل','فصول')}</h2>
     <div class="cov"><div class="covr covhead"><span>الفصل</span><span>معايير</span><span>فيديو</span><span>ناقص</span></div>
       ${urows.map(r=>blk(r,'u/c','u/s')).join('')}</div>`
-    :`<h2 class="sec">وحدات الرعاية الأولية — 161 معيار</h2><div class="count">قائمة فيديوهات الوحدات لسه بتوصل… افتحي الصفحة تاني بعد شوية.</div>`}
+    :`<h2 class="sec">وحدات الرعاية الأولية — 161 معيار</h2><div class="count">قائمة فيديوهات الوحدات لسه بتوصل… افتح الصفحة تاني بعد شوية.</div>`}
     <div class="count">الأرقام بتتحدث لوحدها كل ما فيديو جديد يتنزل.</div>`;
 }
 
@@ -1725,11 +1725,11 @@ async function offlineVideo(btn){
     await swAsk({t:'uncache-video',url:url});
     btn.disabled=false; btn.textContent=label; btn.classList.remove('ok'); return;
   }
-  btn.textContent='بينزل… سيبي الصفحة مفتوحة';
+  btn.textContent='بينزل… سيب الصفحة مفتوحة';
   const r=await swAsk({t:'cache-video',url:url});
   btn.disabled=false;
   if(r && r.ok){ btn.textContent='متنزّل — امسح التنزيل'; btn.classList.add('ok'); }
-  else btn.textContent='التنزيل فشل — جرّبي تاني والنت شغال';
+  else btn.textContent='التنزيل فشل — جرّب تاني والنت شغال';
 }
 async function offlineVideoInit(){
   const btn=document.getElementById('offv'); if(!btn) return;
@@ -1771,7 +1771,7 @@ function morePage(){
         <button class="vbtn alt" onclick="document.getElementById('pgfile').click()">استيراد التقدم</button>
         <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
       </div>
-      <span class="pgnote">الملف بيطلع من جهازك ليكي بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
+      <span class="pgnote">الملف بيطلع من جهازك ليك بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
     </div>
     <h2 class="sec">المحتوى</h2>
     <div class="pgcard" id="moremeta"><b>معايير جهار GAHAR 2025</b><span>بجيب تاريخ آخر تحديث…</span></div>`;
@@ -1860,7 +1860,7 @@ function lecCard(){
 function lecturesPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المحاضرات</div>
     <section class="hero"><h1><span class="hich">${chapIcon('LEC')}</span>المحاضرات</h1>
-      <p>المحاضرات التدريبية مقسّمة زي المعايير: المستشفيات ووحدات الرعاية الأولية. اختاري القسم اللي عايزة تفتحي محاضراته.</p></section>
+      <p>المحاضرات التدريبية مقسّمة زي المعايير: المستشفيات ووحدات الرعاية الأولية. اختار القسم اللي عايز تفتح محاضراته.</p></section>
     <div class="lecgrid">
       ${LEC_SIDES.map(x=>`<div class="stilewrap sw-lec-${x.k}"><a class="stile" href="#/lec/${x.k}"><span class="ticon">${chapIcon(x.ic)}</span><b>${esc(x.t)}</b><span class="tn" id="lecn-${x.k}">بجيب المحاضرات…</span></a></div>`).join('')}
     </div>
@@ -1989,7 +1989,7 @@ function mrPdfPage(k){
       <a class="dl" href="${url}" download>تحميل</a>
     </div>
     <iframe class="pvframe" src="${url}#view=FitH&navpanes=0" title="${esc(d.t)}"></iframe>
-    <div class="pvfoot">لو الملف مش ظاهر جوه التطبيق على الموبايل، اضغطي «تاب جديد» — هيفتح في عارض المتصفح من غير ما ينزّل.</div>
+    <div class="pvfoot">لو الملف مش ظاهر جوه التطبيق على الموبايل، اضغط «تاب جديد» — هيفتح في عارض المتصفح من غير ما ينزّل.</div>
   </div>`;
 }
 
@@ -2000,7 +2000,7 @@ function mrVideoHtml(open){
   if(!open) return `<div class="mrvid collapsed" id="mrvid">${hd}<button class="btn alt" onclick="mrVideoOpen()">إعادة مشاهدة الشرح</button></div>`;
   return `<div class="mrvid" id="mrvid">${hd}
     <div class="vid"><video id="mrv" controls playsinline preload="metadata" poster="thumbs/mr-intro.webp" src="mr/section-intro.mp4"></video></div>
-    <div class="mrvidft">ده شرح القسم — بيظهر أول مرة تفتحي الصفحة، وتقدري تعيدي مشاهدته في أي وقت من الزرار اللي تحت.</div></div>`;
+    <div class="mrvidft">ده شرح القسم — بيظهر أول مرة تفتح الصفحة، وتقدر تعيد مشاهدته في أي وقت من الزرار اللي تحت.</div></div>`;
 }
 function mrVideoBlock(){ return mrVideoHtml(!mrVideoSeen()); }
 function mrVideoOpen(){
@@ -2098,7 +2098,7 @@ function quizPage(){
     ${join}
     <div class="qz"><iframe src="${emb}" title="${esc(q.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="actions"><a class="btn alt" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
-    <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
+    <div class="note">اضغط «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
     }).join('')}`;
 }
 function quizIndexPage(){
@@ -2221,7 +2221,7 @@ function quizExtPage(code){
     </div>
     <div class="qz"><iframe src="${emb}" title="${esc(q.t)}" loading="lazy" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="actions"><a class="btn alt" href="${emb}" target="_blank" rel="noopener">افتح الكويز في تاب خارجي</a></div>
-    <div class="note">اضغطي «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
+    <div class="note">اضغط «Play now» جوه الكويز عشان يبدأ. الكويز مستضاف على Wayground ومحتواه من إعداد ${esc(q.by)}.</div>`;
 }
 function quizRunPage(code){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/quiz">الكويز</a> \u2039 <a href="#/qz">الكويز</a></div>
@@ -2275,8 +2275,8 @@ function fillQuizRun(code){
       b.innerHTML='<h2 class="sec qzh">'+esc(QZ.title)+'</h2>'
         +'<div class="qzcard"><div class="qzstd">فيه محاولة مكمّلة</div>'
         +'<div class="qzq" style="font-size:15px">وقفتِ عند سؤال '+arNum(fu+1)+' من '+arNum(qs.length)+' في الكويز ده.</div>'
-        +'<div class="actions"><button type="button" class="btn" onclick="qzResume()">كمّلي من سؤال '+arNum(fu+1)+'</button>'
-        +'<button type="button" class="btn alt" onclick="qzFresh()">ابدأي من الأول</button></div></div>';
+        +'<div class="actions"><button type="button" class="btn" onclick="qzResume()">كمّل من سؤال '+arNum(fu+1)+'</button>'
+        +'<button type="button" class="btn alt" onclick="qzFresh()">ابدأ من الأول</button></div></div>';
       return;
     }
     if(p && fu<=0) qzClearProg();
@@ -2305,7 +2305,7 @@ function quizRender(){
   }
   b.innerHTML=`<h2 class="sec qzh">${esc(QZ.title)}</h2>
     <div class="qzmeta"><span>سؤال ${arNum(k+1)} من ${arNum(n)}</span></div>
-    <div class="actions qzrow"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">نسخ اللينك للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شاركي على واتساب</button></div>
+    <div class="actions qzrow"><button type="button" class="btn alt sbtn" id="qzcopy" onclick="quizCopyThis(this)">نسخ اللينك للطلبة</button><button type="button" class="btn alt sbtn" onclick="shareWa('qz/'+QZ.code.toLowerCase(),QZ.title)">شارك على واتساب</button></div>
     <textarea class="qjfb" id="qzcopybox" readonly hidden rows="4"></textarea>
     ${namebox}
     <div class="qzbar"><i style="width:${bar}%"></i></div>
@@ -2454,7 +2454,7 @@ function quizName(v){
 function quizRecord(right,n){
   const name=String((QZ&&QZ.name)||'').trim();
   const el=document.getElementById('qzsave');
-  if(!name){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اسم مكتوب. لو عايزة تظهر في لوحة النتائج اكتب اسمك قبل ما تبدأ.'; return; }
+  if(!name){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اسم مكتوب. لو عايز تظهر في لوحة النتائج اكتب اسمك قبل ما تبدأ.'; return; }
   scoresEndpoint().then(function(url){
     if(!url){ if(el) el.textContent='النتيجة ماتسجلتش — لوحة النتائج لسه مش متوصلة.'; return; }
     return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -2463,7 +2463,7 @@ function quizRecord(right,n){
       .then(function(j){
         if(!el) return;
         if(j&&j.ok) el.textContent='النتيجة اتسجلت باسم '+name+' — الدرجة عند إدارة التدريب، والصفحة دي بتعرض المتوسط بس.';
-        else if(j&&j.error==='too_many_attempts') el.textContent='النتيجة ماتسجلتش — وصلتي لحد المحاولات المسموحة لنفس الاسم النهاردة.';
+        else if(j&&j.error==='too_many_attempts') el.textContent='النتيجة ماتسجلتش — وصلت لحد المحاولات المسموحة لنفس الاسم النهاردة.';
         else el.textContent='النتيجة ماتسجلتش — الخدمة رفضت الطلب.';
       });
   }).catch(function(){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اتصال.'; });
@@ -2488,7 +2488,7 @@ function lbPaint(code){
   box.hidden=false;
   if(LB_VIEW){
     box.innerHTML=`<div class="note">التفاصيل بالأسماء والدرجات بتفتح في صفحة محمية بتسجيل دخول جوجل (حساب إدارة التدريب بس) — مفيش ملف بيانات بينزل هنا.</div>
-      <div class="actions"><a class="btn" href="${esc(LB_VIEW)}" target="_blank" rel="noopener">افتحي تفاصيل المحاولات</a></div>`;
+      <div class="actions"><a class="btn" href="${esc(LB_VIEW)}" target="_blank" rel="noopener">افتح تفاصيل المحاولات</a></div>`;
     return;
   }
   if(!LB_ROWS){
@@ -2521,7 +2521,7 @@ function lbToggle(code){
 function lbUnlock(){
   const inp=document.getElementById('lbpw'); const pw=inp?inp.value.trim():'';
   const msg=document.getElementById('lbmsg');
-  if(!pw){ if(msg) msg.textContent='اكتبي كلمة السر الأول.'; return; }
+  if(!pw){ if(msg) msg.textContent='اكتب كلمة السر الأول.'; return; }
   if(LB_BUSY) return; LB_BUSY=true;
   if(msg) msg.textContent='بفتح الجدول…';
   const enc=new TextEncoder();
@@ -2717,7 +2717,7 @@ function paintInstall(){
   if(!BIP && !ios){ hideInstall(); return; }
   let el=document.getElementById('instbar');
   if(!el){ el=document.createElement('div'); el.id='instbar'; el.className='instbar'; document.body.appendChild(el); }
-  el.innerHTML='<div class="ib-in"><div class="ib-tx"><b>ثبّتي التطبيق على الموبايل</b>'
+  el.innerHTML='<div class="ib-in"><div class="ib-tx"><b>ثبّت التطبيق على الموبايل</b>'
     +'<span>'+(ios?'آيفون: زرار «مشاركة» ← «إضافة إلى الشاشة الرئيسية».<br><em>iPhone: Share → Add to Home Screen</em>':'يفتح من الأيقونة زي أي تطبيق، ويشتغل من غير نت بعد أول مرة.')+'</span></div>'
     +(BIP?'<button class="ib-btn" onclick="doInstall()">تثبيت التطبيق</button>':'')
     +'<button class="ib-x" onclick="closeInstall()" aria-label="إغلاق">\u00d7</button></div>';
