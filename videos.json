@@ -65,17 +65,19 @@
  },
  "DAS.11": {
   "ep": 804,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP804-DAS11.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1176-DAS11.mp4",
   "title": "كفاءة فريق المعمل وامتيازاته",
-  "size": 3803705,
-  "v": "3803705"
+  "size": 3266394,
+  "v": "3266394",
+  "dur": "2:14"
  },
  "DAS.12": {
   "ep": 805,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP805-DAS12.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1177-DAS12.mp4",
   "title": "كواشف المعمل",
-  "size": 4121260,
-  "v": "4121260"
+  "size": 2781861,
+  "v": "2781861",
+  "dur": "1:52"
  },
  "DAS.13": {
   "ep": 806,
