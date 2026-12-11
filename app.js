@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='235';
+  const V='236';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -759,11 +759,7 @@ function home(){
   const extraGroups=groups.filter(g=>g.t==='أقسام إضافية');
   const blocks=mainGroups.map(g=>`<div class="grp"><h3>${esc(g.t)}</h3><div class="tgrid">${gcards(g)}</div></div>`).join('');
   const extrasBlock=extraGroups.length?`<h2 class="sec">أقسام إضافية</h2><div class="tgrid">${extraGroups.map(g=>gcards(g)).join('')}</div>`:'';
-  return `<section class="hero">
-      <h1>جهار في جيبك</h1>
-      <p>معايير جهار GAHAR 2025: السياسة الاسترشادية لكل معيار، والفيديو اللي بيشرحه، وفيديوهات الوحدات التدريبية.</p>
-    </section>
-    <div class="stiles">${lecCard()}</div>
+  return `<div class="stiles">${lecCard()}</div>
     <div class="tiles">
       <div class="tile"><b>${pols}</b><span>سياسة استرشادية</span></div>
       <a class="tile" href="#/v"><b>${vids}</b><span>معيار بفيديو</span></a>
