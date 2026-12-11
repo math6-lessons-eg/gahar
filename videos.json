@@ -1173,17 +1173,19 @@
  },
  "ICD.18": {
   "ep": 708,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP708-ICD18.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1147-ICD18.mp4",
   "title": "الأوامر الشفهية والهاتفية",
-  "size": 5154480,
-  "v": "5154480"
+  "size": 2699909,
+  "v": "2699909",
+  "dur": "1:43"
  },
  "ICD.19": {
   "ep": 709,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1148-ICD19.mp4",
   "title": "النتائج الحرجة",
-  "size": 5131547,
-  "v": "5131547"
+  "size": 3542886,
+  "v": "3542886",
+  "dur": "2:29"
  },
  "MMS.10": {
   "ep": 724,
@@ -1204,10 +1206,11 @@
  },
  "ICD.22": {
   "ep": 716,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP716-ICD22.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1151-ICD22.mp4",
   "title": "الاعتراف بالتدهور السريري والاستجابة له",
-  "size": 6767458,
-  "v": "6767458"
+  "size": 2847957,
+  "v": "2847957",
+  "dur": "1:55"
  },
  "ACT.09": {
   "ep": 761,
@@ -1357,24 +1360,27 @@
  },
  "ICD.17": {
   "ep": 781,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP781-ICD17.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1146-ICD17.mp4",
   "title": "الطلبات الطبية",
-  "size": 4361764,
-  "v": "4361764"
+  "size": 3255804,
+  "v": "3255804",
+  "dur": "2:12"
  },
  "ICD.20": {
   "ep": 782,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP782-ICD20.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1149-ICD20.mp4",
   "title": "طلب الدم ومكوناته",
-  "size": 4531410,
-  "v": "4531410"
+  "size": 3353298,
+  "v": "3353298",
+  "dur": "2:23"
  },
  "ICD.21": {
   "ep": 783,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP783-ICD21.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1150-ICD21.mp4",
   "title": "نقل الدم بأمان",
-  "size": 3778043,
-  "v": "3778043"
+  "size": 2693311,
+  "v": "2693311",
+  "dur": "1:47"
  },
  "CSS.02": {
   "ep": 714,
