@@ -95,6 +95,12 @@
      "title": "إدارة المعلومات والتقنية (IMT)",
      "n": 23,
      "file": "quiz/hospital/IMT.json"
+    },
+    {
+     "code": "H-QPI",
+     "title": "الجودة وتحسين الأداء (QPI)",
+     "n": 25,
+     "file": "quiz/hospital/QPI.json"
     }
    ]
   },
