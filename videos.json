@@ -1031,10 +1031,11 @@
  },
  "SAS.05": {
   "ep": 720,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP720-SAS05.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1200-SAS05.mp4",
   "title": "تعليم موضع الجراحة",
-  "size": 6553238,
-  "v": "6553238"
+  "size": 2952062,
+  "v": "2952062",
+  "dur": "2:04"
  },
  "SAS.09": {
   "ep": 723,
