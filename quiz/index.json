@@ -101,6 +101,12 @@
      "title": "الجودة وتحسين الأداء (QPI)",
      "n": 25,
      "file": "quiz/hospital/QPI.json"
+    },
+    {
+     "code": "H-ATH",
+     "title": "المستشفيات الأكاديمية والتعليمية (ATH)",
+     "n": 20,
+     "file": "quiz/hospital/ATH.json"
     }
    ]
   },
