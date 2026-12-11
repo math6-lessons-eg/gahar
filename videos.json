@@ -41,17 +41,19 @@
  },
  "DAS.06": {
   "ep": 800,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP800-DAS06.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1171-DAS06.mp4",
   "title": "بروتوكولات فحوص الأشعة",
-  "size": 4284811,
-  "v": "4284811"
+  "size": 3261186,
+  "v": "3261186",
+  "dur": "2:10"
  },
  "DAS.07": {
   "ep": 801,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP801-DAS07.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1172-DAS07.mp4",
   "title": "الإبلاغ عن نتائج الأشعة",
-  "size": 4831170,
-  "v": "4831170"
+  "size": 2963987,
+  "v": "2963987",
+  "dur": "2:04"
  },
  "DAS.10": {
   "ep": 803,
@@ -1459,10 +1461,11 @@
  },
  "DAS.08": {
   "ep": 802,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP802-DAS08.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1173-DAS08.mp4",
   "title": "تسجيل نتائج الأشعة",
-  "size": 3380382,
-  "v": "3380382"
+  "size": 2166796,
+  "v": "2166796",
+  "dur": "1:27"
  },
  "DAS.15": {
   "ep": 808,
