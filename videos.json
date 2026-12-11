@@ -1592,24 +1592,27 @@
  },
  "SAS.22": {
   "ep": 844,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP844-SAS22.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1217-SAS22.mp4",
   "title": "تقييم ما قبل التهدئة وخطة التهدئة",
-  "size": 2902236,
-  "v": "2902236"
+  "size": 3247914,
+  "v": "3247914",
+  "dur": "2:13"
  },
  "SAS.23": {
   "ep": 845,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP845-SAS23.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1218-SAS23.mp4",
   "title": "المراقبة المستمرة للمريض أثناء التهدئة وتسجيلها",
-  "size": 3819677,
-  "v": "3819677"
+  "size": 3807741,
+  "v": "3807741",
+  "dur": "2:36"
  },
  "SAS.24": {
   "ep": 846,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP846-SAS24.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1219-SAS24.mp4",
   "title": "رعاية المريض بعد التهدئة الإجرائية وقرار الخروج",
-  "size": 4305676,
-  "v": "4305676"
+  "size": 4534191,
+  "v": "4534191",
+  "dur": "3:15"
  },
  "MMS.11": {
   "ep": 995,
