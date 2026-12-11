@@ -9,17 +9,19 @@
  },
  "DAS.01": {
   "ep": 795,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP795-DAS01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1166-DAS01.mp4",
   "title": "تخطيط وتشغيل خدمات الأشعة",
-  "size": 5459981,
-  "v": "5459981"
+  "size": 4010527,
+  "v": "4010527",
+  "dur": "2:49"
  },
  "DAS.02": {
   "ep": 796,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP796-DAS02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1167-DAS02.mp4",
   "title": "كفاءة العاملين في الأشعة",
-  "size": 5741562,
-  "v": "5741562"
+  "size": 4688974,
+  "v": "4688974",
+  "dur": "3:18"
  },
  "DAS.03": {
   "ep": 797,
