@@ -198,6 +198,12 @@
      "title": "الوصول واستمرارية الرعاية (ACT)",
      "n": 21,
      "file": "quiz/units/act.json"
+    },
+    {
+     "code": "DAS",
+     "title": "الخدمات التشخيصية والمساعدة (DAS)",
+     "n": 22,
+     "file": "quiz/units/das.json"
     }
    ]
   },
