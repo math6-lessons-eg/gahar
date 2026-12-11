@@ -83,6 +83,12 @@
      "title": "الحوكمة والإدارة (OGM)",
      "n": 20,
      "file": "quiz/hospital/OGM.json"
+    },
+    {
+     "code": "H-WFM",
+     "title": "قوة العمل (WFM)",
+     "n": 25,
+     "file": "quiz/hospital/WFM.json"
     }
    ]
   },
