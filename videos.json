@@ -456,10 +456,11 @@
  },
  "CSS.03": {
   "ep": 715,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP715-CSS03.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1154-CSS03.mp4",
   "title": "توصيلات الكانيولا والأنابيب",
-  "size": 7088504,
-  "v": "7088504"
+  "size": 3221472,
+  "v": "3221472",
+  "dur": "2:10"
  },
  "CSS.07": {
   "ep": 787,
@@ -477,10 +478,11 @@
  },
  "CSS.01": {
   "ep": 784,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP784-CSS01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1152-CSS01.mp4",
   "title": "خدمات الرعاية الحرجة",
-  "size": 5001416,
-  "v": "5001416"
+  "size": 4173140,
+  "v": "4173140",
+  "dur": "2:53"
  },
  "CSS.11": {
   "ep": 791,
@@ -1384,17 +1386,19 @@
  },
  "CSS.02": {
   "ep": 714,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP714-CSS02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1153-CSS02.mp4",
   "title": "الإنذارات الحرجة",
-  "size": 6895804,
-  "v": "6895804"
+  "size": 3649041,
+  "v": "3649041",
+  "dur": "2:30"
  },
  "CSS.04": {
   "ep": 785,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP785-CSS04.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1155-CSS04.mp4",
   "title": "رعاية المريض في المرحلة النهائية",
-  "size": 4968301,
-  "v": "4968301"
+  "size": 4069559,
+  "v": "4069559",
+  "dur": "2:46"
  },
  "CSS.05": {
   "ep": 717,
