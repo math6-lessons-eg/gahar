@@ -3458,7 +3458,8 @@
    "sum": "",
    "text": "",
    "pol": "ACT.03",
-   "dt": "Patient identification"
+   "dt": "Patient identification",
+   "dup": true
   },
   {
    "code": "GSR.02",
@@ -3475,7 +3476,8 @@
    "sum": "",
    "text": "",
    "pol": "ICD.18",
-   "dt": "Verbal and telephone orders"
+   "dt": "Verbal and telephone orders",
+   "dup": true
   },
   {
    "code": "GSR.03",
@@ -3492,7 +3494,8 @@
    "sum": "",
    "text": "",
    "pol": "ICD.19",
-   "dt": "Critical Results"
+   "dt": "Critical Results",
+   "dup": true
   },
   {
    "code": "GSR.04",
@@ -3509,7 +3512,8 @@
    "sum": "",
    "text": "",
    "pol": "ACT.08",
-   "dt": "Handover Communication."
+   "dt": "Handover Communication.",
+   "dup": true
   },
   {
    "code": "GSR.05",
@@ -3526,7 +3530,8 @@
    "sum": "",
    "text": "",
    "pol": "ICD.10",
-   "dt": "Fall assessment and prevention"
+   "dt": "Fall assessment and prevention",
+   "dup": true
   },
   {
    "code": "GSR.06",
@@ -3543,7 +3548,8 @@
    "sum": "",
    "text": "",
    "pol": "ICD.11",
-   "dt": "Pressure Ulcers Prevention"
+   "dt": "Pressure Ulcers Prevention",
+   "dup": true
   },
   {
    "code": "GSR.07",
@@ -3560,7 +3566,8 @@
    "sum": "",
    "text": "",
    "pol": "ICD.12",
-   "dt": "Venous Thromboembolism Prophylaxis"
+   "dt": "Venous Thromboembolism Prophylaxis",
+   "dup": true
   },
   {
    "code": "GSR.08",
@@ -3577,7 +3584,8 @@
    "sum": "",
    "text": "",
    "pol": "CSS.02",
-   "dt": "Critical Alarms"
+   "dt": "Critical Alarms",
+   "dup": true
   },
   {
    "code": "GSR.09",
@@ -3594,7 +3602,8 @@
    "sum": "",
    "text": "",
    "pol": "CSS.03",
-   "dt": "Catheter and tube misconnections"
+   "dt": "Catheter and tube misconnections",
+   "dup": true
   },
   {
    "code": "GSR.10",
@@ -3611,7 +3620,8 @@
    "sum": "",
    "text": "",
    "pol": "ICD.22",
-   "dt": "Recognition and response to clinical deterioration"
+   "dt": "Recognition and response to clinical deterioration",
+   "dup": true
   },
   {
    "code": "GSR.11",
@@ -3628,7 +3638,8 @@
    "sum": "",
    "text": "",
    "pol": "CSS.05",
-   "dt": "Cardiopulmonary resuscitation"
+   "dt": "Cardiopulmonary resuscitation",
+   "dup": true
   },
   {
    "code": "GSR.12",
@@ -3645,7 +3656,8 @@
    "sum": "",
    "text": "",
    "pol": "DAS.09",
-   "dt": "Radiation Safety Program"
+   "dt": "Radiation Safety Program",
+   "dup": true
   },
   {
    "code": "GSR.13",
@@ -3662,7 +3674,8 @@
    "sum": "",
    "text": "",
    "pol": "DAS.23",
-   "dt": "Laboratory Safety Program"
+   "dt": "Laboratory Safety Program",
+   "dup": true
   },
   {
    "code": "GSR.14",
@@ -3679,7 +3692,8 @@
    "sum": "",
    "text": "",
    "pol": "SAS.05",
-   "dt": "Surgical Site Marking"
+   "dt": "Surgical Site Marking",
+   "dup": true
   },
   {
    "code": "GSR.15",
@@ -3696,7 +3710,8 @@
    "sum": "",
    "text": "",
    "pol": "SAS.06",
-   "dt": "Pre-operative Checklist"
+   "dt": "Pre-operative Checklist",
+   "dup": true
   },
   {
    "code": "GSR.16",
@@ -3747,7 +3762,8 @@
    "sum": "",
    "text": "",
    "pol": "MMS.10",
-   "dt": "Medication Reconciliation, best possible medication history"
+   "dt": "Medication Reconciliation, best possible medication history",
+   "dup": true
   },
   {
    "code": "GSR.19",
@@ -3781,7 +3797,8 @@
    "sum": "",
    "text": "",
    "pol": "MMS.06",
-   "dt": "High-alert medications and concentrated electrolytes"
+   "dt": "High-alert medications and concentrated electrolytes",
+   "dup": true
   },
   {
    "code": "GSR.21",
@@ -3815,7 +3832,8 @@
    "sum": "",
    "text": "",
    "pol": "IPC.04",
-   "dt": "Hand Hygiene"
+   "dt": "Hand Hygiene",
+   "dup": true
   },
   {
    "code": "GSR.23",
@@ -3849,7 +3867,8 @@
    "sum": "",
    "text": "",
    "pol": "EFS.04",
-   "dt": "Fire drills"
+   "dt": "Fire drills",
+   "dup": true
   },
   {
    "code": "GSR.25",
@@ -3866,7 +3885,8 @@
    "sum": "",
    "text": "",
    "pol": "EFS.06",
-   "dt": "Hazardous materials safety"
+   "dt": "Hazardous materials safety",
+   "dup": true
   },
   {
    "code": "GSR.26",
@@ -3883,7 +3903,8 @@
    "sum": "",
    "text": "",
    "pol": "EFS.07",
-   "dt": "Safety Management Plan"
+   "dt": "Safety Management Plan",
+   "dup": true
   },
   {
    "code": "GSR.27",
@@ -3900,7 +3921,8 @@
    "sum": "",
    "text": "",
    "pol": "EFS.10",
-   "dt": "Medical Equipment Plan"
+   "dt": "Medical Equipment Plan",
+   "dup": true
   },
   {
    "code": "GSR.28",
@@ -3917,7 +3939,8 @@
    "sum": "",
    "text": "",
    "pol": "EFS.11",
-   "dt": "Utilities Management Plan"
+   "dt": "Utilities Management Plan",
+   "dup": true
   },
   {
    "code": "GSR.29",
@@ -3934,7 +3957,8 @@
    "sum": "",
    "text": "",
    "pol": "IMT.04",
-   "dt": "Abbreviations"
+   "dt": "Abbreviations",
+   "dup": true
   },
   {
    "code": "APP.01",

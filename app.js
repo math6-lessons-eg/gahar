@@ -54,7 +54,8 @@ function importProgress(input){
 }
 
 function unitKeysOf(ch){ const c={},out=[]; UNITS.filter(u=>!ch||u.ch===ch).forEach(u=>{ const i=c[u.key]||0; c[u.key]=i+1; out.push('u'+u.key+':'+i); }); return out; }
-function epKeys(ch){ if(SERCH[ch]) return DATA.standards.filter(s=>s.ch===ch&&VIDS[s.code]).map(s=>'e'+s.code); return vidEps().filter(x=>!ch||epChapters(x).indexOf(ch)>=0).map(x=>'e'+(x.ep||x.codes[0])); }
+function isDupStd(c){ const s=BY[c]; return !!(s&&s.dup); }
+function epKeys(ch){ if(SERCH[ch]) return DATA.standards.filter(s=>s.ch===ch&&VIDS[s.code]).map(s=>'e'+s.code); return vidEps().filter(x=>!ch||(epChapters(x).indexOf(ch)>=0&&!(ch==='GSR'&&x.codes.every(isDupStd)))).map(x=>'e'+(x.ep||x.codes[0])); }
 function hospStdStat(fallback){
   let total=0, seen=0;
   DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&!SERCH[s.ch]).forEach(s=>{
@@ -97,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='227';
+  const V='228';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -798,7 +799,10 @@ function mapPage(){
 
 function chapter(code){
   const c=CH[code]; if(!c) return `<div class="empty">الفصل غير موجود</div>`;
-  const list=(c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code)).filter(s=>!s.frm);
+  const all=(c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code)).filter(s=>!s.frm);
+  const dups=all.filter(s=>s.dup);
+  const list=all.filter(s=>!s.dup);
+  const cnt=code==='GSR'?list.length:c.n;
   const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
     const ptag=SERCH[s.ch]?'حلقة':s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':(s.ch==='GSR'?'بند':'معيار')))));
@@ -809,7 +813,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${code==='GSR'?'':(c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل'))+' '+code+' — '}${c.n?(SERCH[code]?nAr(c.n,'حلقة','حلقات'):code==='APP'?nAr(c.n,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(c.n,'سياسة استرشادية','سياسات استرشادية'):nAr(c.n,code==='GSR'?'بند سلامة':'معيار',code==='GSR'?'بنود سلامة':'معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(!c.n)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${code==='GSR'?'':(c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل'))+' '+code+' — '}${cnt?(SERCH[code]?nAr(cnt,'حلقة','حلقات'):code==='APP'?nAr(cnt,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(cnt,'سياسة استرشادية','سياسات استرشادية'):nAr(cnt,code==='GSR'?'بند سلامة':'معيار',code==='GSR'?'بنود سلامة':'معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(!cnt)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>${dups.length?`<div class="count">+ ${arNum(dups.length)} بند سلامة مكرر مش معروض في القائمة — كل واحد متاح من صفحة معياره الأصلي.</div>`:''}
     ${code==='RSK'?rmBanner():''}
     <div id="qzch" data-ch="${esc(code)}"></div>
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
@@ -933,6 +937,8 @@ function standard(key){
       </div>
       ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
+      ${(()=>{const kids=DATA.standards.filter(x=>x.gsr&&x.dup&&x.parent===s.code); if(!kids.length) return '';
+        return `<h2 class="sec">بنود السلامة المرتبطة (GSR)</h2><div class="list">`+kids.map(k=>{const kv=vidOK(k.code); return `<a class="row" href="#/s/${esc(k.code)}"><span class="code">${esc(k.code)}</span><span class="tt">${ltr(k.ar)}<span class="tags"><span class="tag p">بند سلامة</span>${kv?`<span class="tag v">فيديو ${esc(kv.dur||'')}</span>`:''}</span></span></a>`;}).join('')+`</div><div class="count">البند ده بيغطي نفس المعيار — الفيديو ونص المعيار الإنجليزي على صفحته.</div>`;})()}
       ${isSer(s)?'<div class="credit">إعداد وتقديم: دينا عادل</div>':''}
       ${policyBody(ps)}
       ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
@@ -1123,6 +1129,7 @@ function videosPage(){
   const eps=vidEps();
   const groups={};
   eps.forEach(x=>{ epChapters(x).forEach(ch=>{ if(ch){ (groups[ch]=groups[ch]||[]).push(x); } }); });
+  if(groups['GSR']) groups['GSR']=groups['GSR'].filter(x=>!x.codes.every(isDupStd));
   Object.keys(groups).forEach(ch=>{ groups[ch]=sortChapterEps(ch,groups[ch]); });
   const all=DATA.chapters.map(c=>c.code);
   const filled=all.filter(c=>groups[c]);
@@ -1294,7 +1301,7 @@ function coverage(){
     <div class="count"><a href="javascript:location.reload()" class="covlink">حدّثي الصفحة وجرّبي تاني ←</a></div>`;
   const hrows=[]; let ht=0,hv=0;
   DATA.chapters.forEach(c=>{
-    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm&&c.code!=='REF'&&!SERCH[c.code]&&EXTRA_CH.indexOf(c.code)<0);
+    const stds=DATA.standards.filter(s=>s.ch===c.code&&!s.frm&&!s.dup&&c.code!=='REF'&&!SERCH[c.code]&&EXTRA_CH.indexOf(c.code)<0);
     if(!stds.length) return;
     const miss=stds.filter(s=>!VIDS[s.code]).map(s=>s.code);
     ht+=stds.length; hv+=stds.length-miss.length;
