@@ -9,7 +9,7 @@ const norm=s=>String(s||'').toLowerCase()
 const UNIT_CH={SER:'حلقات تعريفية',QPI:'الجودة وتحسين الأداء',GSR:'متطلبات السلامة (GSR)',ICD:'تقديم الرعاية المتكاملة',MMS:'إدارة الأدوية وسلامتها',PCC:'ثقافة الرعاية المتمركزة حول المريض',SIP:'الإجراءات الجراحية والتداخلية'};
 function unitChapName(ch){ return (UNIT_CH[ch])||(CH[ch]?CH[ch].ar:ch); }
 let VIDS_READY=false, VIDS_FAIL=false;
-let DATA=null, VIDS={}, FVIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}};
+let DATA=null, VIDS={}, FVIDS={}, BY={}, CH={}, UNITS=[], PAGES={}, UT={order:[],topics:{}}, UPOL={};
 const VCACHE='gv-videos';
 let WATCH={}, DLSET=new Set();
 try{ WATCH=JSON.parse(localStorage.getItem('gw')||'{}')||{}; }catch(e){ WATCH={}; }
@@ -98,12 +98,13 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='246';
+  const V='247';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
   try{ UT=await (await fetch('unit-titles.json?v='+V+'&t='+T)).json(); }catch(e){ UT={order:[],topics:{}}; }
   try{ STEXT=await (await fetch('search-text.json?v='+V+'&t='+T)).json(); }catch(e){ STEXT={en:{}}; }
+  try{ UPOL=await (await fetch('data/unit-pol.json?v='+V+'&t='+T)).json()||{}; }catch(e){ UPOL={}; }
   try{ VIDS=await (await fetch('videos.json?v='+V+'&t='+T)).json(); }catch(e){ VIDS={}; }
   try{ FVIDS=await (await fetch('form-videos.json?v='+V+'&t='+T)).json()||{}; }catch(e){ FVIDS={}; }
   const VJSON=new Set(Object.keys(VIDS));
@@ -378,7 +379,7 @@ function unitChapter(ch){
       <img class="rthumb" src="${thumbUk(s.key)}" alt="" loading="lazy">
       <span class="code">${esc(s.key)}</span>
       <span class="tt">${esc(s.title)}
-        <span class="tags"><span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}${s.vids.some((vv,ix)=>isWatched('u'+s.key+':'+ix))?'<span class="tag w">\u2713 شوهد</span>':''}${s.vids.some(vv=>isDownloaded(vv.url))?'<span class="tag dl">أوفلاين</span>':''}</span>
+        <span class="tags">${UPOL[s.key]?'<span class="tag p">سياسة</span>':''}<span class="tag v">فيديو</span>${s.vids.length>1?`<span class="tag">${s.vids.length} فيديو</span>`:''}${s.vids.some((vv,ix)=>isWatched('u'+s.key+':'+ix))?'<span class="tag w">\u2713 شوهد</span>':''}${s.vids.some(vv=>isDownloaded(vv.url))?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`).join('');
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 ${esc(ch)}</div>
     <section class="hero"><h1><span class="hich">${chapIcon(ch)}</span>${esc(ch)} — ${esc(unitChapName(ch))}</h1>
@@ -410,7 +411,13 @@ function unitPage(key){
       ${ubtns}
       ${bp?`<div class="actions"><a class="btn" href="#/b/u/${bp}">افتح في الدليل — صفحة ${bps}</a></div>`:''}
       ${vids}
-      <div class="note">المادة المتاحة لمعايير الوحدات هي الفيديو التدريبي؛ سياسات معايير الوحدات لسه مش مرفوعة في التطبيق.</div>
+      ${(()=>{const ps=UPOL[u.key];
+        if(!ps) return '<div class="note">السياسة الاسترشادية للمعيار ده لسه قيد الإعداد — المادة المتاحة حاليًا هي الفيديو التدريبي.</div>';
+        return `<div class="actions"><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة السياسة</button></div>
+        <h2 class="sec">السياسة الاسترشادية — ${esc(u.key)}</h2>
+        <div class="note">النص كامل هنا جوه التطبيق، من غير تحميل ومن غير أي إيميل أو تسجيل دخول. مبني على معيار جهار ${esc(u.key)}${bp?' — صفحة '+bps+' في دليل معايير وحدات الرعاية الأولية':''}.</div>
+        ${policyBody(ps)}
+        <div class="note">سياسة استرشادية مبنية على معيار جهار ${esc(u.key)}، ولكل مركز الحق في تعديلها بما لا يخالف المعايير.</div>`;})()}
       ${u.num===null?'':pagerNav(stds,i,x=>`#/u/s/${x.key}`)}
     </section>`;
 }
@@ -1267,6 +1274,7 @@ function handout(key){
     code=k; title=unitTitle(u);
     chName='وحدات الرعاية الأولية · فصل '+u.ch+' — '+unitChapName(u.ch);
     const pg=(PAGES.U||{})[k]; page=pg?('دليل معايير وحدات الرعاية الأولية — صفحة '+printedPage('u',pg)):'';
+    if(UPOL[k]){ body=phSecs(UPOL[k]); hasDoc=true; }
     vurl=(UNITS.find(x=>x.key===k)||{}).url||'';
     path='u/s/'+k;
   } else {
