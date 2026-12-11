@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='243';
+  const V='244';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -166,6 +166,40 @@ async function boot(){
 
 
 const UNITCH=['IPC','OGM','CAI','WFM'];
+const UGSR=[
+ {c:'GSR.01',t:'تحديد هوية المريض',p:'ACT.03',g:'السلامة العامة للمرضى'},
+ {c:'GSR.02',t:'الأوامر اللفظية والهاتفية',p:'ICD.11',g:'السلامة العامة للمرضى'},
+ {c:'GSR.03',t:'النتائج الحرجة',p:'ICD.22',g:'السلامة العامة للمرضى'},
+ {c:'GSR.04',t:'مسح ومنع السقوط',p:'ICD.07',g:'السلامة العامة للمرضى'},
+ {c:'GSR.05',t:'برنامج السلامة من الإشعاع',p:'DAS.04',g:'الخدمات التشخيصية والمساعدة'},
+ {c:'GSR.06',t:'برنامج السلامة في المعمل',p:'DAS.09',g:'الخدمات التشخيصية والمساعدة'},
+ {c:'GSR.07',t:'تحديد موضع الجراحة',p:'SIP.03',g:'سلامة الإجراءات التدخلية والجراحية'},
+ {c:'GSR.08',t:'قائمة التحقق قبل الجراحة',p:'SIP.04',g:'سلامة الإجراءات التدخلية والجراحية'},
+ {c:'GSR.09',t:'التوقف المؤقت قبل الإجراء',p:'SIP.05',g:'سلامة الإجراءات التدخلية والجراحية'},
+ {c:'GSR.10',t:'الأدوية عالية الخطورة',p:'MMS.06',g:'إدارة وسلامة الدواء'},
+ {c:'GSR.11',t:'الأدوية المتشابهة في الشكل والنطق',p:'MMS.07',g:'إدارة وسلامة الدواء'},
+ {c:'GSR.12',t:'التوافق بين الأدوية وأفضل تاريخ دوائي ممكن',p:'MMS.09',g:'إدارة وسلامة الدواء'},
+ {c:'GSR.13',t:'تخزين الأدوية وملصقاتها',p:'MMS.04',g:'إدارة وسلامة الدواء'},
+ {c:'GSR.14',t:'السلامة من الحرائق والدخان',p:'EFS.03',g:'سلامة البيئة والمنشأة'},
+ {c:'GSR.15',t:'تدريبات مكافحة الحرائق',p:'EFS.04',g:'سلامة البيئة والمنشأة'},
+ {c:'GSR.16',t:'السلامة من المواد الخطرة',p:'EFS.06',g:'سلامة البيئة والمنشأة'},
+ {c:'GSR.17',t:'خطة إدارة السلامة',p:'EFS.07',g:'سلامة البيئة والمنشأة'},
+ {c:'GSR.18',t:'خطة إدارة المعدات الطبية',p:'EFS.10',g:'سلامة البيئة والمنشأة'},
+ {c:'GSR.19',t:'خطة إدارة المرافق والخدمات',p:'EFS.11',g:'سلامة البيئة والمنشأة'},
+ {c:'GSR.20',t:'نظافة الأيدي',p:'IPC.04',g:'مكافحة العدوى ومنع انتشارها'},
+ {c:'GSR.21',t:'استخدام الرموز والاختصارات',p:'IMT.03',g:'إدارة المعلومات والتكنولوجيا'}
+];
+
+function unitGsrPage(){
+  const groups=[...new Set(UGSR.map(x=>x.g))];
+  const blocks=groups.map(g=>`<h2 class="sec">${esc(g)}</h2><div class="list">${UGSR.filter(x=>x.g===g).map(x=>`<a class="row" href="#/u/s/${esc(x.p)}"><span class="code">${esc(x.c)}</span><span class="tt">${esc(x.t)}<span class="tags"><span class="tag">الأصل ${esc(x.p)}</span><span class="tag v">فيديو</span></span></span></a>`).join('')}</div>`).join('');
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/u">معايير الوحدات</a> \u2039 متطلبات السلامة (جسر)</div>
+    <section class="hero"><h1><span class="hich">${chapIcon('GSR')}</span>متطلبات السلامة (جسر)</h1>
+      <p>${nAr(UGSR.length,'بند سلامة','بند سلامة')} من دليل وحدات الرعاية الأولية ٢٠٢٥ — كل بند متاح من معياره الأصلي في الوحدات، ومربوط بيه بكوده.</p></section>
+    ${blocks}
+    <div class="count">المصدر: كتاب معايير مراكز الرعاية الأولية ٢٠٢٥ (ص ٣٦–٣٧) — متطلبات السلامة الوطنية موزّعة على ${nAr(groups.length,'مجال','مجالات')}، وكل بند مربوط بمعياره الأصلي.</div>`;
+}
+
 function parseUnit(name){
   let m=/([A-Z]{3})[.](\d{2})/.exec(name);
   if(!m) m=/-([A-Z]{3})(\d{2})[-.]/.exec(name);
@@ -324,7 +358,7 @@ function unitsPage(){
       <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختار الفصل تشوف معاييره وفيديوهاته.</p></section>
     ${quizEntryCard()}
     ${serRow}
-    <div class="tgrid">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
+    <div class="tgrid"><a class="tch" href="#/u/c/GSR"><span class="ticon">${chapIcon('GSR')}</span><b>متطلبات السلامة (جسر)</b><span class="tn">${nAr(UGSR.length,'بند سلامة','بند سلامة')}</span></a>${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
     <div class="count"><a href="#/cov" class="covlink">خريطة التغطية — إيه اللي لسه محتاج فيديو ←</a></div>
     ${unitFormsBlock()}
     ${bookCard('u')}
@@ -2654,7 +2688,7 @@ function route(){
   else if(a==='m'&&b){ const ap=DATA.standards.find(x=>x.ch==='APP'&&String(x.n)===String(b)); html=ap?standard(ap.code):`<div class="empty">الملحق غير موجود</div>`; }
   else if(a==='pol'&&b) html=policyPage(b);
   else if(a==='v') html=(b==='c'&&c)?videoChapter(c):videosPage();
-  else if(a==='u'){ html=(b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage())); if(b==='c'&&c) setTimeout(function(){ try{ fillChapterQuiz(); }catch(e){} },0); }
+  else if(a==='u'){ html=(b==='c'&&c==='GSR')?unitGsrPage():((b==='c'&&c)?unitChapter(c):((b==='s'&&c)?unitPage(c):(b?unitPage(b):unitsPage()))); if(b==='c'&&c&&c!=='GSR') setTimeout(function(){ try{ fillChapterQuiz(); }catch(e){} },0); }
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='lib') html=libraryPage(b==='all');
   else if(a==='cov') html=coverage();
