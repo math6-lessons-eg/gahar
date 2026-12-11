@@ -33,10 +33,11 @@
  },
  "DAS.05": {
   "ep": 799,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP799-DAS05.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1170-DAS05.mp4",
   "title": "برنامج ضبط جودة الأشعة",
-  "size": 5052968,
-  "v": "5052968"
+  "size": 3849517,
+  "v": "3849517",
+  "dur": "2:38"
  },
  "DAS.06": {
   "ep": 800,
