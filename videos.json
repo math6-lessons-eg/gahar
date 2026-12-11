@@ -1450,10 +1450,11 @@
  },
  "DAS.04": {
   "ep": 798,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP798-DAS04.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1169-DAS04.mp4",
   "title": "مرحلة ما قبل الفحص في الأشعة",
-  "size": 6075540,
-  "v": "6075540"
+  "size": 4052126,
+  "v": "4052126",
+  "dur": "2:47"
  },
  "DAS.08": {
   "ep": 802,
