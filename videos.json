@@ -535,10 +535,11 @@
  },
  "SAS.02": {
   "ep": 825,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP825-SAS02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1197-SAS02.mp4",
   "title": "حجز الجراحات والإجراءات",
-  "size": 4075969,
-  "v": "4075969"
+  "size": 3298216,
+  "v": "3298216",
+  "dur": "2:15"
  },
  "SAS.06": {
   "ep": 721,
