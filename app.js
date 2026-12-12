@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='276';
+  const V='277';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -972,7 +972,7 @@ function standard(key){
         <button class="btn alt sbtn" onclick="shareWa('${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}','${esc(s.ar||s.code)}')">شارك على واتساب</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
-      ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
+      ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb${s.code==='ACT.07'?' vthumb-full':''}" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
       ${(()=>{const kids=DATA.standards.filter(x=>x.gsr&&x.dup&&x.parent===s.code); if(!kids.length) return '';
         return `<h2 class="sec">بنود السلامة المرتبطة (GSR)</h2><div class="list">`+kids.map(k=>{const kv=vidOK(k.code); return `<a class="row" href="#/s/${esc(k.code)}"><span class="code">${esc(k.code)}</span><span class="tt">${ltr(k.ar)}<span class="tags"><span class="tag p">بند سلامة</span>${kv?`<span class="tag v">فيديو ${esc(kv.dur||'')}</span>`:''}</span></span></a>`;}).join('')+`</div><div class="count">البند ده بيغطي نفس المعيار — الفيديو ونص المعيار الإنجليزي على صفحته.</div>`;})()}

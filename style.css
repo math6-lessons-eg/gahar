@@ -573,3 +573,8 @@ nav.tabs a.on{color:#0f2f57;background:var(--gold)}
 .qzcode{font-size:11.5px;font-weight:800;color:var(--brand);background:#eef6f7;border-radius:8px;padding:2px 8px;align-self:flex-start;letter-spacing:.4px}
 .qcp{align-self:flex-start;font:inherit;font-size:12.5px;font-weight:800;color:var(--brand);background:#fff;border:1px solid #cfe3e6;border-radius:10px;padding:6px 12px;cursor:pointer}
 .qcp.ok{background:#e8f6ec;border-color:#9ad3ab;color:#1d6b34}
+
+/* ACT.07 trial (main, 12 Dec 20:46): show the whole poster in the card, no crop.
+   The <img> carries height="360" and .vthumb sets width:100% + object-fit:cover,
+   so the box went wide and short and cover cut the title. */
+.vthumb.vthumb-full{height:auto;object-fit:contain;background:#fff}
