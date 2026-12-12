@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='277';
+  const V='278';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -397,7 +397,7 @@ function unitPage(key){
   const h1=u.num===null
     ? `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(title)}</h1>`
     : `<h1><span class="hich">${chapIcon(u.ch)}</span>${esc(u.key)} — ${esc(title)}</h1>`;
-  const vids=`<img class="vthumb" src="${thumbUk(u.key)}" alt="" width="640" height="360">`+list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
+  const vids=`<img class="vthumb vthumb-full" src="${thumbUk(u.key)}" alt="" width="640" height="360">`+list.map((v,ix)=>`<div class="vid"><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>${vrow('u'+v.key+':'+ix,v.url,v.size)}`).join('');
   const ubtns=`<div class="actions"><button class="btn alt sbtn" onclick="shareStd(this,'u/s/${esc(u.key)}')">انسخ اللينك</button><button class="btn alt sbtn" onclick="printStd('u:${esc(u.key)}')">طباعة</button></div>`;
   const bp=(PAGES.U||{})[u.key];
   const bps=bp?printedPage('u',bp):0;
@@ -944,7 +944,7 @@ function standard(key){
   const vblock=(pt,i)=>{
     const num=pt.part||(vps.length>1?i+1:0);
     const pnum=num?(pp[num]||null):null;
-    return `${num&&pt.ep?`<img class="vthumb" src="${thumbEp(pt.ep,pt.part)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
+    return `${num&&pt.ep?`<img class="vthumb vthumb-full" src="${thumbEp(pt.ep,pt.part)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
       ? `<iframe src="https://www.youtube.com/embed/${esc(pt.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
       : `<video controls playsinline preload="metadata" src="${esc(vsrcOf(pt))}"></video>`}</div>
       <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}${v.title?' · '+esc(v.title):''}</div>
@@ -972,7 +972,7 @@ function standard(key){
         <button class="btn alt sbtn" onclick="shareWa('${s.ch==='APP'?'m/'+s.n:'s/'+esc(s.code)+(s.frm?'-frm':'')}','${esc(s.ar||s.code)}')">شارك على واتساب</button>
         <button class="btn alt sbtn" onclick="printStd('${esc(s.code)}${s.frm?'-frm':''}')">طباعة</button>
       </div>
-      ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb${s.code==='ACT.07'?' vthumb-full':''}" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
+      ${v&&(v.thumb||(v.ep&&vps.length===1))?`<img class="vthumb vthumb-full" src="${v.thumb?v.thumb:thumbEp(v.ep,v.part)}" alt="" width="640" height="360">`:''}
       ${video}
       ${(()=>{const kids=DATA.standards.filter(x=>x.gsr&&x.dup&&x.parent===s.code); if(!kids.length) return '';
         return `<h2 class="sec">بنود السلامة المرتبطة (GSR)</h2><div class="list">`+kids.map(k=>{const kv=vidOK(k.code); return `<a class="row" href="#/s/${esc(k.code)}"><span class="code">${esc(k.code)}</span><span class="tt">${ltr(k.ar)}<span class="tags"><span class="tag p">بند سلامة</span>${kv?`<span class="tag v">فيديو ${esc(kv.dur||'')}</span>`:''}</span></span></a>`;}).join('')+`</div><div class="count">البند ده بيغطي نفس المعيار — الفيديو ونص المعيار الإنجليزي على صفحته.</div>`;})()}

@@ -574,7 +574,8 @@ nav.tabs a.on{color:#0f2f57;background:var(--gold)}
 .qcp{align-self:flex-start;font:inherit;font-size:12.5px;font-weight:800;color:var(--brand);background:#fff;border:1px solid #cfe3e6;border-radius:10px;padding:6px 12px;cursor:pointer}
 .qcp.ok{background:#e8f6ec;border-color:#9ad3ab;color:#1d6b34}
 
-/* ACT.07 trial (main, 12 Dec 20:46): show the whole poster in the card, no crop.
-   The <img> carries height="360" and .vthumb sets width:100% + object-fit:cover,
-   so the box went wide and short and cover cut the title. */
+/* Big poster card: show the whole image, no crop (main, 12 Dec 20:48 - approved on ACT.07,
+   then rolled out to every standard/episode page). The <img> carries height="360" and
+   .vthumb sets width:100% + object-fit:cover, so the box went wide and short and cover cut
+   the title. Small list thumbs keep cover. */
 .vthumb.vthumb-full{height:auto;object-fit:contain;background:#fff}
