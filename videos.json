@@ -1283,9 +1283,11 @@
  "ACT.10": {
   "ep": 762,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP762-ACT10.mp4",
-  "title": "عملية الاستشارة الطبية للمريض",
-  "size": 3937058,
-  "v": "3937058"
+  "title": "عملية الاستشارة الطبية",
+  "size": 10171119,
+  "v": "10171119",
+  "dur": "3:07",
+  "thumb": "thumbs/ep762.webp?v=2057"
  },
  "ACT.11": {
   "ep": 763,
