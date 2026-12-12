@@ -1274,9 +1274,11 @@
  "ACT.09": {
   "ep": 761,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP761-ACT09.mp4",
-  "title": "عملية الاستشارة الثانية للمريض",
-  "size": 4362893,
-  "v": "4362893"
+  "title": "عملية الاستشارة الثانية للمرضى",
+  "size": 10582054,
+  "v": "10582054",
+  "dur": "3:11",
+  "thumb": "thumbs/ep761.webp?v=2045"
  },
  "ACT.10": {
   "ep": 762,
