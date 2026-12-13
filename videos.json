@@ -218,10 +218,11 @@
  "IPC.09": {
   "ep": 1009,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1009-IPC09.mp4",
-  "title": "تنظيف وتعقيم البيئة",
-  "size": 3443379,
-  "v": 3443379,
-  "dur": "2:22"
+  "title": "تنظيف البيئة والتطهير",
+  "size": 11885480,
+  "v": "11885480",
+  "dur": "2:07",
+  "thumb": "thumbs/ep1009.webp?v=2229"
  },
  "IPC.07": {
   "ep": 1007,
