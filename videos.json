@@ -419,18 +419,20 @@
  "EFS.01": {
   "ep": 1002,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1237-EFS01.mp4",
-  "title": "امتثال المرافق للقوانين وأكواد البناء",
-  "size": 4715457,
-  "v": 4715457,
-  "dur": "3:12"
+  "title": "مرافق المستشفى ملتزمة بالقوانين واللوائح وأكواد الحريق والبناء",
+  "size": 15850819,
+  "v": "15850819",
+  "dur": "2:45",
+  "thumb": "thumbs/ep1002.webp?v=2215"
  },
  "EFS.02": {
   "ep": 1003,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1238-EFS02.mp4",
-  "title": "الإشراف والمراقبة بفريق مؤهل",
-  "size": 4013697,
-  "v": 4013697,
-  "dur": "2:45"
+  "title": "سلامة البيئة والمرافق بيشرف عليها ويتابعها كوادر مؤهلة",
+  "size": 15250957,
+  "v": "15250957",
+  "dur": "2:40",
+  "thumb": "thumbs/ep1003.webp?v=2215"
  },
  "EFS.03": {
   "ep": 729,
