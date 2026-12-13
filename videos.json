@@ -261,10 +261,11 @@
  "IPC.10": {
   "ep": 1010,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1010-IPC10.mp4",
-  "title": "التقنية العقيمة",
-  "size": 3297612,
-  "v": 3297612,
-  "dur": "2:15"
+  "title": "التقنيات العقيمة",
+  "size": 10904616,
+  "v": "10904616",
+  "dur": "1:58",
+  "thumb": "thumbs/ep1010.webp?v=2230"
  },
  "IPC.11": {
   "ep": 1011,
