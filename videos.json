@@ -453,10 +453,11 @@
  "EFS.05": {
   "ep": 1004,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1241-EFS05.mp4",
-  "title": "بيئة من غير تدخين",
-  "size": 2965086,
-  "v": 2965086,
-  "dur": "2:04"
+  "title": "المناطق الإكلينيكية وغير الإكلينيكية خالية من التدخين",
+  "size": 13159003,
+  "v": "13159003",
+  "dur": "2:22",
+  "thumb": "thumbs/ep1004.webp?v=2216"
  },
  "EFS.06": {
   "ep": 731,
