@@ -317,10 +317,11 @@
  "IPC.18": {
   "ep": 1018,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1018-IPC18.mp4",
-  "title": "التحقيق في الأوبئة وإدارتها",
-  "size": 3533327,
-  "v": 3533327,
-  "dur": "2:29"
+  "title": "التحقيق في التفشيات",
+  "size": 12003190,
+  "v": "12003190",
+  "dur": "2:06",
+  "thumb": "thumbs/ep1018.webp?v=2238"
  },
  "IPC.19": {
   "ep": 1019,
