@@ -335,10 +335,11 @@
  "IPC.20": {
   "ep": 1020,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1020-IPC20.mp4",
-  "title": "خدمات أكل آمنة",
-  "size": 3792216,
-  "v": 3792216,
-  "dur": "2:34"
+  "title": "خدمات الغذاء الآمنة",
+  "size": 12669126,
+  "v": "12669126",
+  "dur": "2:13",
+  "thumb": "thumbs/ep1020.webp?v=2240"
  },
  "MMS.01": {
   "ep": 989,
