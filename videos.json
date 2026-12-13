@@ -619,10 +619,11 @@
  "IPC.05": {
   "ep": 860,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP860-IPC05.mp4",
-  "title": "معدات الوقاية الشخصية",
-  "size": 3375670,
-  "v": 3375670,
-  "dur": "2:18"
+  "title": "الوقاية الشخصية",
+  "size": 11154538,
+  "v": "11154538",
+  "dur": "1:59",
+  "thumb": "thumbs/ep860.webp?v=2225"
  },
  "OGM.04": {
   "ep": 1025,
