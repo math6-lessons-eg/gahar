@@ -736,10 +736,11 @@
  "EFS.13": {
   "ep": 854,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1249-EFS13.mp4",
-  "title": "خطة الاستعداد للطوارئ والكوارث",
-  "size": 5217323,
-  "v": 5217323,
-  "dur": "3:39"
+  "title": "خطة الاستعداد للطوارئ",
+  "size": 16383086,
+  "v": "16383086",
+  "dur": "2:51",
+  "thumb": "thumbs/ep854.webp?v=2220"
  },
  "ICD.04": {
   "ep": 772,
