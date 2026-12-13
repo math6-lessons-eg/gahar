@@ -299,10 +299,11 @@
  "IPC.16": {
   "ep": 1016,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1016-IPC16.mp4",
-  "title": "المغسلة وإدارة المنسوجات الطبية",
-  "size": 3469205,
-  "v": 3469205,
-  "dur": "2:21"
+  "title": "المغسلة والمنسوجات الطبية",
+  "size": 12309662,
+  "v": "12309662",
+  "dur": "2:10",
+  "thumb": "thumbs/ep1016.webp?v=2236"
  },
  "IPC.17": {
   "ep": 1017,
