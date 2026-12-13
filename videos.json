@@ -1762,10 +1762,11 @@
  "IPC.21": {
   "ep": 1021,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1021-IPC21.mp4",
-  "title": "رعاية ما بعد الوفاة",
-  "size": 2803331,
-  "v": 2803331,
-  "dur": "1:56"
+  "title": "رعاية المتوفى",
+  "size": 10192280,
+  "v": "10192280",
+  "dur": "1:50",
+  "thumb": "thumbs/ep1021.webp?v=2241"
  },
  "WFM.08": {
   "ep": 1054,
