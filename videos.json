@@ -245,10 +245,11 @@
  "IPC.14": {
   "ep": 1014,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1014-IPC14.mp4",
-  "title": "تطهير وتعقيم أجهزة رعاية المرضى",
-  "size": 3642715,
-  "v": 3642715,
-  "dur": "2:29"
+  "title": "تعقيم أجهزة رعاية المريض",
+  "size": 13443539,
+  "v": "13443539",
+  "dur": "2:20",
+  "thumb": "thumbs/ep1014.webp?v=2234"
  },
  "IPC.15": {
   "ep": 1015,
