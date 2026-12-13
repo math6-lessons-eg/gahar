@@ -1680,10 +1680,11 @@
  "SAS.23": {
   "ep": 845,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1218-SAS23.mp4",
-  "title": "المراقبة المستمرة للمريض أثناء التهدئة وتسجيلها",
-  "size": 3807741,
-  "v": "3807741",
-  "dur": "2:36"
+  "title": "المراقبة المستمرة أثناء التهدئة",
+  "size": 10345004,
+  "v": "10345004",
+  "dur": "2:14",
+  "thumb": "thumbs/ep845.webp?v=2198"
  },
  "SAS.24": {
   "ep": 846,
