@@ -254,10 +254,11 @@
  "IPC.15": {
   "ep": 1015,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1015-IPC15.mp4",
-  "title": "برنامج مراقبة جودة التعقيم والتطهير",
-  "size": 3434819,
-  "v": 3434819,
-  "dur": "2:21"
+  "title": "ضبط جودة التعقيم",
+  "size": 12132322,
+  "v": "12132322",
+  "dur": "2:09",
+  "thumb": "thumbs/ep1015.webp?v=2235"
  },
  "IPC.10": {
   "ep": 1010,
