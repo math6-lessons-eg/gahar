@@ -326,10 +326,11 @@
  "IPC.19": {
   "ep": 1019,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1019-IPC19.mp4",
-  "title": "التحكم في الميكروبات المقاومة للأدوية المتعددة",
-  "size": 3467039,
-  "v": 3467039,
-  "dur": "2:24"
+  "title": "الميكروبات المقاومة للأدوية",
+  "size": 10328789,
+  "v": "10328789",
+  "dur": "1:52",
+  "thumb": "thumbs/ep1019.webp?v=2239"
  },
  "IPC.20": {
   "ep": 1020,
