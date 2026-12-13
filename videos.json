@@ -1057,10 +1057,11 @@
  "SAS.01": {
   "ep": 824,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1196-SAS01.mp4",
-  "title": "تقديم خدمات الجراحة والإجراءات",
-  "size": 2382375,
-  "v": "2382375",
-  "dur": "1:38"
+  "title": "خدمات الجراحة والإجراءات التداخلية",
+  "size": 9619324,
+  "v": "9619324",
+  "dur": "2:25",
+  "thumb": "thumbs/ep824.webp?v=2180"
  },
  "SAS.05": {
   "ep": 720,
