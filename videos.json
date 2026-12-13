@@ -279,10 +279,11 @@
  "IPC.12": {
   "ep": 1012,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1012-IPC12.mp4",
-  "title": "الاحتياطات القائمة على طريقة الانتقال",
-  "size": 3415743,
-  "v": 3415743,
-  "dur": "2:21"
+  "title": "الاحتياطات حسب الانتقال",
+  "size": 15565389,
+  "v": "15565389",
+  "dur": "2:40",
+  "thumb": "thumbs/ep1012.webp?v=2232"
  },
  "IPC.13": {
   "ep": 1013,
