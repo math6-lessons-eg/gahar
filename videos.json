@@ -553,10 +553,11 @@
  "SAS.02": {
   "ep": 825,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1197-SAS02.mp4",
-  "title": "حجز الجراحات والإجراءات",
-  "size": 4064862,
-  "v": 4064862,
-  "dur": "2:55"
+  "title": "حجز الجراحات والإجراءات التداخلية",
+  "size": 9740324,
+  "v": "9740324",
+  "dur": "2:26",
+  "thumb": "thumbs/ep825.webp?v=2181"
  },
  "SAS.06": {
   "ep": 721,
