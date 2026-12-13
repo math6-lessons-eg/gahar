@@ -85,6 +85,12 @@
      "file": "quiz/hospital/OGM.json"
     },
     {
+     "code": "H-CAI",
+     "title": "التقييم والمشاركة المجتمعية (CAI)",
+     "n": 20,
+     "file": "quiz/hospital/CAI.json"
+    },
+    {
      "code": "H-WFM",
      "title": "قوة العمل (WFM)",
      "n": 25,
