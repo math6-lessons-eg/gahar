@@ -235,10 +235,11 @@
  "IPC.08": {
   "ep": 1008,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1008-IPC08.mp4",
-  "title": "ممارسات الحقن الآمن",
-  "size": 2951295,
-  "v": 2951295,
-  "dur": "2:04"
+  "title": "الحقن الآمن",
+  "size": 10921543,
+  "v": "10921543",
+  "dur": "1:58",
+  "thumb": "thumbs/ep1008.webp?v=2228"
  },
  "IPC.14": {
   "ep": 1014,
