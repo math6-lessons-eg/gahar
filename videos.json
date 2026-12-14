@@ -1449,12 +1449,12 @@
  "ICD.10": {
   "ep": 711,
   "n": 420,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1139-ICD10.mp4",
-  "thumb": "thumbs/ep711.webp",
-  "title": "تقييم خطر السقوط ومنعه",
-  "size": 3347069,
-  "dur": "2:17",
-  "v": "3347069"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP711-ICD10.mp4",
+  "thumb": "thumbs/ep711.webp?v=2406",
+  "title": "تقييم ومنع السقوط",
+  "size": 13009522,
+  "dur": "3:10",
+  "v": "13009522"
  },
  "ICD.11": {
   "ep": 712,
