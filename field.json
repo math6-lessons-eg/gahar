@@ -754,12 +754,12 @@
   {
    "n": 76,
    "code": "ICD.09",
-   "t": "فحص الألم وتقييمه وعلاجه",
+   "t": "فرز وتقييم وإدارة الألم",
    "place": "كل المستشفى · كل العاملين",
-   "dur": "3:00",
+   "dur": "2:55",
    "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP777-ICD09.mp4",
-   "v": "4344900",
-   "thumb": "thumbs/ep777.webp"
+   "v": "11728562",
+   "thumb": "thumbs/ep777.webp?v=2405"
   },
   {
    "n": 77,
