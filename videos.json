@@ -1459,12 +1459,12 @@
  "ICD.11": {
   "ep": 712,
   "n": 421,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1140-ICD11.mp4",
-  "thumb": "thumbs/ep712.webp",
-  "title": "منع قرح الفراش",
-  "size": 3205028,
-  "dur": "2:06",
-  "v": "3205028"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP712-ICD11.mp4",
+  "thumb": "thumbs/ep712.webp?v=2407",
+  "title": "تقييم ومنع قرح الفراش",
+  "size": 12244441,
+  "dur": "2:59",
+  "v": "12244441"
  },
  "ICD.13": {
   "ep": 778,
