@@ -118,11 +118,12 @@
  },
  "DAS.17": {
   "ep": 810,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1182-DAS17.mp4",
-  "title": "إجراءات أداء الفحوص المعملية",
-  "size": 3915525,
-  "v": "3915525",
-  "dur": "2:42"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP810-DAS17.mp4",
+  "title": "إجراءات الفحص",
+  "size": 13294354,
+  "v": "13294354",
+  "dur": "3:16",
+  "thumb": "thumbs/ep810.webp?v=2189"
  },
  "DAS.18": {
   "ep": 811,
