@@ -361,83 +361,83 @@
  },
  "MMS.01": {
   "ep": 989,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP989-MMS01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP989-MMS01.mp4",
   "title": "إدارة الأدوية واستخدامها",
-  "size": 10273458,
-  "v": "10273458",
-  "dur": "2:30",
+  "size": 5129406,
+  "v": 10273459,
+  "dur": "3:25",
   "thumb": "thumbs/ep989.webp?v=2424"
  },
  "MMS.03": {
   "ep": 991,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP991-MMS03-v11713729.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP991-MMS03.mp4",
   "title": "اختيار الأدوية وشراؤها",
-  "size": 11713729,
-  "v": "11713729",
-  "dur": "2:54",
+  "size": 4795833,
+  "v": 11713730,
+  "dur": "3:19",
   "thumb": "thumbs/ep991.webp?v=2426"
  },
  "MMS.02": {
   "ep": 990,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP990-MMS02-v10071590.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP990-MMS02.mp4",
   "title": "ترشيد المضادات",
-  "size": 10071590,
-  "v": "10071590",
-  "dur": "2:27",
+  "size": 6249904,
+  "v": 10071591,
+  "dur": "4:12",
   "thumb": "thumbs/ep990.webp?v=2425"
  },
  "MMS.05": {
   "ep": 992,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP992-MMS05.mp4",
   "title": "أدوية الطوارئ",
-  "size": 10375095,
-  "v": "10375095",
-  "dur": "2:33",
+  "size": 3897576,
+  "v": 10375096,
+  "dur": "2:36",
   "thumb": "thumbs/ep992.webp?v=2428"
  },
  "MMS.08": {
   "ep": 993,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP993-MMS08.mp4",
   "title": "سحب الأدوية",
-  "size": 9751889,
-  "v": "9751889",
-  "dur": "2:26",
+  "size": 4390571,
+  "v": 9751890,
+  "dur": "2:55",
   "thumb": "thumbs/ep993.webp?v=2431"
  },
  "MMS.09": {
   "ep": 994,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP994-MMS09.mp4",
   "title": "أدوية خاصة التعامل",
-  "size": 9954416,
-  "v": "9954416",
-  "dur": "2:27",
+  "size": 4244037,
+  "v": 9954417,
+  "dur": "2:54",
   "thumb": "thumbs/ep994.webp?v=2432"
  },
  "MMS.12": {
   "ep": 996,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP996-MMS12.mp4",
   "title": "مراجعة الوصفات",
-  "size": 9851358,
-  "v": "9851358",
-  "dur": "2:26",
+  "size": 4595028,
+  "v": 9851359,
+  "dur": "3:06",
   "thumb": "thumbs/ep996.webp?v=2435"
  },
  "MMS.13": {
   "ep": 997,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP997-MMS13.mp4",
   "title": "تحضير الأدوية الآمن",
-  "size": 10584292,
-  "v": "10584292",
-  "dur": "2:36",
+  "size": 5629093,
+  "v": 10584293,
+  "dur": "3:51",
   "thumb": "thumbs/ep997.webp?v=2436"
  },
  "MMS.14": {
   "ep": 998,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP998-MMS14.mp4",
   "title": "صرف الأدوية للمرضى",
-  "size": 9757141,
-  "v": "9757141",
-  "dur": "2:24",
+  "size": 4206508,
+  "v": 9757142,
+  "dur": "2:50",
   "thumb": "thumbs/ep998.webp?v=2437"
  },
  "MMS.17": {
@@ -673,9 +673,9 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP1025-OGM04.mp4",
   "thumb": "thumbs/ep1025.webp?v=2479",
   "title": "المدير التنفيذي",
-  "size": 12696634,
-  "dur": "3:09",
-  "v": "2479"
+  "size": 3508803,
+  "dur": "2:19",
+  "v": 2480
  },
  "OGM.08": {
   "ep": 1029,
@@ -820,9 +820,9 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP1023-OGM02.mp4",
   "thumb": "thumbs/ep1023.webp?v=2477",
   "title": "بيان الرسالة",
-  "size": 9439912,
-  "dur": "2:21",
-  "v": "2477"
+  "size": 1852085,
+  "dur": "1:15",
+  "v": 2478
  },
  "OGM.06": {
   "ep": 1027,
@@ -993,9 +993,9 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP1022-OGM01.mp4",
   "thumb": "thumbs/ep1022.webp?v=2476",
   "title": "الهيكل والمسؤوليات والمساءلات",
-  "size": 11195662,
-  "dur": "2:45",
-  "v": "2476"
+  "size": 3411051,
+  "dur": "2:17",
+  "v": 2477
  },
  "OGM.13": {
   "ep": 1034,
@@ -1202,9 +1202,9 @@
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP1024-OGM03.mp4",
   "thumb": "thumbs/ep1024.webp?v=2478",
   "title": "التواصل مع مجلس الإدارة",
-  "size": 10294285,
-  "dur": "2:30",
-  "v": "2478"
+  "size": 2377670,
+  "dur": "1:32",
+  "v": 2479
  },
  "EFS.14": {
   "ep": 855,
@@ -1779,18 +1779,18 @@
   "ep": 995,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP995-MMS11.mp4",
   "title": "الطلب والوصف والنسخ",
-  "size": 10833246,
-  "v": "10833246",
-  "dur": "2:40",
+  "size": 5671344,
+  "v": 10833247,
+  "dur": "3:49",
   "thumb": "thumbs/ep995.webp?v=2434"
  },
  "MMS.15": {
   "ep": 999,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP999-MMS15.mp4",
   "title": "إعطاء الدواء للمريض",
-  "size": 11080433,
-  "v": "11080433",
-  "dur": "2:45",
+  "size": 4735684,
+  "v": 11080434,
+  "dur": "3:14",
   "thumb": "thumbs/ep999.webp?v=2438"
  },
  "MMS.16": {
