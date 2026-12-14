@@ -2101,7 +2101,7 @@
  "PCC.01": {
   "ep": 739,
   "n": 391,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1110-PCC01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP739-PCC01.mp4",
   "thumb": "thumbs/ep739.webp?v=2365",
   "title": "ثقافة محورها المريض",
   "size": 17464808,
@@ -2111,12 +2111,12 @@
  "PCC.02": {
   "ep": 740,
   "n": 392,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1111-PCC02.mp4",
-  "thumb": "thumbs/ep740.webp",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP740-PCC02.mp4",
+  "thumb": "thumbs/ep740.webp?v=2366",
   "title": "حقوق المرضى وأسرهم",
-  "size": 3512879,
-  "dur": "2:29",
-  "v": "3512879"
+  "size": 15339231,
+  "dur": "2:51",
+  "v": "15339231"
  },
  "PCC.03": {
   "ep": 741,
