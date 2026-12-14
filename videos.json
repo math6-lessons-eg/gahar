@@ -100,11 +100,12 @@
  },
  "DAS.14": {
   "ep": 807,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1179-DAS14.mp4",
-  "title": "مرحلة ما قبل الفحص في المعمل",
-  "size": 3952723,
-  "v": "3952723",
-  "dur": "2:46"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP807-DAS14.mp4",
+  "title": "مرحلة ما قبل التحليل",
+  "size": 13212147,
+  "v": "13212147",
+  "dur": "3:16",
+  "thumb": "thumbs/ep807.webp?v=2186"
  },
  "DAS.16": {
   "ep": 809,
