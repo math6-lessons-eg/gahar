@@ -534,12 +534,12 @@
  "ICD.01": {
   "ep": 769,
   "n": 411,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP769-ICD01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP769-ICD01.mp4",
   "thumb": "thumbs/ep769.webp?v=2397",
   "title": "استمرار الرعاية الموحدة",
-  "size": 13243537,
-  "dur": "3:12",
-  "v": "13243537"
+  "size": 4305544,
+  "dur": "3:00",
+  "v": 13243538
  },
  "CSS.03": {
   "ep": 715,
@@ -789,12 +789,12 @@
  "ICD.04": {
   "ep": 772,
   "n": 414,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP772-ICD04.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP772-ICD04.mp4",
   "thumb": "thumbs/ep772.webp?v=2400",
   "title": "أدلة رعاية الطوارئ",
-  "size": 12143318,
-  "dur": "2:59",
-  "v": "12143318"
+  "size": 2744873,
+  "dur": "1:51",
+  "v": 12143319
  },
  "ICD.16": {
   "ep": 976,
@@ -1099,12 +1099,12 @@
  "ICD.02": {
   "ep": 770,
   "n": 412,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP770-ICD02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP770-ICD02.mp4",
   "thumb": "thumbs/ep770.webp?v=2398",
   "title": "الخدمات قبل دخول المستشفى",
-  "size": 12462766,
-  "dur": "3:02",
-  "v": "12462766"
+  "size": 2382348,
+  "dur": "1:38",
+  "v": 12462767
  },
  "CSS.08": {
   "ep": 788,
@@ -1428,32 +1428,32 @@
  "ICD.03": {
   "ep": 771,
   "n": 413,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP771-ICD03.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP771-ICD03.mp4",
   "thumb": "thumbs/ep771.webp?v=2399",
   "title": "خدمات الطوارئ والحالات العاجلة",
-  "size": 13048340,
-  "dur": "3:11",
-  "v": "13048340"
+  "size": 3329560,
+  "dur": "2:16",
+  "v": 13048341
  },
  "ICD.05": {
   "ep": 773,
   "n": 415,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP773-ICD05.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP773-ICD05.mp4",
   "thumb": "thumbs/ep773.webp?v=2401",
   "title": "خدمات العيادات الخارجية",
-  "size": 12895873,
-  "dur": "3:08",
-  "v": "12895873"
+  "size": 3481789,
+  "dur": "2:26",
+  "v": 12895874
  },
  "ICD.06": {
   "ep": 774,
   "n": 416,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP774-ICD06.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP774-ICD06.mp4",
   "thumb": "thumbs/ep774.webp?v=2402",
   "title": "التقييم الطبي الأولي وإعادة التقييم",
-  "size": 12883813,
-  "dur": "3:09",
-  "v": "12883813"
+  "size": 3947539,
+  "dur": "2:45",
+  "v": 12883814
  },
  "ICD.07": {
   "ep": 775,
@@ -2254,82 +2254,82 @@
  "PCC.12": {
   "ep": 750,
   "n": 402,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP750-PCC12.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP750-PCC12.mp4",
   "thumb": "thumbs/ep750.webp?v=2376",
   "title": "تلبية الاحتياجات النفسية والدينية والروحية وتفضيلات المريض",
-  "size": 14274179,
-  "dur": "3:00",
-  "v": "14274179"
+  "size": 2780285,
+  "dur": "1:49",
+  "v": 14274180
  },
  "PCC.13": {
   "ep": 751,
   "n": 403,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP751-PCC13.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP751-PCC13.mp4",
   "thumb": "thumbs/ep751.webp?v=2377",
   "title": "حماية كرامة المريض وخصوصيته وسريته",
-  "size": 12905847,
-  "dur": "2:44",
-  "v": "12905847"
+  "size": 2265580,
+  "dur": "1:31",
+  "v": 12905848
  },
  "PCC.14": {
   "ep": 752,
   "n": 404,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP752-PCC14.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP752-PCC14.mp4",
   "thumb": "thumbs/ep752.webp?v=2378",
   "title": "مسؤولية المستشفى عن ممتلكات المريض",
-  "size": 14620685,
-  "dur": "3:03",
-  "v": "14620685"
+  "size": 2933289,
+  "dur": "1:59",
+  "v": 14620686
  },
  "PCC.15": {
   "ep": 753,
   "n": 405,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP753-PCC15.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP753-PCC15.mp4",
   "thumb": "thumbs/ep753.webp?v=2379",
   "title": "قياس رضا المرضى والأسر والتحسين بناء عليه",
-  "size": 13237616,
-  "dur": "2:51",
-  "v": "13237616"
+  "size": 3714533,
+  "dur": "2:35",
+  "v": 13237617
  },
  "PCC.16": {
   "ep": 754,
   "n": 406,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP754-PCC16.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP754-PCC16.mp4",
   "thumb": "thumbs/ep754.webp?v=2380",
   "title": "إدارة الشكاوى والمقترحات",
-  "size": 13448057,
-  "dur": "2:51",
-  "v": "13448057"
+  "size": 2928959,
+  "dur": "2:00",
+  "v": 13448058
  },
  "ACT.01": {
   "ep": 755,
   "n": 407,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP755-ACT01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP755-ACT01.mp4",
   "thumb": "thumbs/ep755.webp?v=2381",
   "title": "منح المرضى حق الوصول إلى الخدمات",
-  "size": 16572710,
-  "dur": "3:27",
-  "v": "16572710"
+  "size": 5058640,
+  "dur": "3:34",
+  "v": 16572711
  },
  "ACT.02": {
   "ep": 756,
   "n": 408,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP756-ACT02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP756-ACT02.mp4",
   "thumb": "thumbs/ep756.webp?v=2382",
   "title": "تسجيل المرضى ومسارات التدفق",
-  "size": 12183128,
-  "dur": "2:57",
-  "v": "12183128"
+  "size": 3211475,
+  "dur": "2:07",
+  "v": 12183129
  },
  "ACT.03": {
   "ep": 707,
   "n": 409,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP707-ACT03.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP707-ACT03.mp4",
   "thumb": "thumbs/ep707.webp?v=2383",
   "title": "التعريف الصحيح بالمريض",
-  "size": 13623388,
-  "dur": "3:19",
-  "v": "13623388"
+  "size": 3296637,
+  "dur": "2:12",
+  "v": 13623389
  },
  "GSR.01": {
   "ep": 946,
@@ -2343,12 +2343,12 @@
  "ACT.04": {
   "ep": 757,
   "n": 410,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP757-ACT04.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP757-ACT04.mp4",
   "thumb": "thumbs/ep757.webp?v=2384",
   "title": "تنظيم دخول المرضى للمستشفى",
-  "size": 13781306,
-  "dur": "3:20",
-  "v": "13781306"
+  "size": 2958030,
+  "dur": "2:03",
+  "v": 13781307
  },
  "ACT.05": {
   "ep": 758,
