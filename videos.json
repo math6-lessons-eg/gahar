@@ -82,11 +82,12 @@
  },
  "DAS.12": {
   "ep": 805,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1177-DAS12.mp4",
-  "title": "كواشف المعمل",
-  "size": 2781861,
-  "v": "2781861",
-  "dur": "1:52"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP805-DAS12.mp4",
+  "title": "إدارة الكواشف والمستلزمات",
+  "size": 12150503,
+  "v": "12150503",
+  "dur": "2:59",
+  "thumb": "thumbs/ep805.webp?v=2184"
  },
  "DAS.13": {
   "ep": 806,
