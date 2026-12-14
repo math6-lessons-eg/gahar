@@ -1292,11 +1292,12 @@
  },
  "ICD.18": {
   "ep": 708,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1147-ICD18.mp4",
-  "title": "الأوامر الشفهية والهاتفية",
-  "size": 2699909,
-  "v": "2699909",
-  "dur": "1:43"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP708-ICD18.mp4",
+  "title": "الأوامر الشفهية والتليفونية",
+  "size": 12641218,
+  "v": "12641218",
+  "dur": "3:05",
+  "thumb": "thumbs/ep708.webp?v=2414"
  },
  "ICD.19": {
   "ep": 709,
