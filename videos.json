@@ -109,20 +109,20 @@
  },
  "DAS.16": {
   "ep": 809,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP809-DAS16.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP809-DAS16.mp4",
   "title": "طرق التحليل المعتمدة",
-  "size": 12482672,
-  "v": "12482672",
-  "dur": "3:04",
+  "size": 4092142,
+  "v": 12482673,
+  "dur": "2:48",
   "thumb": "thumbs/ep809.webp?v=2188"
  },
  "DAS.17": {
   "ep": 810,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP810-DAS17.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP810-DAS17.mp4",
   "title": "إجراءات الفحص",
-  "size": 13294354,
-  "v": "13294354",
-  "dur": "3:16",
+  "size": 3915525,
+  "v": 13294355,
+  "dur": "2:41",
   "thumb": "thumbs/ep810.webp?v=2189"
  },
  "DAS.18": {
@@ -624,11 +624,11 @@
  },
  "SAS.14": {
   "ep": 983,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP983-SAS14-v9640990.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP983-SAS14.mp4",
   "title": "توحيد خدمات التخدير",
-  "size": 9640990,
-  "v": "9640990",
-  "dur": "2:21",
+  "size": 2251584,
+  "v": 9640991,
+  "dur": "1:30",
   "thumb": "thumbs/ep983.webp?v=2412"
  },
  "MMS.06": {
@@ -914,11 +914,11 @@
  },
  "SAS.15": {
   "ep": 984,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP984-SAS15-v9154265.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP984-SAS15.mp4",
   "title": "بروتوكولات التخدير",
-  "size": 9154265,
-  "v": "9154265",
-  "dur": "2:13",
+  "size": 2897463,
+  "v": 9154266,
+  "dur": "2:03",
   "thumb": "thumbs/ep984.webp?v=2413"
  },
  "WFM.09": {
@@ -1126,11 +1126,11 @@
  },
  "SAS.01": {
   "ep": 824,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1196-SAS01.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP824-SAS01.mp4",
   "title": "خدمات الجراحة والإجراءات التداخلية",
-  "size": 9619324,
-  "v": "9619324",
-  "dur": "2:25",
+  "size": 2382375,
+  "v": 9619325,
+  "dur": "1:38",
   "thumb": "thumbs/ep824.webp?v=2180"
  },
  "SAS.05": {
@@ -1153,11 +1153,11 @@
  },
  "SAS.13": {
   "ep": 982,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP982-SAS13-v10645932.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP982-SAS13.mp4",
   "title": "خدمات التخدير والتهدئة",
-  "size": 10645932,
-  "v": "10645932",
-  "dur": "2:35",
+  "size": 3218251,
+  "v": 10645933,
+  "dur": "2:10",
   "thumb": "thumbs/ep982.webp?v=2411"
  },
  "SAS.21": {
@@ -1660,83 +1660,83 @@
  },
  "SAS.03": {
   "ep": 826,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP826-SAS03-v9487484.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP826-SAS03.mp4",
   "title": "التقييم قبل الجراحة",
-  "size": 9487484,
-  "v": "9487484",
-  "dur": "2:19",
+  "size": 2955733,
+  "v": 9487485,
+  "dur": "2:02",
   "thumb": "thumbs/ep826.webp?v=2400"
  },
  "SAS.04": {
   "ep": 977,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP977-SAS04-v9409856.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP977-SAS04.mp4",
   "title": "تقييم الطوارئ",
-  "size": 9409856,
-  "v": "9409856",
-  "dur": "2:19",
+  "size": 2078570,
+  "v": 9409857,
+  "dur": "1:20",
   "thumb": "thumbs/ep977.webp?v=2401"
  },
  "SAS.08": {
   "ep": 978,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP978-SAS08-v10962382.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP978-SAS08.mp4",
   "title": "تسجيل تفاصيل العملية",
-  "size": 10962382,
-  "v": "10962382",
-  "dur": "2:42",
+  "size": 3405866,
+  "v": 10962383,
+  "dur": "2:23",
   "thumb": "thumbs/ep978.webp?v=2405"
  },
  "SAS.10": {
   "ep": 979,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP979-SAS10-v10221531.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP979-SAS10.mp4",
   "title": "إرسال الأنسجة للفحص",
-  "size": 10221531,
-  "v": "10221531",
-  "dur": "2:31",
+  "size": 2696468,
+  "v": 10221532,
+  "dur": "1:43",
   "thumb": "thumbs/ep979.webp?v=2408"
  },
  "SAS.11": {
   "ep": 980,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP980-SAS11-v11917989.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP980-SAS11.mp4",
   "title": "إدارة الأجهزة المزروعة",
-  "size": 11917989,
-  "v": "11917989",
-  "dur": "2:54",
+  "size": 3472852,
+  "v": 11917990,
+  "dur": "2:25",
   "thumb": "thumbs/ep980.webp?v=2409"
  },
  "SAS.12": {
   "ep": 981,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP981-SAS12-v10210193.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP981-SAS12.mp4",
   "title": "خطة الرعاية بعد العملية",
-  "size": 10210193,
-  "v": "10210193",
-  "dur": "2:31",
+  "size": 2166578,
+  "v": 10210194,
+  "dur": "1:27",
   "thumb": "thumbs/ep981.webp?v=2410"
  },
  "SAS.16": {
   "ep": 985,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP985-SAS16-v11019062.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP985-SAS16.mp4",
   "title": "التقييم وخطة التخدير",
-  "size": 11019062,
-  "v": "11019062",
-  "dur": "2:43",
+  "size": 3477974,
+  "v": 11019063,
+  "dur": "2:28",
   "thumb": "thumbs/ep985.webp?v=2414"
  },
  "SAS.17": {
   "ep": 986,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP986-SAS17-v9715372.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP986-SAS17.mp4",
   "title": "المتابعة أثناء التخدير",
-  "size": 9715372,
-  "v": "9715372",
-  "dur": "2:24",
+  "size": 2269350,
+  "v": 9715373,
+  "dur": "1:32",
   "thumb": "thumbs/ep986.webp?v=2415"
  },
  "SAS.18": {
   "ep": 987,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP987-SAS18-v8859763.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP987-SAS18.mp4",
   "title": "الرعاية أثناء التخدير",
-  "size": 8859763,
-  "v": "8859763",
-  "dur": "2:11",
+  "size": 2602511,
+  "v": 8859764,
+  "dur": "1:44",
   "thumb": "thumbs/ep987.webp?v=2416"
  },
  "SAS.20": {
