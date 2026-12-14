@@ -521,11 +521,12 @@
  },
  "CSS.03": {
   "ep": 715,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1154-CSS03.mp4",
-  "title": "توصيلات الكانيولا والأنابيب",
-  "size": 3221472,
-  "v": "3221472",
-  "dur": "2:10"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP715-CSS03.mp4",
+  "title": "منع التوصيل الغلط للقساطر والأنابيب",
+  "size": 13359089,
+  "v": "13359089",
+  "dur": "3:16",
+  "thumb": "thumbs/ep715.webp?v=2421"
  },
  "CSS.07": {
   "ep": 787,
