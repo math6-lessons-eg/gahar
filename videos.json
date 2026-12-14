@@ -64,11 +64,12 @@
  },
  "DAS.10": {
   "ep": 803,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1175-DAS10.mp4",
-  "title": "تنظيم خدمات المعمل وإدارتها",
-  "size": 3220904,
-  "v": "3220904",
-  "dur": "2:07"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP803-DAS10.mp4",
+  "title": "خدمات المعمل",
+  "size": 11121614,
+  "v": "11121614",
+  "dur": "2:46",
+  "thumb": "thumbs/ep803.webp?v=2182"
  },
  "DAS.11": {
   "ep": 804,
