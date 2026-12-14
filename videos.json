@@ -1328,11 +1328,12 @@
  },
  "ICD.22": {
   "ep": 716,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1151-ICD22.mp4",
-  "title": "الاعتراف بالتدهور السريري والاستجابة له",
-  "size": 2847957,
-  "v": "2847957",
-  "dur": "1:55"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP716-ICD22.mp4",
+  "title": "التعرف على التدهور الإكلينيكي والاستجابة له",
+  "size": 12675255,
+  "v": "12675255",
+  "dur": "3:05",
+  "thumb": "thumbs/ep716.webp?v=2418"
  },
  "ACT.09": {
   "ep": 761,
