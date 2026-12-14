@@ -1089,11 +1089,12 @@
  },
  "DAS.09": {
   "ep": 718,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1174-DAS09.mp4",
-  "title": "برنامج سلامة الإشعاع",
-  "size": 4928717,
-  "v": "4928717",
-  "dur": "3:21"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP718-DAS09.mp4",
+  "title": "السلامة الإشعاعية",
+  "size": 15354673,
+  "v": "15354673",
+  "dur": "3:43",
+  "thumb": "thumbs/ep718.webp?v=2181"
  },
  "SAS.01": {
   "ep": 824,
