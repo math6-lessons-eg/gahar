@@ -46,12 +46,12 @@
  },
  "DAS.06": {
   "ep": 800,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1171-DAS06.mp4",
-  "title": "بروتوكولات فحوص الأشعة",
-  "size": 7293858,
-  "v": "7293858",
-  "dur": "2:19",
-  "thumb": "thumbs/ep800.webp?v=2177"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP800-DAS06.mp4",
+  "title": "بروتوكولات الفحص",
+  "size": 12459689,
+  "v": "12459689",
+  "dur": "3:03",
+  "thumb": "thumbs/ep800.webp?v=2178"
  },
  "DAS.07": {
   "ep": 801,
