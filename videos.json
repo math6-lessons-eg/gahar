@@ -1429,12 +1429,12 @@
  "ICD.08": {
   "ep": 776,
   "n": 418,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1137-ICD08.mp4",
-  "thumb": "thumbs/ep776.webp?v=2151",
-  "title": "فحص احتياجات المريض للتقييم الإضافي",
-  "size": 10236268,
-  "dur": "3:10",
-  "v": "10236268"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP776-ICD08.mp4",
+  "thumb": "thumbs/ep776.webp?v=2404",
+  "title": "تحديد احتياجات التقييم الإضافي",
+  "size": 13480605,
+  "dur": "3:16",
+  "v": "13480605"
  },
  "ICD.09": {
   "ep": 777,
