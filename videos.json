@@ -798,11 +798,11 @@
  },
  "ICD.16": {
   "ep": 976,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP976-ICD16.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP976-ICD16.mp4",
   "title": "تبني وتعديل أدلة الممارسة",
-  "size": 14786029,
-  "v": "14786029",
-  "dur": "3:37",
+  "size": 3988044,
+  "v": 14786030,
+  "dur": "2:44",
   "thumb": "thumbs/ep976.webp?v=2412"
  },
  "IPC.03": {
@@ -1327,20 +1327,20 @@
  },
  "ICD.18": {
   "ep": 708,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP708-ICD18.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP708-ICD18.mp4",
   "title": "الأوامر الشفهية والتليفونية",
-  "size": 12641218,
-  "v": "12641218",
-  "dur": "3:05",
+  "size": 2699909,
+  "v": 12641219,
+  "dur": "1:43",
   "thumb": "thumbs/ep708.webp?v=2414"
  },
  "ICD.19": {
   "ep": 709,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP709-ICD19.mp4",
   "title": "النتائج الحرجة",
-  "size": 13271542,
-  "v": "13271542",
-  "dur": "3:13",
+  "size": 3542886,
+  "v": 13271543,
+  "dur": "2:28",
   "thumb": "thumbs/ep709.webp?v=2415"
  },
  "MMS.10": {
@@ -1355,12 +1355,12 @@
  "ICD.12": {
   "ep": 713,
   "n": 422,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP713-ICD12.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP713-ICD12.mp4",
   "thumb": "thumbs/ep713.webp?v=2408",
   "title": "تقييم ومنع الجلطات الوريدية",
-  "size": 12318558,
-  "dur": "3:01",
-  "v": "12318558"
+  "size": 2749366,
+  "dur": "1:49",
+  "v": 12318559
  },
  "ICD.22": {
   "ep": 716,
@@ -1458,105 +1458,105 @@
  "ICD.07": {
   "ep": 775,
   "n": 417,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP775-ICD07.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP775-ICD07.mp4",
   "thumb": "thumbs/ep775.webp?v=2403",
   "title": "التقييم التمريضي الأولي وإعادة التقييم",
-  "size": 12825699,
-  "dur": "3:08",
-  "v": "12825699"
+  "size": 3504871,
+  "dur": "2:26",
+  "v": 12825700
  },
  "ICD.08": {
   "ep": 776,
   "n": 418,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP776-ICD08.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP776-ICD08.mp4",
   "thumb": "thumbs/ep776.webp?v=2404",
   "title": "تحديد احتياجات التقييم الإضافي",
-  "size": 13480605,
-  "dur": "3:16",
-  "v": "13480605"
+  "size": 4583655,
+  "dur": "3:13",
+  "v": 13480606
  },
  "ICD.09": {
   "ep": 777,
   "n": 419,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP777-ICD09.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP777-ICD09.mp4",
   "thumb": "thumbs/ep777.webp?v=2405",
   "title": "فرز وتقييم وإدارة الألم",
-  "size": 11728562,
-  "dur": "2:55",
-  "v": "11728562"
+  "size": 2700261,
+  "dur": "1:47",
+  "v": 11728563
  },
  "ICD.10": {
   "ep": 711,
   "n": 420,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP711-ICD10.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP711-ICD10.mp4",
   "thumb": "thumbs/ep711.webp?v=2406",
   "title": "تقييم ومنع السقوط",
-  "size": 13009522,
-  "dur": "3:10",
-  "v": "13009522"
+  "size": 3347069,
+  "dur": "2:17",
+  "v": 13009523
  },
  "ICD.11": {
   "ep": 712,
   "n": 421,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP712-ICD11.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP712-ICD11.mp4",
   "thumb": "thumbs/ep712.webp?v=2407",
   "title": "تقييم ومنع قرح الفراش",
-  "size": 12244441,
-  "dur": "2:59",
-  "v": "12244441"
+  "size": 3205028,
+  "dur": "2:06",
+  "v": 12244442
  },
  "ICD.13": {
   "ep": 778,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP778-ICD13.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP778-ICD13.mp4",
   "title": "الاحتياجات الغذائية الخاصة",
-  "size": 12527525,
-  "v": "12527525",
-  "dur": "3:05",
+  "size": 3249430,
+  "v": 12527526,
+  "dur": "2:11",
   "thumb": "thumbs/ep778.webp?v=2409"
  },
  "ICD.14": {
   "ep": 779,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP779-ICD14.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP779-ICD14.mp4",
   "title": "رعاية فئات المرضى الخاصة",
-  "size": 11521069,
-  "v": "11521069",
-  "dur": "2:51",
+  "size": 2859538,
+  "v": 11521070,
+  "dur": "1:58",
   "thumb": "thumbs/ep779.webp?v=2410"
  },
  "ICD.15": {
   "ep": 780,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP780-ICD15.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP780-ICD15.mp4",
   "title": "خطة الرعاية الفردية",
-  "size": 11819477,
-  "v": "11819477",
-  "dur": "2:54",
+  "size": 3821615,
+  "v": 11819478,
+  "dur": "2:35",
   "thumb": "thumbs/ep780.webp?v=2411"
  },
  "ICD.17": {
   "ep": 781,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP781-ICD17.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP781-ICD17.mp4",
   "title": "المعلومات اللي بتدعم الأوامر والطلبات",
-  "size": 12949705,
-  "v": "12949705",
-  "dur": "3:11",
+  "size": 3255804,
+  "v": 12949706,
+  "dur": "2:11",
   "thumb": "thumbs/ep781.webp?v=2413"
  },
  "ICD.20": {
   "ep": 782,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP782-ICD20.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP782-ICD20.mp4",
   "title": "طلب الدم ومكوناته",
-  "size": 11895043,
-  "v": "11895043",
-  "dur": "2:57",
+  "size": 3353298,
+  "v": 11895044,
+  "dur": "2:23",
   "thumb": "thumbs/ep782.webp?v=2416"
  },
  "ICD.21": {
   "ep": 783,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP783-ICD21.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP783-ICD21.mp4",
   "title": "نقل الدم ومكوناته",
-  "size": 12332275,
-  "v": "12332275",
-  "dur": "3:02",
+  "size": 2693311,
+  "v": 12332276,
+  "dur": "1:46",
   "thumb": "thumbs/ep783.webp?v=2417"
  },
  "CSS.02": {
