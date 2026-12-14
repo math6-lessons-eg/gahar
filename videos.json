@@ -109,11 +109,12 @@
  },
  "DAS.16": {
   "ep": 809,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1181-DAS16.mp4",
-  "title": "التحقق من طرق التحليل",
-  "size": 4092142,
-  "v": "4092142",
-  "dur": "2:48"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP809-DAS16.mp4",
+  "title": "طرق التحليل المعتمدة",
+  "size": 12482672,
+  "v": "12482672",
+  "dur": "3:04",
+  "thumb": "thumbs/ep809.webp?v=2188"
  },
  "DAS.17": {
   "ep": 810,
