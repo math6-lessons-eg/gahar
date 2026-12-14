@@ -73,11 +73,12 @@
  },
  "DAS.11": {
   "ep": 804,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1176-DAS11.mp4",
-  "title": "كفاءة فريق المعمل وامتيازاته",
-  "size": 3266394,
-  "v": "3266394",
-  "dur": "2:14"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP804-DAS11.mp4",
+  "title": "كفاءة فريق المعمل",
+  "size": 12030119,
+  "v": "12030119",
+  "dur": "2:58",
+  "thumb": "thumbs/ep804.webp?v=2183"
  },
  "DAS.12": {
   "ep": 805,
