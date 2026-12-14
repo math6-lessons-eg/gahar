@@ -91,11 +91,12 @@
  },
  "DAS.13": {
   "ep": 806,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1178-DAS13.mp4",
-  "title": "معامل الإحالة",
-  "size": 3255104,
-  "v": "3255104",
-  "dur": "2:08"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP806-DAS13.mp4",
+  "title": "المعامل الخارجية",
+  "size": 12508336,
+  "v": "12508336",
+  "dur": "3:06",
+  "thumb": "thumbs/ep806.webp?v=2185"
  },
  "DAS.14": {
   "ep": 807,
