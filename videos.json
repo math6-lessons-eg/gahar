@@ -1301,11 +1301,12 @@
  },
  "ICD.19": {
   "ep": 709,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1148-ICD19.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP709-ICD19.mp4",
   "title": "النتائج الحرجة",
-  "size": 3508553,
-  "v": "3508553",
-  "dur": "2:27"
+  "size": 13271542,
+  "v": "13271542",
+  "dur": "3:13",
+  "thumb": "thumbs/ep709.webp?v=2415"
  },
  "MMS.10": {
   "ep": 724,
