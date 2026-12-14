@@ -1598,12 +1598,12 @@
  },
  "DAS.08": {
   "ep": 802,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1173-DAS08.mp4",
-  "title": "تسجيل نتائج الأشعة",
-  "size": 7850949,
-  "v": "7850949",
-  "dur": "2:01",
-  "thumb": "thumbs/ep802.webp?v=2179"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP802-DAS08.mp4",
+  "title": "تقرير الأشعة",
+  "size": 10562632,
+  "v": "10562632",
+  "dur": "2:36",
+  "thumb": "thumbs/ep802.webp?v=2180"
  },
  "DAS.15": {
   "ep": 808,
