@@ -1525,11 +1525,12 @@
  },
  "CSS.02": {
   "ep": 714,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1153-CSS02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP714-CSS02.mp4",
   "title": "الإنذارات الحرجة",
-  "size": 3649041,
-  "v": "3649041",
-  "dur": "2:30"
+  "size": 13557162,
+  "v": "13557162",
+  "dur": "3:19",
+  "thumb": "thumbs/ep714.webp?v=2420"
  },
  "CSS.04": {
   "ep": 785,
