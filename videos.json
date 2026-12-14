@@ -606,10 +606,10 @@
  },
  "SAS.02": {
   "ep": 825,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP825-SAS02.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP825-SAS02.mp4",
   "title": "حجز الجراحات والإجراءات التداخلية",
   "size": 4064862,
-  "v": "4064862",
+  "v": 4064863,
   "dur": "2:54",
   "thumb": "thumbs/ep825.webp?v=2181"
  },
@@ -1806,9 +1806,9 @@
   "ep": 1021,
   "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos2/GAHAR-EP1021-IPC21.mp4",
   "title": "رعاية ما بعد الوفاة",
-  "size": 9948537,
-  "v": "2475",
-  "dur": "2:27",
+  "size": 2803331,
+  "v": 2476,
+  "dur": "1:55",
   "thumb": "thumbs/ep1021.webp?v=2475"
  },
  "WFM.08": {
