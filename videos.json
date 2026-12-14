@@ -1317,12 +1317,12 @@
  "ICD.12": {
   "ep": 713,
   "n": 422,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1141-ICD12.mp4",
-  "thumb": "thumbs/ep713.webp",
-  "title": "الوقاية من الجلطات الوريدية",
-  "size": 2749366,
-  "dur": "1:50",
-  "v": "2749366"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP713-ICD12.mp4",
+  "thumb": "thumbs/ep713.webp?v=2408",
+  "title": "تقييم ومنع الجلطات الوريدية",
+  "size": 12318558,
+  "dur": "3:01",
+  "v": "12318558"
  },
  "ICD.22": {
   "ep": 716,
