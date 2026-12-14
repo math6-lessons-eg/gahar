@@ -1544,11 +1544,12 @@
  },
  "CSS.05": {
   "ep": 717,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1156-CSS05.mp4",
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP717-CSS05.mp4",
   "title": "الاستجابة لتوقف القلب والتنفس",
-  "size": 3869784,
-  "v": "3869784",
-  "dur": "2:38"
+  "size": 14303127,
+  "v": "14303127",
+  "dur": "3:28",
+  "thumb": "thumbs/ep717.webp?v=2163"
  },
  "CSS.09": {
   "ep": 789,
