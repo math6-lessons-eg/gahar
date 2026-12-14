@@ -1613,11 +1613,12 @@
  },
  "DAS.15": {
   "ep": 808,
-  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP1180-DAS15.mp4",
-  "title": "استقبال وتتبع وتخزين العينات",
-  "size": 3373227,
-  "v": "3373227",
-  "dur": "2:17"
+  "url": "https://github.com/math6-lessons-eg/gahar/releases/download/videos/GAHAR-EP808-DAS15.mp4",
+  "title": "استقبال العينات وتتبعها وتخزينها",
+  "size": 13452591,
+  "v": "13452591",
+  "dur": "3:19",
+  "thumb": "thumbs/ep808.webp?v=2187"
  },
  "DAS.20": {
   "ep": 813,
