@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='1056';
+  const V='1057';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -2879,6 +2879,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     if(a==='f') return 'form';
     if(a==='p'||a==='u'&&p[1]==='s') return 'std';
     if(a==='lib') return 'lib';
+    if(a==='qz') return p[1] ? 'qz-'+String(p[1]).toLowerCase() : 'quiz';
     var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'mr','ip':'ip','rm':'rm','s2':'series','quiz':'quiz','more':'more'};
     return m[a]||'home';
   }

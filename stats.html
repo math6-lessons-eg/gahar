@@ -110,6 +110,14 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
 .qzrs{flex:0 0 auto;min-width:56px;text-align:center;font-weight:800;font-size:12.5px;color:#fff;padding:5px 7px;border-radius:10px;
   background:linear-gradient(150deg,var(--p600),var(--p800));font-variant-numeric:tabular-nums}
 .qzrs.low{background:linear-gradient(150deg,var(--gold),#c98f18)}
+.qzhead,.qzo{display:flex;align-items:center;gap:8px;padding:9px 2px}
+.qzhead{font-size:11px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+.qzo{border-bottom:1px dashed var(--line);font-size:13px}
+.qzo:last-of-type{border-bottom:0}
+.qzon{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;color:var(--p900);font-weight:600}
+.qzov,.qzog{flex:0 0 58px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.qzog{color:var(--muted);border-radius:8px}
+.qzog.hot{color:var(--goldink);background:var(--goldtint)}
 
 @media (max-width:520px){
   .qzk{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -178,6 +186,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
 
   var vals={}, fails={}, loading=false, daysLoaded=false;
   var PW='', QZ=null, QZERR=false, QZF='all';
+  var QZOPEN_CODES=[], QZOPEN_TITLES={}, QZOPEN_DONE=false, QZOPEN_BUSY=false, QZOPEN_ERR=false;
   function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 
   // abacus: 200 = {value:n} · 404 = key not created yet (means zero) · 429 = too many requests
@@ -292,8 +301,66 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
       });
     }).catch(function(){ QZERR=true; });
   }
+  function qzNorm(c){ return String(c||'').toUpperCase().replace(/^H-/,'').trim(); }
+  function loadQuizOpens(){
+    if(QZOPEN_BUSY||QZOPEN_DONE) return Promise.resolve();
+    QZOPEN_BUSY=true;
+    return fetch('quiz/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      var codes=[];
+      ((j&&j.sections)||[]).forEach(function(sec){
+        (sec.chapters||[]).forEach(function(c){
+          if(!c||!c.code) return;
+          codes.push(String(c.code));
+          QZOPEN_TITLES[String(c.code).toLowerCase()]=String(c.title||c.code);
+        });
+      });
+      QZOPEN_CODES=codes;
+      return load(codes.map(function(c){ return 'qz-'+c.toLowerCase(); }));
+    }).then(function(){ QZOPEN_DONE=true; QZOPEN_BUSY=false; render(); })
+      .catch(function(){ QZOPEN_ERR=true; QZOPEN_BUSY=false; render(); });
+  }
+  function qzOpenBlock(){
+    if(!QZOPEN_CODES.length) return '';
+    var done={};
+    ((QZ&&QZ.rows)||[]).forEach(function(r){ var k=qzNorm(r.code); done[k]=(done[k]||0)+1; });
+    var rows=[];
+    QZOPEN_CODES.forEach(function(c){
+      var k='qz-'+String(c).toLowerCase();
+      var open=(k in vals)?vals[k]:null;
+      var fin=done[qzNorm(c)]||0;
+      if((open!==null&&open>0)||fin>0) rows.push({t:QZOPEN_TITLES[String(c).toLowerCase()]||c,open:open,fin:fin});
+    });
+    rows.sort(function(a,b){ return (b.open||0)-(a.open||0)||b.fin-a.fin; });
+    var head='<h3 class="sec">فتحات الكويزات — عدّاد مجهول</h3>';
+    if(!rows.length){
+      if(!QZOPEN_DONE&&!QZOPEN_ERR) return head+'<div class="empty">بجيب عدّادات الفتح… (بياخد نص دقيقة)</div>';
+      if(QZOPEN_ERR) return head+'<div class="empty">مش قادر أقرا عدّادات الفتح دلوقتي.</div>';
+      return head+'<div class="empty">محدش فتح كويز من بعد ما العدّاد اتشغّل.</div>';
+    }
+    var tO=0,tF=0;
+    rows.forEach(function(r){ if(r.open) tO+=r.open; tF+=r.fin; });
+    var html=head+'<div class="kpis qzk">'
+      + kpi(String(tO),'فتحة كويز',false)
+      + kpi(String(tF),'محاولة مكتملة',false)
+      + kpi(String(Math.max(0,tO-tF)),'فتح من غير إكمال',false)
+      + '</div>';
+    html+='<div class="qzhead"><span class="qzon">الكويز</span><span class="qzov">فتحات</span><span class="qzov">خلصوا</span><span class="qzog">الفرق</span></div>';
+    html+=rows.map(function(r){
+      var gap=(r.open===null||r.open===0)?null:Math.max(0,r.open-r.fin);
+      return '<div class="qzo"><span class="qzon">'+esc(r.t)+'</span>'
+        + '<span class="qzov">'+(r.open===null?'…':r.open)+'</span>'
+        + '<span class="qzov">'+r.fin+'</span>'
+        + '<span class="qzog'+(gap?' hot':'')+'">'+(gap===null?'—':gap)+'</span></div>';
+    }).join('');
+    html+='<div class="note">العدّاد ده بيسجل فتح صفحة الكويز بس — مجهول تمامًا: مفيش كوكيز ولا معرّف للزائر ولا أي بيانات شخصية. «خلصوا» = المحاولات المسجلة بالاسم في الجدول تحت.</div>';
+    if(!QZOPEN_DONE) html+='<div class="note">لسه بقرأ باقي عدّادات الفتح…</div>';
+    return html;
+  }
   function quizCard(){
-    var html='<div class="card"><h2>مين دخل الكويز</h2>';
+    var html='<div class="card"><h2>الكويزات — مين فتح ومين خلّص</h2>'+qzOpenBlock();
     if(!QZ && !QZERR) return html+'<div class="empty">بجيب جدول الدخول…</div></div>';
     if(!QZ) return html+'<div class="empty">مش قادر أقرا جدول الدخول دلوقتي. اضغط تحديث بعد شوية.</div></div>';
     var rows=QZ.rows||[];
@@ -411,7 +478,7 @@ h2::before{content:"";width:5px;height:17px;border-radius:4px;flex:0 0 auto;back
       var pg=document.getElementById('prog'); if(pg) pg.hidden=true;
       render();
     });
-    loadQuiz().then(function(){ render(); });
+    loadQuiz().then(function(){ render(); loadQuizOpens(); });
   }
 
   document.getElementById('body').addEventListener('change',function(ev){
