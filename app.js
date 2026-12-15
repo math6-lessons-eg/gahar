@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='1055';
+  const V='1056';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -623,7 +623,7 @@ function formVid(code){ return (code&&(FVIDS[code]||VIDS[code]))||null; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
 function vparts(v){ return (v&&Array.isArray(v.parts)&&v.parts.length)?v.parts:[v]; }
-function epLbl(code,withCh){ const b=BY[code]; if(!(b&&typeof b.n==='number'&&b.n>0)) return ''; const tot=DATA.standards.filter(x=>x.ch===b.ch&&vidOK(x.code)).length; return (withCh?b.ch+' · ':'')+'حلقة '+arNum(b.n)+(tot>=b.n?' من '+arNum(tot):''); }
+function epLbl(code,withCh){ const b=BY[code]; if(!(b&&typeof b.n==='number'&&b.n>0)) return ''; const tot=DATA.standards.filter(x=>x.ch===b.ch&&!x.frm&&vidOK(x.code)).length; return (withCh?b.ch+' · ':'')+'حلقة '+arNum(b.n)+(tot>=b.n?' من '+arNum(tot):''); }
 function arNum(n){ return String(n).replace(/\d/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]); }
 function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
 
