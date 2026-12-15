@@ -97,8 +97,10 @@ function vrow(wk,url,size){
 }
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
+let NEW={items:[]};
+
 async function boot(){
-  const V='1061';
+  const V='1062';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -107,6 +109,7 @@ async function boot(){
   try{ UPOL=await (await fetch('data/unit-pol.json?v='+V+'&t='+T)).json()||{}; }catch(e){ UPOL={}; }
   try{ VIDS=await (await fetch('videos.json?v='+V+'&t='+T)).json(); }catch(e){ VIDS={}; }
   try{ FVIDS=await (await fetch('form-videos.json?v='+V+'&t='+T)).json()||{}; }catch(e){ FVIDS={}; }
+  try{ NEW=await (await fetch('data/new.json?v='+V+'&t='+T)).json()||{items:[]}; }catch(e){ NEW={items:[]}; }
   const VJSON=new Set(Object.keys(VIDS));
   const mapAssets=(assets)=>{(assets||[]).forEach(a=>{
     const m=/^GAHAR-EP(\d+)-(.+?)\.mp4$/i.exec(a.name||'');
@@ -718,6 +721,29 @@ function chapCount(){
 function quizEntryCard(){
   return `<div class="booksec"><a class="bookcard" href="#/qz"><span class="ich">${chapIcon('QPI')}</span><span class="bx"><b>الكويزات</b><span>كويزات المستشفى والوحدات والتدريب · لكل كويز زرار فتح وزرار نسخ لينك</span></span><span class="uch">\u2039</span></a></div>`;
 }
+function newEntryCard(){
+  return `<div class="booksec"><a class="bookcard" href="#/new"><span class="ich">${chapIcon('REF')}</span><span class="bx"><b>الجديد في التطبيق</b><span>آخر الحلقات والتحديثات — مرتبة بالأحدث</span></span><span class="uch">\u2039</span></a></div>`;
+}
+
+function newPage(){
+  const items=((NEW&&NEW.items)||[]).filter(x=>x&&x.code);
+  const days=[], seen={};
+  items.forEach(x=>{ const d=x.d||''; if(!seen[d]){ seen[d]=[]; days.push(d); } if(seen[d].length<8) seen[d].push(x); });
+  const blocks=days.slice(0,5).map(d=>{
+    const rows=seen[d].map(x=>{
+      const v=VIDS[x.code]||{}, s=BY[x.code]||{};
+      const t=v.title||(s&&s.ar)||x.code, dur=v.dur||'';
+      return `<a class="vrow" href="#/s/${esc(x.code)}"><span class="vcode">${esc(x.code)}</span><span class="vtt">${ltr(t)}</span><span class="vdur">${esc(dur)}</span></a>`;
+    }).join('');
+    const n=items.filter(y=>(y.d||'')===d).length;
+    return `<h2 class="sec">${esc(arDate(d))} — ${nAr(n,'تحديث','تحديث')}</h2><div class="vlist">${rows}</div>`;
+  }).join('');
+  const when=(typeof APPMETA!=='undefined'&&APPMETA&&APPMETA.updated)?arDate(APPMETA.updated):'';
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الجديد في التطبيق</div>
+    <div class="note">آخر التحديثات على المحتوى، من سجل النشر نفسه — الأحدث الأول${when?' · آخر تحديث للمحتوى: '+esc(when):''}.</div>
+    ${blocks||'<div class="empty">مفيش تحديثات مسجّلة لسه.</div>'}`;
+}
+
 function start(){
   const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
   const epsN=vidEps().length;
@@ -743,6 +769,7 @@ function start(){
       <p>معايير جهار GAHAR 2025 — اختار القسم اللي عايز تبدأ منه</p>
     </section>
     ${quizEntryCard()}
+    ${newEntryCard()}
     <div class="stiles">
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(chapCount(),'فصل','فصول')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
@@ -2701,6 +2728,7 @@ function route(){
   else if(a==='b'&&b&&c) html=bookPage(b,c);
   else if(a==='lib') html=libraryPage(b==='all');
   else if(a==='cov') html=coverage();
+  else if(a==='new') html=newPage();
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='ip') html=ipPage();

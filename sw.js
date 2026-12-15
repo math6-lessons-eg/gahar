@@ -1,9 +1,9 @@
-const SHELL = 'gshell-v1845';
+const SHELL = 'gshell-v1846';
 const VIDS = 'gv-videos';
 const CORE = [
   './','./index.html','./app.js','./style.css','./theme-v2.css','./routes-map.js',
   './theme-v2.js','./data.json','./pages.json','./unit-titles.json','./search-text.json','./videos.json',
-  './form-videos.json','./units.json','./data/unit-pol.json','./ip.json','./rm.json','./field.json',
+  './form-videos.json','./units.json','./data/new.json', './data/unit-pol.json','./ip.json','./rm.json','./field.json',
   './lectures.json','./manifest.webmanifest','./icons/mr.svg','./icons/mr-512.png','./icons/rsk.svg','./icons/rsk-512.png',
   './icons/ovr.svg','./icons/ovr-512.png','./logo-mark.png','./logo-full-256.png','./logo-psd.png','./favicon.png',
   './icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png','./version.js','./fonts/cairo-arabic.woff2',
