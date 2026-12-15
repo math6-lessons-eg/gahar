@@ -98,7 +98,7 @@ function vrow(wk,url,size){
 const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8jrcXL8k", "mqJNWA_dPuM", "JYJ__SE4rAc", "KlDi-XmXRgI", "m9aAbtLS22o", "PwCkP1Evuc4", "Pp5FohIVaPo", "Ym9n7On7OIk"];
 
 async function boot(){
-  const V='973';
+  const V='974';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -623,6 +623,7 @@ function formVid(code){ return (code&&(FVIDS[code]||VIDS[code]))||null; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
 function vparts(v){ return (v&&Array.isArray(v.parts)&&v.parts.length)?v.parts:[v]; }
+function epLbl(code,withCh){ const b=BY[code]; if(!(b&&typeof b.n==='number'&&b.n>0)) return ''; const tot=DATA.standards.filter(x=>x.ch===b.ch&&vidOK(x.code)).length; return (withCh?b.ch+' · ':'')+'حلقة '+arNum(b.n)+(tot>=b.n?' من '+arNum(tot):''); }
 function arNum(n){ return String(n).replace(/\d/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]); }
 function unitCount(ch){ return UNITS.filter(u=>u.ch===ch).length; }
 
@@ -828,7 +829,7 @@ function mapPage(){
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 خريطة الكتاب</div>
     <section class="hero"><h1>خريطة الكتاب</h1><p>دليل جهار كله في دقيقتين \u00b7 \u0664 أقسام \u00b7 \u0661\u0666 فصل \u00b7 \u0662\u0665\u0662 معيار</p></section>
     <div class="vid"><video controls playsinline preload="metadata" poster="${esc(v.thumb||thumbEp(v.ep))}" src="${esc(src)}"></video></div>
-    <div class="chvid"><b>${esc(v.title||'خريطة الكتاب')}</b><span>${[v.ep?'حلقة '+arNum(v.ep):'',v.dur||''].filter(Boolean).join(' \u00b7 ')}</span></div>
+    <div class="chvid"><b>${esc(v.title||'خريطة الكتاب')}</b><span>${[v.ep?epLbl(v.code||'MAP'):'',v.dur||''].filter(Boolean).join(' \u00b7 ')}</span></div>
     <div class="psec"><div class="ptxt">حلقة ختام السلسلة — خريطة دليل جهار كله: ٤ أقسام، ١٦ فصل، ٢٥٢ معيار (منهم ٢٩ معيار عليهم بنود سلامة GSR)، وأهم ١٠ معايير تبدأ بيها في مستشفاك (ص 23-375).</div></div>
     <div class="psec"><div class="ptxt">توزيع المعايير على الأقسام: القسم الأول ٣ معايير (فصل واحد) · القسم التاني ١٣٩ معيار (٧ فصول) · القسم التالت ١٠١ معيار (٧ فصول) · القسم الرابع ٩ معايير (فصل واحد).</div></div>
     <div class="count"><a href="#/h" style="color:var(--brand);font-weight:700">الفصول \u2190</a></div>`;
@@ -858,7 +859,7 @@ function chapter(code){
       const src=cv.url+(cv.v?(cv.url.indexOf('?')>-1?'&':'?')+'v='+cv.v:'');
       return `<h2 class="sec">فيديو الشرح</h2>
         <div class="vid"><video controls playsinline preload="metadata" poster="${esc(cv.thumb||thumbEp(cv.ep))}" src="${esc(src)}"></video></div>
-        <div class="chvid"><b>${esc(cv.title||c.ar)}</b><span>${[cv.ep?'حلقة '+arNum(cv.ep):'',cv.dur||''].filter(Boolean).join(' · ')}</span></div>`;})()}
+        <div class="chvid"><b>${esc(cv.title||c.ar)}</b><span>${[cv.ep?epLbl(c.vid||code):'',cv.dur||''].filter(Boolean).join(' · ')}</span></div>`;})()}
     <div class="list">${rows||(vidOK(c.vid||code)?'':'<div class="empty">مفيش معايير في الفصل ده لحد الآن.</div>')}</div>
     ${formsOf(code)}
     ${code==='ATH'?athNote():''}`;
@@ -947,7 +948,7 @@ function standard(key){
     return `${num&&pt.ep?`<img class="vthumb vthumb-full" src="${thumbEp(pt.ep,pt.part)}" alt="" width="640" height="360">`:''}<div class="vid">${pt.yt
       ? `<iframe src="https://www.youtube.com/embed/${esc(pt.yt)}" title="${esc(s.ar)}" allowfullscreen loading="lazy"></iframe>`
       : `<video controls playsinline preload="metadata" src="${esc(vsrcOf(pt))}"></video>`}</div>
-      <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep?' · حلقة '+pt.ep:''}${v.title?' · '+esc(v.title):''}</div>
+      <div class="count">${num?`<b class="partlbl">${esc(s.code)} — جزء ${arNum(num)}</b>${pnum?' · صفحة '+pnum:''} · `:''}فيديو ${esc(pt.dur||'')}${pt.ep&&epLbl(s.code)?' · '+epLbl(s.code):''}${v.title?' · '+esc(v.title):''}</div>
       ${pt.yt?'':vrow(vkey(pt),vsrcOf(pt),pt.size)}`;
   };
   const video=v? vps.map(vblock).join('')
@@ -1198,7 +1199,7 @@ function videoChapter(ch){
     const title=codes.map(c=>(BY[c]||{}).ar).filter(Boolean)[0]||codes[0];
     return `<a class="row" href="#/s/${codes[0]}">
       ${thumbEp(x.ep,x.part)?`<img class="rthumb" src="${thumbEp(x.ep,x.part)}" alt="" loading="lazy">`:''}
-      <span class="code">${x.ep?'حلقة '+x.ep:'فيديو'}${x.nparts>1?' · جزء '+arNum(x.part):''}</span>
+      <span class="code">${x.ep&&epLbl(codes[0],1)?epLbl(codes[0],1):'فيديو'}${x.nparts>1?' · جزء '+arNum(x.part):''}</span>
       <span class="tt">${ltr(title)}
         <span class="tags">${codes.map(c=>`<span class="tag p">${esc(c)}</span>`).join('')}${isWatched('e'+(x.ep||codes[0]))?'<span class="tag w">\u2713 شوهد</span>':''}${isDownloaded(x.url)?'<span class="tag dl">أوفلاين</span>':''}</span>
       </span></a>`;
