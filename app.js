@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1081';
+  const V='1082';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -2071,7 +2071,7 @@ const MRPDF={
  'gy':{t:'ملف نسا وداخلي للطباعة',f:'file-gyn-internal.pdf'},
  'md':{t:'ملف أدوية المريض',f:'file-patient-medications.pdf'},
  'el':{t:'ملف رعاية كبار',f:'file-elderly-care.pdf'},
- 'nb':{t:'ملف حديثي الولادة',f:'file-newborn.pdf'},
+ 'nb':{t:'ملف حديثي الولادة',f:'file-newborn-lite.pdf'},
  'er':{t:'تذاكر الطوارئ الجديدة',f:'tickets-emergency.pdf'},
  'rn':{t:'ملف طبي كلى',f:'file-renal.pdf'}
 };
