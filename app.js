@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1079';
+  const V='1080';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -2558,8 +2558,7 @@ function quizRecord(right,n){
       });
   }).catch(function(){ if(el) el.textContent='النتيجة ماتسجلتش — مفيش اتصال.'; });
 }
-var LB_ROWS=null, LB_STAMP='', LB_BUSY=false, LB_OPEN=[], LB_VIEW='';
-function lbB64u(s){ const b=atob(String(s||'')), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+var LB_OPEN=[], LB_VIEW='';
 function lbWhen(iso){
   var s=String(iso||''); if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) s+='Z';
   const d=new Date(s); if(!s||isNaN(d.getTime())) return '';
@@ -2567,70 +2566,18 @@ function lbWhen(iso){
   return arNum(d.getDate()+' '+WQ_MON[d.getMonth()]+' · '+h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap);
 }
 function lbNorm(c){ return String(c||'').toUpperCase().replace(/^H-/,'').trim(); }
-function lbAttempts(code){
-  const k=lbNorm(code);
-  return (LB_ROWS||[]).filter(function(r){ return lbNorm(r.code)===k; })
-    .sort(function(a,b){ const pa=(a.total>0?a.score/a.total:0), pb=(b.total>0?b.score/b.total:0); if(pb!==pa) return pb-pa; if((b.score||0)!==(a.score||0)) return (b.score||0)-(a.score||0); return String(b.ts||'').localeCompare(String(a.ts||'')); });
-}
 function lbPaint(code){
   const box=document.getElementById('lbd-'+code); if(!box) return;
   if(!LB_OPEN.includes(code)){ box.innerHTML=''; box.hidden=true; return; }
   box.hidden=false;
-  if(LB_VIEW){
-    box.innerHTML=`<div class="note">التفاصيل بالأسماء والدرجات بتفتح في صفحة محمية بتسجيل دخول جوجل (حساب إدارة التدريب بس) — مفيش ملف بيانات بينزل هنا.</div>
-      <div class="actions"><a class="btn" href="${esc(LB_VIEW)}" target="_blank" rel="noopener">افتح تفاصيل المحاولات</a></div>`;
-    return;
-  }
-  if(!LB_ROWS){
-    box.innerHTML=`<div class="note" id="lbmsg">التفاصيل دي فيها أسماء ودرجات، فمحتاجة كلمة السر — نفس كلمة سر صفحة الإحصائيات.</div>
-      <div class="actions" style="display:flex;flex-direction:row;gap:9px">
-        <input class="libq" id="lbpw" type="password" autocomplete="current-password" placeholder="كلمة السر" style="flex:1">
-        <button type="button" class="btn" style="flex:0 0 auto" onclick="lbUnlock()">افتح</button>
-      </div>`;
-    return;
-  }
-  const rows=lbAttempts(code);
-  if(!rows.length){
-    box.innerHTML='<div class="note">مفيش محاولات للكويز ده في الجدول اللي عندي. الجدول نسخة مشفّرة بتتحدث يدويًا، فممكن يكون فيه محاولات أحدث في الشيت. ولو الكويز من الوحدات أو التدريب المهني أو Wayground، فهو مش بيسجّل أسماء أصلاً.</div>';
-    return;
-  }
-  const head=`<div class="note">${arNum(rows.length)} محاولة مسجّلة · مرتبة من الأعلى درجة للأقل · الأوقات بتوقيت القاهرة · آخر تحديث للجدول: ${esc(lbWhen(LB_STAMP))} — الأسماء والدرجات self-reported.</div>`;
-  box.innerHTML=head+rows.map(function(r){
-    const pct=(r.total>0)?Math.round(r.score/r.total*100):0;
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,0,0,.08)">
-      <span style="font-weight:700">${esc(r.name)}</span>
-      <span style="opacity:.75;font-size:13px">${esc(lbWhen(r.ts))}</span>
-      <span class="vcode">${arNum(r.score)}/${arNum(r.total)} · ${arNum(pct)}٪</span></div>`;
-  }).join('');
+  box.innerHTML=`<div class="note">الأرقام التفصيلية (كل محاولة باسمها ودرجتها) مابقتش على الموقع خالص — بتفتح في صفحة محمية بتسجيل دخول جوجل لحساب إدارة التدريب.</div>
+    <div class="actions"><a class="btn" href="${esc(LB_VIEW||'stats.html')}" target="_blank" rel="noopener">افتح تفاصيل المحاولات (تسجيل دخول جوجل)</a></div>`;
 }
 function lbToggle(code){
   const i=LB_OPEN.indexOf(code);
   if(i>-1) LB_OPEN.splice(i,1); else LB_OPEN.push(code);
   lbPaint(code);
 }
-function lbUnlock(){
-  const inp=document.getElementById('lbpw'); const pw=inp?inp.value.trim():'';
-  const msg=document.getElementById('lbmsg');
-  if(!pw){ if(msg) msg.textContent='اكتب كلمة السر الأول.'; return; }
-  if(LB_BUSY) return; LB_BUSY=true;
-  if(msg) msg.textContent='بفتح الجدول…';
-  const enc=new TextEncoder();
-  fetch('data/quiz-attempts.enc.json?t='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer'})
-    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-    .then(function(j){
-      return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(base){
-        return crypto.subtle.deriveKey({name:'PBKDF2',salt:lbB64u(j.salt),iterations:j.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-      }).then(function(key){
-        return crypto.subtle.decrypt({name:'AES-GCM',iv:lbB64u(j.iv)},key,lbB64u(j.ct));
-      }).then(function(buf){
-        const d=JSON.parse(new TextDecoder().decode(buf));
-        LB_ROWS=(d&&d.rows)||[]; LB_STAMP=(j&&j.updated)||(d&&d.updated)||'';
-      });
-    })
-    .then(function(){ LB_BUSY=false; LB_OPEN.slice().forEach(lbPaint); })
-    .catch(function(){ LB_BUSY=false; LB_ROWS=null; const m=document.getElementById('lbmsg'); if(m) m.textContent='كلمة السر مش مظبوطة أو الجدول مش متاح دلوقتي.'; });
-}
-
 function leaderboardPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/qz">الكويز</a> \u2039 لوحة النتائج</div>
     <h2 class="sec">لوحة نتائج الكويزات</h2>
