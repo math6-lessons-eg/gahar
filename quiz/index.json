@@ -51,13 +51,13 @@
     {
      "code": "H-DAS",
      "title": "خدمات التشخيص والمساندة (DAS)",
-     "n": 20,
+     "n": 28,
      "file": "quiz/hospital/DAS.json"
     },
     {
      "code": "H-SAS",
      "title": "الجراحة والتخدير والتهدئة (SAS)",
-     "n": 20,
+     "n": 24,
      "file": "quiz/hospital/SAS.json"
     },
     {
@@ -75,7 +75,7 @@
     {
      "code": "H-IPC",
      "title": "مكافحة ومنع انتشار العدوى (IPC)",
-     "n": 20,
+     "n": 21,
      "file": "quiz/hospital/IPC.json"
     },
     {
@@ -93,7 +93,7 @@
     {
      "code": "H-WFM",
      "title": "قوة العمل (WFM)",
-     "n": 25,
+     "n": 26,
      "file": "quiz/hospital/WFM.json"
     },
     {
