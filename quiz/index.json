@@ -39,7 +39,7 @@
     {
      "code": "H-ICD",
      "title": "الرعاية الإكلينيكية والتشخيصية (ICD)",
-     "n": 20,
+     "n": 22,
      "file": "quiz/hospital/ICD.json"
     },
     {
@@ -51,7 +51,7 @@
     {
      "code": "H-DAS",
      "title": "خدمات التشخيص والمساندة (DAS)",
-     "n": 28,
+     "n": 30,
      "file": "quiz/hospital/DAS.json"
     },
     {

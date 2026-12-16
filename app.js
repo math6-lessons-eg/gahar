@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1077';
+  const V='1078';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -887,7 +887,7 @@ function chapter(code){
   const all=(c.codes?c.codes.map(k=>BY[k]).filter(Boolean):DATA.standards.filter(s=>s.ch===code)).filter(s=>!s.frm);
   const dups=all.filter(s=>s.dup);
   const list=all.filter(s=>!s.dup);
-  const cnt=code==='GSR'?list.length:c.n;
+  const cnt=code==='GSR'?(c.n||list.length):c.n;
   const rows=list.map(s=>{
     const v=vidOK(s.code), vs=vidSoon(s.code);
     const ptag=SERCH[s.ch]?'حلقة':s.ch==='APP'?'ملحق':(s.frm?'نموذج':(s.ch==='REF'?'مرجع':(s.req?'مستند مطلوب':((s.pid||s.text||s.sum)?'سياسة':(s.ch==='GSR'?'بند':'معيار')))));
