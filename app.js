@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1078';
+  const V='1079';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -898,7 +898,7 @@ function chapter(code){
       </span></a>`;
   }).join('');
   return `<div class="crumb"><a href="#/h">الرئيسية</a> ‹ ${code}</div>
-    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${code==='GSR'?'':(c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل'))+' '+code+' — '}${cnt?(SERCH[code]?nAr(cnt,'حلقة','حلقات'):code==='APP'?nAr(cnt,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(cnt,'سياسة استرشادية','سياسات استرشادية'):nAr(cnt,code==='GSR'?'بند سلامة':'معيار',code==='GSR'?'بنود سلامة':'معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; const gap=(!cnt)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>${markAllBtn(epKeys(code),'markAllCh',code)}${dups.length?`<div class="count">+ ${arNum(dups.length)} بند سلامة مكرر مش معروض في القائمة — كل واحد متاح من صفحة معياره الأصلي.</div>`:''}
+    <section class="hero"><h1><span class="hich">${chapIcon(code)}</span>${esc(c.ar)}</h1><p>${code==='GSR'?'':(c.codes?'قسم':(SERCH[code]?'سلسلة':'فصل'))+' '+code+' — '}${cnt?(SERCH[code]?nAr(cnt,'حلقة','حلقات'):code==='APP'?nAr(cnt,'ملحق','ملاحق'):((c.codes||DATA.standards.some(s=>s.ch===code&&!s.frm&&(s.pid||s.text||s.sum)))?nAr(cnt,'سياسة استرشادية','سياسات استرشادية'):nAr(cnt,code==='GSR'?'بند سلامة':'معيار',code==='GSR'?'بنود سلامة':'معايير'))):(()=>{const cv=vidOK(c.vid||code);return cv?('فيديو الشرح'+(cv.dur?' · '+cv.dur:'')):'قريبًا';})()}${reqCount(code)?` · ${nAr(reqCount(code),'مستند مطلوب','مستندات مطلوبة')}`:''}${(()=>{const ek=epKeys(code); if(!ek.length) return ''; if(code==='GSR') return ` · ${nAr(ek.length,'حلقة','حلقات')} معروضة هنا`; const gap=(!cnt)?` · ${nAr(ek.length,'حلقة','حلقات')}`:''; return gap+` · شوهد ${watchedIn(ek)} من ${nAr(ek.length,'حلقة','حلقات')}`;})()}</p></section>${markAllBtn(epKeys(code),'markAllCh',code)}${dups.length?`<div class="count">+ ${arNum(dups.length)} بند سلامة مكرر مش معروض في القائمة — كل واحد متاح من صفحة معياره الأصلي.</div>`:''}${code==='GSR'?(()=>{const ek=epKeys(code); return `<div class="count">شوهد ${arNum(watchedIn(ek))} من ${arNum(ek.length)} حلقات معروضة هنا.</div>`;})():''}
     ${code==='RSK'?rmBanner():''}
     <div id="qzch" data-ch="${esc(code)}"></div>
     ${c.intro?`<div class="psec">${c.intro.split('\n').filter(Boolean).map(l=>l[0]==='@'?`<h2 class="sh">${esc(l.slice(1))}</h2>`:`<div class="ptxt">${esc(l)}</div>`).join('')}</div>`:''}
