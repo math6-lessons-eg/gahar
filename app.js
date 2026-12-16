@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1080';
+  const V='1081';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -774,7 +774,7 @@ function start(){
       ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(chapCount(),'فصل','فصول')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${lecCard()}
-      ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','ملفان مرجعيان · 172 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
+      ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','٩ ملفات · 465 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
       ${card('ip','#/ip',chapIcon('IP'),'مشاريع التحسين','تحسين مستمر · دورات PDSA','<span class="tc">١٢ حلقة شرح · ومشاريع من الميدان</span>')}
       ${card('rm','#/rm',chapIcon('RSK'),'إدارة المخاطر — النسخة المعدلة','١٢ حلقة تدريبية','<span class="tc">دينا عادل، مسؤول التدريب بإدارة سلامة المرضى</span>')}
       ${card('quiz','#/qz',chapIcon('QPI'),'الكويز','كويز المستشفى وكويز الوحدات · تصحيح فوري وسبب من المعيار','<span class="tc">يفتح جوه التطبيق</span>')}
@@ -2066,7 +2066,14 @@ function fillMrLists(){
 
 const MRPDF={
  '21':{t:'الملف الطبي — التأمين الصحي',f:'medical-file-health-insurance.pdf'},
- '15':{t:'ملف وزارة الصحة',f:'medical-file-ministry-of-health.pdf'}
+ '15':{t:'ملف وزارة الصحة',f:'medical-file-ministry-of-health.pdf'},
+ 'hm':{t:'تذكرة الحمام — كاملة',f:'ticket-hamam-full.pdf'},
+ 'gy':{t:'ملف نسا وداخلي للطباعة',f:'file-gyn-internal.pdf'},
+ 'md':{t:'ملف أدوية المريض',f:'file-patient-medications.pdf'},
+ 'el':{t:'ملف رعاية كبار',f:'file-elderly-care.pdf'},
+ 'nb':{t:'ملف حديثي الولادة',f:'file-newborn.pdf'},
+ 'er':{t:'تذاكر الطوارئ الجديدة',f:'tickets-emergency.pdf'},
+ 'rn':{t:'ملف طبي كلى',f:'file-renal.pdf'}
 };
 function mrPdfPage(k){
   const d=MRPDF[k];
@@ -2109,7 +2116,7 @@ function mrVideoInit(){
 function mrPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 الملف الطبي</div>
     <section class="hero"><h1><span class="hich">${chapIcon('MR')}</span>الملف الطبي</h1>
-      <p>ملفان مرجعيان لنماذج الملف الطبي المصرية، مع مقارنتهما بمعايير جهار ٢٠٢٥.</p></section>
+      <p>٩ ملفات مرجعية لنماذج الملف الطبي المصرية — ملفا التأمين الصحي ووزارة الصحة، و٧ ملفات متخصصة — مع مقارنتها بمعايير جهار ٢٠٢٥.</p></section>
     ${mrVideoBlock()}
     <div class="mrdl">
       <div class="mrcard"><b>الملف الطبي — التأمين الصحي</b><span>105 صفحة · PDF</span>
@@ -2118,6 +2125,23 @@ function mrPage(){
         <div class="mrbtns"><a class="btn" href="#/mr/pdf/15">عرض</a><a class="btn alt small" href="mr/${encodeURIComponent('medical-file-ministry-of-health.pdf')}" download>تحميل</a></div></div>
     </div>
     <div class="note">الملفان نماذج فاضية: الصفحة اللي موجودة معناها إن الملف بيطلب من الموظف يكتبها، وفيهما 172 صفحة نموذج بينهم.</div>
+    <h2 class="sh" id="mrspec">ملفات متخصصة</h2>
+    <div class="mrdl">
+      <div class="mrcard"><b>تذكرة الحمام — كاملة</b><span>55 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/hm">عرض</a><a class="btn alt small" href="mr/ticket-hamam-full.pdf" download>تحميل</a></div></div>
+      <div class="mrcard"><b>ملف نسا وداخلي للطباعة</b><span>23 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/gy">عرض</a><a class="btn alt small" href="mr/file-gyn-internal.pdf" download>تحميل</a></div></div>
+      <div class="mrcard"><b>ملف أدوية المريض</b><span>11 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/md">عرض</a><a class="btn alt small" href="mr/file-patient-medications.pdf" download>تحميل</a></div></div>
+      <div class="mrcard"><b>ملف رعاية كبار</b><span>76 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/el">عرض</a><a class="btn alt small" href="mr/file-elderly-care.pdf" download>تحميل</a></div></div>
+      <div class="mrcard"><b>ملف حديثي الولادة</b><span>74 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/nb">عرض</a><a class="btn alt small" href="mr/file-newborn.pdf" download>تحميل</a></div></div>
+      <div class="mrcard"><b>تذاكر الطوارئ الجديدة</b><span>6 صفحات · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/er">عرض</a><a class="btn alt small" href="mr/tickets-emergency.pdf" download>تحميل</a></div></div>
+      <div class="mrcard"><b>ملف طبي كلى</b><span>48 صفحة · PDF</span>
+        <div class="mrbtns"><a class="btn" href="#/mr/pdf/rn">عرض</a><a class="btn alt small" href="mr/file-renal.pdf" download>تحميل</a></div></div>
+    </div>
     ${allFormsBlock()}
     ${mrListsBlock()}
     <h2 class="sh" id="sheets">شرح الملف ورقة ورقة</h2>
