@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1083';
+  const V='1084';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1866,6 +1866,12 @@ function morePage(){
         <input id="pgfile" type="file" accept="application/json,.json" hidden onchange="importProgress(this)">
       </div>
       <span class="pgnote">الملف بيطلع من جهازك ليك بس — مش بيتبعت لحد. الاستيراد بيضيف ومارحش يمسح أي علامة عندك.</span>
+    </div>
+    <h2 class="sec">خاص</h2>
+    <div class="pgcard">
+      <b>إحصائيات التطبيق (خاصة)</b>
+      <span>صفحة إحصائيات التطبيق بتفتح على حسابك — محمية بتسجيل دخول جوجل، ومفيش أي أرقام بتظهر لحد غيرك.</span>
+      <div class="pgbtns"><a class="vbtn" href="https://script.google.com/macros/s/AKfycbwFbf1tlSy0TrMWwR1Q7jD7vKJ7xw94qiwWcGvE7bKqmh6v5EbEcVnMq9rpkcmUpl2A/exec" target="_blank" rel="noopener noreferrer">إحصائيات التطبيق (خاصة)</a></div>
     </div>
     <h2 class="sec">المحتوى</h2>
     <div class="pgcard" id="moremeta"><b>معايير جهار GAHAR 2025</b><span>بجيب تاريخ آخر تحديث…</span></div>`;
