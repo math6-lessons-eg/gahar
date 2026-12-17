@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1082';
+  const V='1083';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -961,9 +961,10 @@ function pagerNav(list,i,hrefFn){
   </div>`;
 }
 
+function policyOf(s){ return (s.pol&&BY[s.pol]&&!(s.text||s.sum))?BY[s.pol]:s; }
 function policyPage(code){
   const s=BY[code]; if(!s) return `<div class="empty">الصفحة غير موجودة</div>`;
-  const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
+  const ps=policyOf(s);
   const body=policyBody(ps);
   if(!body) return `<div class="empty">مفيش نص سياسة متاح للمعيار ده.</div>`;
   const bk=bookFor(ps);
@@ -982,7 +983,7 @@ function policyPage(code){
 }
 function standard(key){
   const s=BY[key]; if(!s) return `<div class="empty">المعيار غير موجود</div>`;
-  const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
+  const ps=policyOf(s);
   const v=vidOK(s.code), vsoon=vidSoon(s.code);
   const bk=bookFor(s);
   const hasPol=!!(policyBody(ps));
@@ -1013,6 +1014,9 @@ function standard(key){
       ${hasPol?`<div class="actions">
         <a class="btn" href="#/pol/${s.code}">اقرأ ${s.frm?'النموذج':'السياسة'} — النص كامل جوه التطبيق</a>
       </div>`:''}
+      ${(s.pol&&BY[s.pol]&&(s.text||s.sum))?`<div class="actions">
+        <a class="btn alt" href="#/pol/${esc(s.pol)}">سياسة المعيار الأم — ${esc(s.pol)}</a>
+      </div>`:''}
       ${bk?`<div class="actions"><a class="btn" href="#/b/${bk.side}/${bk.page}">افتح في الدليل — صفحة ${bk.shown}</a></div>`:''}
       ${(()=>{const fm=FORMS.find(f=>f.std===s.code); return fm?`<div class="actions"><a class="btn alt" href="#/f/${esc(fm.c)}">نموذج المعيار وشرحه</a>${formVid(fm.v)?`<a class="btn" href="#/f/${esc(fm.c)}">فيديو الشرح</a>`:'<span class="btn off" aria-disabled="true">فيديو الشرح — قريب</span>'}</div>`:''})()}
       <div class="actions">
@@ -1027,7 +1031,7 @@ function standard(key){
       ${isSer(s)?'<div class="credit">إعداد وتقديم: دينا عادل</div>':''}
       ${policyBody(ps)}
       ${s.gsr&&s.en?`<div class="psec"><h2 class="sh">نص المعيار في الكتاب — حرفيًا</h2><div class="entxt" dir="ltr">${esc(s.en)}</div></div>`:''}
-      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.</div>`:`<div class="note">${s.ch==='INT'?'الجزء الافتتاحي — حلقة من مقدمة الدليل، بتتفرج قبل الفصول.':(isSer(s)?'سلسلة تدريبية مستقلة — حلقات على وحدات الرعاية الأولية، مش جزء من كتاب المستشفيات وملهاش أكواد حلقاته.':'ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.')}</div>`}
+      ${s.gsr?`<div class="note">${ps!==s?`السياسة العربية أعلاه هي نفس مستند السياسة الاسترشادية لمعيار ${esc(ps.code)} الأم (${esc(ps.pname||'')}). `:''}النص الإنجليزي منقول حرفيًا من «GAHAR Handbook for Hospital Accreditation Standards»${bk?' — صفحة '+bk.shown:''}.</div>`:(s.pid||s.text||s.sum)?`<div class="note">${(isSer(s)||s.ch==='APP'||s.ch==='INT')?'النص ملخص من شرح الحلقة نفسها، وهو استرشادي؛ ولكل مستشفى الحق في تعديل ما يطبقه بما لا يخالف المعايير.':`السياسة استرشادية مبنية على معيار جهار ${esc(s.code)}، ولكل مستشفى الحق في تعديلها بما لا يخالف المعايير.`}</div>`:`<div class="note">${s.ch==='INT'?'الجزء الافتتاحي — حلقة من مقدمة الدليل، بتتفرج قبل الفصول.':(isSer(s)?'سلسلة تدريبية مستقلة — حلقات على وحدات الرعاية الأولية، مش جزء من كتاب المستشفيات وملهاش أكواد حلقاته.':'ملحق تدريبي — الفيديو بيشرح الملحق زي ما هو في الدليل.')}</div>`}
       ${pagerNav(sibs,i,x=>{const st=BY[x.code];return (st&&st.ch==='APP')?('#/m/'+st.n):('#/s/'+x.code+(x.frm?'-frm':''));})}
     </section>`;
 }
@@ -1327,7 +1331,7 @@ function handout(key){
     path='u/s/'+k;
   } else {
     const s=BY[key]; if(!s) return '';
-    const ps=(s.pol&&BY[s.pol])?BY[s.pol]:s;
+    const ps=policyOf(s);
     code=s.code+(s.frm?' (نموذج)':''); title=s.ar;
     chName=(CH[s.ch]?CH[s.ch].ar:s.ch)+(s.frm?' · نموذج مرافق':'');
     stmt=((STEXT.en||{})[s.code])||'';
