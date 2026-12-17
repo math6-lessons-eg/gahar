@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1084';
+  const V='1085';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -745,7 +745,8 @@ function newPage(){
 }
 
 function start(){
-  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)).length;
+  const pols=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&(s.text||s.sum)&&!s.expl).length;
+  const expl=DATA.standards.filter(s=>!s.frm&&s.ch!=='REF'&&s.expl).length;
   const epsN=vidEps().length;
   const units=UNITS.length;
   const uchs=unitChapters().length;
@@ -771,7 +772,7 @@ function start(){
     ${quizEntryCard()}
     ${newEntryCard()}
     <div class="stiles">
-      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(chapCount(),'فصل','فصول')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
+      ${card('h','#/h',chapIcon('OGM'),'المستشفيات',`${nAr(pols,'سياسة استرشادية','سياسة استرشادية')} · ${nAr(expl,'نص شرح','نص شرح')} · ${nAr(epsN,'فيديو','فيديو')}`,`<span class="tc">شاهدت ${hst.seen} من ${nAr(hst.total,'معيار بفيديو','معيار بفيديو')}</span>`)}
       ${card('u','#/u',chapIcon('WFM'),'وحدات الرعاية الأولية',`${nAr(units,'فيديو','فيديوهات')} · ${nAr(uchs,'فصل','فصول')}`,`<span class="tc">شاهدت ${watchedIn(uk)} من ${uk.length}</span>`)}
       ${lecCard()}
       ${card('mr','#/mr',chapIcon('MR'),'الملف الطبي','٩ ملفات · 465 صفحة','<span class="tc">نماذج الملف الطبي ومقارنتها بمعايير جهار</span>')}
