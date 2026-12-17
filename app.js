@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1085';
+  const V='1086';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -622,6 +622,13 @@ function isSer(s){ return !!(s&&SERCH[s.ch]); }
 function vidTotal(){ return Object.keys(VIDS).filter(c=>{const s=BY[c]; return !isSer(s);}).length; }
 function vidCount(ch){ let n=0; for(const c in VIDS){ const s=BY[c]; if(s?s.ch===ch:c.slice(0,3)===ch) n++; } return n; }
 function secVidCount(c){ return (c.codes||[]).filter(k=>VIDS[k]).length; }
+function chapPoster(x){
+  const ch=String(x||'').toUpperCase().split(/[.-]/)[0];
+  if(!ch) return '';
+  const keys=Object.keys(VIDS).filter(k=>k.split('.')[0]===ch && VIDS[k] && VIDS[k].thumb);
+  keys.sort((a,b)=>String(a).localeCompare(String(b)));
+  return keys.length?VIDS[keys[0]].thumb:'';
+}
 function formVid(code){ return (code&&(FVIDS[code]||VIDS[code]))||null; }
 function vidOK(code){ const v=VIDS[code]; return (v&&!v.soon)?v:null; }
 function vidSoon(code){ const v=VIDS[code]; return !!(v&&v.soon); }
@@ -1091,11 +1098,13 @@ function buildSearch(){
   return SX;
 }
 const S_FIELDS=[['code',600],['pg',300],['ar',150],['pn',80],['sum',45],['en',40],['txt',18]];
+function codeKey(x){ return String(x==null?'':x).replace(/[^a-z0-9]/g,'').replace(/(\d+)/g,m=>String(parseInt(m,10))); }
 function scoreDoc(d,terms,whole){
   const flat=d.f.code||'';
   let codeHit=0;
   if(whole && flat){
     if(flat===whole) codeHit=1500;
+    else if(codeKey(flat)===codeKey(whole)) codeHit=1400;
     else if(flat.indexOf(whole)===0) codeHit=560;
   }
   let total=0, matched=0;
@@ -1782,7 +1791,7 @@ function previewPage(code,kind){
   const ttl=(isX?'شرح ':'')+f.ar;
   const fv=isX?null:formVid(f.v);
   const fvsrc=fv?(fv.url+(fv.v?((fv.url.indexOf('?')>-1?'&':'?')+'v='+fv.v):'')):'';
-  const fvblk=fv?`<div class="pvvid"><video controls playsinline preload="metadata" poster="${esc(fv.thumb||'')}" src="${esc(fvsrc)}"></video><div class="pvvidmeta">فيديو الشرح${fv.dur?' · '+esc(fv.dur):''}${fv.size?' · '+arNum(Math.round(fv.size/1048576*10)/10)+' ميجا':''}</div><div class="actions"><button type="button" class="btn alt sbtn" id="offv" data-url="${esc(fv.url)}" onclick="offlineVideo(this)">نزّل الفيديو للمشاهدة أوفلاين</button></div></div>`:'';
+  const fvblk=fv?`<div class="pvvid"><video controls playsinline preload="metadata" poster="${esc(fv.thumb||chapPoster(f.c||f.v))}" src="${esc(fvsrc)}"></video><div class="pvvidmeta">فيديو الشرح${fv.dur?' · '+esc(fv.dur):''}${fv.size?' · '+arNum(Math.round(fv.size/1048576*10)/10)+' ميجا':''}</div><div class="actions"><button type="button" class="btn alt sbtn" id="offv" data-url="${esc(fv.url)}" onclick="offlineVideo(this)">نزّل الفيديو للمشاهدة أوفلاين</button></div></div>`:'';
   return `<div class="pvwrap">
     <div class="pvbar">
       <button onclick="if(history.length>1)history.back();else location.hash='#/frm'">\u2039 رجوع</button>
@@ -2910,7 +2919,7 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
     if(a==='p'||a==='u'&&p[1]==='s') return 'std';
     if(a==='lib') return 'lib';
     if(a==='qz') return p[1] ? 'qz-'+String(p[1]).toLowerCase() : 'quiz';
-    var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'mr','ip':'ip','rm':'rm','s2':'series','quiz':'quiz','more':'more'};
+    var m={'h':'hosp','u':'phc','v':'videos','units':'units','frm':'forms','mr':'medrec','ip':'interpret','rm':'risk','s2':'series','quiz':'quiz','more':'more'};
     return m[a]||'home';
   }
   function device(){ return (window.matchMedia&&matchMedia('(max-width:820px)').matches)?'d-m':'d-d'; }
