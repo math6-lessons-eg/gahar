@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1087';
+  const V='1088';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1862,6 +1862,12 @@ function fillMeta(){
     if(m) m.innerHTML='<b>'+esc(j.content||'')+'</b><span>آخر تحديث للمحتوى: '+esc(arDate(j.updated))+'</span>'+(j.note?'<span class="pgnote">'+esc(j.note)+'</span>':'');
   }).catch(function(){});
 }
+function fillStatsBtn(){
+  const a=document.getElementById('morestats'); if(!a) return;
+  fetch('data/attempts-view.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(j&&j.url){ a.href=j.url; } else { a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); }
+  }).catch(()=>{ a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); });
+}
 function morePage(){
   const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21v-4.6a8 8 0 0 1 16 0V21" fill="none" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/><rect x="11" y="21" width="26" height="18.5" rx="5" fill="none" stroke="#2f5f9e" stroke-width="3.2"/><circle cx="24" cy="29" r="2.6" fill="#2f5f9e"/><path d="M24 31.4v4.2" stroke="#2f5f9e" stroke-width="3.2" stroke-linecap="round"/></svg>';
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 المزيد</div>
@@ -1881,7 +1887,7 @@ function morePage(){
     <div class="pgcard">
       <b>إحصائيات التطبيق (خاصة)</b>
       <span>صفحة إحصائيات التطبيق بتفتح على حسابك — محمية بتسجيل دخول جوجل، ومفيش أي أرقام بتظهر لحد غيرك.</span>
-      <div class="pgbtns"><a class="vbtn" href="https://script.google.com/macros/s/AKfycbzVBLxbLHvyblA6HNTzEOoVql0ZNfVkwDrfW0RTcb7lt91U0tlNAVAA7sROCQwOjlzp/exec" target="_blank" rel="noopener noreferrer">إحصائيات التطبيق (خاصة)</a></div>
+      <div class="pgbtns"><a class="vbtn" id="morestats" href="#" target="_blank" rel="noopener noreferrer">إحصائيات التطبيق (خاصة)</a></div>
     </div>
     <h2 class="sec">المحتوى</h2>
     <div class="pgcard" id="moremeta"><b>معايير جهار GAHAR 2025</b><span>بجيب تاريخ آخر تحديث…</span></div>`;
@@ -2743,7 +2749,7 @@ function route(){
   else if(a==='frm'&&b) html=mrSubPage(b);
   else if(a==='frm') html=formsPage();
   else if(a==='ip') html=ipPage();
-  else if(a==='more'){ html=morePage(); setTimeout(function(){ try{ fillMeta(); }catch(e){} },0); }
+  else if(a==='more'){ html=morePage(); setTimeout(function(){ try{ fillMeta(); }catch(e){} try{ fillStatsBtn(); }catch(e){} },0); }
   else if(a==='rm') html=rmPage();
   else if(a==='lec') html=(b==='h'||b==='u')?lecturesSide(b):lecturesPage();
   else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
