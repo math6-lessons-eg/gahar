@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1091';
+  const V='1092';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -360,6 +360,8 @@ function unitsPage(){
   return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 معايير وحدات الرعاية الأولية</div>
     <section class="hero"><h1>معايير وحدات الرعاية الأولية</h1>
       <p>${nAr(unitStats().stds,'معيار','معايير')} و${nAr(UNITS.length,'فيديو','فيديوهات')} مقسّمة على ${nAr(chs.length,'فصل','فصول')}. اختار الفصل تشوف معاييره وفيديوهاته.</p></section>
+    <h2 class="sec">مقدمة الفيديوهات</h2>
+    <div id="ivbox">${introVidHtml()}</div>
     ${quizEntryCard()}
     ${serRow}
     <div class="tgrid"><a class="tch" href="#/u/c/GSR"><span class="ticon">${chapIcon('GSR')}</span><b>متطلبات السلامة (جسر)</b><span class="tn">${nAr(UGSR.length,'بند سلامة','بند سلامة')}</span></a>${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>
@@ -1224,6 +1226,19 @@ function sortChapterEps(ch,list){
     return (a.ep||0)-(b.ep||0);
   });
 }
+let IVD=null, IVP=null;
+function introVidData(){
+  if(!IVP) IVP=fetch('data/intro-videos.json?v=1&t='+Date.now()).then(r=>r.json()).then(j=>{ IVD=(j&&j.items)||[]; return IVD; }).catch(()=>{ IVD=[]; return IVD; });
+  return IVP;
+}
+function introVidHtml(){
+  if(!IVD) return '<div class="empty">بجيب مقدمة الفيديوهات…</div>';
+  if(!IVD.length) return '';
+  return IVD.map(v=>`<div class="ipcard"><div class="ipplay"><video controls playsinline preload="metadata" poster="${esc(v.thumb||'')}" src="${esc(v.url)}"></video></div><h3>${ltr(v.t)}</h3></div>`).join('');
+}
+function fillIntroVids(){
+  introVidData().then(()=>{ const b=document.getElementById('ivbox'); if(b) b.innerHTML=introVidHtml(); });
+}
 function videosPage(){
   const eps=vidEps();
   const groups={};
@@ -1249,6 +1264,8 @@ function videosPage(){
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الفيديوهات</div>
     <section class="hero"><h1>مكتبة الفيديوهات</h1>
       <p>${nAr(eps.length,'فيديو','فيديو')} — منها ${nAr(eps.filter(x=>x.ep).length,'حلقة','حلقة')} مرقّمة، مرتبة على ${nAr(filled.length,'قسم','أقسام')} فيها فيديوهات — منهم ${nAr(chapCount(),'فصل','فصل')} من الكتاب، والباقي الجزء الافتتاحي وأقسام إضافية. اختار الفصل تشوف فيديوهاته بالترتيب.</p></section>
+    <h2 class="sec">مقدمة الفيديوهات</h2>
+    <div id="ivbox">${introVidHtml()}</div>
     ${groups['INT']?`<h2 class="sec">الجزء الافتتاحي — ${nAr(groups['INT'].length,'حلقة','حلقات')} من ص٦ لص١٦، بتتفرج قبل الفصول</h2>`:''}
     <div class="ulist">${cards||'<div class="empty">الفيديوهات بتترفع دلوقتي، استنى شوية.</div>'}</div>${note}`;
 }
@@ -2803,6 +2820,7 @@ function route(){
   if(a==='rm') fillRM();
   if(a==='lec') fillLec((b==='h'||b==='u')?b:'');
   if(a==='lec'&&b==='v'&&c) fillLecPdf(c);
+  if((a==='v'&&!b)||(a==='u'&&!b)) fillIntroVids();
   if(a==='mr'&&!b) mrVideoInit();
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();

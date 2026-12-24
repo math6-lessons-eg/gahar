@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "updated": "2026-12-24",
+ "items": [
+  {
+   "id": "intro-1",
+   "n": 1,
+   "t": "أهمية الجودة وسلامة المرضى",
+   "url": "vids/intro-quality-safety.mp4",
+   "dur": "4:57",
+   "size": 9245760,
+   "thumb": "thumbs/intro-v1.webp?v=2850"
+  },
+  {
+   "id": "intro-2",
+   "n": 2,
+   "t": "أبعاد الجودة",
+   "url": "vids/intro-quality-dimensions.mp4",
+   "dur": "4:09",
+   "size": 8420964,
+   "thumb": "thumbs/intro-v2.webp?v=2850"
+  }
+ ]
+}
