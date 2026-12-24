@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1094';
+  const V='1095';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -683,7 +683,7 @@ function pdfLib(){
 }
 function pdfDoc(src){
   if(pdfDocCache[src]) return pdfDocCache[src];
-  const p=pdfLib().then(function(lib){ return lib.getDocument({url:src,isEvalSupported:false,standardFontDataUrl:'vendor/standard_fonts/'}).promise; });
+  const p=pdfLib().then(function(lib){ return lib.getDocument({url:src,isEvalSupported:false,useSystemFonts:false,standardFontDataUrl:'vendor/standard_fonts/'}).promise; });
   pdfDocCache[src]=p; pdfDocKeys.push(src);
   if(pdfDocKeys.length>4){
     const old=pdfDocKeys.shift(), d=pdfDocCache[old]; delete pdfDocCache[old];
@@ -711,7 +711,9 @@ function paintPdf(box){
       const vp=pg.getViewport({scale:(w/v1.width)*dpr});
       cv.width=Math.round(vp.width); cv.height=Math.round(vp.height);
       cv.style.width=Math.round(w)+'px'; cv.style.height='auto';
-      return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      const ctx=cv.getContext('2d');
+      try{ ctx.direction='ltr'; }catch(e){}
+      return pg.render({canvasContext:ctx,viewport:vp}).promise;
     });
   }).then(function(){
     if(msg&&msg.parentNode) msg.parentNode.removeChild(msg);
