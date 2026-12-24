@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1093';
+  const V='1094';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -683,7 +683,7 @@ function pdfLib(){
 }
 function pdfDoc(src){
   if(pdfDocCache[src]) return pdfDocCache[src];
-  const p=pdfLib().then(function(lib){ return lib.getDocument({url:src,isEvalSupported:false}).promise; });
+  const p=pdfLib().then(function(lib){ return lib.getDocument({url:src,isEvalSupported:false,standardFontDataUrl:'vendor/standard_fonts/'}).promise; });
   pdfDocCache[src]=p; pdfDocKeys.push(src);
   if(pdfDocKeys.length>4){
     const old=pdfDocKeys.shift(), d=pdfDocCache[old]; delete pdfDocCache[old];
