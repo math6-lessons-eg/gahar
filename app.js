@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1089';
+  const V='1090';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1994,10 +1994,33 @@ function lecEmpty(side){
   const x=LEC_SIDES.find(y=>y.k===side)||LEC_SIDES[0];
   return `<div class="ipsoon"><b>لسه مفيش محاضرات هنا</b><span>أول ما محاضرات ${esc(x.t)} تترفع، هتظهر في المكان ده بعنوانها وتاريخها — والمكان جاهز من دلوقتي.</span></div>`;
 }
+function lecPdfPage(id){
+  return `<div class="crumb"><a href="#/">الرئيسية</a> \u2039 <a href="#/lec">المحاضرات</a> \u2039 <a href="#/lec/h">محاضرات المستشفيات</a></div>
+    <div id="lecpdf"><div class="empty">بجيب المحاضرة…</div></div>`;
+}
+function fillLecPdf(id){
+  lecData().then(()=>{
+    const box=document.getElementById('lecpdf'); if(!box) return;
+    let it=null;
+    LEC_SIDES.forEach(s=>{ if(!it) it=lecItems(s.k).find(x=>String(x.id)===String(id))||null; });
+    if(!it||!it.file){ box.innerHTML='<div class="empty">المحاضرة غير موجودة</div>'; return; }
+    const pages=it.pg?nAr(it.pg,'صفحة','صفحة'):'';
+    box.innerHTML=`<section class="detail">
+      <div class="kicker">محاضرة \u00b7 ${esc(it.d||'')}</div>
+      <h2>${ltr(it.t)}</h2>
+      <div class="actions">
+        <a class="btn" href="${esc(it.file)}" target="_blank" rel="noopener">افتح في عارض الملفات</a>
+        <a class="btn alt" href="${esc(it.file)}" download>نزّل المحاضرة</a>
+      </div>
+      <div class="reader"><iframe src="${esc(it.file)}#view=FitH&navpanes=0" title="${esc(it.t)}"></iframe></div>
+      <div class="note">${pages?pages+' \u00b7 ':''}PDF — بيفتح جوه التطبيق، ولو عايزه على جهازك اضغط «نزّل المحاضرة».</div>
+    </section>`;
+  });
+}
 function lecRowHtml(v,i){
   const kind=lecKind(v.kind);
   const meta=[kind,v.date?arDate(v.date):'',v.dur?('فيديو '+v.dur):''].filter(Boolean).join(' \u00b7 ');
-  const href=v.yt?('https://www.youtube.com/watch?v='+esc(v.yt)):(v.url?esc(v.url):(v.file?esc(v.file):''));
+  const href=v.id?('#/lec/v/'+encodeURIComponent(v.id)):(v.yt?('https://www.youtube.com/watch?v='+esc(v.yt)):(v.url?esc(v.url):(v.file?esc(v.file):'')));
   const inner=`<span class="lecn">${arNum(i+1)}</span><span class="lecb"><b>${ltr(v.t)}</b>${v.d?`<span class="lecd">${ltr(v.d)}</span>`:''}${meta?`<span class="lecm">${meta}</span>`:''}</span><span class="lecg">\u2039</span>`;
   return href?`<a class="lecrow" href="${href}"${/^https?:/i.test(href)?' target="_blank" rel="noopener"':''}>${inner}</a>`:`<div class="lecrow soon">${inner}</div>`;
 }
@@ -2751,7 +2774,7 @@ function route(){
   else if(a==='ip') html=ipPage();
   else if(a==='more'){ html=morePage(); setTimeout(function(){ try{ fillMeta(); }catch(e){} try{ fillStatsBtn(); }catch(e){} },0); }
   else if(a==='rm') html=rmPage();
-  else if(a==='lec') html=(b==='h'||b==='u')?lecturesSide(b):lecturesPage();
+  else if(a==='lec') html=(b==='h'||b==='u')?lecturesSide(b):((b==='v'&&c)?lecPdfPage(c):lecturesPage());
   else if(a==='mr'&&b==='pdf'&&c) html=mrPdfPage(c);
   else if(a==='mr'&&b==='p'&&c) html=guidePage(c);
   else if(a==='mr'&&b==='p') html=guideIndex();
@@ -2779,6 +2802,7 @@ function route(){
   if(a==='ip') fillIP();
   if(a==='rm') fillRM();
   if(a==='lec') fillLec((b==='h'||b==='u')?b:'');
+  if(a==='lec'&&b==='v'&&c) fillLecPdf(c);
   if(a==='mr'&&!b) mrVideoInit();
   if(a==='mr'&&b==='p'&&c) fillGuidePage(c);
   else if(a==='mr'&&b==='p') fillGuideIndex();
