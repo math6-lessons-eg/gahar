@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1090';
+  const V='1091';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -1989,7 +1989,7 @@ function lecturesSide(side){
       <p>${esc(x.s)} — بترتيب الأحدث الأول.</p></section>
     <div id="leclist"><div class="empty">بجيب المحاضرات…</div></div>`;
 }
-function lecKind(k){ return ({pdf:'ملف PDF',slides:'عرض تقديمي',video:'فيديو',link:'لينك'})[k]||''; }
+function lecKind(k){ return ({pdf:'ملف PDF',xlsx:'ملف Excel',slides:'عرض تقديمي',video:'فيديو',link:'لينك'})[k]||''; }
 function lecEmpty(side){
   const x=LEC_SIDES.find(y=>y.k===side)||LEC_SIDES[0];
   return `<div class="ipsoon"><b>لسه مفيش محاضرات هنا</b><span>أول ما محاضرات ${esc(x.t)} تترفع، هتظهر في المكان ده بعنوانها وتاريخها — والمكان جاهز من دلوقتي.</span></div>`;
@@ -2012,8 +2012,8 @@ function fillLecPdf(id){
         <a class="btn" href="${esc(it.file)}" target="_blank" rel="noopener">افتح في عارض الملفات</a>
         <a class="btn alt" href="${esc(it.file)}" download>نزّل المحاضرة</a>
       </div>
-      <div class="reader"><iframe src="${esc(it.file)}#view=FitH&navpanes=0" title="${esc(it.t)}"></iframe></div>
-      <div class="note">${pages?pages+' \u00b7 ':''}PDF — بيفتح جوه التطبيق، ولو عايزه على جهازك اضغط «نزّل المحاضرة».</div>
+      ${/\.pdf($|\?)/i.test(it.file)?`<div class="reader"><iframe src="${esc(it.file)}#view=FitH&navpanes=0" title="${esc(it.t)}"></iframe></div>`:''}
+      <div class="note">${pages?pages+' \u00b7 ':''}${/\.pdf($|\?)/i.test(it.file)?'PDF — بيفتح جوه التطبيق، ولو عايزه على جهازك اضغط «نزّل المحاضرة».':'ملف Excel — بيتنزّل على جهازك ويتفتح في Excel.'}</div>
     </section>`;
   });
 }

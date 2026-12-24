@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v1874';
+const SHELL = 'gshell-v1875';
 const VIDS = 'gv-videos';
 const CORE = [
   './','./index.html','./app.js','./style.css','./theme-v2.css','./routes-map.js',
