@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1092';
+  const V='1093';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -666,6 +666,80 @@ function routeSection(h){ const a=String(h||'').replace(/^#\/?/,'').split('/')[0
 function hospRoute(h){ return routeSection(h)==='h'; }
 function remember(a,h){ const href='#/'+h; const side=routeSection(href); if(!side) return; try{ const o=lastRoutes(); o[side]=href; localStorage.setItem('glast',JSON.stringify(o)); }catch(e){} }
 
+/* ---------- عارض PDF داخل التطبيق (شغال على أندرويد وآيفون) ---------- */
+const PDFJS_URL='vendor/pdf.min.js', PDFJS_WORKER='vendor/pdf.worker.min.js';
+let pdfLibP=null, pdfDocCache={}, pdfDocKeys=[];
+function pdfLib(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfLibP) return pdfLibP;
+  pdfLibP=new Promise(function(res,rej){
+    const s=document.createElement('script');
+    s.src=PDFJS_URL; s.async=true;
+    s.onload=function(){ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER; res(window.pdfjsLib); }catch(e){ rej(e); } };
+    s.onerror=function(){ pdfLibP=null; rej(new Error('pdfjs-load')); };
+    document.head.appendChild(s);
+  });
+  return pdfLibP;
+}
+function pdfDoc(src){
+  if(pdfDocCache[src]) return pdfDocCache[src];
+  const p=pdfLib().then(function(lib){ return lib.getDocument({url:src,isEvalSupported:false}).promise; });
+  pdfDocCache[src]=p; pdfDocKeys.push(src);
+  if(pdfDocKeys.length>4){
+    const old=pdfDocKeys.shift(), d=pdfDocCache[old]; delete pdfDocCache[old];
+    if(d&&d.then) d.then(function(x){ try{ x.destroy(); }catch(e){} }).catch(function(){});
+  }
+  return p;
+}
+function pdfReader(src,page,label){
+  const n=+page||1;
+  return '<div class="pdfbox" data-pdf="'+esc(src)+'" data-page="'+n+'" data-zoom="1">'
+    +'<div class="pdfsc"><div class="pdfmsg">بحمّل '+esc(label||'الصفحة')+'\u2026</div><canvas></canvas></div>'
+    +'<div class="pdfbar"><button type="button" class="vbtn" onclick="pdfZoom(this,-1)">\u062a\u0635\u063a\u064a\u0631 \u2212</button>'
+    +'<span class="pdfpc">100%</span>'
+    +'<button type="button" class="vbtn" onclick="pdfZoom(this,1)">\u062a\u0643\u0628\u064a\u0631 +</button></div></div>';
+}
+function paintPdf(box){
+  const src=box.getAttribute('data-pdf'), page=+box.getAttribute('data-page')||1, zoom=+box.getAttribute('data-zoom')||1;
+  const sc=box.querySelector('.pdfsc'), cv=box.querySelector('canvas'), msg=box.querySelector('.pdfmsg');
+  if(!sc||!cv) return;
+  const w=Math.max(220,sc.clientWidth||300)*zoom;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  pdfDoc(src).then(function(doc){
+    return doc.getPage(Math.min(Math.max(1,page),doc.numPages)).then(function(pg){
+      const v1=pg.getViewport({scale:1});
+      const vp=pg.getViewport({scale:(w/v1.width)*dpr});
+      cv.width=Math.round(vp.width); cv.height=Math.round(vp.height);
+      cv.style.width=Math.round(w)+'px'; cv.style.height='auto';
+      return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    });
+  }).then(function(){
+    if(msg&&msg.parentNode) msg.parentNode.removeChild(msg);
+    box.classList.add('ok'); box.classList.remove('fail');
+  }).catch(function(){
+    box.classList.add('fail');
+    if(msg) msg.innerHTML='مش قادر أعرض الصفحة جوه التطبيق. اضغط الزرار اللي فوق عشان تفتحها في عارض الملفات.';
+  });
+}
+function fillPdfViews(){
+  const list=document.querySelectorAll('.pdfbox[data-pdf]');
+  for(let i=0;i<list.length;i++){
+    const b=list[i];
+    if(b.getAttribute('data-painted')==='1') continue;
+    b.setAttribute('data-painted','1');
+    paintPdf(b);
+  }
+}
+function pdfZoom(btn,d){
+  const box=btn.closest('.pdfbox'); if(!box) return;
+  const steps=[1,1.5,2,2.5,3,4];
+  let z=+box.getAttribute('data-zoom')||1, i=steps.indexOf(z); if(i<0) i=0;
+  i=Math.min(steps.length-1,Math.max(0,i+d)); z=steps[i];
+  box.setAttribute('data-zoom',z);
+  const pc=box.querySelector('.pdfpc'); if(pc) pc.textContent=Math.round(z*100)+'%';
+  paintPdf(box);
+}
+
 const BOOKS=[
  {key:'h',file:'handbook2025.pdf',ready:true,title:'دليل معايير جهار — المستشفيات',sub:'الكتاب الكامل · افتحه واقرأ منه أو روح لصفحة معينة'},
  {key:'u',file:'handbook-phc.pdf',ready:true,title:'دليل معايير جهار — وحدات الرعاية الأولية',sub:'الكتاب الكامل · دليل معايير اعتماد مراكز الرعاية الأولية 2025'},
@@ -699,7 +773,7 @@ function bookPage(side,page){
         <a class="btn" href="${esc(b.file)}#page=${n}" target="_blank" rel="noopener">افتح الصفحة في عارض الملفات</a>
         <a class="btn alt" href="${esc(b.file)}" download>نزّل الدليل كامل</a>
       </div>
-      <div class="reader"><iframe src="${esc(b.file)}#page=${n}&view=FitH&navpanes=0" title="صفحة ${sp}"></iframe></div>
+      <div class="reader">${pdfReader(b.file,n,'صفحة '+sp)}</div>
       <div class="actions">
         ${n>1?`<a class="btn alt" href="#/b/${side}/${n-1}">\u2039 الصفحة السابقة</a>`:''}
         <a class="btn alt" href="#/b/${side}/${n+1}">الصفحة التالية \u203a</a>
@@ -2029,9 +2103,10 @@ function fillLecPdf(id){
         <a class="btn" href="${esc(it.file)}" target="_blank" rel="noopener">افتح في عارض الملفات</a>
         <a class="btn alt" href="${esc(it.file)}" download>نزّل المحاضرة</a>
       </div>
-      ${/\.pdf($|\?)/i.test(it.file)?`<div class="reader"><iframe src="${esc(it.file)}#view=FitH&navpanes=0" title="${esc(it.t)}"></iframe></div>`:''}
+      ${/\.pdf($|\?)/i.test(it.file)?`<div class="reader">${pdfReader(it.file,1,'المحاضرة')}</div>`:''}
       <div class="note">${pages?pages+' \u00b7 ':''}${/\.pdf($|\?)/i.test(it.file)?'PDF — بيفتح جوه التطبيق، ولو عايزه على جهازك اضغط «نزّل المحاضرة».':'ملف Excel — بيتنزّل على جهازك ويتفتح في Excel.'}</div>
     </section>`;
+    try{ fillPdfViews(); }catch(e){}
   });
 }
 function lecRowHtml(v,i){
@@ -2151,7 +2226,7 @@ function mrPdfPage(k){
       <a href="${url}" target="_blank" rel="noopener">تاب جديد</a>
       <a class="dl" href="${url}" download>تحميل</a>
     </div>
-    <iframe class="pvframe" src="${url}#view=FitH&navpanes=0" title="${esc(d.t)}"></iframe>
+    ${pdfReader(url,1,d.t)}
     <div class="pvfoot">لو الملف مش ظاهر جوه التطبيق على الموبايل، اضغط «تاب جديد» — هيفتح في عارض المتصفح من غير ما ينزّل.</div>
   </div>`;
 }
@@ -2808,6 +2883,7 @@ function route(){
   else html=start();
   if(h && a!=='quiz') remember(a,h);
   $('#app').innerHTML=html;
+  try{ fillPdfViews(); }catch(e){}
   document.body.classList.toggle('pv', (a==='f'&&!!b)||(a==='mr'&&b==='pdf'&&!!c));
   document.body.classList.toggle('mrw', a==='mr');
   document.body.classList.toggle('libw', a==='lib');

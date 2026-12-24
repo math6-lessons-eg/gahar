@@ -1,10 +1,10 @@
-const SHELL = 'gshell-v1876';
+const SHELL = 'gshell-v1877';
 const VIDS = 'gv-videos';
 const CORE = [
   './','./index.html','./app.js','./style.css','./theme-v2.css','./routes-map.js',
   './theme-v2.js','./data.json','./pages.json','./unit-titles.json','./search-text.json','./videos.json',
   './form-videos.json','./units.json','./data/new.json', './data/unit-pol.json','./ip.json','./rm.json','./field.json',
-  './lectures.json','./manifest.webmanifest','./icons/mr.svg','./icons/mr-512.png','./icons/rsk.svg','./icons/rsk-512.png',
+  './lectures.json','./vendor/pdf.min.js','./vendor/pdf.worker.min.js','./manifest.webmanifest','./icons/mr.svg','./icons/mr-512.png','./icons/rsk.svg','./icons/rsk-512.png',
   './icons/ovr.svg','./icons/ovr-512.png','./logo-mark.png','./logo-full-256.png','./logo-psd.png','./favicon.png',
   './icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png','./version.js','./fonts/cairo-arabic.woff2',
   './fonts/cairo-latin.woff2','./thumbs/u-CAI.webp','./thumbs/u-CAI01.webp','./thumbs/u-CAI02.webp','./thumbs/u-CAI03.webp','./thumbs/u-CAI04.webp',
