@@ -191,6 +191,9 @@ footer .ded{font-size:12.5px;color:var(--muted);margin:18px 0 0;line-height:1.9}
 .pdfbar{display:flex;gap:8px;align-items:center;margin-top:8px}
 .pdfbar .vbtn{flex:0 0 auto;min-height:40px;padding:6px 14px;font-size:14px}
 .pdfpc{font-size:13px;color:#5a6b70;min-width:48px;text-align:center}
+.pdfnav{display:flex;align-items:center;gap:6px;margin-inline-end:auto}
+.pdfnav .vbtn{min-width:42px;padding:6px 10px;font-size:16px}
+.pdfnum{font-size:13px;color:#5a6b70;white-space:nowrap}
 
 /* --- full-text search results --- */
 .snip{display:block;margin-top:5px;font-size:13px;line-height:1.65;color:#4d6066;font-weight:400}

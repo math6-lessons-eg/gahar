@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1095';
+  const V='1096';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -691,11 +691,15 @@ function pdfDoc(src){
   }
   return p;
 }
-function pdfReader(src,page,label){
+function pdfReader(src,page,label,nav){
   const n=+page||1;
+  const navHtml=nav?'<div class="pdfnav"><button type="button" class="vbtn" onclick="pdfPage(this,-1)">\u2039</button>'
+    +'<span class="pdfnum">صفحة '+arNum(n)+'</span>'
+    +'<button type="button" class="vbtn" onclick="pdfPage(this,1)">\u203a</button></div>':'';
   return '<div class="pdfbox" data-pdf="'+esc(src)+'" data-page="'+n+'" data-zoom="1">'
     +'<div class="pdfsc"><div class="pdfmsg">بحمّل '+esc(label||'الصفحة')+'\u2026</div><canvas></canvas></div>'
-    +'<div class="pdfbar"><button type="button" class="vbtn" onclick="pdfZoom(this,-1)">\u062a\u0635\u063a\u064a\u0631 \u2212</button>'
+    +'<div class="pdfbar">'+navHtml
+    +'<button type="button" class="vbtn" onclick="pdfZoom(this,-1)">\u062a\u0635\u063a\u064a\u0631 \u2212</button>'
     +'<span class="pdfpc">100%</span>'
     +'<button type="button" class="vbtn" onclick="pdfZoom(this,1)">\u062a\u0643\u0628\u064a\u0631 +</button></div></div>';
 }
@@ -706,6 +710,7 @@ function paintPdf(box){
   const w=Math.max(220,sc.clientWidth||300)*zoom;
   const dpr=Math.min(window.devicePixelRatio||1,2);
   pdfDoc(src).then(function(doc){
+    box.setAttribute('data-pages',doc.numPages); paintPdfNum(box);
     return doc.getPage(Math.min(Math.max(1,page),doc.numPages)).then(function(pg){
       const v1=pg.getViewport({scale:1});
       const vp=pg.getViewport({scale:(w/v1.width)*dpr});
@@ -739,6 +744,21 @@ function pdfZoom(btn,d){
   i=Math.min(steps.length-1,Math.max(0,i+d)); z=steps[i];
   box.setAttribute('data-zoom',z);
   const pc=box.querySelector('.pdfpc'); if(pc) pc.textContent=Math.round(z*100)+'%';
+  paintPdf(box);
+}
+function paintPdfNum(box){
+  const el=box.querySelector('.pdfnum'); if(!el) return;
+  const p=+box.getAttribute('data-page')||1, t=+box.getAttribute('data-pages')||0;
+  el.textContent=t?('صفحة '+arNum(p)+' من '+arNum(t)):('صفحة '+arNum(p));
+}
+function pdfPage(btn,d){
+  const box=btn.closest('.pdfbox'); if(!box) return;
+  const t=+box.getAttribute('data-pages')||1;
+  let p=(+box.getAttribute('data-page')||1)+d;
+  p=Math.min(Math.max(1,p),t);
+  box.setAttribute('data-page',p);
+  paintPdfNum(box);
+  const sc=box.querySelector('.pdfsc'); if(sc) sc.scrollTop=0;
   paintPdf(box);
 }
 
@@ -2105,7 +2125,7 @@ function fillLecPdf(id){
         <a class="btn" href="${esc(it.file)}" target="_blank" rel="noopener">افتح في عارض الملفات</a>
         <a class="btn alt" href="${esc(it.file)}" download>نزّل المحاضرة</a>
       </div>
-      ${/\.pdf($|\?)/i.test(it.file)?`<div class="reader">${pdfReader(it.file,1,'المحاضرة')}</div>`:''}
+      ${/\.pdf($|\?)/i.test(it.file)?`<div class="reader">${pdfReader(it.file,1,'المحاضرة',1)}</div>`:''}
       <div class="note">${pages?pages+' \u00b7 ':''}${/\.pdf($|\?)/i.test(it.file)?'PDF — بيفتح جوه التطبيق، ولو عايزه على جهازك اضغط «نزّل المحاضرة».':'ملف Excel — بيتنزّل على جهازك ويتفتح في Excel.'}</div>
     </section>`;
     try{ fillPdfViews(); }catch(e){}
@@ -2228,7 +2248,7 @@ function mrPdfPage(k){
       <a href="${url}" target="_blank" rel="noopener">تاب جديد</a>
       <a class="dl" href="${url}" download>تحميل</a>
     </div>
-    ${pdfReader(url,1,d.t)}
+    ${pdfReader(url,1,d.t,1)}
     <div class="pvfoot">لو الملف مش ظاهر جوه التطبيق على الموبايل، اضغط «تاب جديد» — هيفتح في عارض المتصفح من غير ما ينزّل.</div>
   </div>`;
 }
