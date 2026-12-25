@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1097';
+  const V='1098';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -3031,9 +3031,20 @@ try{ (window.requestIdleCallback||function(f){setTimeout(f,1200);})(()=>{ try{ b
 /* ===== 2026-12-09: عدّاد زيارات وأقسام (مفيش كوكيز ولا معرّف للزائر) ===== */
 (function(){
   var NS='gahar-dina-2028', QK='gq', GK='gg';
+  /* 2026-12-25: فتحات الإدارة (الوكيل/دينا في التحقق) مش بتتحسب — علامة ?internal=1 بتتثبت */
+  var INT_KEY='gh-int';
+  var INTERNAL=(function(){
+    try{
+      var src=String(location.search||'')+'&'+String(location.hash||'');
+      if(/[?&]internal=1(&|$)/.test(src)){ localStorage.setItem(INT_KEY,'1'); return true; }
+      if(localStorage.getItem(INT_KEY)==='1') return true;
+    }catch(e){}
+    return false;
+  })();
   var GOV={'القاهرة':'cairo','الجيزة':'giza','الإسكندرية':'alex','الاسكندرية':'alex','الدقهلية':'dakahlia','الشرقية':'sharqia','المنوفية':'monufia','القليوبية':'qalyubia','البحيرة':'beheira','الغربية':'gharbia','بورسعيد':'portsaid','دمياط':'damietta','الإسماعيلية':'ismailia','السويس':'suez','كفر الشيخ':'kafrelsheikh','الفيوم':'fayoum','بني سويف':'benisuef','المنيا':'minya','أسيوط':'assiut','اسيوط':'assiut','سوهاج':'sohag','قنا':'qena','الأقصر':'luxor','أسوان':'aswan','البحر الأحمر':'redsea','الوادي الجديد':'newvalley','مطروح':'matrouh','شمال سيناء':'northsinai','جنوب سيناء':'southsinai'};
   function send(k){
     if(!k) return;
+    if(INTERNAL) return;
     if(navigator.onLine===false){ queue(k); return; }
     try{
       fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+encodeURIComponent(k),
