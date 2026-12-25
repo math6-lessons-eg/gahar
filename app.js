@@ -100,7 +100,7 @@ const CHANNEL=["PYNc0LNeKC4", "AKHXQUohaE8", "7fPFu1xmA-M", "pE-eXHqf4Ps", "mum8
 let NEW={items:[]};
 
 async function boot(){
-  const V='1098';
+  const V='1099';
   DATA=await (await fetch('data.json?v='+V)).json();
   const T=Date.now();
   try{ PAGES=await (await fetch('pages.json?v='+V+'&t='+T)).json(); }catch(e){ PAGES={}; }
@@ -696,7 +696,7 @@ function pdfReader(src,page,label,nav){
   const navHtml=nav?'<div class="pdfnav"><button type="button" class="vbtn" onclick="pdfPage(this,-1)">\u2039</button>'
     +'<span class="pdfnum">صفحة '+arNum(n)+'</span>'
     +'<button type="button" class="vbtn" onclick="pdfPage(this,1)">\u203a</button></div>':'';
-  return '<div class="pdfbox" data-pdf="'+esc(src)+'" data-page="'+n+'" data-zoom="1">'
+  return '<div class="pdfbox" data-pdf="'+esc(src)+'" data-page="'+n+'" data-zoom="1" data-label="'+esc(label||'الصفحة')+'">'
     +'<div class="pdfsc"><div class="pdfmsg">بحمّل '+esc(label||'الصفحة')+'\u2026</div><canvas></canvas></div>'
     +'<div class="pdfbar">'+navHtml
     +'<button type="button" class="vbtn" onclick="pdfZoom(this,-1)">\u062a\u0635\u063a\u064a\u0631 \u2212</button>'
@@ -709,6 +709,11 @@ function paintPdf(box){
   if(!sc||!cv) return;
   const w=Math.max(220,sc.clientWidth||300)*zoom;
   const dpr=Math.min(window.devicePixelRatio||1,2);
+  let settled=false;
+  const slow=setTimeout(function(){
+    if(settled) return;
+    if(msg) msg.innerHTML='الصفحة بتاخد وقت أطول من المعتاد — يمكن النت بطيء. <button type="button" class="vbtn" onclick="pdfRetry(this)">جرّب تاني</button>';
+  },12000);
   pdfDoc(src).then(function(doc){
     box.setAttribute('data-pages',doc.numPages); paintPdfNum(box);
     return doc.getPage(Math.min(Math.max(1,page),doc.numPages)).then(function(pg){
@@ -721,12 +726,26 @@ function paintPdf(box){
       return pg.render({canvasContext:ctx,viewport:vp}).promise;
     });
   }).then(function(){
+    settled=true; clearTimeout(slow);
     if(msg&&msg.parentNode) msg.parentNode.removeChild(msg);
     box.classList.add('ok'); box.classList.remove('fail');
   }).catch(function(){
+    settled=true; clearTimeout(slow);
     box.classList.add('fail');
     if(msg) msg.innerHTML='مش قادر أعرض الصفحة جوه التطبيق. اضغط الزرار اللي فوق عشان تفتحها في عارض الملفات.';
   });
+}
+function pdfRetry(btn){
+  const box=btn&&btn.closest?btn.closest('.pdfbox'):null; if(!box) return;
+  const src=box.getAttribute('data-pdf');
+  if(pdfDocCache[src]){
+    const d=pdfDocCache[src]; delete pdfDocCache[src];
+    try{ d.then(function(x){ try{ x.destroy(); }catch(e){} }).catch(function(){}); }catch(e){}
+  }
+  const i=pdfDocKeys.indexOf(src); if(i>=0) pdfDocKeys.splice(i,1);
+  const msg=box.querySelector('.pdfmsg');
+  if(msg) msg.textContent='بحمّل '+(box.getAttribute('data-label')||'الصفحة')+'\u2026';
+  paintPdf(box);
 }
 function fillPdfViews(){
   const list=document.querySelectorAll('.pdfbox[data-pdf]');
@@ -769,6 +788,15 @@ const BOOKS=[
  {key:'pu',file:'prov-phc.pdf',ready:true,entry:5,title:'دليل الاعتماد المبدئي — الرعاية الأولية',sub:'معايير الاعتماد المبدئي لوحدات الرعاية الأولية 2025 · النسخة العربية الرسمية'}
 ];
 const BOOK_OFF=(PAGES.OFF||{h:2,u:1});
+/* 2026-12-25: الدليل الكامل للمستشفيات مقسّم ملفات ١٠ صفحات — الصفحة تفتح ملفها على نفس الرقم */
+const BOOK_SPLIT={h:{chunk:10,pages:406,dir:'book-h/'}};
+function splitFor(side,page){
+  const sp=BOOK_SPLIT[side]; if(!sp) return null;
+  const p=Math.min(Math.max(1,+page||1),sp.pages);
+  const start=Math.floor((p-1)/sp.chunk)*sp.chunk+1, end=Math.min(start+sp.chunk-1,sp.pages);
+  const pad=function(x){ let t=String(x); while(t.length<3) t='0'+t; return t; };
+  return {file:sp.dir+'p'+pad(start)+'-'+pad(end)+'.pdf', local:p-start+1};
+}
 function printedPage(side,pdf){
   const off=(side==='ph'||side==='pu')?0:((side==='u')?BOOK_OFF.u:BOOK_OFF.h);
   return Math.max(1,(+pdf||1)-off);
@@ -788,6 +816,8 @@ function bookPage(side,page){
   const b=BOOKS.find(x=>x.key===side)||BOOKS[0];
   const n=+page||1;
   const sp=printedPage(side,n);
+  const spx=splitFor(side,n);
+  const rsrc=spx?spx.file:b.file, rpage=spx?spx.local:n;
   return `<div class="crumb"><a href="#/h">الرئيسية</a> \u2039 الدليل الكامل</div>
     <section class="detail">
       <div class="kicker">${esc(b.title)} · صفحة ${sp}</div>
@@ -795,7 +825,7 @@ function bookPage(side,page){
         <a class="btn" href="${esc(b.file)}#page=${n}" target="_blank" rel="noopener">افتح الصفحة في عارض الملفات</a>
         <a class="btn alt" href="${esc(b.file)}" download>نزّل الدليل كامل</a>
       </div>
-      <div class="reader">${pdfReader(b.file,n,'صفحة '+sp)}</div>
+      <div class="reader">${pdfReader(rsrc,rpage,'صفحة '+sp)}</div>
       <div class="actions">
         ${n>1?`<a class="btn alt" href="#/b/${side}/${n-1}">\u2039 الصفحة السابقة</a>`:''}
         <a class="btn alt" href="#/b/${side}/${n+1}">الصفحة التالية \u203a</a>

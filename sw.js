@@ -1,4 +1,4 @@
-const SHELL = 'gshell-v1882';
+const SHELL = 'gshell-v1883';
 const VIDS = 'gv-videos';
 const CORE = [
   './','./index.html','./app.js','./style.css','./theme-v2.css','./routes-map.js',
@@ -124,6 +124,17 @@ self.addEventListener('fetch', e => {
   }
 
   if (url.origin !== location.origin) return;
+
+  // صفحات الدليل المقسّمة (book-h/): من الكاش فورًا، والتحديث في الخلفية
+  if (url.pathname.indexOf('/book-h/') >= 0) {
+    e.respondWith(
+      caches.open('gbook').then(c => c.match(req, { ignoreSearch: true }).then(hit => {
+        const net = fetch(req).then(r => { if (r && r.ok) c.put(req, r.clone()).catch(() => {}); return r; }).catch(() => hit);
+        return hit || net;
+      }))
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(
