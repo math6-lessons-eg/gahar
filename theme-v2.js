@@ -77,17 +77,50 @@
     var m=location.hash.replace(/^#\/?/,'').split('/'); if(m[0]!=='s'&&m[0]!=='p') return '';
     try{ return decodeURIComponent(m[1]||'').replace(/-frm$/,'').toUpperCase(); }catch(e){ return ''; }
   }
+  function trBar(txt){
+    var bar=document.createElement('div'); bar.className='trbar noprint';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='trbtn'; btn.setAttribute('aria-expanded','false'); btn.textContent='ترجمة للعربي';
+    var box=document.createElement('div'); box.className='trbox'; box.dir='rtl'; box.hidden=true; box.textContent=txt;
+    btn.addEventListener('click',function(){ var o=box.hidden; box.hidden=!o; btn.setAttribute('aria-expanded',String(o)); btn.textContent=o?'إخفاء الترجمة':'ترجمة للعربي'; });
+    bar.appendChild(btn);
+    return {bar:bar,box:box};
+  }
+  /* صفحة الكتاب (#/b/h/N): زرار «ترجمة للعربي» فوق الـPDF لو الصفحة فيها معيار ليه نص عربي في data/text-ar.json */
+  function trBook(){
+    var m=String(location.hash||'').replace(/^#\/?/,'').split('/');
+    if(m[0]!=='b'||m[1]!=='h') return;
+    var n=parseInt(m[2],10)||0; if(!n) return;
+    var host=document.querySelector('#app .detail'); if(!host) return;
+    if(host.getAttribute('data-trbook')==='1') return;
+    var H=null; try{ H=(typeof PAGES!=='undefined'&&PAGES&&PAGES.H)?PAGES.H:null; }catch(e){}
+    if(!H) return;
+    var codes=[]; for(var k in H){ if(Object.prototype.hasOwnProperty.call(H,k)&&+H[k]===n) codes.push(k); }
+    if(!codes.length) return;
+    host.setAttribute('data-trbook','1');
+    trData().then(function(map){
+      var have=codes.filter(function(c){ return typeof map[c]==='string'&&map[c].trim(); });
+      if(!have.length||!host.isConnected) return;
+      var rd=host.querySelector('.reader'); if(!rd) return;
+      if(host.querySelector('.trbar[data-trbook]')) return;
+      var txt=(have.length===1)?map[have[0]]:have.map(function(c){ return c+': '+map[c]; }).join('\n\n');
+      var el=trBar(txt); el.bar.setAttribute('data-trbook','1');
+      rd.parentNode.insertBefore(el.bar,rd); rd.parentNode.insertBefore(el.box,rd);
+    });
+  }
   function trDeco(){
+    trBook();
     var code=trCode(); if(!code) return;
+    var top=(String(location.hash||'').indexOf('#/s/')===0);
     document.querySelectorAll('#app .entxt:not([data-tr]),#app .ph-stmt:not([data-tr])').forEach(function(en){
       en.setAttribute('data-tr','1');
       trData().then(function(map){
         var txt=map[code]; if(typeof txt!=='string'||!txt.trim()||!en.isConnected) return;
-        var bar=document.createElement('div'); bar.className='trbar noprint';
-        var btn=document.createElement('button'); btn.type='button'; btn.className='trbtn'; btn.setAttribute('aria-expanded','false'); btn.textContent='ترجمة للعربي';
-        var box=document.createElement('div'); box.className='trbox'; box.dir='rtl'; box.hidden=true; box.textContent=txt;
-        btn.addEventListener('click',function(){ var o=box.hidden; box.hidden=!o; btn.setAttribute('aria-expanded',String(o)); btn.textContent=o?'إخفاء الترجمة':'ترجمة للعربي'; });
-        bar.appendChild(btn); en.insertAdjacentElement('beforebegin',bar); bar.insertAdjacentElement('afterend',box);
+        var el=trBar(txt);
+        var host=en.closest('.detail')||en.parentNode;
+        var anchor=null;
+        if(top){ try{ anchor=host.querySelector(':scope > .chips')||host.querySelector(':scope > h1')||host.querySelector(':scope > .docname'); }catch(e){ anchor=null; } }
+        if(anchor){ anchor.insertAdjacentElement('afterend',el.bar); el.bar.insertAdjacentElement('afterend',el.box); }
+        else { en.insertAdjacentElement('beforebegin',el.bar); el.bar.insertAdjacentElement('afterend',el.box); }
       });
     });
   }
