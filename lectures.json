@@ -1,6 +1,6 @@
 {
  "v": 3,
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "sections": {
   "h": {
    "items": [
@@ -417,6 +417,15 @@
      "kind": "pdf",
      "file": "lec/h/activity-1-standard-score.pdf",
      "pg": 10
+    },
+    {
+     "id": "lec-h-risk-register-2026",
+     "n": 47,
+     "t": "الدليل الوطني الشامل لسجل المخاطر 2026",
+     "d": "إدارة المخاطر في الرعاية الصحية — المنهجية وأدوات التقييم ومصفوفة المخاطر",
+     "kind": "pdf",
+     "file": "lec/h/risk-register-2026.pdf",
+     "pg": 83
     }
    ]
   },
